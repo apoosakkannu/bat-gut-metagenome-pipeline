@@ -1,0 +1,6 @@
+# Explicit lock exported by workflow/scripts/lock_envs.py
+# source: seqkit.yaml
+# solved_utc: 2026-11-16T08:35:22Z
+# platform: linux-64
+@EXPLICIT
+https://conda.anaconda.org/bioconda/linux-64/seqkit-2.8.2-h9ee0642_1.tar.bz2#110b09b71f83c61be5e4b72f571a1bcc

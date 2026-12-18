@@ -1,0 +1,13 @@
+name: gtdbtk
+# GTDB taxonomy of the Stage 3m bins. GTDB-Tk 2.4.x is the series that reads the release 220 reference package.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.11.*
+  - gtdbtk==2.4.1
+  # GTDB-Tk 2.4.1 calls ndarray.tostring (removed in numpy 2) and breaks on Python 3.15.
+  # Transitive pins for the 7-day package-age gate (solved 2026-11-21).
+  - ca-certificates<2026.11.20
+  - numpy==1.26.*

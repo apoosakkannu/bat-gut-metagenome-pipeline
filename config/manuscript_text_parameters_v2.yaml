@@ -1,0 +1,434 @@
+# config/manuscript_text_parameters.yaml - every number of the manuscript text that is not a data value:
+# thresholds and parameters of the analysis, table and figure labels, reference numbers, sample and gene
+# names, dates and word counts. `link` names where the value is set; the numbers registry marks these rows
+# `parameter`, and no rule reproduces them.
+
+text_parameters:
+  abstract_date_checked_day:
+    kind: text
+    note: day of the date the journal guidelines were checked
+    value: 25
+  abstract_word_count:
+    kind: text
+    note: word count of the abstract
+    value: 348
+  abstract_word_limit:
+    kind: text
+    note: journal abstract word limit
+    value: 350
+  alpha:
+    kind: threshold
+    note: significance level
+    value: 0.05
+  ani_aligned_fraction_floor:
+    kind: threshold
+    link: config/config.yaml strain_sharing aligned-fraction floor
+    value: 60
+  blank_match_identity:
+    kind: threshold
+    note: identity at which blank reads were matched to the assemblies
+    value: 99
+  cells_drop_bound:
+    kind: threshold
+    note: upper bound quoted for the fall of cell equivalents; the largest fall is registered as cells_max_drop_pct (3.6%)
+    value: 4
+  chlamydia_isolate_year:
+    kind: text
+    note: year of the nearest isolate (mallard, Poland 2015)
+    value: 2015
+  ci_level:
+    kind: parameter
+    note: confidence interval level
+    value: 95
+  citation_1:
+    kind: citation
+    note: reference number in the text
+    value: '1'
+  citation_11:
+    kind: citation
+    note: reference number in the text
+    value: '11'
+  citation_12:
+    kind: citation
+    note: reference number in the text
+    value: '12'
+  citation_13:
+    kind: citation
+    note: reference number in the text
+    value: '13'
+  citation_18,19:
+    kind: citation
+    note: reference number in the text
+    value: 18,19
+  citation_2:
+    kind: citation
+    note: reference number in the text
+    value: '2'
+  citation_20:
+    kind: citation
+    note: reference number in the text
+    value: '20'
+  citation_22:
+    kind: citation
+    note: reference number in the text
+    value: '22'
+  citation_24:
+    kind: citation
+    note: reference number in the text
+    value: '24'
+  citation_25:
+    kind: citation
+    note: reference number in the text
+    value: '25'
+  citation_4:
+    kind: citation
+    note: reference number in the text
+    value: '4'
+  citation_7:
+    kind: citation
+    note: reference number in the text
+    value: '7'
+  citation_8:
+    kind: citation
+    note: reference number in the text
+    value: '8'
+  citation_9:
+    kind: citation
+    note: reference number in the text
+    value: '9'
+  date_ba05554f_day:
+    kind: text
+    note: day of the collection date 14 July 2021
+    value: 14
+  gene_16s:
+    kind: identifier
+    note: 16S rRNA gene name
+    value: 16S
+  gtdb_release:
+    kind: parameter
+    link: config/databases.yaml GTDB r220
+    value: 220
+  gut_taxon_loss_threshold:
+    kind: threshold
+    note: named gut taxa losing at least this share; none does (q gut_taxa_losing_1pct = 0)
+    value: 1
+  id_10_7:
+    kind: identifier
+    note: sample, gene or locus name
+    value: '10_7'
+  id_13_1:
+    kind: identifier
+    note: sample, gene or locus name
+    value: '13_1'
+  id_14_denmark:
+    kind: identifier
+    note: sample, gene or locus name
+    value: 14_denmark
+  id_17_19:
+    kind: identifier
+    note: sample, gene or locus name
+    value: '17_19'
+  id_5572F:
+    kind: identifier
+    note: sample, gene or locus name
+    value: 5572F
+  id_5574F:
+    kind: identifier
+    note: sample, gene or locus name
+    value: 5574F
+  id_7A_Kuopio:
+    kind: identifier
+    note: sample, gene or locus name
+    value: 7A_Kuopio
+  id_CGB_1belongs:
+    kind: identifier
+    note: sample, gene or locus name
+    value: CGB-1belongs
+  id_Nissle_1917:
+    kind: identifier
+    note: E. coli strain name
+    value: Nissle 1917
+  id_OXA_48:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-48
+  id_OXA_48and:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-48and
+  id_OXA_48not:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-48not
+  id_OXA_54enzyme:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-54enzyme
+  id_OXA_54is:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-54is
+  id_OXA_54of:
+    kind: identifier
+    note: sample, gene or locus name
+    value: OXA-54of
+  id_ST_1959which:
+    kind: identifier
+    note: sample, gene or locus name
+    value: ST-1959which
+  id_VPI_1VSP:
+    kind: identifier
+    note: sample, gene or locus name
+    value: VPI-1VSP
+  id_and23S:
+    kind: identifier
+    note: sample, gene or locus name
+    value: and23S
+  id_and5574F:
+    kind: identifier
+    note: sample, gene or locus name
+    value: and5574F
+  id_bat10_7:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat10_7
+  id_bat13_1:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat13_1
+  id_bat17_19:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat17_19
+  id_bat24_1:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat24_1
+  id_bat3551:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat3551
+  id_bat4550:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat4550
+  id_bat4550resembles:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat4550resembles
+  id_bat91and:
+    kind: identifier
+    note: sample, gene or locus name
+    value: bat91and
+  id_blaOXA_184family:
+    kind: identifier
+    note: sample, gene or locus name
+    value: blaOXA-184family
+  id_blaOXA_48:
+    kind: identifier
+    note: sample, gene or locus name
+    value: blaOXA-48
+  id_blaOXA_636:
+    kind: identifier
+    note: sample, gene or locus name
+    value: blaOXA-636
+  id_blaOXA_636and:
+    kind: identifier
+    note: sample, gene or locus name
+    value: blaOXA-636and
+  id_blaOXA_85:
+    kind: identifier
+    note: sample, gene or locus name
+    value: blaOXA-85
+  id_in20_Saintes:
+    kind: identifier
+    note: sample, gene or locus name
+    value: in20_Saintes
+  id_in5574F:
+    kind: identifier
+    note: sample, gene or locus name
+    value: in5574F
+  id_mcr_10gene:
+    kind: identifier
+    note: sample, gene or locus name
+    value: mcr-10gene
+  id_mcr_11:
+    kind: identifier
+    note: sample, gene or locus name
+    value: mcr-11
+  id_mcr_1to:
+    kind: identifier
+    note: sample, gene or locus name
+    value: mcr-1to
+  id_mcr_9to:
+    kind: identifier
+    note: sample, gene or locus name
+    value: mcr-9to
+  id_or23S:
+    kind: identifier
+    note: sample, gene or locus name
+    value: or23S
+  id_sample_3551:
+    kind: identifier
+    note: bat sample name
+    value: '3551'
+  id_sample_4550:
+    kind: identifier
+    note: bat sample name
+    value: '4550'
+  id_sample_96:
+    kind: identifier
+    note: bat sample name
+    value: '96'
+  label_fig_1:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Fig1'
+    value: '1'
+  label_fig_2:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Fig2'
+    value: '2'
+  label_fig_3:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Fig3'
+    value: '3'
+  label_fig_4:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Fig4'
+    value: '4'
+  label_fig_9:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Fig9'
+    value: '9'
+  label_note_1:
+    kind: label
+    link: Supplementary Note 1
+    value: '1'
+  label_note_2:
+    kind: label
+    link: Supplementary Note 2
+    value: '2'
+  label_note_3:
+    kind: label
+    link: Supplementary Note 3
+    value: '3'
+  label_note_4:
+    kind: label
+    link: Supplementary Note 4
+    value: '4'
+  label_section_6:
+    kind: label
+    link: Results section 6
+    note: cross-reference to a Results section
+    value: 6
+  label_table_3:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Table3'
+    value: '3'
+  label_table_4:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Table4'
+    value: '4'
+  label_table_6:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Table6'
+    value: '6'
+  label_table_8:
+    kind: label
+    link: 'config/manuscript.yaml deliverables: Table8'
+    value: '8'
+  lineage_sharing_ani:
+    kind: threshold
+    link: config/config.yaml strain_sharing lineage ANI
+    value: 99
+  load_high:
+    kind: threshold
+    link: config/manuscript.yaml params.load_high
+    value: 350
+  load_low:
+    kind: threshold
+    link: config/manuscript.yaml params.load_low
+    value: 80
+  long_contig_kb:
+    kind: threshold
+    note: contigs of 5 kb or more
+    value: 5
+  marker_90_identity:
+    kind: threshold
+    note: identity tier quoted in the text but not computed by any rule
+    value: 90
+  marker_primary_identity:
+    kind: threshold
+    link: config/manuscript.yaml plant marker primary tier (80% identity and cover)
+    value: 80
+  marker_sens40_cover:
+    kind: threshold
+    link: config/manuscript.yaml plant marker sens40 tier cover
+    value: 50
+  marker_sens40_identity:
+    kind: threshold
+    link: config/manuscript.yaml plant marker sens40 tier
+    value: 40
+  marker_sens60_identity:
+    kind: threshold
+    link: config/manuscript.yaml plant marker sens60 tier
+    value: 60
+  mobile_element_window_kb:
+    kind: threshold
+    note: window searched for mobile elements around a panel call
+    value: 10
+  pathogen_read_threshold_pct:
+    kind: threshold
+    link: config/pipeline_1126.yaml pathogen_taxa_master read threshold
+    value: 0.1
+  plant_association_decoys:
+    kind: parameter
+    link: config/plant_association panel decoys
+    value: 38
+  primary_min_kb:
+    kind: threshold
+    link: config/manuscript.yaml params.primary_min_bp (1500)
+    value: 1.5
+  q30_floor:
+    kind: threshold
+    note: every library has Q30 above this share; the lowest is min(S2 q30_share_before_qc) = 90.9%, registered as q30_min_before_qc
+    value: 90
+  sample_13_denmark:
+    kind: identifier
+    value: 13_denmark
+  short_tier_max_bp:
+    kind: threshold
+    link: config/manuscript.yaml params.primary_min_bp - 1
+    value: 1499
+  short_tier_min_bp:
+    kind: threshold
+    link: config/manuscript.yaml params.short_tier_min_bp
+    value: 500
+  species_ani:
+    kind: threshold
+    link: config/config.yaml (GTDB-Tk species ANI 95%, skani clustering 95%)
+    value: 95
+  strain_sharing_ani:
+    kind: threshold
+    note: ANI at which a strain counts as shared
+    value: 99.9
+  strong_delta:
+    kind: threshold
+    note: Cliff’s delta quoted as the strength of the starch and mucin results
+    value: 0.9
+  tree_min_completeness:
+    kind: threshold
+    link: config/config.yaml bin_phylogeny min completeness (70)
+    value: 70
+  tree_min_sequences:
+    kind: threshold
+    note: markers with at least four sequences get a tree
+    value: 4
+  vibrio_same_lineage_ani:
+    kind: threshold
+    note: ANI quoted as the same-lineage level
+    value: 99.5
+  label_three_prime:
+    kind: label
+    note: the 3 of the 3-prime (3' variable region) of the intimin gene
+    value: '3'

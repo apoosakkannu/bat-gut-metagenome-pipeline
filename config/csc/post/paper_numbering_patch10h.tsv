@@ -1,0 +1,21 @@
+# Supplementary numbering of patch 10h (scripts/csc/post/rules/p10h_plant_diet.smk): the plant marker screens
+# compared between the five diets (plant = fruit and nectar, insect, blood, meat, fish).
+#
+# Same layout and the same columns as config/csc/post/paper_numbering_patch10g.tsv, in a file of its own because
+# patch 10h adds new files only. `source` is the TSV under results/public_bats_csc/post/<set>/plant_diet_10h/
+# (post_plant_diet_10h_tables). post_plant_diet_10h copies each row to plant_diet_10h/paper_10h/<file name> with a
+# caption line in plant_diet_10h/paper_10h/captions.tsv.
+#
+# The per-diet shares quoted in the Results (animals with at least one marker, %) are S16a, column
+# animals_with_marker_pct (animal_set all, tier primary); the H and q values are S16b.
+#
+# Each title is the caption: one line naming the table's columns. Animal sets: all = every analysed animal,
+# set_b_20mb = set B contigs >= 500 bp of at least 20 Mb, two_studies = the two studies with more than two diets (PRJNA1185808 and PRJNA954561). Tiers: primary
+# (identity >= 80%), sens60 (>= 60%), sens40 (>= 40%). Marker sets: all, no_hrpR_hrpS_ams (hrpR, hrpS and ams left out).
+#
+# The numbers are layout only. Additional file 16 is the first free number after patch 10g's 15; change the number,
+# the file labels and the titles freely. Nothing else reads this file.
+item	kind	additional_file	number	title	source
+S16a	additional	16	S16a	Plant marker screens per diet, for each animal set, tier, panel and marker set: animal_set, tier, panel, marker_set, diet, animals, animals_with_marker, animals_with_marker_pct (animals with at least one marker, %), median_markers, animals_genes_per_mb, median_genes_per_mb	by_diet.tsv
+S16b	additional	16	S16b	Kruskal-Wallis tests between the diets of markers and of genes per Mb, with Benjamini-Hochberg q over the 8 tests of each tier and animal set: animal_set, tier, panel, marker_set, measure, diets, animals, H (corrected for ties), df, p, q_bh, bh_tests	tests.tsv
+S16c	additional	16	S16c	Plant marker screens per animal: sample, study, batch, species, diet_sheet, diet (fruit and nectar as plant), set_b_mb (Mb of bacterial and unclassified contigs >= 500 bp), in_set_b_20mb (set_b_mb >= 20), in_two_studies, in_post_set, and markers and genes_per_mb of every panel, marker set and tier (<panel>__<marker_set>__<tier>__<measure>)	by_animal.tsv

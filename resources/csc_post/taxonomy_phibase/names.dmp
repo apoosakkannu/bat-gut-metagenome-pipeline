@@ -1,0 +1,909 @@
+1	|	root	|		|	scientific name	|
+2	|	Bacteria	|	Bacteria <prokaryote>	|	scientific name	|
+29	|	Myxococcales	|		|	scientific name	|
+39	|	Cystobacteraceae	|		|	scientific name	|
+42	|	Cystobacter	|		|	scientific name	|
+43	|	Cystobacter fuscus	|		|	scientific name	|
+136	|	Spirochaetales	|		|	scientific name	|
+137	|	Spirochaetaceae	|		|	scientific name	|
+138	|	Borrelia	|		|	scientific name	|
+139	|	Borrelia burgdorferi	|		|	scientific name	|
+140	|	Borrelia hermsii	|		|	scientific name	|
+157	|	Treponema	|		|	scientific name	|
+158	|	Treponema denticola	|		|	scientific name	|
+170	|	Leptospiraceae	|		|	scientific name	|
+171	|	Leptospira	|		|	scientific name	|
+173	|	Leptospira interrogans	|		|	scientific name	|
+194	|	Campylobacter	|		|	scientific name	|
+197	|	Campylobacter jejuni	|		|	scientific name	|
+209	|	Helicobacter	|		|	scientific name	|
+210	|	Helicobacter pylori	|		|	scientific name	|
+234	|	Brucella	|		|	scientific name	|
+235	|	Brucella abortus	|		|	scientific name	|
+237	|	Flavobacterium	|		|	scientific name	|
+262	|	Francisella	|		|	scientific name	|
+263	|	Francisella tularensis	|		|	scientific name	|
+286	|	Pseudomonas	|		|	scientific name	|
+287	|	Pseudomonas aeruginosa	|		|	scientific name	|
+292	|	Burkholderia cepacia	|		|	scientific name	|
+294	|	Pseudomonas fluorescens	|		|	scientific name	|
+305	|	Ralstonia solanacearum	|		|	scientific name	|
+317	|	Pseudomonas syringae	|		|	scientific name	|
+329	|	Ralstonia pickettii	|		|	scientific name	|
+337	|	Burkholderia glumae	|		|	scientific name	|
+338	|	Xanthomonas	|		|	scientific name	|
+339	|	Xanthomonas campestris	|		|	scientific name	|
+340	|	Xanthomonas campestris pv. campestris	|		|	scientific name	|
+343	|	Xanthomonas translucens	|		|	scientific name	|
+346	|	Xanthomonas citri	|		|	scientific name	|
+347	|	Xanthomonas oryzae	|		|	scientific name	|
+356	|	Rhizobiales	|		|	scientific name	|
+357	|	Agrobacterium	|		|	scientific name	|
+358	|	Agrobacterium tumefaciens	|		|	scientific name	|
+373	|	Agrobacterium vitis	|		|	scientific name	|
+444	|	Legionellaceae	|		|	scientific name	|
+445	|	Legionella	|		|	scientific name	|
+446	|	Legionella pneumophila	|		|	scientific name	|
+468	|	Moraxellaceae	|		|	scientific name	|
+469	|	Acinetobacter	|		|	scientific name	|
+470	|	Acinetobacter baumannii	|		|	scientific name	|
+481	|	Neisseriaceae	|		|	scientific name	|
+482	|	Neisseria	|		|	scientific name	|
+485	|	Neisseria gonorrhoeae	|		|	scientific name	|
+487	|	Neisseria meningitidis	|		|	scientific name	|
+504	|	Kingella kingae	|		|	scientific name	|
+506	|	Alcaligenaceae	|		|	scientific name	|
+517	|	Bordetella	|		|	scientific name	|
+518	|	Bordetella bronchiseptica	|		|	scientific name	|
+520	|	Bordetella pertussis	|		|	scientific name	|
+535	|	Chromobacterium	|		|	scientific name	|
+536	|	Chromobacterium violaceum	|		|	scientific name	|
+543	|	Enterobacteriaceae	|		|	scientific name	|
+544	|	Citrobacter	|		|	scientific name	|
+551	|	Erwinia	|		|	scientific name	|
+552	|	Erwinia amylovora	|		|	scientific name	|
+553	|	Pantoea ananatis	|		|	scientific name	|
+554	|	Pectobacterium carotovorum	|		|	scientific name	|
+561	|	Escherichia	|		|	scientific name	|
+562	|	Escherichia coli	|		|	scientific name	|
+570	|	Klebsiella	|		|	scientific name	|
+573	|	Klebsiella pneumoniae	|		|	scientific name	|
+583	|	Proteus	|	Proteus <enterobacteria>	|	scientific name	|
+584	|	Proteus mirabilis	|		|	scientific name	|
+590	|	Salmonella	|		|	scientific name	|
+613	|	Serratia	|		|	scientific name	|
+615	|	Serratia marcescens	|		|	scientific name	|
+620	|	Shigella	|		|	scientific name	|
+623	|	Shigella flexneri	|		|	scientific name	|
+626	|	Xenorhabdus	|		|	scientific name	|
+628	|	Xenorhabdus nematophila	|		|	scientific name	|
+629	|	Yersinia	|	Yersinia <bacteria>	|	scientific name	|
+630	|	Yersinia enterocolitica	|		|	scientific name	|
+632	|	Yersinia pestis	|		|	scientific name	|
+633	|	Yersinia pseudotuberculosis	|		|	scientific name	|
+635	|	Edwardsiella	|	Edwardsiella <enterobacteria>	|	scientific name	|
+636	|	Edwardsiella tarda	|		|	scientific name	|
+641	|	Vibrionaceae	|		|	scientific name	|
+642	|	Aeromonas	|		|	scientific name	|
+644	|	Aeromonas hydrophila	|		|	scientific name	|
+645	|	Aeromonas salmonicida	|		|	scientific name	|
+657	|	Photobacterium	|		|	scientific name	|
+662	|	Vibrio	|		|	scientific name	|
+663	|	Vibrio alginolyticus	|		|	scientific name	|
+666	|	Vibrio cholerae	|		|	scientific name	|
+669	|	Vibrio harveyi	|		|	scientific name	|
+670	|	Vibrio parahaemolyticus	|		|	scientific name	|
+672	|	Vibrio vulnificus	|		|	scientific name	|
+680	|	Vibrio campbellii	|		|	scientific name	|
+712	|	Pasteurellaceae	|		|	scientific name	|
+713	|	Actinobacillus	|		|	scientific name	|
+715	|	Actinobacillus pleuropneumoniae	|		|	scientific name	|
+724	|	Haemophilus	|		|	scientific name	|
+727	|	Haemophilus influenzae	|		|	scientific name	|
+728	|	Avibacterium paragallinarum	|		|	scientific name	|
+730	|	Haemophilus ducreyi	|		|	scientific name	|
+738	|	Haemophilus parasuis	|		|	scientific name	|
+776	|	Coxiella	|	Coxiella <Bacteria>	|	scientific name	|
+777	|	Coxiella burnetii	|		|	scientific name	|
+809	|	Chlamydiaceae	|		|	scientific name	|
+810	|	Chlamydia	|		|	scientific name	|
+813	|	Chlamydia trachomatis	|		|	scientific name	|
+836	|	Porphyromonas	|		|	scientific name	|
+837	|	Porphyromonas gingivalis	|		|	scientific name	|
+976	|	Bacteroidetes	|	Bacteroidetes <phylum>	|	scientific name	|
+1224	|	Proteobacteria	|		|	scientific name	|
+1236	|	Gammaproteobacteria	|		|	scientific name	|
+1239	|	Firmicutes	|		|	scientific name	|
+1279	|	Staphylococcus	|		|	scientific name	|
+1280	|	Staphylococcus aureus	|		|	scientific name	|
+1282	|	Staphylococcus epidermidis	|		|	scientific name	|
+1300	|	Streptococcaceae	|		|	scientific name	|
+1301	|	Streptococcus	|		|	scientific name	|
+1307	|	Streptococcus suis	|		|	scientific name	|
+1309	|	Streptococcus mutans	|		|	scientific name	|
+1311	|	Streptococcus agalactiae	|		|	scientific name	|
+1313	|	Streptococcus pneumoniae	|		|	scientific name	|
+1314	|	Streptococcus pyogenes	|		|	scientific name	|
+1336	|	Streptococcus equi	|		|	scientific name	|
+1346	|	Streptococcus iniae	|		|	scientific name	|
+1348	|	Streptococcus parauberis	|		|	scientific name	|
+1349	|	Streptococcus uberis	|		|	scientific name	|
+1350	|	Enterococcus	|		|	scientific name	|
+1351	|	Enterococcus faecalis	|		|	scientific name	|
+1352	|	Enterococcus faecium	|		|	scientific name	|
+1357	|	Lactococcus	|		|	scientific name	|
+1358	|	Lactococcus lactis	|		|	scientific name	|
+1385	|	Bacillales	|		|	scientific name	|
+1386	|	Bacillus	|	Bacillus <bacterium>	|	scientific name	|
+1392	|	Bacillus anthracis	|		|	scientific name	|
+1396	|	Bacillus cereus	|		|	scientific name	|
+1464	|	Paenibacillus larvae	|		|	scientific name	|
+1485	|	Clostridium	|		|	scientific name	|
+1496	|	[Clostridium] difficile	|		|	scientific name	|
+1502	|	Clostridium perfringens	|		|	scientific name	|
+1573	|	Clavibacter	|		|	scientific name	|
+1637	|	Listeria	|		|	scientific name	|
+1639	|	Listeria monocytogenes	|		|	scientific name	|
+1653	|	Corynebacteriaceae	|		|	scientific name	|
+1716	|	Corynebacterium	|		|	scientific name	|
+1717	|	Corynebacterium diphtheriae	|		|	scientific name	|
+1760	|	Actinobacteria	|	Actinobacteria <class>	|	scientific name	|
+1762	|	Mycobacteriaceae	|		|	scientific name	|
+1763	|	Mycobacterium	|		|	scientific name	|
+1764	|	Mycobacterium avium	|		|	scientific name	|
+1772	|	Mycobacterium smegmatis	|		|	scientific name	|
+1773	|	Mycobacterium tuberculosis	|		|	scientific name	|
+1774	|	Mycobacterium chelonae	|		|	scientific name	|
+1781	|	Mycobacterium marinum	|		|	scientific name	|
+1883	|	Streptomyces	|		|	scientific name	|
+1930	|	Streptomyces scabiei	|		|	scientific name	|
+2037	|	Actinomycetales	|		|	scientific name	|
+2062	|	Streptomycetaceae	|		|	scientific name	|
+2085	|	Mycoplasmatales	|		|	scientific name	|
+2092	|	Mycoplasmataceae	|		|	scientific name	|
+2093	|	Mycoplasma	|		|	scientific name	|
+2096	|	Mycoplasma gallisepticum	|		|	scientific name	|
+2110	|	Mycoplasma agalactiae	|		|	scientific name	|
+2370	|	Xylella	|		|	scientific name	|
+2371	|	Xylella fastidiosa	|		|	scientific name	|
+2759	|	Eukaryota	|		|	scientific name	|
+4751	|	Fungi	|		|	scientific name	|
+4761	|	Chytridiomycota	|		|	scientific name	|
+4762	|	Oomycetes	|		|	scientific name	|
+4776	|	Peronosporales	|		|	scientific name	|
+4777	|	Peronosporaceae	|		|	scientific name	|
+4778	|	Bremia	|		|	scientific name	|
+4779	|	Bremia lactucae	|		|	scientific name	|
+4780	|	Plasmopara	|		|	scientific name	|
+4782	|	Pythiaceae	|		|	scientific name	|
+4783	|	Phytophthora	|		|	scientific name	|
+4784	|	Phytophthora capsici	|		|	scientific name	|
+4787	|	Phytophthora infestans	|		|	scientific name	|
+4790	|	Phytophthora nicotianae	|		|	scientific name	|
+4792	|	Phytophthora parasitica	|		|	scientific name	|
+4797	|	Pythium	|		|	scientific name	|
+4810	|	Chytridiales	|		|	scientific name	|
+4827	|	Mucorales	|		|	scientific name	|
+4842	|	Rhizopus	|		|	scientific name	|
+4890	|	Ascomycota	|		|	scientific name	|
+4891	|	Saccharomycetes	|		|	scientific name	|
+4892	|	Saccharomycetales	|		|	scientific name	|
+4893	|	Saccharomycetaceae	|		|	scientific name	|
+4930	|	Saccharomyces	|		|	scientific name	|
+4932	|	Saccharomyces cerevisiae	|		|	scientific name	|
+5015	|	Cochliobolus	|		|	scientific name	|
+5016	|	Cochliobolus heterostrophus	|		|	scientific name	|
+5017	|	Bipolaris zeicola	|		|	scientific name	|
+5020	|	Phaeosphaeriaceae	|		|	scientific name	|
+5021	|	Leptosphaeria	|		|	scientific name	|
+5022	|	Leptosphaeria maculans	|		|	scientific name	|
+5023	|	Venturiaceae	|		|	scientific name	|
+5024	|	Venturia	|	Venturia <fungus>	|	scientific name	|
+5025	|	Venturia inaequalis	|		|	scientific name	|
+5027	|	Pyrenophora	|		|	scientific name	|
+5036	|	Ajellomyces	|		|	scientific name	|
+5037	|	Ajellomyces capsulatus	|		|	scientific name	|
+5039	|	Ajellomyces dermatitidis	|		|	scientific name	|
+5042	|	Eurotiales	|		|	scientific name	|
+5052	|	Aspergillus	|		|	scientific name	|
+5059	|	Aspergillus flavus	|		|	scientific name	|
+5061	|	Aspergillus niger	|		|	scientific name	|
+5071	|	Emericella	|		|	scientific name	|
+5073	|	Penicillium	|		|	scientific name	|
+5106	|	Verticillium	|	Verticillium <Hypocreales>	|	scientific name	|
+5110	|	Claviceps	|		|	scientific name	|
+5111	|	Claviceps purpurea	|		|	scientific name	|
+5112	|	Epichloe	|		|	scientific name	|
+5114	|	Diaporthales	|		|	scientific name	|
+5115	|	Cryphonectria	|		|	scientific name	|
+5116	|	Cryphonectria parasitica	|		|	scientific name	|
+5117	|	Valsaceae	|		|	scientific name	|
+5120	|	Erysiphales	|		|	scientific name	|
+5125	|	Hypocreales	|		|	scientific name	|
+5127	|	Fusarium fujikuroi	|		|	scientific name	|
+5128	|	Fusarium sambucinum	|		|	scientific name	|
+5129	|	Hypocreaceae	|		|	scientific name	|
+5135	|	Phyllachorales	|		|	scientific name	|
+5151	|	Ophiostomatales	|		|	scientific name	|
+5152	|	Ophiostomataceae	|		|	scientific name	|
+5157	|	Ceratocystis	|		|	scientific name	|
+5158	|	Ceratocystis fimbriata	|		|	scientific name	|
+5178	|	Helotiales	|		|	scientific name	|
+5179	|	Sclerotinia	|		|	scientific name	|
+5180	|	Sclerotinia sclerotiorum	|		|	scientific name	|
+5204	|	Basidiomycota	|		|	scientific name	|
+5206	|	Filobasidiella	|		|	scientific name	|
+5207	|	Cryptococcus neoformans	|		|	scientific name	|
+5215	|	Tremellaceae	|		|	scientific name	|
+5234	|	Tremellales	|		|	scientific name	|
+5250	|	Ceratobasidiaceae	|		|	scientific name	|
+5257	|	Ustilaginomycetes	|		|	scientific name	|
+5258	|	Pucciniales	|		|	scientific name	|
+5259	|	Melampsoraceae	|		|	scientific name	|
+5260	|	Melampsora	|		|	scientific name	|
+5261	|	Melampsora lini	|		|	scientific name	|
+5262	|	Pucciniaceae	|		|	scientific name	|
+5267	|	Ustilaginales	|		|	scientific name	|
+5268	|	Ustilaginaceae	|		|	scientific name	|
+5269	|	Ustilago	|		|	scientific name	|
+5270	|	Ustilago maydis	|		|	scientific name	|
+5296	|	Puccinia	|		|	scientific name	|
+5297	|	Puccinia graminis	|		|	scientific name	|
+5302	|	Agaricomycotina	|		|	scientific name	|
+5338	|	Agaricales	|		|	scientific name	|
+5415	|	Cryptococcus	|	Cryptococcus <Tremellomycetidae>	|	scientific name	|
+5453	|	Ascochyta	|		|	scientific name	|
+5454	|	Didymella rabiei	|		|	scientific name	|
+5455	|	Colletotrichum	|		|	scientific name	|
+5462	|	Colletotrichum lagenaria	|		|	scientific name	|
+5465	|	Colletotrichum orbiculare	|		|	scientific name	|
+5466	|	Colletotrichum trifolii	|		|	scientific name	|
+5475	|	Candida	|		|	scientific name	|
+5476	|	Candida albicans	|		|	scientific name	|
+5478	|	Candida glabrata	|		|	scientific name	|
+5480	|	Candida parapsilosis	|		|	scientific name	|
+5482	|	Candida tropicalis	|		|	scientific name	|
+5499	|	Passalora fulva	|		|	scientific name	|
+5500	|	Coccidioides	|		|	scientific name	|
+5501	|	Coccidioides immitis	|		|	scientific name	|
+5502	|	Curvularia	|		|	scientific name	|
+5503	|	Curvularia lunata	|		|	scientific name	|
+5506	|	Fusarium	|		|	scientific name	|
+5507	|	Fusarium oxysporum	|		|	scientific name	|
+5514	|	Fusarium sporotrichioides	|		|	scientific name	|
+5516	|	Fusarium culmorum	|		|	scientific name	|
+5518	|	Fusarium graminearum	|		|	scientific name	|
+5529	|	Metarhizium	|		|	scientific name	|
+5530	|	Metarhizium anisopliae	|		|	scientific name	|
+5543	|	Trichoderma	|		|	scientific name	|
+5550	|	Trichophyton	|		|	scientific name	|
+5551	|	Trichophyton rubrum	|		|	scientific name	|
+5573	|	Rhizoctonia	|	Rhizoctonia <Agaricomycotina>	|	scientific name	|
+5581	|	Beauveria	|		|	scientific name	|
+5583	|	Exophiala	|		|	scientific name	|
+5592	|	Microascales	|		|	scientific name	|
+5598	|	Alternaria	|		|	scientific name	|
+5599	|	Alternaria alternata	|		|	scientific name	|
+5653	|	Kinetoplastida	|		|	scientific name	|
+5654	|	Trypanosomatidae	|		|	scientific name	|
+5658	|	Leishmania	|	Leishmania <genus>	|	scientific name	|
+5664	|	Leishmania major	|		|	scientific name	|
+5665	|	Leishmania mexicana	|		|	scientific name	|
+5671	|	Leishmania infantum	|		|	scientific name	|
+5690	|	Trypanosoma	|		|	scientific name	|
+5691	|	Trypanosoma brucei	|		|	scientific name	|
+5693	|	Trypanosoma cruzi	|		|	scientific name	|
+5794	|	Apicomplexa	|		|	scientific name	|
+5796	|	Coccidia	|		|	scientific name	|
+5809	|	Sarcocystidae	|		|	scientific name	|
+5810	|	Toxoplasma	|	Toxoplasma <Apicomplexa>	|	scientific name	|
+5811	|	Toxoplasma gondii	|		|	scientific name	|
+5819	|	Haemosporida	|		|	scientific name	|
+5820	|	Plasmodium	|	Plasmodium <genus>	|	scientific name	|
+5821	|	Plasmodium berghei	|		|	scientific name	|
+5833	|	Plasmodium falciparum	|		|	scientific name	|
+5970	|	Exophiala dermatitidis	|		|	scientific name	|
+6072	|	Eumetazoa	|		|	scientific name	|
+6073	|	Cnidaria	|		|	scientific name	|
+6101	|	Anthozoa	|		|	scientific name	|
+6102	|	Hexacorallia	|		|	scientific name	|
+6103	|	Actiniaria	|		|	scientific name	|
+6231	|	Nematoda	|		|	scientific name	|
+6300	|	Tylenchida	|		|	scientific name	|
+6301	|	Heteroderidae	|		|	scientific name	|
+6303	|	Meloidogyne javanica	|		|	scientific name	|
+6324	|	Bursaphelenchus	|		|	scientific name	|
+6326	|	Bursaphelenchus xylophilus	|		|	scientific name	|
+6447	|	Mollusca	|		|	scientific name	|
+6448	|	Gastropoda	|		|	scientific name	|
+6544	|	Bivalvia	|		|	scientific name	|
+6580	|	Veneroida	|		|	scientific name	|
+6599	|	Heteroconchia	|		|	scientific name	|
+6656	|	Arthropoda	|		|	scientific name	|
+6960	|	Hexapoda	|		|	scientific name	|
+6970	|	Dictyoptera	|	Dictyoptera <superorder>	|	scientific name	|
+7020	|	Phasmatodea	|		|	scientific name	|
+7399	|	Hymenoptera	|		|	scientific name	|
+7400	|	Apocrita	|		|	scientific name	|
+7401	|	Ichneumonoidea	|		|	scientific name	|
+7408	|	Ichneumonidae	|		|	scientific name	|
+7496	|	Pterygota	|	Pterygota <winged insects>	|	scientific name	|
+7504	|	Mantodea	|		|	scientific name	|
+7505	|	Mantidae	|		|	scientific name	|
+7524	|	Hemiptera	|		|	scientific name	|
+7711	|	Chordata	|		|	scientific name	|
+7742	|	Vertebrata	|	Vertebrata <Metazoa>	|	scientific name	|
+7776	|	Gnathostomata	|	Gnathostomata <vertebrate>	|	scientific name	|
+8287	|	Sarcopterygii	|		|	scientific name	|
+8292	|	Amphibia	|		|	scientific name	|
+8293	|	Caudata	|		|	scientific name	|
+12916	|	Acidovorax	|		|	scientific name	|
+13130	|	Macrosiphum	|		|	scientific name	|
+13131	|	Macrosiphum euphorbiae	|		|	scientific name	|
+13163	|	Myzus	|		|	scientific name	|
+13164	|	Myzus persicae	|		|	scientific name	|
+13348	|	Arthrobotrys	|		|	scientific name	|
+13349	|	Arthrobotrys oligospora	|		|	scientific name	|
+13373	|	Burkholderia mallei	|		|	scientific name	|
+13548	|	Glomerella	|	Glomerella <ascomycete fungus>	|	scientific name	|
+13562	|	Heterobasidion	|		|	scientific name	|
+13563	|	Heterobasidion annosum	|		|	scientific name	|
+13684	|	Parastagonospora nodorum	|		|	scientific name	|
+27319	|	Metschnikowiaceae	|		|	scientific name	|
+27334	|	Penicillium expansum	|		|	scientific name	|
+27337	|	Verticillium dahliae	|		|	scientific name	|
+27350	|	Puccinia striiformis	|		|	scientific name	|
+27357	|	Colletotrichum acutatum	|		|	scientific name	|
+27358	|	Colletotrichum coccodes	|		|	scientific name	|
+27482	|	Aphididae	|		|	scientific name	|
+28035	|	Staphylococcus lugdunensis	|		|	scientific name	|
+28095	|	Burkholderia gladioli	|		|	scientific name	|
+28171	|	Vibrio aestuarianus	|		|	scientific name	|
+28211	|	Alphaproteobacteria	|		|	scientific name	|
+28216	|	Betaproteobacteria	|		|	scientific name	|
+28221	|	Deltaproteobacteria	|		|	scientific name	|
+28447	|	Clavibacter michiganensis	|		|	scientific name	|
+28450	|	Burkholderia pseudomallei	|		|	scientific name	|
+28556	|	Pleosporaceae	|		|	scientific name	|
+28568	|	Trichocomaceae	|		|	scientific name	|
+28901	|	Salmonella enterica	|		|	scientific name	|
+28903	|	Mycoplasma bovis	|		|	scientific name	|
+28983	|	Sclerotiniaceae	|		|	scientific name	|
+29000	|	Pucciniomycotina	|		|	scientific name	|
+29001	|	Alternaria brassicicola	|		|	scientific name	|
+29002	|	Cercospora	|		|	scientific name	|
+29003	|	Cercospora nicotianae	|		|	scientific name	|
+29385	|	Staphylococcus saprophyticus	|		|	scientific name	|
+29438	|	Pseudomonas savastanoi	|		|	scientific name	|
+29442	|	Pseudomonas tolaasii	|		|	scientific name	|
+29447	|	Xanthomonas albilineans	|		|	scientific name	|
+29459	|	Brucella melitensis	|		|	scientific name	|
+29461	|	Brucella suis	|		|	scientific name	|
+29471	|	Pectobacterium atrosepticum	|		|	scientific name	|
+29486	|	Yersinia ruckeri	|		|	scientific name	|
+29487	|	Photorhabdus	|		|	scientific name	|
+29488	|	Photorhabdus luminescens	|		|	scientific name	|
+29547	|	Epsilonproteobacteria	|		|	scientific name	|
+29849	|	Gaeumannomyces	|		|	scientific name	|
+29850	|	Gaeumannomyces graminis	|		|	scientific name	|
+29856	|	Clonostachys rosea	|		|	scientific name	|
+29859	|	Hypocrea	|		|	scientific name	|
+29875	|	Trichoderma virens	|		|	scientific name	|
+29907	|	Sporothrix	|		|	scientific name	|
+29908	|	Sporothrix schenckii	|		|	scientific name	|
+29920	|	Phytophthora cactorum	|		|	scientific name	|
+30367	|	Salamandroidea	|		|	scientific name	|
+31242	|	Globodera	|		|	scientific name	|
+31243	|	Globodera rostochiensis	|		|	scientific name	|
+31870	|	Glomerella graminicola	|		|	scientific name	|
+31969	|	Mollicutes	|		|	scientific name	|
+31979	|	Clostridiaceae	|		|	scientific name	|
+32008	|	Burkholderia	|		|	scientific name	|
+32033	|	Xanthomonadaceae	|		|	scientific name	|
+32257	|	Kingella	|	Kingella <bacteria>	|	scientific name	|
+32523	|	Tetrapoda	|		|	scientific name	|
+33154	|	Opisthokonta	|		|	scientific name	|
+33183	|	Onygenales	|		|	scientific name	|
+33194	|	Bipolaris	|		|	scientific name	|
+33196	|	Botrytis	|		|	scientific name	|
+33208	|	Metazoa	|		|	scientific name	|
+33213	|	Bilateria	|		|	scientific name	|
+33283	|	Tylenchina	|		|	scientific name	|
+33284	|	Tylenchoidea	|		|	scientific name	|
+33285	|	Meloidogyninae	|		|	scientific name	|
+33286	|	Heteroderinae	|		|	scientific name	|
+33317	|	Protostomia	|		|	scientific name	|
+33340	|	Neoptera	|		|	scientific name	|
+33341	|	Orthopteroidea	|		|	scientific name	|
+33342	|	Paraneoptera	|		|	scientific name	|
+33373	|	Sternorrhyncha	|		|	scientific name	|
+33380	|	Aphidiformes	|		|	scientific name	|
+33381	|	Coccoidea	|		|	scientific name	|
+33385	|	Aphidoidea	|		|	scientific name	|
+33386	|	Macrosiphini	|		|	scientific name	|
+33392	|	Endopterygota	|		|	scientific name	|
+33511	|	Deuterostomia	|		|	scientific name	|
+33630	|	Alveolata	|		|	scientific name	|
+33634	|	Stramenopiles	|		|	scientific name	|
+33682	|	Euglenozoa	|		|	scientific name	|
+33823	|	Aphelenchoididae	|		|	scientific name	|
+34019	|	Candidatus Liberibacter	|		|	scientific name	|
+34021	|	Candidatus Liberibacter asiaticus	|		|	scientific name	|
+34064	|	Francisellaceae	|		|	scientific name	|
+34084	|	Riemerella	|		|	scientific name	|
+34085	|	Riemerella anatipestifer	|		|	scientific name	|
+34371	|	Erysiphaceae	|		|	scientific name	|
+34372	|	Blumeria	|		|	scientific name	|
+34373	|	Blumeria graminis	|		|	scientific name	|
+34374	|	Leptosphaeriaceae	|		|	scientific name	|
+34380	|	mitosporic Trichocomaceae	|		|	scientific name	|
+34383	|	mitosporic Onygenales	|		|	scientific name	|
+34384	|	Arthrodermataceae	|		|	scientific name	|
+34385	|	mitosporic Arthrodermataceae	|		|	scientific name	|
+34395	|	Chaetothyriales	|		|	scientific name	|
+34397	|	Clavicipitaceae	|		|	scientific name	|
+34398	|	mitosporic Clavicipitaceae	|		|	scientific name	|
+34425	|	mitosporic Ceratobasidiaceae	|		|	scientific name	|
+34476	|	mitosporic Tremellales	|		|	scientific name	|
+34477	|	mitosporic Agaricomycotina	|		|	scientific name	|
+34509	|	Heterodera	|		|	scientific name	|
+35717	|	Epichloe festucae	|		|	scientific name	|
+36064	|	Cantharellales	|		|	scientific name	|
+36090	|	Globodera pallida	|		|	scientific name	|
+36470	|	Streptococcus sp. 'group A'	|		|	scientific name	|
+36651	|	Penicillium digitatum	|		|	scientific name	|
+36746	|	Pseudomonas cichorii	|		|	scientific name	|
+36809	|	Mycobacterium abscessus	|		|	scientific name	|
+36910	|	Clavispora	|		|	scientific name	|
+36911	|	Clavispora lusitaniae	|		|	scientific name	|
+37989	|	Xylariales	|		|	scientific name	|
+37990	|	Xylariaceae	|		|	scientific name	|
+38037	|	Rhynchosporium	|		|	scientific name	|
+38293	|	Photobacterium damselae	|		|	scientific name	|
+38447	|	Monilinia	|		|	scientific name	|
+38448	|	Monilinia fructicola	|		|	scientific name	|
+38460	|	Ciboria	|		|	scientific name	|
+38568	|	Leishmania	|	Leishmania <subgenus>	|	scientific name	|
+38574	|	Leishmania donovani species complex	|		|	scientific name	|
+38581	|	Leishmania major species complex	|		|	scientific name	|
+38582	|	Leishmania mexicana species complex	|		|	scientific name	|
+38946	|	Paracoccidioides	|		|	scientific name	|
+39700	|	Trypanozoon	|		|	scientific name	|
+39702	|	Septoria	|		|	scientific name	|
+39703	|	Septoria lycopersici	|		|	scientific name	|
+39952	|	Setosphaeria	|		|	scientific name	|
+40125	|	Bipolaris victoriae	|		|	scientific name	|
+40199	|	Fusarium avenaceum	|		|	scientific name	|
+40296	|	Penicillium italicum	|		|	scientific name	|
+40323	|	Stenotrophomonas	|		|	scientific name	|
+40324	|	Stenotrophomonas maltophilia	|		|	scientific name	|
+40380	|	Aspergillus ochraceus	|		|	scientific name	|
+40420	|	Bondarzewiaceae	|		|	scientific name	|
+40558	|	Botryotinia	|		|	scientific name	|
+40559	|	Botryotinia fuckeliana	|		|	scientific name	|
+40993	|	Aspergillus carbonarius	|		|	scientific name	|
+41254	|	Mycosphaerella	|		|	scientific name	|
+41666	|	Batrachia	|		|	scientific name	|
+41899	|	Burkholderia plantarii	|		|	scientific name	|
+42374	|	Candida dubliniensis	|		|	scientific name	|
+42676	|	Fusarium sacchari	|		|	scientific name	|
+43219	|	Herpotrichiellaceae	|		|	scientific name	|
+44249	|	Paenibacillus	|		|	scientific name	|
+45130	|	Bipolaris sorokiniana	|		|	scientific name	|
+45131	|	Botryosphaeriaceae	|		|	scientific name	|
+45132	|	Botryosphaeria	|		|	scientific name	|
+45133	|	Lasiodiplodia theobromae	|		|	scientific name	|
+45151	|	Pyrenophora tritici-repentis	|		|	scientific name	|
+45349	|	Edwardsiidae	|		|	scientific name	|
+45926	|	Pratylenchidae	|		|	scientific name	|
+46011	|	Radopholus	|		|	scientific name	|
+46012	|	Radopholus similis	|		|	scientific name	|
+47021	|	Orbiliaceae	|		|	scientific name	|
+47022	|	Orbilia	|		|	scientific name	|
+47473	|	Radopholinae	|		|	scientific name	|
+47570	|	Schizotrypanum	|		|	scientific name	|
+47877	|	Pseudomonas amygdali	|		|	scientific name	|
+48097	|	Alternaria panax	|		|	scientific name	|
+48100	|	Alternaria solani	|		|	scientific name	|
+48490	|	Fusarium circinatum	|		|	scientific name	|
+48558	|	Pyricularia	|		|	scientific name	|
+48736	|	Ralstonia	|		|	scientific name	|
+49012	|	Sporisorium scitamineum	|		|	scientific name	|
+49546	|	Flavobacteriaceae	|		|	scientific name	|
+50340	|	Pseudomonas fuscovaginae	|		|	scientific name	|
+50557	|	Insecta	|		|	scientific name	|
+51029	|	Heterodera glycines	|		|	scientific name	|
+51290	|	Chlamydiae/Verrucomicrobia group	|		|	scientific name	|
+51291	|	Chlamydiales	|		|	scientific name	|
+53335	|	Pantoea	|		|	scientific name	|
+53413	|	Xanthomonas axonopodis	|		|	scientific name	|
+53485	|	Pyrenophora teres	|		|	scientific name	|
+54032	|	mitosporic Orbiliaceae	|		|	scientific name	|
+54898	|	mitosporic Valsaceae	|		|	scientific name	|
+55086	|	Bacillidae	|		|	scientific name	|
+55087	|	Bacillus	|	Bacillus <stick insect>	|	scientific name	|
+55169	|	Botryosphaeria dothidea	|		|	scientific name	|
+55170	|	Didymella	|		|	scientific name	|
+55208	|	Pectobacterium wasabiae	|		|	scientific name	|
+55601	|	Vibrio anguillarum	|		|	scientific name	|
+55708	|	Cardiidae	|		|	scientific name	|
+56139	|	Pomatiopsidae	|		|	scientific name	|
+56454	|	Xanthomonas hortorum	|		|	scientific name	|
+57975	|	Burkholderia thailandensis	|		|	scientific name	|
+61366	|	Fusarium oxysporum f. cubense	|		|	scientific name	|
+63265	|	Sporisorium	|		|	scientific name	|
+64187	|	Xanthomonas oryzae pv. oryzae	|		|	scientific name	|
+64363	|	Mycosphaerella pini	|		|	scientific name	|
+64495	|	Rhizopus oryzae	|		|	scientific name	|
+64895	|	Borrelia burgdorferi group	|		|	scientific name	|
+65058	|	Corynebacterium ulcerans	|		|	scientific name	|
+65070	|	Pythium aphanidermatum	|		|	scientific name	|
+65149	|	Campopleginae	|		|	scientific name	|
+65700	|	Erwinia tracheiphila	|		|	scientific name	|
+66269	|	Pantoea stewartii	|		|	scientific name	|
+66734	|	mitosporic Botryosphaeriaceae	|		|	scientific name	|
+66739	|	Lasiodiplodia	|		|	scientific name	|
+67593	|	Phytophthora sojae	|		|	scientific name	|
+67607	|	mitosporic Xylariales	|		|	scientific name	|
+67608	|	Microdochium	|		|	scientific name	|
+67780	|	Edwardsiella ictaluri	|		|	scientific name	|
+67825	|	Citrobacter rodentium	|		|	scientific name	|
+68336	|	Bacteroidetes/Chlorobi group	|		|	scientific name	|
+68525	|	delta/epsilon subdivisions	|		|	scientific name	|
+69555	|	Caenogastropoda	|		|	scientific name	|
+70742	|	Peronospora	|		|	scientific name	|
+71657	|	Lonsdalea quercina	|		|	scientific name	|
+72273	|	Thiotrichales	|		|	scientific name	|
+72274	|	Pseudomonadales	|		|	scientific name	|
+72293	|	Helicobacteraceae	|		|	scientific name	|
+72294	|	Campylobacteraceae	|		|	scientific name	|
+72558	|	Sporisorium reilianum	|		|	scientific name	|
+75739	|	Eucoccidiorida	|		|	scientific name	|
+76657	|	Dermateaceae	|		|	scientific name	|
+76658	|	Pyrenopeziza	|		|	scientific name	|
+76659	|	Pyrenopeziza brassicae	|		|	scientific name	|
+77043	|	Rosellinia	|		|	scientific name	|
+77044	|	Rosellinia necatrix	|		|	scientific name	|
+77643	|	Mycobacterium tuberculosis complex	|		|	scientific name	|
+78331	|	Mycobacterium canettii	|		|	scientific name	|
+78398	|	Pectobacterium carotovorum subsp. odoriferum	|		|	scientific name	|
+79213	|	Cryptococcus	|	Cryptococcus <scale insect>	|	scientific name	|
+80811	|	Cystobacterineae	|		|	scientific name	|
+80827	|	Fulvia	|	Fulvia <mollusc>	|	scientific name	|
+80840	|	Burkholderiales	|		|	scientific name	|
+80864	|	Comamonadaceae	|		|	scientific name	|
+80867	|	Acidovorax avenae	|		|	scientific name	|
+80869	|	Acidovorax citrulli	|		|	scientific name	|
+80884	|	Colletotrichum higginsianum	|		|	scientific name	|
+81093	|	Magnaporthaceae	|		|	scientific name	|
+81852	|	Enterococcaceae	|		|	scientific name	|
+82104	|	mitosporic Herpotrichiellaceae	|		|	scientific name	|
+82115	|	Rhizobiaceae	|		|	scientific name	|
+83174	|	Valsa	|		|	scientific name	|
+83344	|	Pseudocercospora fijiensis	|		|	scientific name	|
+83558	|	Chlamydia pneumoniae	|		|	scientific name	|
+83560	|	Chlamydia muridarum	|		|	scientific name	|
+84275	|	Cercospora kikuchii	|		|	scientific name	|
+84642	|	Aeromonadaceae	|		|	scientific name	|
+85003	|	Actinobacteridae	|		|	scientific name	|
+85006	|	Micrococcineae	|		|	scientific name	|
+85007	|	Corynebacterineae	|		|	scientific name	|
+85011	|	Streptomycineae	|		|	scientific name	|
+85023	|	Microbacteriaceae	|		|	scientific name	|
+85512	|	Dicondylia	|		|	scientific name	|
+85558	|	Streptomyces turgidiscabies	|		|	scientific name	|
+86661	|	Bacillus cereus group	|		|	scientific name	|
+86840	|	Pseudomonas cannabina	|		|	scientific name	|
+87882	|	Burkholderia cepacia complex	|		|	scientific name	|
+88770	|	Panarthropoda	|		|	scientific name	|
+89593	|	Craniata	|	Craniata <chordata>	|	scientific name	|
+90153	|	Chromobacterium group	|		|	scientific name	|
+90883	|	Cystofilobasidiales	|		|	scientific name	|
+90885	|	mitosporic Cystofilobasidiales	|		|	scientific name	|
+90886	|	Filobasidiales	|		|	scientific name	|
+90964	|	Staphylococcaceae	|		|	scientific name	|
+91061	|	Bacilli	|		|	scientific name	|
+91347	|	Enterobacteriales	|		|	scientific name	|
+91493	|	Exserohilum	|		|	scientific name	|
+92443	|	Venturia	|	Venturia <ichneumonid wasp>	|	scientific name	|
+92637	|	Metarhizium acridum	|		|	scientific name	|
+92860	|	Pleosporales	|		|	scientific name	|
+93133	|	Mycosphaerellaceae	|		|	scientific name	|
+93591	|	Lecanicillium fungicola	|		|	scientific name	|
+93612	|	Setosphaeria turcica	|		|	scientific name	|
+95486	|	Burkholderia cenocepacia	|		|	scientific name	|
+95729	|	Stemphylium	|		|	scientific name	|
+96312	|	Leptographium	|		|	scientific name	|
+96345	|	Flavobacterium psychrophilum	|		|	scientific name	|
+100787	|	Verticillium longisporum	|		|	scientific name	|
+100870	|	Phytophthora litchii	|		|	scientific name	|
+101028	|	Fusarium pseudograminearum	|		|	scientific name	|
+101162	|	Bipolaris oryzae	|		|	scientific name	|
+103887	|	Bionectriaceae	|		|	scientific name	|
+105487	|	Valsa mali	|		|	scientific name	|
+105710	|	Cardioidea	|		|	scientific name	|
+106654	|	Acinetobacter nosocomialis	|		|	scientific name	|
+106822	|	mitosporic Filobasidiales	|		|	scientific name	|
+106841	|	Cryptococcus	|	Cryptococcus <Tremellales>	|	scientific name	|
+106844	|	Cryptococcus	|	Cryptococcus <Cystofilobasidiales>	|	scientific name	|
+107441	|	Cryptococcus	|	Cryptococcus <Filobasidiales>	|	scientific name	|
+108599	|	mitosporic Ascomycota	|		|	scientific name	|
+110564	|	Clonostachys	|		|	scientific name	|
+110618	|	Nectriaceae	|		|	scientific name	|
+111500	|	Muricauda	|		|	scientific name	|
+111527	|	pseudomallei group	|		|	scientific name	|
+112252	|	Fungi incertae sedis	|		|	scientific name	|
+115136	|	mitosporic Hypocreales	|		|	scientific name	|
+117187	|	Fusarium verticillioides	|		|	scientific name	|
+117544	|	Cytospora	|		|	scientific name	|
+117566	|	mitosporic Sclerotiniaceae	|		|	scientific name	|
+117570	|	Teleostomi	|		|	scientific name	|
+117571	|	Euteleostomi	|		|	scientific name	|
+117573	|	mitosporic Ophiostomataceae	|		|	scientific name	|
+117743	|	Flavobacteriia	|		|	scientific name	|
+118267	|	mitosporic Saccharomycetales	|		|	scientific name	|
+118882	|	Brucellaceae	|		|	scientific name	|
+118968	|	Coxiellaceae	|		|	scientific name	|
+118969	|	Legionellales	|		|	scientific name	|
+119060	|	Burkholderiaceae	|		|	scientific name	|
+119089	|	Chromadorea	|		|	scientific name	|
+119603	|	Streptococcus dysgalactiae group	|		|	scientific name	|
+120017	|	Ustilago hordei	|		|	scientific name	|
+120793	|	Mycobacterium avium complex (MAC)	|		|	scientific name	|
+120862	|	Aphelenchoidea	|		|	scientific name	|
+121069	|	Pythiales	|		|	scientific name	|
+121515	|	mitosporic Cochliobolus	|		|	scientific name	|
+121759	|	Paracoccidioides brasiliensis	|		|	scientific name	|
+122277	|	Pectobacterium	|		|	scientific name	|
+122368	|	Cercospora beticola	|		|	scientific name	|
+124426	|	Ustilaginoidea	|		|	scientific name	|
+126331	|	mitosporic Magnaporthaceae	|		|	scientific name	|
+129394	|	Xanthomonas oryzae pv. oryzicola	|		|	scientific name	|
+131316	|	Passalora	|		|	scientific name	|
+131324	|	Pseudocercospora	|		|	scientific name	|
+131567	|	cellular organisms	|		|	scientific name	|
+132184	|	Cercospora apii	|		|	scientific name	|
+132406	|	Edwardsiella	|	Edwardsiella <cnidarian>	|	scientific name	|
+133076	|	Aphidinae	|		|	scientific name	|
+134362	|	Capnodiales	|		|	scientific name	|
+135614	|	Xanthomonadales	|		|	scientific name	|
+135621	|	Pseudomonadaceae	|		|	scientific name	|
+135623	|	Vibrionales	|		|	scientific name	|
+135624	|	Aeromonadales	|		|	scientific name	|
+135625	|	Pasteurellales	|		|	scientific name	|
+135779	|	Cercospora zeae-maydis	|		|	scientific name	|
+135859	|	Alternaria citri	|		|	scientific name	|
+136841	|	Pseudomonas aeruginosa group	|		|	scientific name	|
+136843	|	Pseudomonas fluorescens group	|		|	scientific name	|
+136849	|	Pseudomonas syringae group	|		|	scientific name	|
+143451	|	Plasmopara viticola	|		|	scientific name	|
+143961	|	Aphidomorpha	|		|	scientific name	|
+145793	|	Phakopsoraceae	|		|	scientific name	|
+147537	|	Saccharomycotina	|		|	scientific name	|
+147538	|	Pezizomycotina	|		|	scientific name	|
+147541	|	Dothideomycetes	|		|	scientific name	|
+147545	|	Eurotiomycetes	|		|	scientific name	|
+147548	|	Leotiomycetes	|		|	scientific name	|
+147550	|	Sordariomycetes	|		|	scientific name	|
+147551	|	Sordariomycetes incertae sedis	|		|	scientific name	|
+148303	|	Magnaporthe	|		|	scientific name	|
+153609	|	Moniliophthora perniciosa	|		|	scientific name	|
+155616	|	Tremellomycetes	|		|	scientific name	|
+155619	|	Agaricomycetes	|		|	scientific name	|
+159987	|	Dothideomycetes incertae sedis	|		|	scientific name	|
+160389	|	Alternaria longipes	|		|	scientific name	|
+162425	|	Emericella nidulans	|		|	scientific name	|
+162484	|	Pucciniomycetes	|		|	scientific name	|
+166053	|	Proteidae	|		|	scientific name	|
+169388	|	Fusarium solani	|		|	scientific name	|
+169998	|	Phakopsora	|		|	scientific name	|
+170000	|	Phakopsora pachyrhizi	|		|	scientific name	|
+171549	|	Bacteroidales	|		|	scientific name	|
+171551	|	Porphyromonadaceae	|		|	scientific name	|
+171627	|	Fusarium fujikuroi species complex	|		|	scientific name	|
+171631	|	Fusarium oxysporum species complex	|		|	scientific name	|
+176275	|	Beauveria bassiana	|		|	scientific name	|
+180957	|	Pectobacterium carotovorum subsp. brasiliense	|		|	scientific name	|
+183478	|	Stemphylium lycopersici	|		|	scientific name	|
+184462	|	Hyaloperonospora	|		|	scientific name	|
+184872	|	Tremellomycetidae incertae sedis	|		|	scientific name	|
+185366	|	Ustilago esculenta	|		|	scientific name	|
+186801	|	Clostridia	|		|	scientific name	|
+186802	|	Clostridiales	|		|	scientific name	|
+186804	|	Peptostreptococcaceae	|		|	scientific name	|
+186817	|	Bacillaceae	|		|	scientific name	|
+186820	|	Listeriaceae	|		|	scientific name	|
+186822	|	Paenibacillaceae	|		|	scientific name	|
+186826	|	Lactobacillales	|		|	scientific name	|
+187734	|	Alternaria alternata group	|		|	scientific name	|
+189290	|	Meloidogyne	|		|	scientific name	|
+189291	|	Meloidogyne graminicola	|		|	scientific name	|
+189478	|	Orbiliomycetes	|		|	scientific name	|
+189479	|	Orbiliales	|		|	scientific name	|
+197562	|	Pancrustacea	|		|	scientific name	|
+197563	|	Mandibulata	|		|	scientific name	|
+199306	|	Coccidioides posadasii	|		|	scientific name	|
+200643	|	Bacteroidia	|		|	scientific name	|
+200644	|	Flavobacteriales	|		|	scientific name	|
+201174	|	Actinobacteria	|	Actinobacteria <phylum>	|	scientific name	|
+203691	|	Spirochaetes	|	Spirochaetes <phylum>	|	scientific name	|
+203692	|	Spirochaetia	|		|	scientific name	|
+203908	|	Melampsora larici-populina	|		|	scientific name	|
+204037	|	Dickeya	|		|	scientific name	|
+204038	|	Dickeya dadantii	|		|	scientific name	|
+204042	|	Dickeya zeae	|		|	scientific name	|
+204428	|	Chlamydiae	|	Chlamydiae <phylum>	|	scientific name	|
+204429	|	Chlamydiia	|		|	scientific name	|
+205686	|	Didymella lentis	|		|	scientific name	|
+206351	|	Neisseriales	|		|	scientific name	|
+208348	|	Puccinia triticina	|		|	scientific name	|
+210425	|	Proteus	|	Proteus <mudpuppy>	|	scientific name	|
+212663	|	Vibrio tasmaniensis	|		|	scientific name	|
+213547	|	Verophasmatodea	|		|	scientific name	|
+213849	|	Campylobacterales	|		|	scientific name	|
+216293	|	Hypsogastropoda	|		|	scientific name	|
+216294	|	Littorinimorpha	|		|	scientific name	|
+218105	|	Cryphonectria-Endothia complex	|		|	scientific name	|
+220671	|	Leptosphaeria maculans complex	|		|	scientific name	|
+221102	|	Moniliophthora	|		|	scientific name	|
+222543	|	Hypocreomycetidae	|		|	scientific name	|
+222544	|	Sordariomycetidae	|		|	scientific name	|
+222545	|	Xylariomycetidae	|		|	scientific name	|
+224913	|	Fusarium proliferatum var. proliferatum	|		|	scientific name	|
+226899	|	Grosmannia clavigera	|		|	scientific name	|
+227290	|	Rhizobium/Agrobacterium group	|		|	scientific name	|
+229219	|	Blastomyces	|		|	scientific name	|
+230439	|	Peronospora tabacina	|		|	scientific name	|
+232080	|	Fusarium solani species complex	|		|	scientific name	|
+232082	|	Fusarium virguliforme	|		|	scientific name	|
+240288	|	Eriococcidae	|		|	scientific name	|
+242508	|	Dothistroma	|		|	scientific name	|
+251695	|	Pseudomonas syringae group genomosp. 1	|		|	scientific name	|
+251698	|	Pseudomonas syringae group genomosp. 2	|		|	scientific name	|
+252740	|	Valsa sordida	|		|	scientific name	|
+256003	|	Heterobasidion annosum species complex	|		|	scientific name	|
+261301	|	mitosporic Orbilia auricolor	|		|	scientific name	|
+262150	|	Bacillini	|		|	scientific name	|
+264598	|	mitosporic Phyllachorales	|		|	scientific name	|
+264599	|	Verticillium	|	Verticillium <Phyllachorales>	|	scientific name	|
+267071	|	Amelinae	|		|	scientific name	|
+272952	|	Hyaloperonospora arabidopsidis	|		|	scientific name	|
+273877	|	Dusona group	|		|	scientific name	|
+278938	|	Botrytis elliptica	|		|	scientific name	|
+282267	|	Fusarium asiaticum	|		|	scientific name	|
+285810	|	Pyrenochaeta	|		|	scientific name	|
+285811	|	Pyrenochaeta lycopersici	|		|	scientific name	|
+286113	|	Synchytriaceae	|		|	scientific name	|
+286114	|	Synchytrium	|		|	scientific name	|
+286115	|	Synchytrium endobioticum	|		|	scientific name	|
+290576	|	Colletotrichum lindemuthianum	|		|	scientific name	|
+291363	|	Lecanicillium	|		|	scientific name	|
+292486	|	Avibacterium	|		|	scientific name	|
+299071	|	Ajellomycetaceae	|		|	scientific name	|
+300181	|	Serratia ureilytica	|		|	scientific name	|
+307520	|	mitosporic Nectriaceae	|		|	scientific name	|
+312341	|	Ceratocystis populicola	|		|	scientific name	|
+314122	|	Dactylellina	|		|	scientific name	|
+315429	|	Meloidogynidae	|		|	scientific name	|
+318829	|	Magnaporthe oryzae	|		|	scientific name	|
+355688	|	Agaricomycetes incertae sedis	|		|	scientific name	|
+360145	|	Grosmannia	|		|	scientific name	|
+371109	|	mitosporic Pleosporales	|		|	scientific name	|
+374468	|	Nakaseomyces	|		|	scientific name	|
+399129	|	Cryphonectriaceae	|		|	scientific name	|
+413496	|	Cronobacter	|		|	scientific name	|
+413502	|	Cronobacter turicensis	|		|	scientific name	|
+418101	|	Plasmodium (Vinckeia)	|		|	scientific name	|
+418107	|	Plasmodium (Laverania)	|		|	scientific name	|
+422676	|	Aconoidasida	|		|	scientific name	|
+423054	|	Eimeriorina	|		|	scientific name	|
+430498	|	Dactylellina haptotyla	|		|	scientific name	|
+442694	|	Xanthomonas perforans	|		|	scientific name	|
+444163	|	Brucella microti	|		|	scientific name	|
+444459	|	Flagellimonas	|		|	scientific name	|
+444888	|	Yersinia	|	Yersinia <mantid>	|	scientific name	|
+451435	|	Chytridiomycetes	|		|	scientific name	|
+451507	|	Mucoromycotina	|		|	scientific name	|
+451834	|	Early diverging fungal lineages	|		|	scientific name	|
+451864	|	Dikarya	|		|	scientific name	|
+451867	|	Dothideomycetidae	|		|	scientific name	|
+451868	|	Pleosporomycetidae	|		|	scientific name	|
+451869	|	Botryosphaeriales	|		|	scientific name	|
+451870	|	Chaetothyriomycetidae	|		|	scientific name	|
+451871	|	Eurotiomycetidae	|		|	scientific name	|
+452284	|	Ustilaginomycotina	|		|	scientific name	|
+452333	|	Agaricomycetidae	|		|	scientific name	|
+452342	|	Russulales	|		|	scientific name	|
+456327	|	Xanthomonas euvesicatoria	|		|	scientific name	|
+456999	|	Rhizoctonia solani	|		|	scientific name	|
+474922	|	Colletotrichum gloeosporioides	|		|	scientific name	|
+474943	|	Cordycipitaceae	|		|	scientific name	|
+475074	|	mitosporic Cordycipitaceae	|		|	scientific name	|
+485699	|	Ustilaginoideae	|		|	scientific name	|
+488447	|	Burkholderia contaminans	|		|	scientific name	|
+498019	|	Candida auris	|		|	scientific name	|
+509221	|	Cytospora chrysosperma	|		|	scientific name	|
+523103	|	Trichophyton mentagrophytes	|		|	scientific name	|
+523721	|	Areolatae	|		|	scientific name	|
+523864	|	Bacilloidea	|		|	scientific name	|
+524420	|	Bacillinae	|		|	scientific name	|
+535744	|	Cronobacter universalis	|		|	scientific name	|
+538528	|	Colletotrichum camelliae	|		|	scientific name	|
+544448	|	Tenericutes	|		|	scientific name	|
+547106	|	Ascochyta rabiei	|		|	scientific name	|
+547107	|	Ascochyta lentis	|		|	scientific name	|
+552466	|	Filobasidiella/Cryptococcus neoformans species complex	|		|	scientific name	|
+552467	|	Cryptococcus gattii	|		|	scientific name	|
+552546	|	Muricauda olearia	|		|	scientific name	|
+561281	|	Cryptococcus	|	Cryptococcus <Mycosphaerellaceae>	|	scientific name	|
+568076	|	Metarhizium robertsii	|		|	scientific name	|
+569360	|	Fusarium sambucinum species complex	|		|	scientific name	|
+574096	|	Pantoea allii	|		|	scientific name	|
+600669	|	mitosporic Nakaseomyces	|		|	scientific name	|
+611301	|	Xanthomonas citri subsp. citri	|		|	scientific name	|
+639021	|	Magnaporthales	|		|	scientific name	|
+643453	|	Xanthomonas citri group	|		|	scientific name	|
+654128	|	Marasmiaceae	|		|	scientific name	|
+654221	|	mitosporic Marasmiaceae	|		|	scientific name	|
+654580	|	Meloidogyne incognita group	|		|	scientific name	|
+670506	|	Mycobacterium abscessus subgroup	|		|	scientific name	|
+670516	|	Mycobacterium chelonae group	|		|	scientific name	|
+679429	|	Fusarium tricinctum species complex	|		|	scientific name	|
+681950	|	Glomerellaceae	|		|	scientific name	|
+681951	|	mitosporic Glomerellaceae	|		|	scientific name	|
+683158	|	Didymellaceae	|		|	scientific name	|
+685502	|	Pseudocercospora fuligena	|		|	scientific name	|
+690256	|	Colletotrichum fructicola	|		|	scientific name	|
+690259	|	Colletotrichum siamense	|		|	scientific name	|
+694573	|	Valsa mali var. pyri	|		|	scientific name	|
+702518	|	Colletotrichum asianum	|		|	scientific name	|
+715340	|	Pleosporineae	|		|	scientific name	|
+715962	|	dothideomyceta	|		|	scientific name	|
+715989	|	sordariomyceta	|		|	scientific name	|
+716545	|	saccharomyceta	|		|	scientific name	|
+716546	|	leotiomyceta	|		|	scientific name	|
+717610	|	Vibrio harveyi group	|		|	scientific name	|
+746128	|	Aspergillus fumigatus	|		|	scientific name	|
+757414	|	Pseudomonas cannabina pv. alisalensis	|		|	scientific name	|
+862720	|	Acidovorax oryzae	|		|	scientific name	|
+909768	|	Acinetobacter calcoaceticus/baumannii complex	|		|	scientific name	|
+914237	|	Rhynchosporium commune	|		|	scientific name	|
+929235	|	Ceratocystis manginecans	|		|	scientific name	|
+948311	|	Fusarium proliferatum	|		|	scientific name	|
+980353	|	Pomatiopsinae	|		|	scientific name	|
+984309	|	Ciboria shiraiana	|		|	scientific name	|
+995085	|	Stenotrophomonas maltophilia group	|		|	scientific name	|
+1017164	|	mitosporic Hypocrea	|		|	scientific name	|
+1028384	|	Glomerellales	|		|	scientific name	|
+1028423	|	Ceratocystidaceae	|		|	scientific name	|
+1033978	|	Plectosphaerellaceae	|		|	scientific name	|
+1033979	|	mitosporic Plectosphaerellaceae	|		|	scientific name	|
+1036719	|	Verticillium	|	Verticilium <mitosporic Plectosphaerellaceae>	|	scientific name	|
+1047167	|	Zymoseptoria	|		|	scientific name	|
+1047171	|	Zymoseptoria tritici	|		|	scientific name	|
+1051616	|	Verticillium nonalfalfae	|		|	scientific name	|
+1082702	|	Lonsdalea	|		|	scientific name	|
+1089444	|	Dickeya solani	|		|	scientific name	|
+1111111	|	Venturiales	|		|	scientific name	|
+1113537	|	Chlamydia/Chlamydophila group	|		|	scientific name	|
+1159555	|	Villosiclava	|		|	scientific name	|
+1159556	|	Villosiclava virens	|		|	scientific name	|
+1172565	|	Lonsdalea quercina subsp. populi	|		|	scientific name	|
+1182516	|	Aphelenchina	|		|	scientific name	|
+1183400	|	Agrobacterium tumefaciens complex	|		|	scientific name	|
+1206794	|	Ecdysozoa	|		|	scientific name	|
+1206795	|	Lophotrochozoa	|		|	scientific name	|
+1209068	|	Colletotrichum tabaci	|		|	scientific name	|
+1209932	|	Colletotrichum scovillei	|		|	scientific name	|
+1227346	|	Fusarium proliferatum var. proliferatum ET1	|		|	scientific name	|
+1240404	|	Dickeya sp. ZYY5	|		|	scientific name	|
+1260513	|	Coxiella	|	Coxiella <snail>	|	scientific name	|
+1263550	|	Edwardsiella piscicida	|		|	scientific name	|
+1280412	|	Conoidasida	|		|	scientific name	|
+1286322	|	Leishmaniinae	|		|	scientific name	|
+1322061	|	Rhizoctonia	|	Rhizoctonia <Ceratobasidiaceae>	|	scientific name	|
+1338369	|	Dipnotetrapodomorpha	|		|	scientific name	|
+1344955	|	Rhizopodaceae	|		|	scientific name	|
+1344963	|	Mucorineae	|		|	scientific name	|
+1345656	|	Truncatelloidea	|		|	scientific name	|
+1351751	|	Parastagonospora	|		|	scientific name	|

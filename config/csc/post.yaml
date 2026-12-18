@@ -1,0 +1,48 @@
+# Set-level steps of the second paper on the finished CSC results (scripts/csc/Snakefile_post, docs/csc/post/README.md).
+# Read only by scripts/csc/Snakefile_post (started by scripts/csc/run_post.sh); no sample, screens, function or GTDB-Tk job
+# reads this file. Every base-pipeline setting (cut-offs, thresholds, lens filters, quality classes) comes from
+# config/config.yaml unchanged; this file only says where the CSC results are and how samples are grouped.
+post:
+  # Host group of every set-level table = this column of config/csc/samples.tsv (fruit, nectar, insect, blood, meat,
+  # fish), in place of the base pipeline's four host species. A value `control` would make a blank (base-pipeline
+  # meaning: its rows enter every group's tables); the CSC sheet has none.
+  group_column: diet
+  # Order of the groups in the tables (groups not listed follow, alphabetically).
+  group_order: [insect, blood, fruit, nectar, meat, fish]
+  # The finished per-sample results the steps read (inside results_dir of csc.yaml, results/public_bats_csc/).
+  samples_dir: samples                 # sample job: contigs, bins, CheckM2, depth.txt, GTDB-Tk per sample
+  stage3b_dir: stage3b_reads           # screens job, read screens (runs/<s>/.sample_done)
+  stage3c_dir: stage3c_assembly        # screens job, contig screens (runs/<s>/status, map/<s>.bam, kraken2, genomad)
+  stage3f_dir: stage3f_virulence       # screens job, virulence screens (runs/<s>/.sample_done, phibase/)
+  cells_dir: stage2_cells              # screens job, cells per sample (<s>/cells.tsv)
+  tables_dir: tables                   # tables job: tables/<set>/stage3b_reads/ (scripts/csc/read_tables.sh)
+  function_dir: function/sets          # function set job: function/sets/<set>/ (funcgen layout)
+  gtdbtk_dir: gtdbtk_set               # GTDB-Tk set jobs: gtdbtk_set/<set>/out and gtdbtk_set/<set>_deep_last/out
+  out_dir: post                        # everything this route writes: results/public_bats_csc/post/<set>/
+
+# Bin tree figure for the bat set: call-outs that have a tip in this set, and the ring colours of the six diet groups
+# (Okabe-Ito colours, chosen to stay apart for the common forms of colour blindness). The base pipeline's lists
+# in config/config.yaml are for birds and stay untouched.
+bin_phylogeny:
+  circular:
+    label_min_bins: 10
+    clade_label_pt: 7.5
+    ring_header_pt: 7.5
+    callout_offset: [1, 2, 3]
+    callouts:
+      - {label: "Lonsdalea populi", species: "Lonsdalea populi", note: ""}
+      - {label: "Erwinia aphidicola", species: "Erwinia aphidicola", note: ""}
+      - {label: "Pantoea agglomerans", species: "Pantoea agglomerans", note: ""}
+      - {label: "Vibrio cholerae", species: "Vibrio cholerae", note: ""}
+    hosts:
+      - {host: insect, label: "Insect-eating", colour: "#2878D0"}
+      - {host: blood, label: "Blood-feeding", colour: "#E86830"}
+      - {host: fruit, label: "Fruit-eating", colour: "#18A878"}
+      - {host: nectar, label: "Nectar-feeding", colour: "#7B3294"}
+      - {host: meat, label: "Meat-eating", colour: "#885800"}
+      - {host: fish, label: "Fish-eating", colour: "#B03060"}
+
+# CSC second paper: flag a bin as eukaryotic-contaminated only when the Kraken2 contig share (>= 0.10) and the
+# eggNOG eukaryotic gene share (>= this) both say so; Mollicutes bins were flagged by contig share alone.
+bin_domain_check:
+  eukaryotic_gene_share_min: 0.10

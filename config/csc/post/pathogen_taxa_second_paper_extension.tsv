@@ -1,0 +1,67 @@
+# Extension of the second paper's pathogen list (patch 9). Read together with
+# config/csc/post/pathogen_taxa_second_paper.tsv, which patch 9 does NOT change: every correction and every new
+# target is a row here, so the patch 8 file and config/pathogen_taxa.tsv both stay as they are.
+#
+# action
+#   add      a new target, exactly like a row of the patch 8 file (label, rank, ncbi_name, gtdb_aliases, grain)
+#   alias    add GTDB spellings to the gtdb_aliases of a target that already exists, by label. Use this for a name
+#            GTDB has renamed: the match then works without editing the frozen list.
+#   rename   reporting only. `ncbi_name` is the name GTDB puts on the bins, `label` the name to report for it. The
+#            output carries both (gtdb_species and reported_species), so the renaming is visible, not silent.
+#
+# group  the side of the table the target belongs to; `group` is a column of every output. Targets of the patch 8
+#        list are `pathogen`. Proposal of 12 December:
+#          pathogen           the patch 8 list (unchanged)
+#          animal_human       named species reported as pathogens of animals or humans
+#          human_opportunist  genera reported as human opportunists
+#          plant              plant pathogens
+#          plant_associated   plant-associated bacteria that are NOT reported as plant pathogens
+#        plant and plant_associated are reported in one table with this column; the two are never summed.
+#
+# No bin is counted twice: a bin that matches targets in several groups is assigned to the first group of
+# pathogen > animal_human > human_opportunist > plant > plant_associated (`primary_group`), and group totals count
+# bins by that column. On top of that, config/csc/post/group_genus_pathogen_side_only.tsv forbids a genus-rank
+# target of Enterobacter, Klebsiella, Serratia, Pantoea or Erwinia outside the pathogen side; pathogen_extended.py
+# stops if one is added here, so the no-double-count rule cannot be lost by editing this file.
+#
+# grain, as in patch 8: species / genus / genus_fallback (the genus is a fallback because GTDB names no species on
+# these bins; a match is a genus-level call only).
+action	label	rank	ncbi_name	gtdb_aliases	grain	group	note
+# ---- 1. name fixes: GTDB renamed these, so the patch 8 rows match nothing without an alias -----------------------
+alias	Clostridium perfringens			Sarcina perfringens		pathogen	GTDB r220 moved C. perfringens into Sarcina. Without this alias the patch 8 row matches no bin; with it, 46 bins in 26 animals (Anbu's read-only check of 12 December).
+rename	Clostridium perfringens		Sarcina perfringens			pathogen	Report the Sarcina perfringens bins under their NCBI name.
+rename	Shigella boydii		Escherichia boydii			pathogen	GTDB r220 keeps Shigella inside Escherichia. The patch 8 Shigella genus row already matches Escherichia boydii, so this row only fixes the reported name; it adds no target and no bin (5 bins in 4 animals).
+# ---- 2. new targets: named species reported as pathogens of animals or humans ------------------------------------
+add	Edwardsiella tarda	species	Edwardsiella tarda		species	animal_human	edwardsiellosis in fish, also reported from birds, reptiles and humans
+add	Edwardsiella ictaluri	species	Edwardsiella ictaluri		species	animal_human	enteric septicaemia of catfish
+add	Lactococcus garvieae	species	Lactococcus garvieae		species	animal_human	lactococcosis in fish; rare human endocarditis
+add	Lactococcus petauri	species	Lactococcus petauri		species	animal_human	split from L. garvieae; same disease in fish
+add	Lactococcus formosensis	species	Lactococcus formosensis		species	animal_human	of the L. garvieae group
+add	Streptococcus dysgalactiae	species	Streptococcus dysgalactiae		species	animal_human	mastitis in cattle, polyarthritis in lambs, human group C/G disease
+add	Mannheimia varigena	species	Mannheimia varigena		species	animal_human	cattle respiratory and enteric disease
+add	Staphylococcus chromogenes	species	Staphylococcus chromogenes		species	animal_human	the commonest coagulase-negative mastitis staphylococcus of cattle
+add	Bacillus cereus	species	Bacillus cereus		species	animal_human	food-borne emetic and diarrhoeal disease
+add	Bacillus paranthracis	species	Bacillus paranthracis		species	animal_human	of the B. cereus group; carries the emetic determinants
+# ---- 3. new targets: genera reported as human opportunists -------------------------------------------------------
+add	Kluyvera	genus	Kluyvera		genus	human_opportunist	opportunist of the Enterobacteriaceae; the source genus of the CTX-M beta-lactamases
+add	Yokenella	genus	Yokenella		genus	human_opportunist	rare opportunist (Y. regensburgei)
+add	Cedecea	genus	Cedecea		genus	human_opportunist	rare opportunist
+add	Leminorella	genus	Leminorella		genus	human_opportunist	rare opportunist
+# ---- 4. new targets: plant pathogens -----------------------------------------------------------------------------
+add	Gibbsiella quercinecans	species	Gibbsiella quercinecans		species	plant	acute oak decline
+add	Pantoea ananatis	species	Pantoea ananatis		species	plant	leaf blight and rots of onion, maize, rice and pineapple
+add	Pantoea allii	species	Pantoea allii		species	plant	onion centre rot
+add	Pantoea agglomerans	species	Pantoea agglomerans		species	plant	gall and rot of several hosts; also a human opportunist, so the plant reading of this row is the weakest of the four
+add	Lonsdalea populi	species	Lonsdalea populi		species	plant	bark canker of poplar
+add	Xylella	genus	Xylella		genus_fallback	plant	X. fastidiosa and X. taiwanensis; GTDB names no species on bins of this genus here, so a match is a genus-level call only
+# ---- 5. new targets: plant-associated, NOT reported as plant pathogens -------------------------------------------
+add	Azotobacter	genus	Azotobacter		genus	plant_associated	free-living nitrogen fixer of soil and the rhizosphere
+add	Rosenbergiella	genus	Rosenbergiella		genus	plant_associated	of floral nectar
+add	Asaia	genus	Asaia		genus	plant_associated	acetic acid bacterium of flowers and of insect guts
+add	Fructobacillus	genus	Fructobacillus		genus	plant_associated	fructophilic lactic acid bacterium of flowers, fruit and insects
+add	Rahnella	genus	Rahnella		genus	plant_associated	of water, soil and the plant rhizosphere
+add	Methylovirgula	genus	Methylovirgula		genus_fallback	plant_associated	FLAGGED: methylotroph of acidic soil and decaying wood; its link to plants is the habitat, not the plant. GTDB names no species on these bins, so the row is a genus-level call. Read it as a habitat signal and not as a plant association.
+add	Lactiplantibacillus plantarum	species	Lactiplantibacillus plantarum		species	plant_associated	of plant material, fermented food and the gut; not a plant pathogen
+add	Bradyrhizobium	genus	Bradyrhizobium		genus	plant_associated	nitrogen-fixing root-nodule symbiont of legumes, also a known reagent contaminant (Salter et al. 2014 Table 1); a target row so that rule A acts on it and S13a lists it with its condition (Anbu, 12 December)
+add	Erwinia aphidicola	species	Erwinia aphidicola		species	plant_associated	commensal of aphids, also isolated from plants; added at the author's decision of 13 Dec 2026
+add	Erwinia tasmaniensis	species	Erwinia tasmaniensis		species	plant_associated	plant-associated Erwinia of apple and pear; added at the author's decision of 13 Dec 2026

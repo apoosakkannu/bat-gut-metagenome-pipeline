@@ -1,0 +1,5 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 30;
+# standard library. It reads the existing skani table, the analysed bin table and the two screen tables and runs no
+# alignment and no contig pass, so the whole step is minutes. It is a localrule and needs no compute node; the entry
+# is here so submit_post.sh can be asked for it like any other target.)
+post_bin_groups_30	1	8	1

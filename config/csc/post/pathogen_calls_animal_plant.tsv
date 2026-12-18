@@ -1,0 +1,1209 @@
+# The checked animal and plant pathogen classification of the second paper (patch 27). Anbu's table: he reads the
+# example titles of S12as and writes the call here. THE PIPELINE READS THIS FILE AS GIVEN AND RECOMPUTES NO CALL.
+# scripts/csc/post/pubmed_tables_27.py only checks the shape (known columns, known calls, one row per species and
+# host group, every species searched by the screen) and stops on a mismatch.
+#
+# The rule behind a call (Anbu, 15 December 2026), applied per host group:
+#   established              at least 3 independent reports of disease in that host group
+#   emerging                 1 or 2 such reports
+#   beneficial_or_commensal  only biocontrol, plant-growth-promoting, symbiont or gut-commensal papers; such papers
+#                            are not reports of disease and never count towards established or emerging
+#   no_evidence              no report of disease in that host group
+#   needs_check              open, not yet read; counted in no table of this patch
+# Only `established` and `emerging` count as a pathogen in Tables S12au and S12av.
+#
+# Columns
+#   species               NCBI name of the species, as in Table S12an / the counts table S12ar
+#   taxid                 its NCBI taxon number in the Kraken2 database (leave empty only if the name is unique in
+#                         the screen; the step then fills it and stops if it is not unique)
+#   host_group            animal, plant or human (human since patch 28, 16 December 2026)
+#   call                  one of the five above
+#   n_supporting_papers   independent reports of disease read for this host group (0 for the other calls)
+#   supporting_PMIDs      the PMIDs read; for beneficial_or_commensal and needs_check these are the papers read, not
+#                         reports of disease
+#   other_papers_read     patch 28: the PMIDs read for this row that were NOT judged to describe disease in that
+#                         host group (biocontrol, carriage, a review, a paper about another host). They belong here,
+#                         not in supporting_PMIDs
+#   note                  free text
+#
+# This file was started from the draft of 15 December 2026 (132 rows, 129 species): "not_a_pathogen_of_animals_..."
+# and "not_a_pathogen_of_plants_..." became beneficial_or_commensal, and the five needs_check_no_title rows are open
+# until they are read. Every draft call is kept in `note`. Hand-edited file; edit a call here and run the target
+# again, nothing else changes.
+#
+# PATCH 28 (16 December 2026): humans are a third host group here, under the same rule - established at least three
+# independent reports of disease in humans, emerging one or two. The pipeline still writes no call. Each run writes
+# pubmed_screen_27/pathogen_calls_human_draft.tsv, a draft human row per searched species in exactly these columns,
+# from the PubMed `human` RECORD count, and pubmed_screen_27/human_call_vs_bartlett.tsv, which puts that draft beside
+# the species' status on Bartlett et al. 2022's list and marks the rows to read: on the list as established with
+# fewer than three human papers, on the list as putative with three or more, and not on the list with three or more.
+# Read the titles of Table S12as, correct the call, the papers and the PMIDs, and paste the rows under this file.
+#
+# PATCH 28 ALSO MAKES THE CALL FOLLOW FROM THE COUNT. `n_supporting_papers` and `supporting_PMIDs` now hold only the
+# papers judged to describe disease in that host group, and the step stops when a call does not follow from that
+# number (3 or more = established, 1 or 2 = emerging, none = one of the three calls that are not a pathogen call).
+# 24 rows of the 15 December draft do not follow it yet - 22 `emerging` rows carrying 3 or 4 papers (Erwinia
+# persicina, Pantoea agglomerans, Pantoea dispersa and the Aeromonas, Campylobacter, Serratia, Staphylococcus and
+# Streptococcus rows) and 2 `established` rows carrying 2 (Mycoplasmopsis agassizii,
+# Mycoplasmopsis synoviae). Each run writes them to pubmed_screen_27/calls_count_mismatch.tsv. Split the PMIDs
+# between supporting_PMIDs and other_papers_read, set n_supporting_papers to what is left and the call to what the
+# count gives.
+species	taxid	host_group	call	n_supporting_papers	supporting_PMIDs	note	other_papers_read
+Aeromonas enteropelogenes	29489	animal	established	3	38184574,31606917,30229985	draft of 2026-12-15: established	
+Aeromonas hydrophila	644	animal	established	3	43158733,43083937,43064326	draft of 2026-12-15: established	
+Aeromonas jandaei	650	animal	established	3	42891933,42838394,41674058	draft of 2026-12-15: established	
+Aeromonas salmonicida	645	animal	established	3	43104268,43093085,42906131	draft of 2026-12-15: established	
+Aeromonas schubertii	652	animal	established	3	41175505,40713821,39730098	draft of 2026-12-15: established	
+Aeromonas veronii	654	animal	established	3	43028028,42993825,42914232	draft of 2026-12-15: established	
+Clostridium chauvoei	46867	animal	established	3	42983528,42828947,42743700	draft of 2026-12-15: established	
+Clostridium perfringens	1502	animal	established	3	43147071,43117383,43105281	draft of 2026-12-15: established	
+Edwardsiella ictaluri	67780	animal	established	3	42678091,42349701,42274240	draft of 2026-12-15: established	
+Edwardsiella tarda	636	animal	established	3	43005045,42914430,42880430	draft of 2026-12-15: established	
+Enterococcus cecorum	44008	animal	established	3	42735496,42461122,42440284	draft of 2026-12-15: established	
+Glaesserella parasuis	738	animal	established	3	43079447,43049803,42836624	draft of 2026-12-15: established	
+Helicobacter bizzozeronii	56877	animal	established	3	42666034,28720300,27016753	draft of 2026-12-15: established	
+Helicobacter cetorum	138563	animal	established	3	24807181,24358262,20976145	draft of 2026-12-15: established	
+Helicobacter mustelae	217	animal	established	3	20643857,18564183,12704104	draft of 2026-12-15: established	
+Lactococcus formosensis	1281486	animal	established	3	42737485,42461165,41454659	draft of 2026-12-15: established	
+Lactococcus garvieae	1363	animal	established	3	42981108,42754067,42737485	draft of 2026-12-15: established	
+Lactococcus petauri	1940789	animal	established	3	43003278,42737485,42455642	draft of 2026-12-15: established	
+Lawsonia intracellularis	29546	animal	established	3	42718558,42646767,42585697	draft of 2026-12-15: established	
+Mannheimia varigena	85404	animal	established	3	39068769,31257235,21945813	draft of 2026-12-15: established	
+Mesomycoplasma ovipneumoniae	29562	animal	established	3	42468201,41843987,41514330	draft of 2026-12-15: established	
+Mycoplasma anserisalpingitidis	519450	animal	established	3	41735391,41084050,38353105	draft of 2026-12-15: established	
+Mycoplasma crocodyli	50052	animal	established	3	22332299,17360201,17014973	draft of 2026-12-15: established	
+Mycoplasma iguanae	292461	animal	established	3	29940815,17679524,16585690	draft of 2026-12-15: established	
+Mycoplasmopsis agassizii	33922	animal	established	3	37030880,35752710,43049770	checked 2026-12-16: tortoise mycoplasmosis	41168653,39875961
+Mycoplasmopsis synoviae	2109	animal	established	3	43065068,42980011,42837969	checked 2026-12-16: poultry disease	42657899,37329851
+Pasteurella multocida	747	animal	established	3	43134084,43132904,43095739	draft of 2026-12-15: established	
+Serratia entomophila	42906	animal	established	3	41666937,36303123,34668742	draft of 2026-12-15: established	
+Staphylococcus agnetis	985762	animal	established	3	42231155,35863026,35278754	draft of 2026-12-15: established	
+Staphylococcus chromogenes	46126	animal	established	3	42900296,42892397,42878214	draft of 2026-12-15: established	
+Staphylococcus hyicus	1284	animal	established	3	42878214,42683683,42251383	draft of 2026-12-15: established	
+Staphylococcus pseudintermedius	283734	animal	established	3	43172893,42998261,42778219	draft of 2026-12-15: established	
+Streptococcus agalactiae	1311	animal	established	3	42988091,42972417,42933696	draft of 2026-12-15: established	
+Streptococcus canis	1329	animal	established	3	43076611,42750033,42551343	draft of 2026-12-15: established	
+Streptococcus dysgalactiae	1334	animal	established	3	43076611,42791583,42743666	draft of 2026-12-15: established	
+Streptococcus equi	1336	animal	established	3	43165219,43044161,42637868	draft of 2026-12-15: established	
+Streptococcus iniae	1346	animal	established	3	42892415,42780578,42772392	draft of 2026-12-15: established	
+Streptococcus parasuis	1501662	animal	established	3	42664623,41170938,39953722	draft of 2026-12-15: established	
+Streptococcus parauberis	1348	animal	established	3	41825573,41275981,41258825	draft of 2026-12-15: established	
+Streptococcus suis	1307	animal	established	3	43155767,43133425,43117383	draft of 2026-12-15: established	
+Streptococcus uberis	1349	animal	established	3	42972417,42933696,42803767	draft of 2026-12-15: established	
+Vibrio parahaemolyticus	670	animal	established	3	43167588,43158733,43147255	draft of 2026-12-15: established	
+Aeromonas allosaccharophila	656	animal	emerging	1	27425219	checked 2026-12-16: virulence of isolates from fish	32447013,21359176
+Aeromonas dhakensis	196024	animal	emerging	1	42673987	checked 2026-12-16: fatal dolphin case	42410886,42029116
+Bacillus thuringiensis	1428	animal	beneficial_or_commensal	0		checked 2026-12-16: insecticidal biocontrol agent	43152608,43149149,43147894
+Campylobacter helveticus	28898	animal	beneficial_or_commensal	0		checked 2026-12-16: carriage in pigs dogs cats and prairie dogs	27860343,23474652,21546560
+Campylobacter lari	201	animal	beneficial_or_commensal	0		checked 2026-12-16: carriage in poultry and birds	43134084,41136155,40874764
+Helicobacter cholecystus	45498	animal	emerging	1	12009055	draft of 2026-12-15: emerging	
+Helicobacter himalayensis	1591088	animal	emerging	1	33228534	draft of 2026-12-15: emerging	
+Mammaliicoccus sciuri	1296	animal	emerging	1	42593176	checked 2026-12-16: feline uropathogens	42692666,42579185
+Mycoplasmopsis bovirhinis	29553	animal	emerging	1	39287894	draft of 2026-12-15: emerging	
+Neisseria animaloris	326522	animal	emerging	1	38440886	checked 2026-12-16: pneumonia in cats	38944215,38580990
+Proteus faecis	2050967	animal	emerging	1	39305395	draft of 2026-12-15: emerging	
+Rickettsia asembonensis	1068590	animal	no_evidence	0		checked 2026-12-16: detections in dogs cats and fleas only	42198653,41786652,41091792
+Sebaldella termitidis	826	animal	emerging	1	26377576	draft of 2026-12-15: emerging	
+Serratia grimesii	82995	animal	beneficial_or_commensal	0		checked 2026-12-16: no disease papers	31093727,29781797,22537055
+Serratia proteamaculans	28151	animal	emerging	2	33989447,34668742	checked 2026-12-16: grass grub insect pathogen	40554488
+Staphylococcus arlettae	29378	animal	emerging	1	34462461	checked 2026-12-16: mastitis isolates	42029704,33083488
+Staphylococcus equorum	246432	animal	emerging	2	38135052,41966397	checked 2026-12-16: udder dermatitis and intramammary infection	38217046
+Staphylococcus felis	46127	animal	emerging	2	40393339,40885083	checked 2026-12-16: cat urinary and skin infections	41931884
+Staphylococcus simulans	1286	animal	emerging	1	42878214	checked 2026-12-16: bovine mastitis	42378248,41998272
+Staphylococcus xylosus	1288	animal	emerging	2	41966397,42878214	checked 2026-12-16: intramammary infection and mastitis	42059888
+Streptococcus pluranimalium	82348	animal	emerging	2	41420886,42376395	checked 2026-12-16: mastitis and pigs	35067836
+Streptococcus porcinus	1340	animal	emerging	2	33751558,39616488	checked 2026-12-16: diseased swine	40557088
+Acinetobacter indicus	756892	animal	beneficial_or_commensal	0	39701446,39607975,37531842	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Arsenophonus nasoniae	638	animal	beneficial_or_commensal	0	38829379,38346575,37285901	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Blattabacterium cuenoti	1653831	animal	beneficial_or_commensal	0	35955579	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Buchnera aphidicola	9	animal	beneficial_or_commensal	0	41773071,40351112,37222634	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Carnobacterium divergens	2748	animal	beneficial_or_commensal	0	41407129,31553085,24010600	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Carnobacterium maltaromaticum	2751	animal	beneficial_or_commensal	0	41218662,38729711,36736753	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Cetobacterium somerae	188913	animal	beneficial_or_commensal	0	42811970,42574774,42351217	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Clostridium pasteurianum	1501	animal	beneficial_or_commensal	0	7890740,7682280	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Corynebacterium stationis	1705	animal	beneficial_or_commensal	0	30100507,25903360	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Enterobacter oligotrophicus	2478464	animal	beneficial_or_commensal	0	42632162	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Enterococcus devriesei	319970	animal	beneficial_or_commensal	0	39889850,23200647,19375810	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Enterococcus durans	53345	animal	beneficial_or_commensal	0	42750033,42385274,40079125	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Enterococcus hirae	1354	animal	beneficial_or_commensal	0	41998272,41957702,41806719	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Enterococcus mundtii	53346	animal	beneficial_or_commensal	0	43077115,43044161,42264737	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Erwinia aphidicola	68334	animal	beneficial_or_commensal	0	26185096,16517643	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Erwinia billingiae	182337	animal	beneficial_or_commensal	0	41428085,26185096,20565991	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Fusobacterium ulcerans	861	animal	beneficial_or_commensal	0	39919640,30509257,23075782	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Kluyvera sichuanensis	2725494	animal	beneficial_or_commensal	0	40518069	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Lysinibacillus fusiformis	28031	animal	beneficial_or_commensal	0	43076898,42217062,40460905	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Mesomycoplasma moatsii	171287	animal	beneficial_or_commensal	0	42211657	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Peptacetobacter hiranonis	89152	animal	beneficial_or_commensal	0	43099776,43019189,41166862	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Pseudolactococcus raffinolactis	1366	animal	beneficial_or_commensal	0	41361737	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Pseudomonas fragi	296	animal	beneficial_or_commensal	0	42284718,41566245,40732692	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Rahnella inusitata	58169	animal	beneficial_or_commensal	0	35599031	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Rickettsia bellii	33990	animal	beneficial_or_commensal	0	42431570,42154901,42048062	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Serratia symbiotica	138074	animal	beneficial_or_commensal	0	41773071,40919815,37702036	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Sodalis glossinidius	63612	animal	beneficial_or_commensal	0	40804622,39342132,37716961	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Staphylococcus shinii	2912228	animal	beneficial_or_commensal	0	39770285	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Streptococcus alactolyticus	29389	animal	beneficial_or_commensal	0	42455659,41327907,34158121	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Symbiopectobacterium purcellii	2871826	animal	beneficial_or_commensal	0	41512111,39887637	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Terrisporobacter glycolicus	36841	animal	beneficial_or_commensal	0	41145054,36748477	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Terrisporobacter mayombei	1541	animal	beneficial_or_commensal	0	36748477	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Terrisporobacter petrolearius	1460447	animal	beneficial_or_commensal	0	36748477	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Vagococcus fluvialis	2738	animal	beneficial_or_commensal	0	36935042,34186116,33561240	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Virgibacillus halodenitrificans	1482	animal	beneficial_or_commensal	0	37726211	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Weissella paramesenteroides	1249	animal	beneficial_or_commensal	0	41297566,39633035,32197850	draft of 2026-12-15: not_a_pathogen_of_animals_symbiont_commensal_or_other; the PMIDs are the papers read, not reports of disease	
+Citrobacter pasteurii	1563222	animal	needs_check	0	39276760	draft of 2026-12-15: needs_check_no_title; open, no title came back for the PMID read - to be checked	
+Clostridium intestinale	36845	animal	no_evidence	0	36094301	checked 2026-12-16: no animal disease report found	
+Metamycoplasma alkalescens	45363	animal	established	3	41562608,547917,1210007	checked 2026-12-16 under the former name Mycoplasma alkalescens: established	
+Mycoplasmopsis agalactiae	2110	animal	established	5	30574997,10863949,30315697,35016679,33818958	checked 2026-12-16 under the former name Mycoplasma agalactiae: established	
+Pseudocitrobacter corydidari	2891570	animal	no_evidence	0	35997622	checked 2026-12-16: no animal disease report found	
+Enterobacter mori	539813	plant	established	4	41917507,40042977,21602328,21216919	draft of 2026-12-15: established	
+Erwinia tracheiphila	65700	plant	established	4	38299831,35491948,35471035,34505816	draft of 2026-12-15: established	
+Pantoea ananatis	553	plant	established	4	42998248,42467811,42329284,42308459	draft of 2026-12-15: established	
+Paracidovorax avenae	80867	plant	established	3	40891192,40532038,39438794	draft of 2026-12-15: established	
+Serratia ureilytica	300181	plant	established	4	42571662,42068371,40719575,39970138	draft of 2026-12-15: established	
+Erwinia persicina	55211	plant	emerging	1	41814646	checked 2026-12-16: virulence factors of strain Cp2	41371316,35324719,28025221
+Erwinia rhapontici	55212	plant	emerging	1	36935375	checked 2026-12-16: outbreak review, check that species is named	26732708,11274100
+Gibbsiella quercinecans	929813	plant	established	4	42226654,32811286,30625111,29378627	draft of 2026-12-15: emerging; member of a polymicrobial disease (acute oak decline), 2026-12-16	
+Lonsdalea britannica	1082704	plant	emerging	1	30625111	draft of 2026-12-15: emerging	
+Pantoea agglomerans	549	plant	emerging	1	42026459	checked 2026-12-16: opportunistic plant pathogen	42808730,42684856,42015649
+Pantoea dispersa	59814	plant	emerging	2	41430100,34597146	checked 2026-12-16: mango scab, peanut seedling decline	40614942,40113967,39817928
+Rahnella victoriana	1510570	plant	no_evidence	0		checked 2026-12-16: found in acute oak decline lesions, not shown to cause disease	29378627,29028005,27553488
+Arsenophonus nasoniae	638	plant	beneficial_or_commensal	0	23182274,21892672,9542095	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Bacillus mycoides	1405	plant	beneficial_or_commensal	0	42476198,40350867,40108347,39570377	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Enterobacter soli	885040	plant	beneficial_or_commensal	0	37584890	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Erwinia aphidicola	68334	plant	beneficial_or_commensal	0	16517643	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Erwinia billingiae	182337	plant	beneficial_or_commensal	0	20565991,21261861,17159002	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Erwinia tasmaniensis	338565	plant	beneficial_or_commensal	0	30660564,23726521,21040749,20047678	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Pantoea vagans	470934	plant	beneficial_or_commensal	0	37287124,32506499,30868174,26883568	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Paraburkholderia fungorum	134537	plant	beneficial_or_commensal	0	42138780,35805989	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Paraclostridium benzoelyticum	1629550	plant	beneficial_or_commensal	0	41289391	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Priestia megaterium	1404	plant	beneficial_or_commensal	0	41644071,41134698,40602684,40484538	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Pseudomonas fluorescens	294	plant	beneficial_or_commensal	0	42905270,42862417,42711922,42696928	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Rhodopseudomonas palustris	1076	plant	beneficial_or_commensal	0	39352788,39180165,34331498,32876530	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Serratia bockelmannii	2703793	plant	beneficial_or_commensal	0	33422702	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Serratia plymuthica	82996	plant	beneficial_or_commensal	0	42919541,42653409,39240997,38906491	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Variovorax paradoxus	34073	plant	beneficial_or_commensal	0	40035990,38758965	draft of 2026-12-15: not_a_pathogen_of_plants_beneficial_symbiont_or_other; the PMIDs are the papers read, not reports of disease	
+Ralstonia solanacearum	305	plant	established	3	43079976,43063779,42928122	checked 2026-12-16 from titles	
+Ralstonia pseudosolanacearum	1310165	plant	established	3	42625327,38373891,38063495	checked 2026-12-16 from titles	
+Xanthomonas oryzae	347	plant	established	3	42837415,42863547,42732303	checked 2026-12-16 from titles	
+Erwinia amylovora	552	plant	established	3	42861460,42446576,42584134	checked 2026-12-16 from titles	
+Dickeya dadantii	204038	plant	established	3	42616428,40234211,39543491	checked 2026-12-16 from titles	
+Pantoea stewartii	66269	plant	established	3	40528336,40470963,40986336	checked 2026-12-16 from titles	
+Paracidovorax citrulli	80869	plant	established	3	42338263,40891192,40524438	checked 2026-12-16 from titles	
+Xanthomonas hortorum	56454	plant	established	3	41771156,39352509,38949619	checked 2026-12-16 from titles	
+Brenneria goodwinii	1109412	plant	established	3	32811286,29028005,41830917	checked 2026-12-16 from titles; polymicrobial acute oak decline	
+Pseudomonas marginalis	298	plant	established	3	24006784,20455441,41420110	checked 2026-12-16 from titles; two titles in Russian	
+Pseudomonas amygdali	47877	plant	established	4	40405494,34032521,35233886,41097887	35233886 and 41097887 read as abstracts 2026-12-16; the others from titles	
+Erwinia pyrifoliae	79967	plant	emerging	2	20047678,19187512	checked 2026-12-16 from titles	
+Pseudomonas chlororaphis	587753	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers only	42980442,42937335,42867240,42697639
+Pseudomonas protegens	380021	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers only	42578685,42219308,41275857,40827064
+Streptomyces hygroscopicus	1912	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: endophyte papers only	38866764,37154721,34372692
+Pseudomonas asplenii	53407	plant	established	3	32474660,31804903,25394860	checked 2026-12-16 from titles; papers name the synonym P. fuscovaginae	
+Pseudomonas simiae	321846	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: rhizosphere and biocontrol papers only	40851267,31668625,29024173
+Streptomyces albidoflavus	1886	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers only	41722972,33608297,29461480
+Pseudomonas koreensis	198620	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol and growth papers only	40974244,40042977,39808253
+Pseudomonas lactis	1615674	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers only	40665739,39908943
+Pseudomonas parafulva	157782	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol and growth papers only	42410687,41735773
+Pseudomonas rhodesiae	76760	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: growth and biocontrol papers only	26654914,18051359,17241352
+Pseudomonas veronii	76761	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: growth and biocontrol papers only	34225658,26654914,11718545
+Pantoea allii	574096	plant	emerging	2	36534063,41637125	41637125 read as abstract 2026-12-16; 36534063 from title	
+Xanthomonas campestris	339	plant	established	3	42796742,42700463,42708963	abstracts read 2026-12-16; 42348799 not counted	
+Xanthomonas sacchari	56458	plant	no_evidence	0		checked 2026-12-16: papers name other species or an endophyte	36611232,35916503,38916954,41998067
+Burkholderia glumae	337	plant	established	3	43107915,42177882,41886007	checked 2026-12-16 from titles; bacterial grain rot is the disease of B. glumae	
+Enterobacter cloacae	550	plant	emerging	1	41474503	checked 2026-12-16 from title	42243373,41934700
+Burkholderia contaminans	488447	plant	emerging	1	34142849	checked 2026-12-16 from title: first report of shot-hole with P. syringae pv. syringae	41577862,40497431,35913221
+Enterobacter asburiae	61645	plant	emerging	1	33342235	checked 2026-12-16 from title: with Pantoea ananatis	41629023,41122979,37815509
+Pseudomonas aeruginosa	287	plant	no_evidence	0		checked 2026-12-16 from titles: no plant disease among the top papers	42811751,42162559,42048459
+Pseudomonas putida	303	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers	41832268,42556262,41229121
+Serratia marcescens	615	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers; 40719575 names S. ureilytica	42875662,41053590,42487024
+Rahnella aquatilis	34038	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: growth and biocontrol papers	36329346,25502691,33067433
+Pseudomonas mosselii	78327	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers	42697670,42313882,39478459
+Serratia liquefaciens	614	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers	40619716,39608512,42802244
+Pseudomonas oryzihabitans	47885	plant	emerging	1	41430100	abstract read 2026-12-16: one of three causal species of mango bacterial scab	41148375,28176460
+Serratia proteamaculans	28151	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers	38674022,35921041,25093749
+Pseudomonas poae	200451	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol papers; other titles name other species	34180603,38105448
+Pseudomonas monteilii	76759	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: beneficial papers	33053259,22648372
+Ralstonia pickettii	329	plant	no_evidence	0		checked 2026-12-16: papers name R. solanacearum	9797321,8371118,42696444
+Enterobacter ludwigii	299767	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: growth papers	41264495,24498985
+Burkholderia multivorans	87883	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: growth-promotion paper	24092012
+Serratia odorifera	618	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: antagonist papers	17180381,15644895
+Serratia fonticola	47917	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol paper	40252089
+Enterobacter hormaechei	158836	plant	emerging	1	41430100	abstract read 2026-12-16: one of three causal species of mango bacterial scab	42236206,41122979
+Pantoea eucalypti	470933	plant	no_evidence	0		checked 2026-12-16 from titles	31682625,26654914
+Pseudomonas abietaniphila	89065	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol	41326094,32005892
+Pseudomonas antarctica	219572	plant	no_evidence	0		checked 2026-12-16 from titles	36318358,32228807
+Pseudomonas laurentiana	2364649	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles	42339814,32877324
+Pseudomonas reinekei	395598	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol	39808253,24965702
+Spiroplasma apis	2137	plant	no_evidence	0		checked 2026-12-16: papers are on honey-bees	6712058,6712057
+Pseudomonas synxantha	47883	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: antagonist	41934222,34309505
+Serratia quinivorans	137545	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: endophyte	36555201,27768814
+Pseudomonas fragi	296	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles	42284718,8144413
+Pseudomonas fulva	47880	plant	beneficial_or_commensal	0		checked 2026-12-16 from titles: biocontrol	39813250,33258413
+Serratia symbiotica	138074	plant	beneficial_or_commensal	0		checked 2026-12-16: insect symbiont	34996376
+Serratia nevei	2703794	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: biocontrol	33422702
+Pseudomonas brenneri	129817	plant	no_evidence	0		checked 2026-12-16 from title: pine wilt causes not clear	30251788
+Pseudomonas qingdaonensis	2056231	plant	no_evidence	0		checked 2026-12-16 from title: names another species	32877324
+Spiroplasma ixodetis	2141	plant	no_evidence	0		checked 2026-12-16 from title: tick-associated	23182274
+Streptomyces anulatus	1892	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: endophytic biocontrol	42967998
+Enterobacter bugandensis	881260	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: endophyte	40637870
+Acidovorax sacchari	3230736	plant	emerging	1	39907557	checked 2026-12-16 from title: species description of the red stripe pathogen	
+Paracidovorax cattleyae	80868	plant	no_evidence	0		checked 2026-12-16 from title: phage paper	39465980
+Pseudomonas inefficax	2078786	plant	beneficial_or_commensal	0		checked 2026-12-16 from title	42185302
+Pseudomonas plecoglossicida	70775	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: suppresses a wilt pathogen	41644071
+Ralstonia insidiosa	190721	plant	no_evidence	0		checked 2026-12-16 from title: food plant biofilm	23643124
+Pseudomonas entomophila	312306	plant	no_evidence	0		checked 2026-12-16 from title: insect pathogen	17229739
+Pseudomonas lurida	244566	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: antibacterial nanoparticles	42135438
+Pseudomonas moraviensis	321662	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: biocontrol	41371316
+Pseudomonas orientalis	76758	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: antagonist	32033956
+Enterobacter kobei	208224	plant	no_evidence	0		checked 2026-12-16 from title: vegetable study	38233167
+Enterobacter roggenkampii	1812935	plant	no_evidence	0		checked 2026-12-16 from title: intercropping study	38906908
+Enterobacter cancerogenus	69218	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: antagonist	35403335
+Serratia grimesii	82995	plant	beneficial_or_commensal	0		checked 2026-12-16 from title: endophyte	29781797
+Pseudomonas syringae	317	plant	established	5	34142849,42219767,42381175,42278203,41627856	34142849 and 42219767 from abstracts, the others from titles of a title search 2026-12-16 (the stored list held only five PMIDs, none a clear disease report)	43159259,43166282
+Acinetobacter variabilis	70346	human	needs_check	0		titles do not show disease; 41686175 describes genome regions of clinical isolates, abstract not read	41437386,41686175
+Amycolatopsis orientalis	31958	human	no_evidence	0		only paper is a history of vancomycin use	6394574
+Anaerococcus nagyae	1755241	human	emerging	1	34597796	sepsis case report; 26639871 is the species description from clinical specimens	26639871
+Atlantibacter hermannii	565	human	no_evidence	0		two genome papers without a disease report; older name Escherichia hermannii may hold more papers	32287306,40045049
+Campylobacter armoricus	2505970	human	emerging	1	31714200	species description with isolates from stools of humans with enteric infection; title only	
+Chryseobacterium balustinum	246	human	no_evidence	0		no paper found	
+Citrobacter pasteurii	1563222	human	needs_check	0		papers on gut microbiome in Crohn disease and Alzheimer disease, not infection; titles only	36268225,42822752
+Corynebacterium argentoratense	42817	human	no_evidence	0		no paper found	
+Corynebacterium confusum	71254	human	needs_check	0		species description from human clinical specimens; disease not stated in the title	9828429
+Corynebacterium falsenii	108486	human	no_evidence	0		the only paper is about Corynebacterium bovis	30586440
+Corynebacterium imitans	156978	human	emerging	1	9230366	species description from patients with suspected diphtheria; weak, title only	
+Edwardsiella hoshinae	93378	human	needs_check	0		1774326 reviews pathogenic properties of Edwardsiella species; 28216021 on carbapenem-resistant isolates; host not clear from titles	1774326,28216021
+Frederiksenia canicola	123824	human	no_evidence	0		papers are on canine periodontal disease and respiratory microbiota after COVID-19	28960881,36820832
+Leminorella grimontii	82981	human	emerging	1	27279269	neonatal sepsis report titled Leminorella; species not named in the title	
+Metamycoplasma salivarium	2124	human	no_evidence	0		paper on airway microbiota and lung cancer, no infection report	40528221
+Mycobacterium conspicuum	44010	human	emerging	1	8576323	species description from patients with disseminated infections	
+Mycobacterium florentinum	292462	human	emerging	2	24264693,41408185	two case reports, wrist synovitis and pulmonary disease	
+Mycobacterium heidelbergense	53376	human	emerging	1	9770173	infection mimicking a lung tumour	
+Mycobacterium noviomagense	459858	human	emerging	1	19329618	clinical relevance in 17 patients	
+Mycolicibacterium alvei	67081	human	emerging	1	21697319	prosthetic joint infection, titled Mycobacterium alvei	
+Mycolicibacterium elephantis	81858	human	no_evidence	0		the only paper is on isolates from a cow with mastitis	29860815
+Mycolicibacterium tokaiense	39695	human	emerging	1	16498217	pituitary granuloma case, titled Mycobacterium tokaiense	
+Neisseria dumasiana	1931275	human	no_evidence	0		no paper found	
+Sebaldella termitidis	826	human	no_evidence	0		the only paper is a PCR for Streptobacillus moniliformis	11943086
+Staphylococcus equorum	246432	human	beneficial_or_commensal	0		papers on food starter cultures and ostrich staphylococci	18573561,26854524
+Tatumella ptyseos	82987	human	emerging	1	19219286	two severe human infection cases in Brazil	
+Clostridium intestinale	36845	human	emerging	2	15815049,36455979	bacteremia and endophthalmitis reports; the third paper is a gut flora study	39828574
+Corynebacterium auriscanis	99807	human	emerging	1	18566151	dog bite infection case; the two wound microbiota papers do not report disease by this species in the title	40964051,43041602
+Corynebacterium pyruviciproducens	598660	human	emerging	2	32718823,38053056	mastitis report and a clinical isolate, titles only; third paper is a vaginal microbiota study	38886729
+Empedobacter falsenii	343874	human	needs_check	0		22999333 and 35635163 report infection; 29687150 is a drug-resistant strain paper whose title does not state disease; established if its abstract reports infection	22999333,29687150,35635163
+Erwinia persicina	55211	human	emerging	2	35960247,9431957	a human case and the first human isolate; 36875519 is about another species from shelduck feces	36875519
+Ignatzschineria larvae	112009	human	established	3	33058580,33826527,41505931	three bacteremia or sepsis reports linked to maggot-infested wounds	
+Leptotrichia hongkongensis	554406	human	no_evidence	0		three oral microbiome association studies, no infection report	25904141,35677657,40858525
+Mycobacterium parmense	185642	human	emerging	2	37721231,42820906	two reports of identification in human specimens, titles only; 33394225 is from wild boars	33394225
+Mycobacterium saskatchewanense	220927	human	emerging	1	30767828	strain in a patient with kidney disease; 19625425 describes M. mantenii, relation not checked; 41207479 is a water detection method	19625425,41207479
+Mycobacterium seoulense	386911	human	emerging	2	35872369,40260112	clinical significance in patients and resistance of isolates, titles only; 17329791 is the species description	17329791
+Mycolicibacterium doricum	126673	human	emerging	1	22099105	osteomyelitis and soft tissue infection case; the other two papers are species descriptions	11760941,17082393
+Nocardia vinacea	96468	human	established	3	35450515,38733753,41437229	three case reports: bronchiectasis, cutaneous, septic joint	
+Providencia heimbachae	333962	human	no_evidence	0		papers are on P. rettgeri sepsis, cheese safety and piglet diarrhea, none a human report of this species	29084590,30621864,37812274
+Pseudomonas asiatica	2219225	human	emerging	1	30810522	species description from hospitalized patients; the other two papers are about other species	31368883,40387330
+Staphylococcus delphini	53344	human	emerging	1	30955895	first human isolation report; the other papers are on breakpoints and cell internalization	26607988,32094259
+Achromobacter spanius	217203	human	emerging	1	29775788	type strain genome paper describing a pathogen isolated from human blood; all 4 titles read, the others are microbiome studies	30038262,40481153,42413498
+Alistipes indistinctus	626932	human	needs_check	0		8 of 13 titles read, all microbiome association studies; the rest unread	39251728,39462312,40596241
+Alistipes onderdonkii	328813	human	emerging	1	42960657	fatal bloodstream infection case; 8 of 13 titles read, established if more reports exist	42667585,43081006
+Bacteroides faecis	674529	human	beneficial_or_commensal	0		all 4 titles read: microbiome and colitis-protection studies	37557965,37793274,41287097
+Bacteroides salyersiae	291644	human	beneficial_or_commensal	0		all 4 titles read: candidate probiotic and microbiome studies	39275234,39769296,39893935
+Bartonella grahamii	33045	human	needs_check	0		8 of 15 titles read, rodent and mite studies; human cases not among them	36314674,36951592,39345150
+Burkholderia glumae	337	human	emerging	1	17135434	infection in an infant with chronic granulomatous disease; all 8 titles read, the others are plant or genome papers	38724459,41296550,41474711
+Campylobacter showae	204	human	needs_check	0		8 of 14 titles read, oral microbiome papers and a general Campylobacter infection review	33378351,34592001,38862651
+Chlamydia caviae	83557	human	needs_check	0		8 of 27 titles read, guinea pig and general chlamydial papers; human reports not among them	36562747,41105215,42445858
+Chlamydia felis	83556	human	emerging	1	40256594	review of zoonotic potential causing ocular and respiratory infections, weak; 8 of 18 titles read	31232049,33916759,37166482,39338962
+Cronobacter turicensis	413502	human	needs_check	0		8 of 13 titles read: phage, food isolates and a hare outbreak; human reports not among them	26513253,33992361,35263446,41432409
+Enterobacter kobei	208224	human	emerging	1	41232609	outbreak after spine surgery; 8 of 26 titles read, established if more reports exist	42001034,42081950,42084368
+Hafnia paralvei	546367	human	emerging	1	21553084	bacteremia case; all 5 titles read, the others are general or cheese papers	32111359,35561525,37022168
+Helicobacter suis	104628	human	established	3	38671593,40439414,43104175	three reports of non-H. pylori Helicobacter infection in people, titles only, that include H. suis; 8 of 49 titles read	38309206,40462295
+Mycobacterium lacus	169765	human	emerging	1	37721231	identification of mycobacterial infections in nonsputum specimens, weak; all 4 titles read	31368488,38700329
+Mycolicibacterium aubagnense	319707	human	emerging	2	27267196,36750816	two case reports; 19845703 reviews infections of the M. mucogenicum group; all 4 titles read	19845703
+Nitratidesulfovibrio vulgaris	881	human	needs_check	0		9 papers, 8 read: macrophage infection and mouse colitis studies; the last unread	35694541,37586642,38172943
+Pantoea ananatis	553	human	emerging	1	42106653	cerebrospinal fluid case report; 22841622 and 30755259 concern other Pantoea species; 8 of 11 titles read	22841622,30755259,37283372,39789292
+Parabacteroides goldsteinii	328812	human	needs_check	0		8 of 21 titles read, all gut microbiota and probiotic studies; the rest unread	41951771,42229820,42542058
+Streptococcus pasteurianus	197614	human	emerging	2	31366344,42026566	two neonatal case reports; 38720605 is an endocarditis case whose title does not name the species; 8 of 11 titles read, likely established	34871467,38720605
+Turicibacter sanguinis	154288	human	no_evidence	0		all 7 titles read: mouse and gut microbiota studies, no human infection report	37800916,40994154,42148776,42342152
+Acinetobacter indicus	756892	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Acinetobacter pseudolwoffii	2053287	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Acinetobacter towneri	202956	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Carnobacterium divergens	2748	human	beneficial_or_commensal	0		no title among the 5 read (of 5 papers) reports disease in people	
+Clostridium beijerinckii	1520	human	beneficial_or_commensal	0		no title among the 6 read (of 6 papers) reports disease in people	
+Clostridium pasteurianum	1501	human	beneficial_or_commensal	0		no title among the 3 read (of 3 papers) reports disease in people	
+Desulfovibrio piger	901	human	no_evidence	0		no title among the 8 read (of 17 papers) reports disease in people	
+Dickeya chrysanthemi	556	human	no_evidence	0		no title among the 8 read (of 23 papers) reports disease in people	
+Dickeya dadantii	204038	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Enterobacter chuandaensis	2497875	human	no_evidence	0		no title among the 5 read (of 5 papers) reports disease in people	
+Enterococcus saccharolyticus	41997	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Erwinia rhapontici	55212	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Faecalibacterium prausnitzii	853	human	beneficial_or_commensal	0		no title among the 8 read (of 546 papers) reports disease in people	
+Glaesserella parasuis	738	human	no_evidence	0		no title among the 8 read (of 19 papers) reports disease in people	
+Helicobacter cetorum	138563	human	no_evidence	0		no title among the 4 read (of 4 papers) reports disease in people	
+Helicobacter mustelae	217	human	no_evidence	0		no title among the 8 read (of 16 papers) reports disease in people	
+Intestinibacter bartlettii	261299	human	no_evidence	0		no title among the 8 read (of 9 papers) reports disease in people	
+Lactococcus formosensis	1281486	human	no_evidence	0		no title among the 4 read (of 4 papers) reports disease in people	
+Lactococcus petauri	1940789	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Latilactobacillus curvatus	28038	human	beneficial_or_commensal	0		no title among the 8 read (of 14 papers) reports disease in people	
+Limosilactobacillus reuteri	1598	human	beneficial_or_commensal	0		no title among the 8 read (of 412 papers) reports disease in people	
+Mycoplasmopsis synoviae	2109	human	no_evidence	0		no title among the 8 read (of 8 papers) reports disease in people	
+Pectobacterium atrosepticum	29471	human	no_evidence	0		no title among the 6 read (of 6 papers) reports disease in people	
+Pectobacterium carotovorum	554	human	no_evidence	0		no title among the 8 read (of 24 papers) reports disease in people	
+Pediococcus pentosaceus	1255	human	beneficial_or_commensal	0		no title among the 8 read (of 60 papers) reports disease in people	
+Peptacetobacter hiranonis	89152	human	beneficial_or_commensal	0		no title among the 8 read (of 9 papers) reports disease in people	
+Pseudomonas entomophila	312306	human	no_evidence	0		no title among the 8 read (of 8 papers) reports disease in people	
+Pseudomonas koreensis	198620	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Pseudomonas lundensis	86185	human	no_evidence	0		no title among the 4 read (of 4 papers) reports disease in people	
+Pseudomonas parafulva	157782	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Pseudomonas protegens	380021	human	beneficial_or_commensal	0		no title among the 5 read (of 5 papers) reports disease in people	
+Pseudomonas syringae	317	human	no_evidence	0		no title among the 8 read (of 99 papers) reports disease in people	
+Ralstonia pseudosolanacearum	1310165	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Ralstonia solanacearum	305	human	no_evidence	0		no title among the 8 read (of 45 papers) reports disease in people	
+Rhodopseudomonas palustris	1076	human	beneficial_or_commensal	0		no title among the 6 read (of 6 papers) reports disease in people	
+Riemerella anatipestifer	34085	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Romboutsia ilealis	1115758	human	beneficial_or_commensal	0		no title among the 6 read (of 6 papers) reports disease in people	
+Ruthenibacterium lactatiformans	1550024	human	beneficial_or_commensal	0		no title among the 8 read (of 10 papers) reports disease in people	
+Serratia grimesii	82995	human	no_evidence	0		no title among the 8 read (of 10 papers) reports disease in people	
+Spiroplasma citri	2133	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Sporosarcina pasteurii	1474	human	beneficial_or_commensal	0		no title among the 5 read (of 5 papers) reports disease in people	
+Staphylococcus agnetis	985762	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Streptomyces albidoflavus	1886	human	beneficial_or_commensal	0		no title among the 5 read (of 5 papers) reports disease in people	
+Streptomyces anulatus	1892	human	no_evidence	0		no title among the 3 read (of 3 papers) reports disease in people	
+Weissella cibaria	137591	human	beneficial_or_commensal	0		no title among the 8 read (of 20 papers) reports disease in people	
+Weissella paramesenteroides	1249	human	beneficial_or_commensal	0		no title among the 4 read (of 4 papers) reports disease in people	
+Xylella fastidiosa	2371	human	no_evidence	0		no title among the 8 read (of 19 papers) reports disease in people	
+Acinetobacter soli	487316	human	emerging	2	21525230,25151987	neonatal bloodstream infection and an invasive carbapenem-resistant infection; all 6 titles read	38689210
+Bacillus paranthracis	2026186	human	emerging	2	40168374,40378490	a bacteremia case and a foodborne outbreak; 40889859 and 41644094 are Bacillus cereus group papers that do not name the species; all 8 titles read	40889859,41644094
+Citrobacter portucalensis	1639133	human	needs_check	0		8 of 10 titles read, about Citrobacter outbreaks in general; none names the species	40683719,40970727,42237358
+Helicobacter bizzozeronii	56877	human	emerging	2	37454059,24065079	a case report in a girl and a study of infection in humans and dogs; 8 of 15 titles read, 42830488 covers non-H. pylori Helicobacter in general	33818862,42830488
+Klebsiella terrigena	577	human	emerging	1	43079367	endophthalmitis case named Raoultella terrigena; 8 of 14 titles read	29320984,33818423
+Lawsonia intracellularis	29546	human	no_evidence	0		papers are on swine herds and mouse models, none in people; 8 of 17 titles read	26695404,31324204,41558228
+Pantoea stewartii	66269	human	emerging	2	35260365,39983690	two bacteremia reports; 30755259 concerns Pantoea dispersa; all 3 titles read	30755259
+Priestia megaterium	1404	human	emerging	2	39192216,41879110	infection case and liver abscess case, titled Bacillus megaterium and Priestia megaterium; 8 of 41 titles read, established if more reports exist	40073040
+Proteus hauseri	183417	human	emerging	2	14111071,14444452	two old reports, a meningoencephalitis case and infections of man; 37189038 concerns Proteus alimentorum; all 8 titles read	37189038
+Ralstonia insidiosa	190721	human	established	3	35760221,37608277,40104304	two outbreaks of bloodstream infection and a meningitis case; 36817499 is a Ralstonia outbreak paper at genus level; 8 of 14 titles read	36817499
+Streptococcus gallolyticus	315405	human	needs_check	0		8 of 165 titles read, endocarditis papers of which one names the species as the cause; likely established	42135858,42138538,42242954,43063053
+Aeromonas enteropelogenes	29489	human	emerging	1	41903649	bloody diarrhea case; 8 of 12 titles read	31843547
+Aeromonas media	651	human	no_evidence	0		matched paper is about A. caviae; 10 papers	40899333
+Aeromonas popoffii	70856	human	emerging	1	15528763	urinary tract infection; all 3 titles read	
+Agrobacterium tumefaciens	358	human	needs_check	0		8 of 125 titles read; no human case among them, but a known opportunist	37987896
+Brevibacterium linens	1703	human	no_evidence	0		matched paper is about B. casei	8077397
+Burkholderia gladioli	28095	human	emerging	1	40348113	fatal foodborne outbreak; 8 of 81 titles read, likely established	
+Campylobacter helveticus	28898	human	no_evidence	0		matched paper is about cats	11376052
+Carnobacterium maltaromaticum	2751	human	emerging	1	12422528	case report titled Carnobacterium piscicola, a synonym; 7 papers	
+Citrobacter europaeus	1914243	human	no_evidence	0		matched paper is on Citrobacter freundii typing	40970727
+Clavibacter michiganensis	28447	human	no_evidence	0		matched paper is on plant infection	31725349
+Comamonas terrigena	32013	human	no_evidence	0		matched paper is a 16S diagnostics study, no case named	16517890
+Desulfovibrio fairfieldensis	44742	human	emerging	1	35606754	renal cyst infection by Desulfovibrio, species not in title; 8 of 21 titles read	
+Edwardsiella ictaluri	67780	human	no_evidence	0		papers are on catfish	15450753,15935472
+Enterobacter roggenkampii	1812935	human	emerging	2	42035983,41404875	a fatal clonal outbreak and a bloodstream study of the E. cloacae complex that may include the species; 8 of 15 titles read	
+Erwinia amylovora	552	human	no_evidence	0		matched paper is a phage overview	30485461
+Escherichia marmotae	1499973	human	emerging	1	42753944	genome of a virulent isolate from a urinary sample, title cut; 8 of 16 titles read	
+Helicobacter felis	214	human	no_evidence	0		matched papers are on H. pylori and mice; 8 of 73 titles read	33818862,40207800
+Klebsiella electrica	1259973	human	no_evidence	0		matched paper is on Raoultella ornithinolytica	33818423
+Klebsiella michiganensis	1134687	human	emerging	1	40398682	nosocomial outbreak; 42675583 covers Klebsiella species in general; 8 of 33 titles read	42675583
+Kluyvera intermedia	61648	human	emerging	1	28576740	genome of an isolate from a patient with pancreatic abscess	
+Lactococcus cremoris	1359	human	emerging	2	14387149,36997999	an old sepsis case and an endocarditis case titled Lactococcus lactis; naming differs between papers	
+Lactococcus lactis	1358	human	emerging	1	43167617	co-infection case study; 8 of 415 titles read, likely more	
+Latilactobacillus sakei	1599	human	beneficial_or_commensal	0		probiotic study	39152663
+Lelliottia nimipressuralis	69220	human	emerging	1	34619568	wound infection case; 21029473 is a pseudobacteremia report	21029473
+Pantoea piersonii	2364647	human	emerging	1	39365412	tissue infection case; 8 of 10 titles read	
+Paracidovorax avenae	80867	human	emerging	1	19710279	catheter-related sepsis with Acidovorax avenae and Staphylococcus aureus	
+Pseudocitrobacter faecalis	1398493	human	emerging	1	40036400	hospital outbreak of NDM-1 producing strain; 33830715 is about P. anthropi	33830715
+Pseudomonas chlororaphis	587753	human	emerging	2	25460821,34619390	human infections and a bloodstream isolate	
+Pseudomonas fragi	296	human	no_evidence	0		matched paper is an oropharyngeal microbiota study	35372134
+Pseudomonas plecoglossicida	70775	human	emerging	2	39232995,42235888	a pneumonia pathogen report and a human bacteraemia case	
+Pseudomonas savastanoi	29438	human	no_evidence	0		matched paper is on plant and human Pseudomonas in general	25809128
+Pseudomonas veronii	76761	human	no_evidence	0		matched paper is a microbiota study	35372134
+Rickettsia asembonensis	1068590	human	no_evidence	0		matched paper is on fleas; 8 of 11 titles read	42418687
+Rickettsia bellii	33990	human	no_evidence	0		matched papers are on ticks; 8 of 30 titles read	36344862,38460340
+Ruminococcus gauvreauii	438033	human	no_evidence	0		matched paper is a lung microbiome study; 8 of 18 titles read	41014331
+Serratia bockelmannii	2703793	human	emerging	2	41137180,41534746	two neonatal unit outbreaks	
+Serratia nevei	2703794	human	emerging	1	38230939	survey of Serratia bloodstream infections at genus level	
+Serratia sarumanii	3020826	human	emerging	2	41534746,41710064	two neonatal unit outbreaks	
+Serratia ureilytica	300181	human	emerging	1	38230939	survey of Serratia bloodstream infections at genus level; 33958765 is on a mosquito symbiont	33958765
+Sodalis glossinidius	63612	human	no_evidence	0		matched paper is about another Sodalis species	23166503
+Spiroplasma ixodetis	2141	human	emerging	2	38773506,41539568	congenital keratouveitis and fulminant hepatitis in a transplant patient; 8 of 16 titles read	
+Staphylococcus arlettae	29378	human	emerging	1	41868142	wound infection case; 8 of 10 titles read	
+Staphylococcus chromogenes	46126	human	no_evidence	0		matched paper is on cow udder infection	37641314
+Staphylococcus felis	46127	human	emerging	1	42734347	diabetic foot osteomyelitis; 36966282 does not name the species	36966282
+Staphylococcus kloosii	29384	human	emerging	1	42426354	native valve endocarditis	
+Staphylococcus nepalensis	214473	human	emerging	1	32818417	bacteremia together with Leuconostoc lactis; 8 of 10 titles read	
+Streptococcus parasuis	1501662	human	no_evidence	0		matched paper is on Streptococcus suis	40562710
+Streptococcus parauberis	1348	human	emerging	2	27514967,32631165	first human endophthalmitis case and a hand infection	
+Streptococcus sanguinis	1305	human	needs_check	0		8 of 270 titles read; matched paper is on endocarditis biofilms, a known endocarditis species	42628413
+Streptococcus thermophilus	1308	human	beneficial_or_commensal	0		probiotic and food papers; 8 of 160 titles read	42579200
+Streptomyces hygroscopicus	1912	human	no_evidence	0		matched paper is a Zika drug screen	34801589
+Streptomyces scabiei	1930	human	no_evidence	0		matched paper is an old plant infection study	21027519
+Xanthomonas campestris	339	human	no_evidence	0		matched papers are a gel and a joint infection sequencing study with no case named; 8 of 44 titles read	34817364,36647902
+Xanthomonas oryzae	347	human	no_evidence	0		matched paper is on Pseudomonas aeruginosa from plants	35947528
+Staphylococcus aureus	1280	human	established	48715		call from the number of PubMed papers and agreement with the list; titles not read	
+Escherichia coli	562	human	established	42164		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter pylori	210	human	established	29885		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas aeruginosa	287	human	established	25280		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium tuberculosis	1773	human	established	22315		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus pneumoniae	1313	human	established	14200		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella pneumoniae	573	human	established	13478		call from the number of PubMed papers and agreement with the list; titles not read	
+Haemophilus influenzae	727	human	established	9238		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter baumannii	470	human	established	7044		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium avium	1764	human	established	5203		call from the number of PubMed papers and agreement with the list; titles not read	
+Listeria monocytogenes	1639	human	established	4897		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus epidermidis	1282	human	established	4821		call from the number of PubMed papers and agreement with the list; titles not read	
+Borreliella burgdorferi	139	human	established	4600		call from the number of PubMed papers and agreement with the list; titles not read	
+Salmonella enterica	28901	human	established	4549		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus faecalis	1351	human	established	4313		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus pyogenes	1314	human	established	4198		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridioides difficile	1496	human	established	3490		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter jejuni	197	human	established	3222		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio cholerae	666	human	established	3103		call from the number of PubMed papers and agreement with the list; titles not read	
+Legionella pneumophila	446	human	established	3024		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus faecium	1352	human	established	2760		call from the number of PubMed papers and agreement with the list; titles not read	
+Moraxella catarrhalis	480	human	established	2218		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus mirabilis	584	human	established	2045		call from the number of PubMed papers and agreement with the list; titles not read	
+Cutibacterium acnes	1747	human	established	1923		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia enterocolitica	630	human	established	1917		call from the number of PubMed papers and agreement with the list; titles not read	
+Aggregatibacter actinomycetemcomitans	714	human	established	1904		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus mutans	1309	human	established	1873		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium nucleatum	851	human	established	1872		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter cloacae	550	human	established	1858		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacteroides abscessus	36809	human	established	1773		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus agalactiae	1311	human	established	1739		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides fragilis	817	human	established	1726		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia marcescens	615	human	established	1648		call from the number of PubMed papers and agreement with the list; titles not read	
+Stenotrophomonas maltophilia	40324	human	established	1625		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium perfringens	1502	human	established	1513		call from the number of PubMed papers and agreement with the list; titles not read	
+Ureaplasma urealyticum	2130	human	established	1473		call from the number of PubMed papers and agreement with the list; titles not read	
+Shigella flexneri	623	human	established	1299		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmoides genitalium	2097	human	established	1278		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus anthracis	1392	human	established	1212		call from the number of PubMed papers and agreement with the list; titles not read	
+Bartonella henselae	38323	human	established	1171		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus cereus	1396	human	established	1132		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia pestis	632	human	established	1112		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio parahaemolyticus	670	human	established	1021		call from the number of PubMed papers and agreement with the list; titles not read	
+Prevotella intermedia	28131	human	established	933		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus subtilis	1423	human	established	889		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio vulnificus	672	human	established	874		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium marinum	1781	human	established	725		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas hydrophila	644	human	established	720		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia pseudotuberculosis	633	human	established	707		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium kansasii	1768	human	established	701		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus suis	1307	human	established	697		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium fortuitum	1766	human	established	687		call from the number of PubMed papers and agreement with the list; titles not read	
+Pasteurella multocida	747	human	established	644		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium intracellulare	1767	human	established	608		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella oxytoca	571	human	established	601		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella aerogenes	548	human	established	545		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter freundii	546	human	established	525		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium botulinum	1491	human	established	523		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium diphtheriae	1717	human	established	518		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus mitis	28037	human	established	490		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter coli	195	human	established	467		call from the number of PubMed papers and agreement with the list; titles not read	
+Nocardia asteroides	1824	human	established	466		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium necrophorum	859	human	established	452		call from the number of PubMed papers and agreement with the list; titles not read	
+Shigella dysenteriae	622	human	established	449		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus anginosus	1328	human	established	433		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus saprophyticus	29385	human	established	401		call from the number of PubMed papers and agreement with the list; titles not read	
+Cronobacter sakazakii	28141	human	established	396		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter calcoaceticus	471	human	established	364		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter fetus	196	human	established	364		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus haemolyticus	1283	human	established	354		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus dysgalactiae	1334	human	established	354		call from the number of PubMed papers and agreement with the list; titles not read	
+Haemophilus parainfluenzae	729	human	established	350		call from the number of PubMed papers and agreement with the list; titles not read	
+Achromobacter xylosoxidans	85698	human	established	336		call from the number of PubMed papers and agreement with the list; titles not read	
+Morganella morganii	582	human	established	336		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus equinus	1335	human	established	331		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus gordonii	1302	human	established	330		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus lugdunensis	28035	human	established	329		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus salivarius	1304	human	established	319		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus intermedius	1338	human	established	313		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus oralis	1303	human	established	312		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter rodentium	67825	human	established	305		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus vulgaris	585	human	established	287		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter rectus	203	human	established	281		call from the number of PubMed papers and agreement with the list; titles not read	
+Prevotella melaninogenica	28132	human	established	260		call from the number of PubMed papers and agreement with the list; titles not read	
+Parvimonas micra	33033	human	established	257		call from the number of PubMed papers and agreement with the list; titles not read	
+Lactiplantibacillus plantarum	1590	human	established	251		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium xenopi	1789	human	established	245		call from the number of PubMed papers and agreement with the list; titles not read	
+Mediterraneibacter gnavus	33038	human	established	240		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium septicum	1504	human	established	238		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides thetaiotaomicron	818	human	established	224		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas fluorescens	294	human	established	209		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus hominis	1290	human	established	208		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus constellatus	76860	human	established	205		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter koseri	545	human	established	204		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium striatum	43770	human	established	201		call from the number of PubMed papers and agreement with the list; titles not read	
+Elizabethkingia meningoseptica	238	human	established	196		call from the number of PubMed papers and agreement with the list; titles not read	
+Plesiomonas shigelloides	703	human	established	191		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium tetani	1513	human	established	186		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium butyricum	1492	human	established	177		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea agglomerans	549	human	established	177		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinomyces naeslundii	1655	human	established	176		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus thuringiensis	1428	human	established	176		call from the number of PubMed papers and agreement with the list; titles not read	
+Bordetella bronchiseptica	518	human	established	175		call from the number of PubMed papers and agreement with the list; titles not read	
+Rickettsia felis	42862	human	established	171		call from the number of PubMed papers and agreement with the list; titles not read	
+Edwardsiella tarda	636	human	established	165		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium haemophilum	29311	human	established	161		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas putida	303	human	established	157		call from the number of PubMed papers and agreement with the list; titles not read	
+Fannyhessea vaginae	82135	human	established	149		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter hormaechei	158836	human	established	148		call from the number of PubMed papers and agreement with the list; titles not read	
+Rothia mucilaginosa	43675	human	established	146		call from the number of PubMed papers and agreement with the list; titles not read	
+Erysipelothrix rhusiopathiae	1648	human	established	143		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus equi	1336	human	established	143		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus capitis	29388	human	established	141		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium simiae	1784	human	established	139		call from the number of PubMed papers and agreement with the list; titles not read	
+Providencia stuartii	588	human	established	134		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus pseudintermedius	283734	human	established	134		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas veronii	654	human	established	133		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas caviae	648	human	established	132		call from the number of PubMed papers and agreement with the list; titles not read	
+Providencia rettgeri	587	human	established	130		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis fermentans	2115	human	established	128		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium malmoense	1780	human	established	127		call from the number of PubMed papers and agreement with the list; titles not read	
+Burkholderia multivorans	87883	human	established	126		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinomyces viscosus	1656	human	established	123		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus gallinarum	1353	human	established	119		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus sobrinus	1310	human	established	118		call from the number of PubMed papers and agreement with the list; titles not read	
+Gemella morbillorum	29391	human	established	115		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium ulcerans	65058	human	established	111		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter concisus	199	human	established	110		call from the number of PubMed papers and agreement with the list; titles not read	
+Aggregatibacter aphrophilus	732	human	established	109		call from the number of PubMed papers and agreement with the list; titles not read	
+Hafnia alvei	569	human	established	109		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter cinaedi	213	human	established	109		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter heilmannii	35817	human	established	104		call from the number of PubMed papers and agreement with the list; titles not read	
+Brucella anthropi	529	human	established	102		call from the number of PubMed papers and agreement with the list; titles not read	
+Ralstonia pickettii	329	human	established	102		call from the number of PubMed papers and agreement with the list; titles not read	
+Listeria innocua	1642	human	established	99		call from the number of PubMed papers and agreement with the list; titles not read	
+Peptostreptococcus anaerobius	1261	human	established	99		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter hepaticus	32025	human	established	94		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella variicola	244366	human	established	91		call from the number of PubMed papers and agreement with the list; titles not read	
+Shigella boydii	621	human	established	90		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter lwoffii	28090	human	established	84		call from the number of PubMed papers and agreement with the list; titles not read	
+Aliarcobacter butzleri	28197	human	established	83		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium jeikeium	38289	human	established	83		call from the number of PubMed papers and agreement with the list; titles not read	
+Alcaligenes faecalis	511	human	established	82		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella ornithinolytica	54291	human	established	81		call from the number of PubMed papers and agreement with the list; titles not read	
+Blautia producta	33035	human	established	77		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella quasipneumoniae	1463165	human	established	77		call from the number of PubMed papers and agreement with the list; titles not read	
+Chryseobacterium indologenes	253	human	established	76		call from the number of PubMed papers and agreement with the list; titles not read	
+Elizabethkingia anophelis	1117645	human	established	75		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides uniformis	820	human	established	74		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus hirae	1354	human	established	74		call from the number of PubMed papers and agreement with the list; titles not read	
+Lactococcus garvieae	1363	human	established	71		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter nosocomialis	106654	human	established	70		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides ovatus	28116	human	established	69		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium pseudodiphtheriticum	37637	human	established	69		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella planticola	575	human	established	68		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium urealyticum	43771	human	established	67		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter pittii	48296	human	established	63		call from the number of PubMed papers and agreement with the list; titles not read	
+Leclercia adecarboxylata	83655	human	established	63		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacter terrae	1788	human	established	62		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus casseliflavus	37734	human	established	60		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus avium	33945	human	established	59		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium mucogenicum	56689	human	established	59		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia liquefaciens	614	human	established	57		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinobacillus pleuropneumoniae	715	human	established	56		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter ureolyticus	827	human	established	56		call from the number of PubMed papers and agreement with the list; titles not read	
+Leuconostoc mesenteroides	1245	human	established	56		call from the number of PubMed papers and agreement with the list; titles not read	
+Rothia dentocariosa	2047	human	established	56		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium sporogenes	1509	human	established	55		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus iniae	1346	human	established	54		call from the number of PubMed papers and agreement with the list; titles not read	
+Trueperella pyogenes	1661	human	established	54		call from the number of PubMed papers and agreement with the list; titles not read	
+Malacoplasma penetrans	28227	human	established	52		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus argenteus	985002	human	established	52		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus pumilus	1408	human	established	51		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium lentiflavum	141349	human	established	50		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium kroppenstedtii	161879	human	established	49		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus durans	53345	human	established	49		call from the number of PubMed papers and agreement with the list; titles not read	
+Bilophila wadsworthia	35833	human	established	48		call from the number of PubMed papers and agreement with the list; titles not read	
+Escherichia albertii	208962	human	established	48		call from the number of PubMed papers and agreement with the list; titles not read	
+Gemella haemolysans	1379	human	established	48		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus uberis	1349	human	established	48		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio mimicus	674	human	established	48		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter junii	40215	human	established	45		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas salmonicida	645	human	established	45		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter upsaliensis	28080	human	established	45		call from the number of PubMed papers and agreement with the list; titles not read	
+Ralstonia mannitolilytica	105219	human	established	45		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter lari	201	human	established	44		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium novyi	1542	human	established	44		call from the number of PubMed papers and agreement with the list; titles not read	
+Providencia alcalifaciens	126385	human	established	44		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium minutissimum	38301	human	established	43		call from the number of PubMed papers and agreement with the list; titles not read	
+Escherichia fergusonii	564	human	established	43		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus simulans	1286	human	established	43		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter bilis	37372	human	established	41		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides caccae	47678	human	established	40		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter gracilis	824	human	established	40		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas oryzihabitans	47885	human	established	40		call from the number of PubMed papers and agreement with the list; titles not read	
+Sneathia vaginalis	187101	human	established	40		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium amycolatum	43765	human	established	38		call from the number of PubMed papers and agreement with the list; titles not read	
+Faucicola osloensis	34062	human	established	38		call from the number of PubMed papers and agreement with the list; titles not read	
+Rickettsia akari	786	human	established	38		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus xylosus	1288	human	established	38		call from the number of PubMed papers and agreement with the list; titles not read	
+Delftia acidovorans	80866	human	established	37		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter asburiae	61645	human	established	37		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter pullorum	35818	human	established	37		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus cohnii	29382	human	established	37		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus canis	1329	human	established	36		call from the number of PubMed papers and agreement with the list; titles not read	
+Burkholderia contaminans	488447	human	established	35		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacteroides immunogenum	83262	human	established	35		call from the number of PubMed papers and agreement with the list; titles not read	
+Desulfovibrio desulfuricans	876	human	established	33		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium varium	856	human	established	33		call from the number of PubMed papers and agreement with the list; titles not read	
+Mannheimia haemolytica	75985	human	established	33		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium neoaurum	1795	human	established	32		call from the number of PubMed papers and agreement with the list; titles not read	
+Prescottella equi	43767	human	established	32		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas dhakensis	196024	human	established	31		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium tertium	1559	human	established	31		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus cristatus	45634	human	established	31		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter johnsonii	40214	human	established	30		call from the number of PubMed papers and agreement with the list; titles not read	
+Myroides odoratimimus	76832	human	established	30		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus raffinosus	71452	human	established	29		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus caprae	29380	human	established	29		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinomyces oris	544580	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Brevundimonas diminuta	293	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Comamonas testosteroni	285	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium propinquum	43769	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus penneri	102862	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Weissella confusa	1583	human	established	28		call from the number of PubMed papers and agreement with the list; titles not read	
+Bordetella hinzii	103855	human	established	27		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium tuberculostearicum	38304	human	established	27		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium xerosis	1725	human	established	27		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterocloster bolteae	208479	human	established	27		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides stercoris	46506	human	established	26		call from the number of PubMed papers and agreement with the list; titles not read	
+Pasteurella canis	753	human	established	26		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella aquatilis	34038	human	established	26		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus infantarius	102684	human	established	26		call from the number of PubMed papers and agreement with the list; titles not read	
+Cupriavidus pauculus	82633	human	established	25		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium mageritense	53462	human	established	25		call from the number of PubMed papers and agreement with the list; titles not read	
+Rothia kristinae	37923	human	established	25		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium colombiense	339268	human	established	24		call from the number of PubMed papers and agreement with the list; titles not read	
+Rickettsia australis	787	human	established	24		call from the number of PubMed papers and agreement with the list; titles not read	
+Sneathia sanguinegens	40543	human	established	24		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides pyogenes	310300	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium baratii	1561	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium mortiferum	850	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium goodii	134601	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraclostridium bifermentans	1490	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Scardovia wiggsiae	230143	human	established	23		call from the number of PubMed papers and agreement with the list; titles not read	
+Kluyvera ascorbata	51288	human	established	22		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus pettenkoferi	170573	human	established	22		call from the number of PubMed papers and agreement with the list; titles not read	
+Brucella intermedia	94625	human	established	21		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter braakii	57706	human	established	21		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus mundtii	53346	human	established	21		call from the number of PubMed papers and agreement with the list; titles not read	
+Laribacter hongkongensis	168471	human	established	21		call from the number of PubMed papers and agreement with the list; titles not read	
+Wohlfahrtiimonas chitiniclastica	400946	human	established	21		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter ursingii	108980	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides eggerthii	28111	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Brevibacterium casei	33889	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium macginleyi	38290	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Leptospira santarosai	28183	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Mammaliicoccus lentus	42858	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium wolinskyi	59750	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Myroides odoratus	256	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Rothia aeria	172042	human	established	20		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter radioresistens	40216	human	established	19		call from the number of PubMed papers and agreement with the list; titles not read	
+Brevundimonas vesicularis	41276	human	established	19		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter cancerogenus	69218	human	established	19		call from the number of PubMed papers and agreement with the list; titles not read	
+Salmonella bongori	54736	human	established	19		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter amalonaticus	35703	human	established	18		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium accolens	38284	human	established	18		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium heckeshornense	110505	human	established	18		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia odorifera	618	human	established	18		call from the number of PubMed papers and agreement with the list; titles not read	
+Ectopseudomonas mendocina	300	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Hungatella hathewayi	154046	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Mammaliicoccus sciuri	1296	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis arginini	2094	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea dispersa	59814	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Peptoniphilus harei	54005	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus saccharolyticus	33028	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Thomasclavelia ramosa	1547	human	established	17		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter bugandensis	881260	human	established	16		call from the number of PubMed papers and agreement with the list; titles not read	
+Leuconostoc lactis	1246	human	established	16		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium aurimucosum	169292	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter ludwigii	299767	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Ewingella americana	41202	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Haemophilus parahaemolyticus	735	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter canis	29419	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Kluyvera cryocrescens	580	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Lelliottia amnigena	61646	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus hyicus	1284	human	established	15		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter seifertii	1530123	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus mycoides	1405	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraclostridium sordellii	1505	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Rhodococcus erythropolis	1833	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia fonticola	47917	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio metschnikovii	28172	human	established	14		call from the number of PubMed papers and agreement with the list; titles not read	
+Bordetella trematum	123899	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter hyointestinalis	198	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium gonidiaformans	849	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium iranicum	912594	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium thermoresistibile	1797	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Pasteurella dagmatis	754	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Pluralibacter gergoviae	61647	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas monteilii	76759	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus acidominimus	1326	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Yokenella regensburgei	158877	human	established	13		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium afermentans	38286	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Delftia tsuruhatensis	180282	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Megasphaera elsdenii	907	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium marseillense	701042	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Sphingobacterium multivorum	28454	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Tsukamurella paurometabola	2061	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia frederiksenii	29484	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia kristensenii	28152	human	established	12		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas jandaei	650	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Cedecea lapagei	158823	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter werkmanii	67827	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Comamonas kerstersii	225992	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Cupriavidus gilardii	82541	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus cecorum	44008	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Mixta calida	665913	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium paragordonae	1389713	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium riyadhense	486698	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasma amphoriforme	273136	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia plymuthica	82996	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Yersinia ruckeri	29486	human	established	11		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter haemolyticus	29430	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter schindleri	108981	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas schubertii	652	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter farmeri	67824	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium durum	61592	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Empedobacter brevis	247	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Gemella sanguinis	84135	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Herbaspirillum huttiense	863372	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Lysinibacillus fusiformis	28031	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraburkholderia fungorum	134537	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Paracoccus yeei	147645	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia proteamaculans	28151	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus gallinarum	1293	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Tsukamurella tyrosinosolvens	57704	human	established	10		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter guillouiae	106649	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinobacillus suis	716	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Cedecea davisae	158484	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium simulans	146827	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Cutibacterium granulosum	33011	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter canadensis	123841	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella grimontii	2058152	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Listeria welshimeri	1643	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium phocaicum	319706	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Nocardia terpenica	455432	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Oligella ureolytica	90244	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Sphingobacterium spiritivorum	258	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus pasteuri	45972	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus pseudoporcinus	361101	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Vagococcus fluvialis	2738	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio furnissii	29494	human	established	9		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter sputorum	206	human	established	8		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium shinjukuense	398694	human	established	8		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas fulva	47880	human	established	8		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus alactolyticus	29389	human	established	8		call from the number of PubMed papers and agreement with the list; titles not read	
+Acinetobacter bereziniae	106648	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter curvus	200	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium chauvoei	46867	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium riegelii	156976	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Kosakonia cowanii	208223	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Metamycoplasma hominis	2098	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium europaeum	761804	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium mantenii	560555	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium monacense	85693	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Prevotella corporis	28128	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas mosselii	78327	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Wolinella succinogenes	844	human	established	7		call from the number of PubMed papers and agreement with the list; titles not read	
+Actinobacillus equuli	718	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacillus cytotoxicus	580165	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Ectopseudomonas oleovorans	301	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Globicatella sanguinis	13076	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Indolivaga capnocytophagoides	45254	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Leuconostoc pseudomesenteroides	33968	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Megamonas hypermegale	158847	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium branderi	43348	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Neisseria canis	493	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus succinus	61015	human	established	6		call from the number of PubMed papers and agreement with the list; titles not read	
+Asaia lannensis	415421	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Bordetella petrii	94624	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium cadaveris	1529	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Moellerella wisconsensis	158849	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacter heraklionensis	512402	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Neisseria weaveri	28091	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudoleptotrichia goodfellowii	157692	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus pluranimalium	82348	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus porcinus	1340	human	established	5		call from the number of PubMed papers and agreement with the list; titles not read	
+Anaerococcus vaginalis	33037	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Faucicola atlantae	34059	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium ulcerans	861	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Paenibacillus alvei	44250	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Shewanella xiamenensis	332186	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus condimenti	70255	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Vibrio cincinnatiensis	675	human	established	4		call from the number of PubMed papers and agreement with the list; titles not read	
+Asaia bogorensis	91915	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Bacteroides nordii	291645	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Cedecea neteri	158822	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter youngae	133448	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium auris	44750	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium coyleae	53374	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium kutscheri	35755	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium resistens	258224	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter winghamensis	157268	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Klebsiella pasteurii	2587529	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium rhodesiae	36814	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Neisseria animaloris	326522	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Porphyromonas levii	28114	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Thiopseudomonas alkaliphila	1697053	human	established	3		call from the number of PubMed papers and agreement with the list; titles not read	
+Brucella pseudogrignonensis	419475	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter insulaenigrae	260714	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium ureicelerivorans	401472	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Exiguobacterium acetylicum	41170	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium kubicae	120959	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacillus koreensis	1069220	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium boenickei	146017	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium gadium	1794	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium grossiae	1552759	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium holsaticum	152142	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas poae	200451	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma apis	2137	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus halichoeri	254785	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptococcus urinalis	149016	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Terrisporobacter glycolicus	36841	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Vagococcus lutrae	81947	human	emerging	2		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium canis	679663	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium freiburgense	556548	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Dokdonella koreensis	323415	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter huaxiensis	2494702	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Fenollaria massiliensis	938288	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Kingella potus	265175	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Luteibacter anthropi	564369	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacillus parakoreensis	1069221	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycolicibacterium poriferae	39694	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea eucrina	472693	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraclostridium dentum	2662455	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus faecis	2050967	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Psychrobacter arenosus	256326	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Rhodococcus globerulus	33008	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Sodalis praecaptivus	1239307	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Sphingobacterium hotanense	649196	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus massiliensis	555791	human	emerging	1		call from the number of PubMed papers and agreement with the list; titles not read	
+Acidovorax carolinensis	553814	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Acidovorax radicis	758826	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Acidovorax sacchari	3230736	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas allosaccharophila	656	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas oralensis	3415010	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Aeromonas rivipollensis	948519	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Agrobacterium leguminum	2792015	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Alicycliphilus denitrificans	179636	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Allomeiothermus silvanus	52022	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Apibacter raozihei	2500547	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Blattabacterium cuenoti	1653831	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Brachybacterium ginsengisoli	1331682	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Brachybacterium vulturis	2017484	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Bradyrhizobium erythrophlei	1437360	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Bradyrhizobium ganzhouense	1179767	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Bradyrhizobium prioriisuperbiae	2854389	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Brenneria goodwinii	1109412	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Brevibacterium pigmentatum	1496080	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Buchnera aphidicola	9	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Caldimonas thermodepolymerans	215580	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter corcagiensis	1448857	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter lanienae	75658	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Campylobacter novaezeelandiae	2267891	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Cellulomonas hominis	156981	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Cellulomonas taurus	2729175	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Chryseobacterium nakagawai	1241982	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter arsenatis	2546350	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter enshiensis	2971264	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter meridianamericanus	2894201	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Citrobacter tructae	2562449	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium bornimense	1216932	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium culturomicium	1499683	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium estertheticum	238834	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium felsineum	36839	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium gasigenes	94869	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium gelidum	704125	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium isatidis	182773	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium manihotivorum	2320868	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium saccharobutylicum	169679	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium saccharoperbutylacetonicum	36745	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Clostridium taeniosporum	394958	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium appendicis	163202	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium dentalis	2014528	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium fournieri	1852390	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium massiliense	441501	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium terpenotabidum	89154	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium timonense	441500	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium uberis	2883169	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Corynebacterium variabile	1727	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Diaphorobacter limosus	3036128	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Dickeya aquatica	1401087	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Dickeya dianthicola	204039	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Dickeya fangzhongdai	1778540	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Dickeya poaceiphila	568768	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Dyella japonica	231455	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter adelaidei	3142537	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter oligotrophicus	2478464	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterobacter wuhouensis	2529381	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus alishanensis	1303817	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus bulliens	1665476	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus gilvus	160453	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus rotai	118060	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus saigonensis	1805431	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Enterococcus wangshanyuanii	2005703	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Entomomonas asaccharolytica	2785331	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Entomomonas moraniae	2213226	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia aphidicola	68334	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia mallotivora	69222	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia piriflorinigrans	665097	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia psidii	69224	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia pyri	3062598	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia tasmaniensis	338565	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia tracheiphila	65700	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Erwinia uzenensis	717607	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Ezakiella coagulans	46507	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Flavihumibacter rivuli	2838156	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Fusobacterium hominis	2764326	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Gibbsiella dentisursi	796890	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Gibbsiella quercinecans	929813	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter enhydrae	222136	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter felistomachi	3040201	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter gastrocanis	2849641	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter gastrofelis	2849642	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Helicobacter mastomyrinus	287948	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Jejuibacter calystegiae	2579935	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Kluyvera sichuanensis	2725494	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Lactococcus taiwanensis	1151742	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Limnobaculum parvum	2172103	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Limnobaculum zhutongyuii	2498113	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Lonsdalea britannica	1082704	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Lonsdalea populi	1172565	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Lonsdalea quercina	71657	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Luteimonas fraxinea	2901869	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Malacoplasma iowae	2116	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Malacoplasma muris	2119	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mannheimia varigena	85404	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mesomycoplasma conjunctivae	45361	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mesomycoplasma lagogenitalium	171286	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mesomycoplasma moatsii	171287	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mesomycoplasma neurolyticum	2120	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mesomycoplasma ovipneumoniae	29562	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Metamycoplasma alkalescens	45363	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Metamycoplasma sualvi	2125	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Methylovirgula ligni	569860	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mixta intestinalis	1615494	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Musicola paradisiaca	69223	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium basiliense	2094119	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycobacterium paraseoulense	590652	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasma anserisalpingitidis	519450	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasma crocodyli	50052	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasma iguanae	292461	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasma miroungirhinis	754516	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis adleri	51362	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis agalactiae	2110	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis bovirhinis	29553	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis caviae	55603	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis citelli	171281	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis columbinasalis	114880	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis cynos	171284	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis equigenitalium	114883	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis felis	33923	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis gallinacea	29556	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis gallinarum	29557	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis gallopavonis	76629	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis hyopharyngis	29558	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis lipophila	2117	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis maculosa	114885	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis meleagridis	29561	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis phocirhinis	142650	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Mycoplasmopsis pulmonis	2107	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Myroides phaeus	702745	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Neisseria wadsworthii	607711	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Niastella koreensis	354356	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Nitratidesulfovibrio liaohensis	2604158	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Nosocomiicoccus massiliensis	1232430	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Oceanobacillus zhaokaii	2052660	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Orbus mooreae	3074107	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Orbus sturtevantii	3074109	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Orbus wheelerorum	3074111	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Ottowia oryzae	2109914	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Ottowia pentelensis	511108	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Ottowia testudinis	2816950	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Oxalobacter vibrioformis	933080	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Paenalcaligenes faecalis	2980099	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea alfalfae	3074822	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea phytobeneficialis	2052056	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pantoea phytostimulans	2769024	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Parabacteroides chongii	2685834	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Paracidovorax cattleyae	80868	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraflavitalea soli	2315862	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Paraflavitalea speifideaquila	3076558	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium araliae	3073862	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium betavasculorum	55207	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium brasiliense	180957	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium odoriferum	78398	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium parmentieri	1905730	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium polaris	2042057	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium versatile	2488639	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pectobacterium wasabiae	55208	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus appendicitidis	3034648	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Proteus columbae	1987580	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Providencia manganoxydans	2923283	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudobacter ginsenosidimutans	661488	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudolactococcus raffinolactis	1366	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas abietaniphila	89065	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas atacamensis	2565368	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas baltica	2762576	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas bambusae	3139142	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas benzopyrenica	2993566	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas berkeleyensis	2726956	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas brenneri	129817	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas bubulae	2316085	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas coleopterorum	1605838	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas cremoricolorata	157783	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas danubii	2497146	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas edaphica	2006980	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas helleri	1608996	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas huanghezhanensis	3002903	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas hygromyciniae	2812000	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas idahonensis	2942628	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas inefficax	2078786	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas kielensis	2762577	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas kurunegalensis	485880	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas laurentiana	2364649	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas leptonychotis	2448482	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas muyukensis	2842357	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas orientalis	76758	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas psychrophila	122355	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas qingdaonensis	2056231	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas reinekei	395598	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas rhodesiae	76760	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas rustica	2827099	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas salmasensis	2745514	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas saxonica	2600598	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas sediminis	1691904	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas shahriarae	2745512	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas shirazensis	2745494	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas sihuiensis	1274359	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas siliginis	2842346	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas triticicola	2842345	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas versuta	1788301	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas xantholysinigenes	2745490	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Pseudomonas xanthosomatis	2842356	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella aceris	2703885	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella bonaserana	2816248	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella inusitata	58169	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella sikkimica	1805933	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rahnella variigena	574964	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Ralstonia wenshanensis	2842456	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rathayibacter soli	3144168	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rathayibacter tritici	33888	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rhodanobacter denitrificans	666685	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rhodanobacter thiooxydans	416169	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Romboutsia hominis	1507512	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Rugositalea oryzae	674703	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Saccharopolyspora rosea	524884	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Scandinavium goeteborgense	1851514	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Sediminibacterium longum	1751071	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Sediminibacterium planctonicum	575378	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia aquatilis	1737515	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Serratia entomophila	42906	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma chrysopicola	216933	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma clarkii	2139	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma corruscae	216934	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma diminutum	216936	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma monobiae	2136	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma platyhelix	301585	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Spiroplasma sabaudiense	216944	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Sporosarcina ureae	1571	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Sporosarcina ureilytica	298596	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus lloydii	2781774	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus parequorum	3135641	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus pseudoxylosus	2282419	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus ratti	2892440	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Staphylococcus shinii	2912228	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Streptomyces hawaiiensis	67305	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Sulfurospirillum deleyianum	65553	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Symbiopectobacterium purcellii	2871826	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Terribium terrae	2725666	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Terrisporobacter mayombei	1541	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Terrisporobacter petrolearius	1460447	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Terrisporobacter vanillatitrophus	3058402	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Tissierella carlieri	689904	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Tomitella fengzijianii	2597660	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Tomitella gaofuii	2760083	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Variovorax atrisoli	3394203	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Vespertiliibacter pulmonis	1443036	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus flavescens	1611422	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus halodenitrificans	1482	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus natechei	1216297	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus necropolis	163877	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus phasianinus	2017483	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Virgibacillus salidurans	2831673	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Xanthomonas boreopolis	86183	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Xanthomonas graminis	3390026	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Xanthomonas sacchari	56458	human	no_evidence	0		call from the number of PubMed papers and agreement with the list; titles not read	
+Acidovorax delafieldii	47920	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Arsenophonus nasoniae	638	human	emerging	2	23930974,34801280	co-infection in a traveler and the first human case	
+Bacillus pseudomycoides	64104	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Cetobacterium somerae	188913	human	emerging	2	37178976,38965942	bacteremia after cholecystitis and a septic shock case	
+Citrobacter cronae	1748967	human	needs_check	0		resistance transfer in a hospital; disease not stated in the title	32817379,41989171
+Cloacibacillus evryensis	508460	human	emerging	1	26224843	bacteremia paper names Cloacibacillus sp. only, weak	20079831
+Comamonas aquatica	225991	human	emerging	1	43079320	hepatobiliary infection case; 40314779 is about C. kerstersii	40314779
+Corynebacterium stationis	1705	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Desulfovibrio falkowii	3136602	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Dickeya solani	1089444	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterobacter chengduensis	2494701	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterobacter quasiroggenkampii	2497436	human	needs_check	0		same clinical-samples paper as E. pseudoroggenkampii; second paper on surface water	37101063,39833477
+Enterobacter sichuanensis	2071710	human	needs_check	0		human-associated isolates; disease not stated in the titles	40239923,42446385
+Erwinia pyrifoliae	79967	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Helicobacter apodemus	135569	human	needs_check	0		two reviews of other Helicobacter species; species not shown in the titles	26372827,31486233
+Helicobacter typhlonius	76936	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Kluyvera georgiana	73098	human	emerging	1	38403769	first known bacteremia case	40587824
+Mycoplasmopsis agassizii	33922	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pantoea anthophila	470931	human	emerging	1	37520438	strain causing urinary tract infections; 23862144 is on drinking water	23862144
+Paracidovorax citrulli	80869	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Proteus terrae	1574161	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas antarctica	219572	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas asplenii	53407	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas lurida	244566	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas synxantha	47883	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Staphylococcus simiae	308354	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Variovorax paradoxus	34073	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Acidovorax facilis	12917	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Acidovorax temperans	80878	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Acinetobacter wuhouensis	1879050	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Cloacibacillus porcorum	1197717	human	emerging	1	26224843	bacteremia paper names Cloacibacillus sp. only, weak	
+Curtobacterium flaccumfaciens	2035	human	emerging	1	21562106	septic arthritis case	
+Dickeya zeae	204042	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterobacter mori	539813	human	needs_check	0		human isolate with a carbapenemase gene; infection not stated in the title	30153069
+Enterobacter pseudoroggenkampii	2996112	human	needs_check	0		new species from clinical samples; disease not stated in the title	37101063
+Enterobacter soli	885040	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterococcus devriesei	319970	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterococcus dispar	44009	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Enterococcus montenegrensis	3031993	human	emerging	1	39621684	strain from bile of a patient with cholangitis, weak	
+Erwinia billingiae	182337	human	emerging	1	31310207	septic arthritis case	
+Erwinia sorbitola	2681984	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Fusobacterium polymorphum	76857	human	needs_check	0		virulence traits across the F. nucleatum complex; no case named	41656911
+Helicobacter cholecystus	45498	human	emerging	1	38684428	bacteremia with acute cholecystitis	
+Helicobacter himalayensis	1591088	human	needs_check	0		review of other Helicobacters; species not shown in the title	26372827
+Klebsiella huaxiensis	2153354	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Nosocomiicoccus ampullae	489910	human	emerging	1	37855460	clinical significance of isolates from blood cultures	
+Obesumbacterium proteus	82983	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Owariibacterium komagatae	3136601	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pantoea allii	574096	human	needs_check	0		validation of clinical Pantoea isolates; disease not stated	31682625
+Pantoea deleyi	470932	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pantoea eucalypti	470933	human	needs_check	0		same clinical-isolates paper as P. allii	31682625
+Pantoea rwandensis	1076550	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pantoea vagans	470934	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Paraclostridium benzoelyticum	1629550	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Paraclostridium ghonii	29358	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Providencia huaxiensis	2027290	human	needs_check	0		NDM-1 plasmid in an extensively drug-resistant strain; infection not stated	41405765
+Providencia lanzhouensis	3378099	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Providencia xihuensis	3342830	human	emerging	1	40023453	clinical emergence paper with P. zhejiangensis, weak	
+Providencia zhijiangensis	3053982	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudocitrobacter corydidari	2891570	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas amygdali	47877	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas lactis	1615674	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas marginalis	298	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas moraviensis	321662	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Pseudomonas promysalinigenes	485898	human	needs_check	0		genome of a clinical isolate; disease not stated in the title	42233158
+Pseudomonas simiae	321846	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Rahnella victoriana	1510570	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Rathayibacter toxicus	145458	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Rhizobium rhizogenes	359	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Serratia quinivorans	137545	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Serratia surfactantfaciens	2741499	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Serratia symbiotica	138074	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Streptomyces chartreusis	1969	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Winslowiella toletana	92490	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Xanthomonas euvesicatoria	456327	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Xanthomonas hortorum	56454	human	no_evidence	0		titles read, none reports human disease caused by the species	
+Xanthomonas phaseoli	1985254	human	no_evidence	0		titles read, none reports human disease caused by the species	

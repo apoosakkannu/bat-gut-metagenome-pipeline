@@ -1,0 +1,36 @@
+study	host_species	diet	wild_captive	country	sample_type	n_ge_15M_pairs	n_below_15M_pairs
+PRJEB14489	Anoura cultrata	nectarivory	wild	Ecuador	feces	0	1
+PRJEB14489	Artibeus glaucus	frugivory	wild	Ecuador	feces	0	1
+PRJEB14489	Artibeus jamaicensis	frugivory	wild	Belize	feces	0	1
+PRJEB14489	Artibeus lituratus	frugivory	wild	Belize	feces	0	3
+PRJEB14489	Artibeus phaeotis;Dermanura phaeotis	frugivory	wild	Belize	feces	0	1
+PRJEB14489	Carollia brevicauda	frugivory	wild	Ecuador	feces	0	1
+PRJEB14489	Carollia sowelli	frugivory	wild	Belize	feces	0	3
+PRJEB14489	Choeroniscus minor	nectarivory	wild	Ecuador	feces	0	2
+PRJEB14489	Glossophaga soricina	nectarivory	wild	Belize	feces	0	3
+PRJEB14489	Glossophaga soricina	nectarivory	wild	Ecuador	feces	0	1
+PRJEB14489	Sturnira erythromos	frugivory	wild	Ecuador	feces	0	2
+PRJEB14489	Sturnira lilium	frugivory	wild	Belize	feces	0	6
+PRJEB14489	Vampyressa thyone	frugivory	wild	Belize	feces	0	1
+PRJEB14818	Artibeus intermedius	frugivory	wild	GAZ	feces	0	1
+PRJEB14818	Artibeus jamaicensis;Carollia perspicillata	frugivory	wild	GAZ	feces	0	1
+PRJEB14818	Carollia castanea	frugivory	wild	GAZ	feces	0	23
+PRJEB14818	Carollia castanea;Carollia perspicillata	frugivory	wild	GAZ	feces	0	1
+PRJEB14818	Carollia perspicillata	frugivory	wild	GAZ	feces	0	97
+PRJEB14818	Carollia perspicillata;Carollia castanea	frugivory	wild	GAZ	feces	0	3
+PRJEB14818	Carollia sowelli	frugivory	wild	GAZ	feces	0	19
+PRJEB14818	Carollia sowelli;Carollia perspicillata	frugivory	wild	GAZ	feces	0	3
+PRJEB14818	Carollia sp.;Carollia perspicillata	frugivory	wild	GAZ	feces	0	1
+PRJEB14818	Dermanura watsoni;Artibeus glaucus watsoni	frugivory	wild	GAZ	feces	0	3
+PRJNA1011525	Artibeus lituratus	frugivory	wild	Brazil	feces	0	26
+PRJNA1011525	Artibeus planirostris	frugivory	wild	Brazil	feces	0	17
+PRJNA1011525	Carollia perspicillata	frugivory	wild	Brazil	feces	0	3
+PRJNA1011525	Platyrrhinus lineatus	frugivory	wild	Brazil	feces	0	1
+PRJNA1185808	Cynopterus sphinx	frugivory	wild	China	feces	3	0
+PRJNA1185808	Rousettus leschenaultii	frugivory	wild	China	feces	5	0
+PRJNA1205703	Artibeus lituratus	frugivory	wild (urban)	Brazil	gut	0	12
+PRJNA1205703	Artibeus planirostris	frugivory	wild (urban)	Brazil	gut	0	2
+PRJNA1205703	Glossophaga soricina	nectarivory	wild (urban)	Brazil	gut	0	24
+PRJNA415003	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark	feces	3	5
+PRJNA954561	Eonycteris spelaea	nectarivory	wild (not stated in record)	China	feces	1	0
+PRJNA954561	Rousettus leschenaultii	frugivory	wild (not stated in record)	China	feces	1	0

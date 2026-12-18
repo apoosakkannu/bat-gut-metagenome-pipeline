@@ -1,0 +1,11 @@
+name: download
+# Used by the download_reads rule: ENA over HTTPS with curl, SRA Toolkit fallback.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.8
+  - curl==8.11.1
+  - sra-tools==3.1.1
+  - pigz==2.8

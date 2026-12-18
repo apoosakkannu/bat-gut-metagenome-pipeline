@@ -1,0 +1,195 @@
+# config/table_numbers.yaml - the printed numbering of the manuscript (author-supplied; replaces
+# config/table_numbers.template.yaml, so every manuscript output is marked `numbering: final`).
+#
+# Format: <deliverable id of config/manuscript.yaml>: <printed label>. The label names the released file
+# ("Table 1" -> results/manuscript/release/Table_1.tsv) and the `table` column of manuscript_numbers.tsv.
+# A deliverable left out, or set to null, stays out of the release. Two deliverables may not share a label.
+#
+# Source of this mapping: the new Results order supplied by A. Poosakkannu on 2026-11-27 (Slack).
+# It is stated there in printed numbers; the repository ids are matched to it through the legends of
+# docs/manuscript_assembly_v2/manuscript_full_v2.md:
+#
+#   old Figure 1 (sequencing, load, bins)            Fig1   -> Figure 1   (unchanged)
+#   old Figure 2 (bacterial composition)             Fig2   -> Figure 2   (unchanged)
+#   old Figure 3 (bin phylogeny)                     Fig3   -> Figure 3   (unchanged)
+#   old Figure 5 (acquired resistance, three levels) Fig5   -> Figure 4
+#   old Figure 6 (pathogen taxa and bins by host)    Fig6   -> Figure 5
+#   old Figure 7 (genome checks, four groups)        Fig7   -> Figure 6
+#   old Figure 8 (plant-associated bacteria in bats) (none) -> Figure 7   NOT BUILT, see below
+#   old Figure 9 (amsH and hrc gene trees)           Fig8   -> Figure 8
+#   old Figure 4 (functional marker genes)           Fig4   -> Figure 9
+#   old Table 4 (resistance genes by host group)     Table4 -> Table 1
+#   old Table 6 (virulence genes by lens)            Table6 -> Table 2
+#   old Table 8 (pathogen-species bins)              PathogenBins -> Table 3   (see the note below)
+#   old Table 1 (samples, sequencing, bins)          Table1 -> S1b
+#   old Table 3 (bin taxonomy)                       Table3 -> S4b
+#   old Table 2 (domain composition)                 Table2 -> S3g   (requested S3b is taken)
+#   old Table 9 (host-related function groups)       Table9 -> S5g
+#   old Table 10 (resistance at three levels)        Table10 -> S8c  (requested S8b is taken)
+#   old Table 6b / 6c / 6d (Escherichia / Campylobacter / Vibrio bins) -> S7k / S7l / S7m
+#   old Table 5 (bat culture-panel origin)           no number; repository file only
+#   old Table 8 file (table8_selected_bins)          no number; repository file only
+#   old Table 7 (Erwiniaceae ANI)                    Table7 -> S7n
+#   old Table 7b (P. ananatis in bat 13_1)           Table7b -> S7o
+#   unfiltered twin of Table 1 (set B) + 500 bp v2  S8d  (new; was Table_1_unfiltered*, author 2026-11-29)
+# Every S name keeps its own letter, as requested.
+#
+# WHICH FILE IS TABLE 3. The 15 pathogen rows of the Table 3 of manuscript_full_v3_27Nov (E. coli, V. cholerae,
+#   C. jejuni, E. faecalis, S. pasteurianus, C. abortus, E. cecorum, A. salmonicida, E. marmotae, the Hafnia /
+#   Serratia / Providencia opportunists, Campylobacter_E and C. novaezeelandiae, S. alactolyticus, Bartonella,
+#   Rickettsia) are the bins of supplement/S14_pathogen_species_bins_final.tsv, that is of the deliverable
+#   `PathogenBins`: every bin named in the text appears there with the same ANI and the same nearest panel
+#   genome. results/manuscript/table8_selected_bins_508.tsv does NOT match - its 29 bins are selected for any
+#   reason (acquired resistance, plant genera such as Erwinia aphidicola and Pantoea agglomerans) and it holds
+#   no Bartonella, Rickettsia, Chlamydia, Aeromonas, Hafnia, Serratia or Providencia row. `PathogenBins` is
+#   therefore Table 3 and `Table8` keeps no number.
+#
+# TWO REQUESTED S NAMES WERE ALREADY IN USE (resolved by the author 2026-11-27):
+#     S3b is supplement/S3b_contig_domain.tsv, so old Table 2 takes S3g
+#     S8b is supplement/S8b_acquired_by_host_group_final.tsv, so old Table 10 takes S8c
+#
+# NOT YET A DELIVERABLE. config/manuscript.yaml is shared, so the entries these need are written as a
+# proposal in docs/renumbering_1127/PROPOSALS.md instead of being applied here. Once that proposal is
+# applied, the labels below belong in this file.
+#   Figure 7  "Plant-associated bacteria in bats"  - built in Step 3 of the request; no id exists yet.
+#   S3f, S15, S16, S17, S17a   - the files exist in supplement/ but have no deliverable entry.
+#   S19a-S19k, S20a-S20k       - the Erwiniaceae cross-check (e785f7f, ec067ba) and follow-up (99c2595)
+#                                tables, which live in docs/erwiniaceae_cross_check/ and
+#                                docs/erwiniaceae_followup/. The mapping is the committed
+#                                docs/erwiniaceae_followup/T8a_supplement_number_proposal.tsv.
+#   S18                        - the European shotgun study list; drafts supplied by the author in Drive.
+
+labels:
+  # ---- main tables ----
+  Table4: Table 1
+  Table6: Table 2
+  PathogenBins: Table 3
+  # old main tables that move into the supplement
+  Table1: S1b
+  Table3: S4b
+  Table9: S5g
+  Table7: S7n
+  Table7b: S7o
+  Table2: S3g     # requested S3b is taken by the contig-domain table; S3g decided by the author 2026-11-27
+  Table10: S8c    # requested S8b is taken by acquired-by-host-group; S8c decided by the author 2026-11-27
+  Table6b: S7k
+  Table6c: S7l
+  Table6d: S7m
+  # No longer cited in the Results: kept as repository files without a number (author, 2026-11-27).
+  Table5: null
+  Table8: null    # "Selected bins"; it is NOT the Table 3 of the text, see the note above
+
+  # ---- main figures ----
+  Fig1: Figure 1
+  Fig2: Figure 2
+  Fig3: Figure 3
+  Fig5: Figure 4
+  Fig6: Figure 5
+  Fig7: Figure 6
+  FigPlant: Figure 7
+  Fig8: Figure 8
+  Fig4: Figure 9
+  # Figure 7 ("Plant-associated bacteria in bats") has no deliverable id yet.
+
+  # ---- supplementary tables (names unchanged) ----
+  S1: S1
+  S2: S2
+  S3a: S3a
+  S3b: S3b
+  S3c: S3c
+  S3d: S3d
+  S3e: S3e
+  S3f: S3f
+  S4: S4
+  S5a: S5a
+  S5b: S5b
+  S5c: S5c
+  S5d: S5d
+  S5e: S5e
+  S5f: S5f
+  S6a: S6a
+  S6b: S6b
+  S6c: S6c
+  S6d: S6d
+  S6e: S6e
+  S6f: S6f
+  S6g: S6g
+  S6h: S6h
+  S6columns: S6columns
+  S7a: S7a
+  S7b: S7b
+  S7c: S7c
+  S7d: S7d
+  S7e: S7e
+  S7f: S7f
+  S7g: S7g
+  S7h: S7h
+  S7i: S7i
+  S7j: S7j
+  S7p: S7p
+  S7q: S7q
+  S7columns: S7columns
+  S8a: S8a
+  S8b: S8b
+  S8columns: S8columns
+  S8d: S8d
+  S9: S9
+  S10: S10
+  S10b: S10b
+  S10c: S10c
+  S10d: S10d
+  S10e: S10e
+  S10f: S10f
+  S10g: S10g
+  S11a: S11a
+  S11b: S11b
+  S11c: S11c
+  S11d: S11d
+  S11e: S11e
+  S11f: S11f
+  S11g: S11g
+  S12: S12
+  S13: S13
+  S14: S14
+  S15: S15
+  S16: S16
+  S17: S17
+  S17a: S17a
+  S18: S18
+  S19a: S19a
+  S19b: S19b
+  S19c: S19c
+  S19d: S19d
+  S19e: S19e
+  S19f: S19f
+  S19g: S19g
+  S19h: S19h
+  S19i: S19i
+  S19j: S19j
+  S19k: S19k
+  S20a: S20a
+  S20b: S20b
+  S20c: S20c
+  S20d: S20d
+  S20e: S20e
+  S20f: S20f
+  S20g: S20g
+  S20h: S20h
+  S20i: S20i
+  S20j: S20j
+  S20k: S20k
+
+  # ---- supplementary-note tables (not numbered) ----
+  NoteBlankAudit: null
+  NoteBlankAuditParts: null
+  NoteBlankReadOrigin: null
+  NoteHostReads: null
+  NoteBinnedShare: null
+  NoteFunctionGenera: null
+  NoteLensTables: null
+  NoteAcquiredV5: null
+  NoteTaxonomyCleaning: null
+  NoteRawData: null
+  NoteAssemblyBins: null
+  NoteBinCounts: null
+  NoteHostSignal: null

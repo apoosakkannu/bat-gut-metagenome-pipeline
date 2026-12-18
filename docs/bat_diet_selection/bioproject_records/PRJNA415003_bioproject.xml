@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<RecordSet><DocumentSummary uid="415003">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA415003" archive="NCBI" id="415003"/>
+            <LocalID>bp0</LocalID>
+            <LocalID>bp0</LocalID>
+        </ProjectID>
+        <ProjectDescr>
+            <Name>Desmodus rotundus, Macroderma gigas, Rousettus aegyptiacus, Rhinolophus ferrumequinum</Name>
+            <Title>Metagenomic sequencing of the gut microbiomes of bats with different diets</Title>
+            <Description>Metagenomic sequencing of the gut microbiomes of bats with different diets derive from Rousettus aegyptiacus (frugivorous), Macroderma gigas (carnivorous), Rhinolophus ferrumequinum (insectivorous), and Desmodus rotundus (sanguivorous).</Description>
+            <Relevance>
+                <Evolution>yes</Evolution>
+            </Relevance>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eMultispecies">
+                    <Description>Metagenomic sequencing of the gut microbiomes of bats with different diets</Description>
+                </Target>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eSequence"/>
+                </Objectives>
+                <IntendedDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </IntendedDataTypeSet>
+                <ProjectDataTypeSet>
+                    <DataType>metagenome</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission last_update="2017-10-19" submission_id="SUB3139622" submitted="2017-10-19">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization role="owner" type="institute" url="http://www.genomics.cn/index">
+                <Name>BGI</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Organization role="participant" type="consortium" url="http://geogenetics.ku.dk/">
+                <Name abbr="University of Copenhagen">University of Copenhagen</Name>
+            </Organization>
+            <Access>public</Access>
+        </Description>
+        <Action action_id="SUB3139622-bp0"/>
+    </Submission>
+</DocumentSummary>
+
+</RecordSet>

@@ -1,0 +1,15 @@
+bin_id	sample	diet	host_species	in_analysis_set	quality	gtdb_name	genes	gene_list
+DL2206__bin.3	DL2206	frugivory	Rousettus leschenaultii	yes	high	s__Yokenella regensburgei	1	nlpI
+F_1__bin.15	F_1	insectivory	Hipposideros armiger	yes	high	s__Enterococcus faecalis	10	ElrA; SrtA; cCF10; cOB1; cad; efaAfs; gelE; hylA; hylB; tpx
+F_200659__bin.4	F_200659	nectarivory	Eonycteris spelaea	yes	medium	s__Escherichia coli	5	AslA; chuA; fimH; nlpI; terC
+F_200659__bin.5	F_200659	nectarivory	Eonycteris spelaea	yes	medium	s__Escherichia albertii	12	chuA; csgA; dhaK; fimH; fyuA; gad; iroN; ompT; senB; terC; traT; yfcV
+F_202789__bin.12	F_202789	insectivory	Miniopterus pusillus	no	low	s__Apibacter raozihei	3	cylA; cylB; cylL
+F_202789__bin.4	F_202789	insectivory	Miniopterus pusillus	yes	high	s__Enterococcus faecalis	14	ElrA; SrtA; cCF10; cOB1; cad; camE; ebpA; ebpB; ebpC; efaAfs; fsrB; hylA; hylB; tpx
+F_2914__bin.6	F_2914	insectivory	Myotis davidii	yes	high	s__Enterobacter mori	1	nlpI
+F_2918__bin.6	F_2918	insectivory	Rhinolophus pearsonii	yes	medium	s__Yokenella regensburgei	1	nlpI
+F_2936__bin.3	F_2936	insectivory	Eptesicus serotinus	yes	high	s__Enterobacter asburiae_D	1	nlpI
+F_2936__bin.4	F_2936	insectivory	Eptesicus serotinus	yes	high	s__Yokenella regensburgei	1	nlpI
+F_2936__bin.6	F_2936	insectivory	Eptesicus serotinus	yes	high	s__Enterococcus faecalis	20	ElrA; SrtA; ace; cCF10; cOB1; cad; camE; cylA; cylB; cylL; cylM; ebpA; ebpB; ebpC; efaAfs; fsrB; gelE; hylA; hylB; tpx
+KM1927__bin.28	KM1927	insectivory	Rhinolophus affinis	yes	high	s__Citrobacter_A telavivensis	1	nlpI
+RAE_6__bin.6	RAE_6	frugivory	Rousettus aegyptiacus	no	low	s__Pseudomonas_E putida	2	clpK1; clpK2
+RAE_6__bin.7	RAE_6	frugivory	Rousettus aegyptiacus	no	low	s__Rahnella variigena	1	nlpI

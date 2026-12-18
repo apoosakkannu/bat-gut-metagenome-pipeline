@@ -1,0 +1,5 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 35,
+# check only. The time is one more run of the lens step (virulence_lens.py over every animal, both contig layers, as
+# post_virulence_lens_tables: see logs/post/<set>/virulence_lens.benchmark.tsv for how long that took) plus one pass
+# over every phibase_genes/hits.tsv.gz and the refined bins for the counts; the rest is minutes. Hours as patch 2.)
+post_phibase_rule_35	2	32	6

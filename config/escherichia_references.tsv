@@ -1,0 +1,12 @@
+refseq_accession	species	strain	assembly_name	assembly_level	refseq_category	note
+GCF_000005845.2	Escherichia coli	K-12 substr. MG1655	ASM584v2	Complete Genome	reference genome	E. coli species reference (commensal K-12)
+GCF_000008865.2	Escherichia coli	O157:H7 str. Sakai	ASM886v2	Complete Genome	reference genome	second E. coli RefSeq reference genome
+GCF_029962465.1	Escherichia marmotae	na	ASM2996246v1	Complete Genome	reference genome	species reference
+GCF_028622335.1	Escherichia albertii	na	ASM2862233v1	Complete Genome	reference genome	species reference
+GCF_020097475.1	Escherichia fergusonii	na	ASM2009747v1	Complete Genome	reference genome	species reference
+GCF_902498915.1	Escherichia ruysiae	OPT1704	OPT1704	Contig	reference genome	species reference (cryptic clade)
+GCF_014836715.1	Escherichia whittamii	na	ASM1483671v1	Scaffold	reference genome	species reference
+GCF_000006925.2	Shigella flexneri	2a str. 301	ASM692v2	Complete Genome	reference genome	Shigella sits inside Escherichia in GTDB
+GCF_002950395.1	Shigella sonnei	na	ASM295039v1	Complete Genome	reference genome	Shigella sits inside Escherichia in GTDB
+GCF_002290485.1	Shigella boydii	na	ASM229048v1	Contig	reference genome	Shigella sits inside Escherichia in GTDB
+GCF_022354085.1	Shigella dysenteriae	na	ASM2235408v1	Complete Genome	reference genome	Shigella sits inside Escherichia in GTDB

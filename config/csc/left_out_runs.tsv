@@ -1,0 +1,2 @@
+sample	runs	batch	study	read_pairs	bases	reason	step	decided
+ERR15951188	ERR15951188	G	PRJEB103765	15368	3026195	too few reads (15,368 read pairs, 3 Mbp)	sample job, public_bats_binning_concoct (no contig >= 1500 bp; EmptyDataError)	Anbu Poosakkannu, 2026-12-06

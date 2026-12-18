@@ -1,0 +1,11 @@
+gene	gene_group	match	organism_match	note
+tssB	t6ss	^tssB$	.	contractile sheath small subunit (VipA)
+tssC	t6ss	^tssC$	.	contractile sheath large subunit (VipB)
+hcp	t6ss	^hcp$	.	haemolysin co-regulated protein, the inner tube (TssD)
+tssE	t6ss	^tssE$	.	baseplate wedge
+tssF	t6ss	^tssF$	.	baseplate wedge
+tssG	t6ss	^tssG$	.	baseplate wedge
+tssK	t6ss	^tssK$	.	baseplate
+tssL	t6ss	^tssL$	.	membrane complex
+tssM	t6ss	^(tssM|icmF)$	.	membrane complex
+vgrG	t6ss	^vgrG$	.	spike protein (TssI)

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# bracken for the set-level steps (patch 5): $ENV_ROOT/bracken/bin/bracken, the Tykky environment envs/csc/bracken.yaml
+# (the base pipeline's lock), started through scripts/csc/bin/hostexec. Rules append scripts/csc/post/bin to PATH,
+# so a bracken already on PATH wins (tests on the workstation).
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+[ -x "$ENV_ROOT/bracken/bin/bracken" ] || { echo "bracken: no $ENV_ROOT/bracken/bin/bracken (bash scripts/csc/build_software.sh bracken)" >&2; exit 127; }
+exec "$top/scripts/csc/bin/hostexec" "$ENV_ROOT/bracken/bin/bracken" "$@"

@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 7)
+post_virulence_merged	2	16	3

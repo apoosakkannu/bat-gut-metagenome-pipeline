@@ -1,0 +1,94 @@
+# Patch 38c (Anbu, 2026-12-17), CHECK ONLY and FOR REVIEW: the seven virulence-factor names of group B2 that
+# Anbu read as capsule and surface genes of commensal strains (Capsule, K1 capsule, Ibes, AslA, LPS, Vi antigen,
+# TraJ), and whether the VFDB reference sequence behind each gene has a housekeeping function.
+#
+# THIS FILE CHANGES NO GROUP. It is read only by the review table (S14ae) and by nothing else: A, B, B2, B3, the
+# removed secretion systems and `neither` are the same whether a row here says yes or no. Anbu asked for the list
+# to review, so the judgement is written down and attributable rather than left in a sentence.
+#
+# The gene list is NOT taken from here. The review table lists EVERY gene the database files under the seven
+# names, with its hits, animals, bin genera and the description its own VFDB header carries, and joins this file
+# by (vf_name, gene). A gene with no row here is written as `not_assessed` and counted in a check row, so a gap in
+# this file is visible instead of silent. A row here for a (vf_name, gene) the database does not hold does NOT stop
+# the run - the judgements were written from the reference annotation, not from the file - but it is written into
+# the table as `unmatched_review_row` and counted in a check row, so a wrong guess shows up rather than disappears.
+#
+#   `housekeeping`      yes     the reference protein's function is a housekeeping one: the gene would be carried
+#                               and needed by a bacterium that infects nothing
+#                       partly  a precursor or envelope step shared between the virulence structure and ordinary
+#                               metabolism (nucleotide-sugar precursors, core lipopolysaccharide, efflux)
+#                       no      the function is the virulence structure itself, or another non-housekeeping role
+#                               such as plasmid conjugation - `function_class` says which
+#   `function_class`    housekeeping, envelope_core, nucleotide_sugar_precursor, efflux, plasmid_conjugation,
+#                       dedicated_virulence
+#   `function`          the enzyme or protein the reference is annotated as, in plain words
+#   `decided_by`        `resi` throughout: these are pipeline's readings of the reference annotation for Anbu to check,
+#                       not a result of the screens. Anbu's two examples (cpsA/uppS, cpsB/cdsA) are marked `anbu`.
+#
+# `vf_name` must be one of the seven names of the settings key `review_vf_names`; another name stops the run.
+vf_name	gene	housekeeping	function_class	function	decided_by	reason
+Capsule	cpsA	yes	housekeeping	undecaprenyl pyrophosphate synthase (UppS)	anbu	Anbu's own example: the Enterococcus faecalis capsule locus files uppS as cpsA; every bacterium with an undecaprenyl-phosphate carrier needs it, for peptidoglycan before anything else
+Capsule	cpsB	yes	housekeeping	phosphatidate cytidylyltransferase (CdsA)	anbu	Anbu's own example: cpsB of the same locus is cdsA, a step of phospholipid synthesis in the ordinary membrane
+Capsule	gnd	yes	housekeeping	6-phosphogluconate dehydrogenase	default	The oxidative pentose-phosphate pathway. It sits inside the capsule locus of Klebsiella and Escherichia because the locus was mapped as a block, not because the enzyme makes capsule
+Capsule	galF	partly	nucleotide_sugar_precursor	UTP-glucose-1-phosphate uridylyltransferase, regulatory subunit	default	Makes UDP-glucose, which feeds capsule, the lipopolysaccharide core and ordinary glycan metabolism alike
+Capsule	ugd	partly	nucleotide_sugar_precursor	UDP-glucose 6-dehydrogenase	default	UDP-glucuronate for capsule, and the same precursor is used in lipopolysaccharide modification
+Capsule	manB	partly	nucleotide_sugar_precursor	phosphomannomutase	default	GDP-mannose precursor, shared with O-antigen and general mannose metabolism
+Capsule	manC	partly	nucleotide_sugar_precursor	mannose-1-phosphate guanylyltransferase	default	The step after manB, the same shared precursor pathway
+Capsule	rmlA	partly	nucleotide_sugar_precursor	glucose-1-phosphate thymidylyltransferase	default	dTDP-rhamnose, used by capsule, O-antigen and other surface glycans
+Capsule	rmlB	partly	nucleotide_sugar_precursor	dTDP-glucose 4,6-dehydratase	default	The dTDP-rhamnose pathway, as rmlA
+Capsule	rmlC	partly	nucleotide_sugar_precursor	dTDP-4-dehydrorhamnose 3,5-epimerase	default	The dTDP-rhamnose pathway, as rmlA
+Capsule	rmlD	partly	nucleotide_sugar_precursor	dTDP-4-dehydrorhamnose reductase	default	The dTDP-rhamnose pathway, as rmlA
+Capsule	wza	no	dedicated_virulence	capsule polysaccharide export outer-membrane protein	default	Exports the capsule and nothing else
+Capsule	wzb	no	dedicated_virulence	protein-tyrosine phosphatase of the capsule export machinery	default	Regulates capsule export; no role outside the capsule
+Capsule	wzc	no	dedicated_virulence	protein-tyrosine kinase of the capsule export machinery	default	Regulates capsule export; no role outside the capsule
+Capsule	wzi	no	dedicated_virulence	capsule surface-attachment lectin	default	Attaches the finished capsule to the cell surface
+K1 capsule	kpsF	partly	nucleotide_sugar_precursor	arabinose-5-phosphate isomerase	default	The same reaction as the housekeeping gutQ/kdsD step of KDO synthesis, which the lipopolysaccharide core needs
+K1 capsule	kpsU	partly	nucleotide_sugar_precursor	CMP-KDO synthetase (KdsB homolog)	default	A second copy of the housekeeping CMP-KDO synthetase of lipopolysaccharide synthesis
+K1 capsule	neuA	partly	nucleotide_sugar_precursor	CMP-N-acetylneuraminate synthetase	default	Sialic acid activation; commensal Escherichia and gut Bacteroidetes use sialic acid metabolism without a K1 capsule
+K1 capsule	neuB	partly	nucleotide_sugar_precursor	N-acetylneuraminate synthase	default	Makes sialic acid, a metabolite of the gut as much as a capsule building block
+K1 capsule	neuC	partly	nucleotide_sugar_precursor	UDP-N-acetylglucosamine 2-epimerase	default	Acts on UDP-GlcNAc, the central amino-sugar precursor of the cell wall
+K1 capsule	neuD	no	dedicated_virulence	sialic acid O-acetyltransferase	default	Modifies the K1 polysaccharide itself
+K1 capsule	neuE	no	dedicated_virulence	polysialic acid biosynthesis protein	default	Part of the K1 polysialic acid machinery
+K1 capsule	neuS	no	dedicated_virulence	polysialyltransferase	default	Polymerises the K1 capsule
+K1 capsule	kpsC	no	dedicated_virulence	group 2 capsule biosynthesis protein	default	Group 2 capsule assembly
+K1 capsule	kpsD	no	dedicated_virulence	group 2 capsule export outer-membrane protein	default	Group 2 capsule export
+K1 capsule	kpsE	no	dedicated_virulence	group 2 capsule export inner-membrane protein	default	Group 2 capsule export
+K1 capsule	kpsM	no	dedicated_virulence	group 2 capsule ABC transporter permease	default	Group 2 capsule export
+K1 capsule	kpsS	no	dedicated_virulence	group 2 capsule biosynthesis protein	default	Group 2 capsule assembly
+K1 capsule	kpsT	no	dedicated_virulence	group 2 capsule ABC transporter ATP-binding protein	default	Group 2 capsule export
+AslA	aslA	partly	housekeeping	arylsulfatase-like periplasmic protein	default	An arylsulfatase-family enzyme of sulfate-ester metabolism. It is in VFDB for the invasion of brain endothelium by Escherichia coli K1, but the gene is present in commensal Escherichia as well, and the annotated function is enzymatic, not an attack on the host
+Ibes	ibeA	no	dedicated_virulence	invasion of brain endothelium protein A	default	Carried on the GimA genomic island of Escherichia coli K1; no housekeeping function is annotated
+Ibes	ibeB	partly	efflux	copper/silver efflux outer-membrane channel (CusC homolog)	default	ibeB is a cusC homolog, part of the copper and silver efflux system that ordinary Escherichia carries for metal tolerance
+Ibes	ibeC	partly	envelope_core	outer-membrane protein of the invasion locus	default	Annotated as an outer-membrane protein; an envelope component rather than a toxin or an effector. Worth a closer look before the group is decided
+LPS	galE	yes	housekeeping	UDP-glucose 4-epimerase	default	The Leloir pathway of galactose metabolism; carried by bacteria that infect nothing
+LPS	kdsA	yes	housekeeping	3-deoxy-8-phosphooctulonate synthase	default	KDO synthesis, part of the essential lipopolysaccharide inner core of every Gram-negative bacterium
+LPS	kdsB	yes	housekeeping	CMP-KDO synthetase	default	KDO activation, the same essential inner-core pathway
+LPS	lpxA	yes	housekeeping	UDP-N-acetylglucosamine O-acyltransferase	default	Lipid A synthesis, essential in Escherichia coli; a cell-envelope gene, not a virulence gene
+LPS	lpxC	yes	housekeeping	UDP-3-O-acyl-N-acetylglucosamine deacetylase	default	Lipid A synthesis, essential; it is a current antibiotic target for exactly that reason
+LPS	lpxD	yes	housekeeping	UDP-3-O-acylglucosamine N-acyltransferase	default	Lipid A synthesis, essential
+LPS	waaA	yes	envelope_core	KDO transferase	default	Attaches the essential inner-core KDO to lipid A
+LPS	waaC	partly	envelope_core	ADP-heptose-LPS heptosyltransferase I	default	Inner-core heptose; a deep-rough mutant is viable but severely impaired, so the gene is envelope core rather than an attack on the host
+LPS	waaF	partly	envelope_core	ADP-heptose-LPS heptosyltransferase II	default	Inner-core heptose, as waaC
+LPS	waaG	partly	envelope_core	core glucosyltransferase	default	Outer-core sugar of the lipopolysaccharide core
+LPS	waaP	partly	envelope_core	lipopolysaccharide core heptose kinase	default	Core phosphorylation, which the outer membrane needs for stability
+LPS	waaQ	partly	envelope_core	lipopolysaccharide core heptosyltransferase III	default	Core assembly
+LPS	waaL	partly	envelope_core	O-antigen ligase	default	Ligates the O-antigen to the core; the core itself is the housekeeping part
+LPS	gmhA	partly	envelope_core	phosphoheptose isomerase	default	ADP-heptose precursor for the core
+LPS	hldD	partly	envelope_core	ADP-L-glycero-D-manno-heptose 6-epimerase (RfaD)	default	ADP-heptose precursor for the core
+LPS	msbB	partly	envelope_core	lipid A myristoyltransferase (LpxM)	default	Late lipid A acylation; it changes how strongly the lipopolysaccharide is sensed, but the gene is an envelope enzyme
+LPS	htrB	partly	envelope_core	lipid A lauroyltransferase (LpxL)	default	Late lipid A acylation, as msbB
+LPS	rfbA	no	dedicated_virulence	glucose-1-phosphate thymidylyltransferase of the O-antigen cluster	default	The O-antigen cluster, the variable surface part
+LPS	rfbB	no	dedicated_virulence	dTDP-glucose 4,6-dehydratase of the O-antigen cluster	default	The O-antigen cluster
+LPS	rfbC	no	dedicated_virulence	dTDP-4-dehydrorhamnose 3,5-epimerase of the O-antigen cluster	default	The O-antigen cluster
+LPS	rfbD	no	dedicated_virulence	dTDP-4-dehydrorhamnose reductase of the O-antigen cluster	default	The O-antigen cluster
+Vi antigen	tviA	no	dedicated_virulence	Vi polysaccharide regulatory protein	default	Regulates the Vi capsule of Salmonella Typhi
+Vi antigen	tviB	partly	nucleotide_sugar_precursor	UDP-glucose/GDP-mannose dehydrogenase family	default	A nucleotide-sugar dehydrogenase of the same family as the housekeeping Ugd
+Vi antigen	tviC	partly	nucleotide_sugar_precursor	UDP-glucose 4-epimerase / UDP-GlcNAc C4 epimerase	default	A sugar epimerase of the kind ordinary cell-wall metabolism also uses
+Vi antigen	tviD	no	dedicated_virulence	Vi polysaccharide biosynthesis protein	default	Vi capsule assembly
+Vi antigen	tviE	no	dedicated_virulence	Vi polysaccharide polymerase	default	Vi capsule assembly
+Vi antigen	vexA	no	dedicated_virulence	Vi polysaccharide export inner-membrane protein	default	Vi capsule export
+Vi antigen	vexB	no	dedicated_virulence	Vi polysaccharide export ABC transporter permease	default	Vi capsule export
+Vi antigen	vexC	no	dedicated_virulence	Vi polysaccharide export ATP-binding protein	default	Vi capsule export
+Vi antigen	vexD	no	dedicated_virulence	Vi polysaccharide export protein	default	Vi capsule export
+Vi antigen	vexE	no	dedicated_virulence	Vi polysaccharide acetyltransferase	default	Vi capsule modification
+TraJ	traJ	no	plasmid_conjugation	positive regulator of the plasmid transfer (tra) operon	default	A conjugative-plasmid regulator. It is not a housekeeping gene, but it is not a virulence function either: it switches on plasmid transfer, which any plasmid-carrying commensal does. VFDB files it under the ColV/ColBM plasmids of avian pathogenic Escherichia coli, so a hit says a conjugative plasmid of that family is present, not that the strain attacks a host

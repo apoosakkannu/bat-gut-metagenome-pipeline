@@ -1,0 +1,13 @@
+name: ezclermont
+# In silico Clermont quadruplex phylogrouping of the Escherichia bins (escherichia_check).
+# ca-certificates, numpy, biopython and coverage pinned below their newest builds for the 7-day package-age gate.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - ezclermont==1.0.0
+  - ca-certificates<2026.11.20
+  - numpy<2.5.5
+  - biopython<1.88
+  - coverage<7.17.4

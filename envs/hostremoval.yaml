@@ -1,0 +1,9 @@
+name: hostremoval
+# Host read removal: bowtie2 piped into samtools (same versions as bowtie2.yaml and samtools.yaml).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bowtie2==2.5.4
+  - samtools==1.21

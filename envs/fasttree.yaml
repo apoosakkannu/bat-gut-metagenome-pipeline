@@ -1,0 +1,9 @@
+name: fasttree
+# Bin phylogeny: approximately-maximum-likelihood tree of the GTDB-Tk bac120
+# marker alignment, with FastTree's local support values.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - fasttree==2.1.11

@@ -1,0 +1,10 @@
+# CSC set-level steps, patch 3 (bin phylogeny, docs/csc/post/p3_phylogeny.md): the first manuscript's environment
+# envs/fasttree.yaml, installed from its lock as it is (envs/fasttree.linux-64.pin.txt, copied to envs/csc/). Not a new solve.
+#   bash scripts/csc/build_software.sh skani fasttree iqtree treeplot ggtree
+name: csc_fasttree
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - fasttree==2.1.11

@@ -1,0 +1,14 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 41.
+# The collect and genera steps are the standard library on tables that are on disk already: the set's combined
+# markers_by_bin.tsv, the per-animal pyrodigal proteins and hit tables of the animals that carry amsH or amsI,
+# and, only for the bins GTDB-Tk did not name, the per-animal markers_by_contig_plant_pathogen_<tier>.tsv.gz of
+# the two tiers, held one animal at a time. The two tree jobs are MAFFT and IQ-TREE on a few hundred protein
+# sequences, which is patch 10i's tree job on a larger alignment: patch 10i asked for 4 cores and 8 GB, and the
+# amsH set here is several times larger, so 4 cores and 16 GB. post_ams_trees_41 is the whole patch.
+post_ams_trees_41_collect	1	8	1
+post_ams_trees_41_genera	1	8	1
+post_ams_trees_41_tree	4	16	4
+post_ams_trees_41_build	1	4	1
+post_ams_trees_41_figures	1	8	1
+post_ams_trees_41_figure3	1	8	1
+post_ams_trees_41	4	16	8

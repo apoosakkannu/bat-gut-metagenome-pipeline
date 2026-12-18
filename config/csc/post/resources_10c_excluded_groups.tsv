@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 10c)
+post_excluded_bins_10c	4	32	6
+post_excluded_bins_10c_groups	4	16	2

@@ -1,0 +1,13 @@
+# Supplementary numbering of patch 31 step 1 (scripts/csc/post/rules/p31_plant_calls.smk): the plant-pathogen
+# results on the plant calls of Table S12bh (S12at until patch 33 replaced it) instead of the 56-taxon list
+# of Table S12u (Anbu, 2026-12-16,
+# request D3). S12bb-S12bd follow patch 30's S12ba in Additional file 12.
+# `source` is under results/public_bats_csc/post/<set>/plant_calls_31/. The plant list is read from Table S12bh as
+# it stands after the run and a bin reaches a species through patch 29's bin_species_map.tsv; the 56-taxon list of
+# Table S12u keeps its number and is read only for the comparison. STEP 1 DRAWS NOTHING: Figure 3 panel B is
+# redrawn by the separate target post_figure3_panelb_31, after the member counts have been read.
+# Layout only: change the numbers, file labels and titles freely.
+item	kind	additional_file	number	title	source
+S12bb	additional	12	S12bb	Plant-pathogen species of this paper, the list that replaces the 56 taxa of Table S12u: every species called established or emerging for plants in Table S12bh, with its NCBI name and taxon number, the call, the animals it was found in on contigs (Table S12an), the analysed bacterial bins carrying it and the animals those bins come from (joined by NCBI taxon number through patch 29's bin_species_map.tsv), and whether the species was also on the 56-taxon list. The unnumbered plant_list_comparison.tsv beside this table names the taxa each of the two lists holds alone	plant_species.tsv
+S12bc	additional	12	S12bc	Plant marker genes carried by the species of Table S12bb: species, taxon number and call, the marker panel and marker, the tree key, whether that marker is one of the gene trees drawn in Figure 3, and the bin, animal, GTDB-Tk name, sequence label, identity and bitscore of each carrying sequence (patch 10i's bat_hits.tsv)	plant_species_markers.tsv
+S12bd	additional	12	S12bd	Members of the Figure 3 gene trees, one row per sequence: the tree, whether the sequence is a bat sequence or a reference, its label, and for a bat sequence its bin, animal, GTDB-Tk name and the species and plant call behind it, with whether the new plant list of Table S12bb keeps it and, where it does not, why (the bin reaches no NCBI species in the map, or its species is on no plant call). Reference members are kept by either rule and carry their organism and accession. The unnumbered tree_member_comparison.tsv beside this table is the one to read before anything is redrawn: bat and reference members as the tree has them now, under the new plant list, and the counts figure3_16.py asserts today	tree_members.tsv

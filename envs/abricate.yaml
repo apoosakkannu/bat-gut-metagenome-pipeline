@@ -1,0 +1,11 @@
+name: abricate
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - abricate==1.4.0
+  # Transitive packages pinned to versions older than 7 days so every package passes the package-age gate (2026-11-17).
+  - font-ttf-ubuntu==0.83=h77eed37_3
+  - dnspython==2.9.1
+  - pymongo==4.17.0

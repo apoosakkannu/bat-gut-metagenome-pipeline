@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# prefetch wrapper for compute nodes without internet. The rule public_bats_download calls
+#   prefetch --max-size u --verify yes --output-directory <dir> <accession>
+# If scripts/csc/prefetch.sh already fetched <accession> into $SRA_CACHE on a login node, copy it into <dir>
+# (a real copy, so the rule's size checks see the true .sra size); otherwise run the real prefetch.
+# `prefetch --version` is passed to the real prefetch, which modtool starts with only the sra-tools module loaded.
+# UNTESTED on CSC.
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+out=""; acc=""; args=("$@")
+while [ $# -gt 0 ]; do
+  case $1 in
+    --output-directory|-O) out=$2; shift 2 ;;
+    --max-size|-X|--verify|--type|-T) shift 2 ;;
+    -*) shift ;;
+    *) acc=$1; shift ;;
+  esac
+done
+cached=${SRA_CACHE:-}/$acc/$acc.sra
+if [ -n "${SRA_CACHE:-}" ] && [ -n "$acc" ] && [ -n "$out" ] && [ -s "$cached" ]; then
+  mkdir -p "$out/$acc"
+  cp "$cached" "$out/$acc/$acc.sra"
+  echo "prefetch wrapper: $acc copied from $SRA_CACHE"
+  exit 0
+fi
+exec "$self_dir/modtool" prefetch "${args[@]}"

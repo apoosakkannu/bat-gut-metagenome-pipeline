@@ -1,0 +1,9 @@
+name: rgi
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - rgi==6.0.3
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - libcrc32c==1.1.1

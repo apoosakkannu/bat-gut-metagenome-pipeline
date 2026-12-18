@@ -1,0 +1,14 @@
+# CSC set-level steps, patch 5 (read-level Kraken2 + Bracken, docs/csc/post/p5_reads.md): the first manuscript's environment
+# envs/bracken.yaml, installed from its lock as it is (envs/bracken.linux-64.pin.txt, copied to envs/csc/). Not a new solve.
+#   bash scripts/csc/build_software.sh bracken
+name: csc_bracken
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bracken==3.0
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - gperftools==2.19.2
+  - lz4-c==1.10.0
+  - rsync==3.5.1

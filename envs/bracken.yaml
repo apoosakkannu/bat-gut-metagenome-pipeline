@@ -1,0 +1,11 @@
+name: bracken
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bracken==3.0
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - gperftools==2.19.2
+  - lz4-c==1.10.0
+  - rsync==3.5.1

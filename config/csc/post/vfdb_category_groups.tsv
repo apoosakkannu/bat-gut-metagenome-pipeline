@@ -1,0 +1,32 @@
+# Patch 38 (Anbu, 2026-12-17), CHECK ONLY: the two groups the VFDB categories are read in, fixed before the
+# tables were built. Edit `group` here and rerun post_vfdb_categories_38; nothing else in the patch decides it.
+#
+#   A  colonisation         factors a harmless gut bacterium carries too (fimbriae, flagella, siderophores, biofilm)
+#   B  core virulence       a toxin, a secretion system that delivers effectors into a host cell, invasion or the
+#                           evasion of host immunity
+#   neither                 a category that is neither by that rule; counted on its own so the three add up
+#
+# `category` is the VFDB category exactly as it stands in the abricate VFDB header
+# ([<VF name> (VF####) - <category> (VFC####)] of db/vfdb/sequences; config/databases.yaml `vfdb`), and `vfc_id`
+# the category id beside it. A category of the database that is missing here stops the run, so a new VFDB version
+# cannot be grouped silently. `precedence` only breaks a tie when one gene name carries two categories on the same
+# number of reference sequences (Table S14v lists every such gene); lower comes first.
+#
+# Anbu fixed A and B for the first ten categories (request of 17 December). The reason column says why each of the
+# remaining four is where it is; `decided_by` separates Anbu's list from the four pipeline placed under his rule
+# ("a toxin or a secretion system").
+category	vfc_id	group	group_label	precedence	decided_by	reason
+Adherence	VFC0001	A	colonisation	1	anbu	Anbu's list: fimbriae, pili and adhesins, the attachment step every gut coloniser needs
+Motility	VFC0204	A	colonisation	2	anbu	Anbu's list: flagellar and chemotaxis genes, carried by commensal Enterobacteriaceae as well
+Nutritional/Metabolic factor	VFC0272	A	colonisation	3	anbu	Anbu's list: siderophores (enterobactin, aerobactin), metal uptake and metabolism in the host niche
+Biofilm	VFC0271	A	colonisation	4	anbu	Anbu's list: curli, cellulose and the other biofilm genes, a surface-attachment trait
+Stress survival	VFC0282	A	colonisation	5	anbu	Anbu's list: survival of oxidative and acid stress, not an attack on the host
+Regulation	VFC0301	A	colonisation	6	anbu	Anbu's list: regulators of other virulence genes, no effect on the host by themselves
+Effector delivery system	VFC0086	B	core_virulence	7	anbu	Anbu's list: type III, IV and VI secretion systems and their effectors
+Exotoxin	VFC0235	B	core_virulence	8	anbu	Anbu's list: secreted toxins
+Invasion	VFC0083	B	core_virulence	9	anbu	Anbu's list: entry into host cells
+Immune modulation	VFC0258	B	core_virulence	10	anbu	Anbu's list: capsule, LPS modification and the other ways of evading host immunity
+Exoenzyme	VFC0251	B	core_virulence	11	default	pipeline, under Anbu's rule "a toxin": secreted enzymes that damage host tissue, and the category holds outright toxins (exfoliative toxins eta, etb, etd, ete; kappa-toxin colA) beside IgA1 protease, hyaluronidases and aureolysin
+Antimicrobial activity/Competitive advantage	VFC0325	neither	neither	12	default	Default: neither by Anbu's rule. The nine reference genes are efflux pumps and peptide-resistance genes (acrAB, mtrCDE, farAB, mig-5, mig-14), not a toxin and not a secretion system; they resist host antimicrobial peptides, so they are host interaction but not an attack
+Post-translational modification	VFC0315	neither	neither	13	default	Default: neither by Anbu's rule. Lipoprotein processing and folding chaperones (lspA, prsA2, mip, gtcA, mdbA) that mature other proteins; they carry no toxin or secretion function of their own
+Others	VFC0346	neither	neither	14	default	Default: neither by Anbu's rule. VFDB's residual category, a mixture (dispersin transport aat, ompA, isocitrate lyase icl, Borrelia and Legionella surface loci) with no single function

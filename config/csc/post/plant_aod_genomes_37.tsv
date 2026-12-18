@@ -1,0 +1,20 @@
+# Patch 37b, addition 2: the published acute oak decline genomes the Gibbsiella and Brenneria candidates come from.
+#
+# Doonan et al. 2019, Microbial Genomics 5:e000240. PHI-base 4.19 has no entry at all for either genus (Table S17h),
+# so these two genera cannot be read out of PHI-base the way the other five are. The candidates are therefore taken
+# from the published genomes of the acute oak decline isolates by homology to the panel's own marker classes.
+#
+# THE GENOMES ARE NOT IN THIS REPOSITORY AND NOTHING HERE DOWNLOADS THEM. `scripts/csc/fetch_aod_genomes.sh
+# --i-approve` fetches them by hand, once, after Anbu has approved it, into
+# resources/plant_pathogen_markers_aod/genomes/ with a provenance.tsv; the candidate step stops with that
+# instruction when the provenance file is missing.
+#
+# accession: the assembly accession where the paper gives one. `resolve` means the fetch script looks the assembly
+# up by organism and strain with NCBI E-utilities (esearch + esummary on the assembly database, curl only) and writes
+# the accession it actually used into provenance.tsv —
+# nothing is guessed here, and the candidate table carries the resolved accession for every protein.
+label	organism	strain	accession	note
+b_goodwinii_FRB141	Brenneria goodwinii	FRB141	GCA_002291445.1	GenBank accession given in the paper
+g_quercinecans_FRB97	Gibbsiella quercinecans	FRB97	GCA_002291425.1	assembly looked up by organism and strain
+g_quercinecans_FRB124	Gibbsiella quercinecans	FRB124	GCA_003666205.1	assembly looked up by organism and strain
+g_quercinecans_N78	Gibbsiella quercinecans	N78	resolve	assembly looked up by organism and strain

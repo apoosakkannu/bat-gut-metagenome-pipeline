@@ -1,0 +1,38 @@
+# command	module	version	note
+# One row per command that scripts/csc/bin/modtool starts. modtool runs `module purge`, then
+# `module load bio-apps/v202603 <module>` (BIOAPPS of route.env) and only that module, so no two Python-based tools
+# (checkm2, py-gtdbtk, py-concoct, eggnog-mapper) are ever loaded together. Each command has a link of the same name
+# in scripts/csc/bin/. modtool and write_versions.sh read only columns 1 and 2; `version` is for the Methods
+# (docs/csc/methods_software.md).
+# ALL ROWS CONFIRMED (Anbu, Roihu, 2026-12-03): each module loaded alone after `module purge`, every command found;
+# `version` = the version Roihu loads for that name (sra-tools 3.3.0 is the only version installed). CONCOCT is
+# `py-concoct/1.1.0` (no module `concoct` exists). Change the second column only if a name changes on Roihu.
+# MetaBAT2 (metabat2, jgi_summarize_bam_contig_depths) is NOT a module here: the CSC module is 2.15, older than the first
+# manuscript's 2.17, so it comes from the Tykky environment envs/csc/metabat2.yaml (Bioconda 2.18, h38e344b_2).
+prefetch	sra-tools	3.3.0	public_bats_download (through scripts/csc/bin/prefetch), prefetch.sh
+vdb-validate	sra-tools	3.3.0	public_bats_download, prefetch.sh
+fasterq-dump	sra-tools	3.3.0	public_bats_download
+fastp	fastp	1.3.6	public_bats_fastp
+megahit	megahit	1.2.9	public_bats_megahit
+bowtie2	bowtie2	2.5.4	public_bats_map
+bowtie2-build	bowtie2	2.5.4	public_bats_map
+samtools	samtools	1.24	public_bats_map (conda_envs/samtools.path points to scripts/csc)
+kraken2	kraken2	2.17.2	public_bats_kraken2
+concoct	py-concoct/1.1.0	1.1.0	public_bats_binning_concoct (Python)
+cut_up_fasta.py	py-concoct/1.1.0	1.1.0	public_bats_binning_concoct (Python)
+concoct_coverage_table.py	py-concoct/1.1.0	1.1.0	public_bats_binning_concoct (Python)
+merge_cutup_clustering.py	py-concoct/1.1.0	1.1.0	public_bats_binning_concoct (Python)
+extract_fasta_bins.py	py-concoct/1.1.0	1.1.0	public_bats_binning_concoct (Python)
+checkm2	checkm2	1.1.0	public_bats_binning_checkm2 (Python)
+gtdbtk	py-gtdbtk/2.7.2	2.7.2	public_bats_gtdbtk (Python)
+makeblastdb	blast	2.17.0	setup_databases.sh; screens (patch)
+blastn	blast	2.17.0	screens (patch)
+blastx	blast	2.17.0	screens (patch; diamond blastx is a diamond subcommand)
+diamond	diamond	2.2.5	setup_databases.sh; screens (patch)
+prodigal	prodigal	2.6.3	screens (patch)
+emapper.py	eggnog-mapper	2.1.15	eggNOG (Python)
+seqkit	seqkit	2.13.0	screens (patch)
+hmmsearch	hmmer	3.4	screens (patch)
+mafft	mafft	7.525	post_plant_trees_10i_tree (patch 10i; Anbu, Roihu, 2026-12-12)
+iqtree3	iqtree3	3.1.4	post_plant_trees_10i_tree (patch 10i; Anbu, Roihu, 2026-12-12)
+minimap2	minimap2	2.30	post_plant_taxa_contigs_pairs (patch 4; Anbu, Roihu, 2026-12-13)

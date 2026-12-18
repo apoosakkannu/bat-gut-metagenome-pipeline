@@ -1,0 +1,6 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only;
+# patch 38, check only. All three rules are local: one pass over the 4,592 headers of the abricate VFDB sequence
+# file, one pass over stage3f_virulence_lens/virulence_lens_contigs.tsv (the table Table S14m already reads, under a
+# minute in post_relative_19_contig_vfdb: logs/post/<set>/relative_19_contig_vfdb.log) and a copy of four tables.
+# Nothing is screened, aligned or downloaded. One hour is the floor of submit_post.sh, not a measured need.)
+post_vfdb_categories_38	1	8	1

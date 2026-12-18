@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# `python` of the rule shells = Snakemake's Python (csc_envs/snakemake, which has pandas), the one the rules' tables
+# scripts were written for; before 2026-12-04 the PATH order gave them the python of the last Tykky environment (args_oap).
+# Three exceptions import pyrodigal, which only the Tykky environment pyrodigal has: workflow/scripts/assembly_call_genes.py
+# (rule assembly_genes, screens), `scripts/csc/plant_screens.py genes` (rule public_bat_plant_genes, plant screens) and
+# workflow/scripts/funcgen_genes.py (rule csc_function_bin_genes, function steps);
+# those calls go to its python through hostexec (outside the Snakemake container).
+# Rule shells reach this file because scripts/csc/rules/shell_path.smk puts scripts/csc/bin first on PATH (inside the
+# Snakemake container the container's own bin/ came first: test job 3712347, row python_genes).
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+args=("$@")
+for i in "${!args[@]}"; do
+  a=${args[$i]}
+  case $a in -*) continue ;; esac
+  [ "$(basename "$a")" = assembly_call_genes.py ] && exec "$self_dir/hostexec" "$ENV_ROOT/pyrodigal/bin/python" "$@"
+  [ "$(basename "$a")" = funcgen_genes.py ] && exec "$self_dir/hostexec" "$ENV_ROOT/pyrodigal/bin/python" "$@"
+  [ "$(basename "$a")" = plant_screens.py ] && [ "${args[$((i + 1))]:-}" = genes ] &&
+    exec "$self_dir/hostexec" "$ENV_ROOT/pyrodigal/bin/python" "$@"
+  break
+done
+if [ -n "${APPTAINER_CONTAINER:-}${SINGULARITY_CONTAINER:-}${APPTAINER_NAME:-}${SINGULARITY_NAME:-}" ]; then
+  # Inside the Snakemake container: its own python (the next one on PATH after this folder), as before.
+  p=$(PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v -x -F "$self_dir" | paste -s -d:) command -v python) || {
+    echo "scripts/csc/bin/python: no other python on PATH inside the container" >&2; exit 127; }
+  exec "$p" "$@"
+fi
+exec "$ENV_ROOT/snakemake/bin/python" "$@"

@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (whole hours only; patch 36: missing from the patch, added by hand on CSC 17 December; draws Figure 5 with matplotlib (treeplot_python) from S5e and S5g, sized like post_figures_21)
+post_figure5_36	1	8	1

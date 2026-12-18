@@ -1,0 +1,19 @@
+# Supplementary numbering of patch 10f (scripts/csc/post/rules/p10f_without_table4.smk): patch 8's bin virulence
+# and pathotype tables, and the run left out after the start.
+#
+# Same layout and the same columns as config/csc/post/paper_numbering_patch9.tsv and paper_numbering_patch10.tsv, in
+# a file of its own because patch 10f adds new files only. `source` is the TSV under
+# results/public_bats_csc/post/<set>/excluded_bins/ (patch 8's tables as patch 10's post_excluded_bins_pathotype
+# reruns them, without the left-out bins), or, when it starts with config/, a file of the repository.
+# post_excluded_bins_paper_10f copies each row to excluded_bins/paper_10f/<file name> with a caption line in
+# excluded_bins/paper_10f/captions.tsv, beside the tables of patch 10b's numbered folder.
+#
+# The numbers are layout only. Additional file 14 is the first free number after patch 10's 13; change the number,
+# the file labels and the titles freely. Nothing else reads this file.
+item	kind	additional_file	number	title	source
+S14a	additional	14	S14a	Virulence genes per bin: gene, screens and databases that call it, contigs, and E. coli pathotype marker role	rerun/pathotype/virulence_bin_genes.tsv
+S14b	additional	14	S14b	Virulence genes per bin, one row per bin: GTDB genus and species, gene count and names, pathotype marker genes and systems	rerun/pathotype/virulence_bin_gene_summary.tsv
+S14c	additional	14	S14c	E. coli pathotype call per Escherichia bin	rerun/pathotype/pathotype_bins.tsv
+S14d	additional	14	S14d	E. coli pathotype marker genes found on bins of other genera	rerun/pathotype/pathotype_markers_other_bins.tsv
+S14e	additional	14	S14e	Bins with virulence genes, Escherichia bins and pathotype calls per sample	rerun/pathotype/pathotype_samples.tsv
+S14f	additional	14	S14f	Runs left out of the analysis after the start, with the reason (too few reads)	config/csc/left_out_runs.tsv

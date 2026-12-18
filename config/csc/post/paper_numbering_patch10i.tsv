@@ -1,0 +1,23 @@
+# Supplementary numbering of patch 10i (scripts/csc/post/rules/p10i_plant_trees.smk): the plant marker gene trees of
+# the bat bins and the pinned reference genomes.
+#
+# Same layout and the same columns as config/csc/post/paper_numbering_patch10h.tsv, in a file of its own because
+# patch 10i adds new files only. `source` is the TSV under results/public_bats_csc/post/<set>/plant_trees_10i/.
+# post_plant_trees_10i copies each row to plant_trees_10i/paper_10i/<file name> with a caption line in
+# plant_trees_10i/paper_10i/captions.tsv.
+#
+# The trees themselves are plant_trees_10i/trees/<panel>__<marker>.treefile and .contree, the drawings
+# plant_trees_10i/figures/<panel>__<marker>.png and all of them in
+# plant_trees_10i/figures/plant_marker_gene_trees_10i.pdf.
+#
+# Each title is the caption: one line naming the table's columns. A marker with fewer than four sequences gets no
+# tree; marker_summary.tsv (S17b's companion columns tree_built and skip_reason) names every such marker.
+#
+# The numbers are layout only. Additional file 17 is the first free number after patch 10h's 16; change the number,
+# the file labels and the titles freely. Nothing else reads this file.
+item	kind	additional_file	number	title	source
+S17a	additional	17	S17a	Plant marker gene trees, one row per bat sequence: panel, marker, tree_key, label, sample, batch, study, diet, bin, gtdb_name, quality, completeness, contamination, nearest_reference and nearest_accession, identity_percent, columns_compared (alignment columns where both sequences have a residue), second_nearest, second_accession and second_identity	nearest_reference.tsv
+S17b	additional	17	S17b	Plant marker gene trees, one row per tree: panel, marker, tree_key, sequences, bat_sequences, reference_sequences, reference_genomes (of the downloaded genomes, how many carry the marker), animals, bins, aligned_columns, model (chosen by ModelFinder), bootstrap_replicates, rooting and tree_file	tree_build.tsv
+S17c	additional	17	S17c	The reference genomes of the plant marker gene trees: accession, organism, source (the list of docs/plant_marker_gene_trees/tree_members.tsv it comes from), proteins, markers_with_copy and markers (the trees the genome is in)	reference_genomes.tsv
+S17d	additional	17	S17d	Plant marker panels, one row per marker of both panels: panel, marker, tree_key, bat_sequences, reference_sequences, sequences, animals, bins, reference_genomes, tree_built and skip_reason (why a marker has no tree)	marker_summary.tsv
+S17e	additional	17	S17e	Plant marker hits in the bat bins, one row per hit at 80% identity and 80% coverage: panel, marker, tree_key, label, sample, batch, study, diet, bin, gtdb_name, gtdb_genus, gtdb_lowest_rank, quality, completeness, contamination, in_analysis_set, best_contig, gene, length_aa, reference_accession, identity, query_cover, subject_cover and bitscore	bat_hits.tsv

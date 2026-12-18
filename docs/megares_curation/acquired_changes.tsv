@@ -1,0 +1,15 @@
+host_group	change	gene_key	samples	megares_groups	proposed_category	confidence	reason
+mallard	drops_out	aac6iih	1	AAC6-PRIME	species_intrinsic	medium	chromosomal gene native to Serratia; NCBI identical records: Serratia 37, Enterococcus 9; plasmid 0 / chromosome 44
+mallard	added	lnua	6	LNUA	acquired	high	mobile allele: NCBI identical records: Bacteroides 44, Phocaeicola 20, Barnesiella 3; plasmid 1 / chromosome 69
+mallard	added	mefe	6	MEFE	acquired	high	mef(E)/mef(En2) macrolide efflux is carried on mobile elements (MEGE, Bacteroides transposons)
+mallard	added	mphb	2	MPHB	acquired	medium	mph(B) is a plasmid-borne macrolide phosphotransferase; the hit allele is MEGARes-intrinsic (E. coli chromosome copy)
+nathusius_bat	drops_out	acc	7	ACC	species_intrinsic	high	blaACC is the chromosomal AmpC of Hafnia alvei; bat contigs carrying it are Hafnia chromosome
+nathusius_bat	drops_out	cpha1	1	CPHA	species_intrinsic	high	cphA is the chromosomal metallo-beta-lactamase of Aeromonas; bat contigs are Aeromonas
+nathusius_bat	drops_out	lsaa	2	LSA	species_intrinsic	high	lsa(A) is species-intrinsic in Enterococcus faecalis (acquired elsewhere); the bat contigs are Enterococcus chromosome
+nathusius_bat	drops_out	rahn	4	RAHN	species_intrinsic	low	blaRAHN is the chromosomal class A beta-lactamase of Rahnella; bat contigs are Rahnella
+nathusius_bat	drops_out	srt	1	SRT	species_intrinsic	high	blaSRT is the chromosomal AmpC of Serratia marcescens; bat contigs are Serratia
+nathusius_bat	drops_out	tet41	1	TETA	species_intrinsic	medium	all strict/main TETA hits are the tet(41) allele (MEG_7023), on Serratia chromosome contigs
+nathusius_bat	added	mpha	1	MPHA	acquired	high	mobile allele: NCBI identical records: Escherichia 2096, Klebsiella 1216, Enterobacter 177; plasmid 3734 / chromosome 353
+nathusius_bat	added	mrx	1	MRX	acquired	high	mobile allele: NCBI identical records: Escherichia 2347, Klebsiella 1402, Enterobacter 168; plasmid 4140 / chromosome 377
+wood_pigeon	added	mphb	1	MPHB	acquired	medium	mph(B) is a plasmid-borne macrolide phosphotransferase; the hit allele is MEGARes-intrinsic (E. coli chromosome copy)
+blank	added	qacl	1	QACL	acquired	high	mobile allele: NCBI identical records: Klebsiella 29, Aeromonas 13, Salmonella 6; plasmid 27 / chromosome 31

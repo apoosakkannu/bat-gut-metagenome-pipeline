@@ -1,0 +1,86 @@
+{
+ "t1a": "docs/erwiniaceae_cross_check/T1a_T2_bins_gtdb_silva_ani.tsv",
+ "s11a": "supplement/S11a_public_bat_samples.tsv",
+ "s1": "supplement/S1_samples_508.tsv",
+ "drop_quality": "low",
+ "expected_bins": 34,
+ "min_secretion_genes": 5,
+ "genus_order": [
+  "Erwinia",
+  "Pantoea",
+  "Lonsdalea",
+  "Rosenbergiella",
+  "Rahnella",
+  "Serratia",
+  "Serratia_A",
+  "Serratia_J",
+  "Asaia"
+ ],
+ "genus_colours": [
+  "#117733",
+  "#44AA99",
+  "#999933",
+  "#88CCEE",
+  "#332288",
+  "#CC6677",
+  "#AA4499",
+  "#882255",
+  "#DDCC77"
+ ],
+ "genus_hatches": [
+  "",
+  "///",
+  "",
+  "\\\\\\",
+  "",
+  "...",
+  "",
+  "xxx",
+  ""
+ ],
+ "kind_colours": [
+  "#0072B2",
+  "#D55E00"
+ ],
+ "kind_markers": [
+  "o",
+  "s"
+ ],
+ "kind_labels": {
+  "hrp": "hrp gene",
+  "hrc": "hrc (T3SS core) gene"
+ },
+ "diet_groups": {
+  "frugivory": "plant",
+  "nectarivory": "plant",
+  "insectivory": "insect"
+ },
+ "cohort_colours": [
+  "#88CCEE",
+  "#117733"
+ ],
+ "cohort_hatches": [
+  "",
+  "///"
+ ],
+ "cohort_labels": {
+  "public": "public bat samples (S11)",
+  "ours": "our Nathusius\u2019 bats"
+ },
+ "width_mm": 170,
+ "height_mm": 190,
+ "top_mm": 10,
+ "left_mm": 28,
+ "legend_w_mm": 46,
+ "gap_mm": 20,
+ "panel_a_mm": 48,
+ "panel_b_mm": 34,
+ "panel_c_mm": 22,
+ "png_dpi": 600,
+ "s7p": "supplement/S7p_plant_pathogen_markers_by_bin.tsv",
+ "s11b": "supplement/S11b_public_bat_bins.tsv",
+ "our_bat_host": "Nathusius bat",
+ "expected_secretion_bins": 3,
+ "expected_public_bins": 10,
+ "s4": "supplement/S4_bins_508.tsv"
+}

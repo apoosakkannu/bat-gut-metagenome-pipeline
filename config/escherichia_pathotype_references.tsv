@@ -1,0 +1,63 @@
+refseq_accession	species	strain	assembly_name	assembly_level	refseq_category	panel_group	pathotype	serotype_published	note
+GCF_000026545.1	Escherichia coli	E2348/69	ASM2654v1	Complete Genome	na	epec	EPEC	O127:H6	tEPEC prototype, bundle-forming pilus, LEE eae alpha1 (O127:H6)
+GCF_000025165.1	Escherichia coli	CB9615	ASM2516v1	Complete Genome	na	epec	EPEC	O55:H7	atypical EPEC O55:H7, the immediate ancestral clone of O157:H7
+GCF_000008865.2	Escherichia coli	Sakai	ASM886v2	Complete Genome	reference genome	ehec	EHEC/STEC	O157:H7	O157:H7 Sakai, stx1+stx2, LEE eae gamma1
+GCF_000732965.1	Escherichia coli	EDL933	ASM73296v1	Complete Genome	na	ehec	EHEC/STEC	O157:H7	O157:H7 EDL933, stx1+stx2, LEE eae gamma1
+GCF_000091005.1	Escherichia coli	11368	ASM9100v1	Complete Genome	na	ehec	EHEC/STEC	O26:H11	O26:H11 11368, stx1, LEE eae beta1
+GCF_000010745.1	Escherichia coli	12009	ASM1074v1	Complete Genome	na	ehec	EHEC/STEC	O103:H2	O103:H2 12009, stx1, LEE eae epsilon
+GCF_000010765.1	Escherichia coli	11128	ASM1076v1	Complete Genome	na	ehec	EHEC/STEC	O111:H-	O111:H- 11128, stx1, LEE eae theta/gamma2
+GCF_000210475.1	Escherichia coli	H10407	ASM21047v1	Complete Genome	na	etec	ETEC	O78:H11	H10407, LT and ST enterotoxins, CFA/I
+GCF_000017745.1	Escherichia coli	E24377A	ASM1774v1	Complete Genome	na	etec	ETEC	na	E24377A, LT and ST enterotoxins
+GCF_000027125.1	Escherichia coli	042	ASM2712v1	Complete Genome	na	eaec	EAEC	O44:H18	042, aggregative adherence fimbriae AAF/II, pAA plasmid
+GCF_000299455.1	Escherichia coli	2011C-3493	ASM29945v1	Complete Genome	na	eaec	EAEC/STEC	O104:H4	O104:H4 2011C-3493, 2011 outbreak EAEC-STEC hybrid
+GCF_000167915.2	Escherichia coli	53638	ASM16791v2	Contig	na	eiec	EIEC	na	53638, invasion plasmid pINV, ipaH
+GCF_000007445.1	Escherichia coli	CFT073	ASM744v1	Complete Genome	na	upec	UPEC	O6:K2:H1	CFT073, pyelonephritis isolate, pap/hly/cnf1
+GCF_000013265.1	Escherichia coli	UTI89	ASM1326v1	Complete Genome	na	upec	UPEC	O18:K1:H7	UTI89, cystitis isolate
+GCF_000013305.1	Escherichia coli	536	ASM1330v1	Complete Genome	na	upec	UPEC	O6:K15:H31	536, pyelonephritis isolate, five pathogenicity islands
+GCF_000026325.1	Escherichia coli	UMN026	ASM2632v2	Chromosome	na	upec	UPEC	na	UMN026, extraintestinal phylogroup D
+GCF_000014845.1	Escherichia coli	APEC O1	ASM1484v1	Complete Genome	na	apec	APEC	O1:K1:H7	APEC O1:K1, ColBM plasmid pAPEC-O1-ColBM
+GCF_000332755.1	Escherichia coli	APEC O78	ASM33275v1	Complete Genome	na	apec	APEC	O78	APEC O78
+GCF_000025745.1	Escherichia coli	IHE3034	ASM2574v1	Complete Genome	na	nmec	NMEC	O18:K1:H7	IHE3034, neonatal meningitis O18:K1:H7
+GCF_000817345.1	Escherichia coli	RS218	ASM81734v1	Contig	na	nmec	NMEC	O18:K1:H7	RS218, neonatal meningitis O18:K1:H7
+GCF_000026285.1	Escherichia coli	S88	ASM2628v2	Complete Genome	na	nmec	NMEC	O45:K1:H7	S88, neonatal meningitis O45:K1:H7
+GCF_000005845.2	Escherichia coli	K-12 MG1655	ASM584v2	Complete Genome	reference genome	lab	commensal/lab	OR:H48	K-12 MG1655, the E. coli species reference
+GCF_000010245.2	Escherichia coli	K-12 W3110	ASM1024v1	Complete Genome	na	lab	commensal/lab	na	K-12 W3110
+GCF_000017765.1	Escherichia coli	HS	ASM1776v1	Complete Genome	na	commensal	commensal	na	HS, human commensal
+GCF_003546975.1	Escherichia coli	Nissle 1917	ASM354697v1	Complete Genome	na	commensal	probiotic	O6:K5:H1	Nissle 1917
+GCF_000010385.1	Escherichia coli	SE11	ASM1038v1	Complete Genome	na	commensal	commensal	na	SE11, human faecal commensal
+GCF_000743255.1	Escherichia coli	ATCC 25922	ASM74325v1	Complete Genome	na	lab	quality-control	na	ATCC 25922 quality-control strain
+GCF_000006925.2	Shigella flexneri	2a 301	ASM692v2	Complete Genome	reference genome	shigella	EIEC-like	na	Shigella flexneri 2a 301
+GCF_002950395.1	Shigella sonnei	na	ASM295039v1	Complete Genome	reference genome	shigella	EIEC-like	na	Shigella sonnei
+GCF_002290485.1	Shigella boydii	na	ASM229048v1	Contig	reference genome	shigella	EIEC-like	na	Shigella boydii
+GCF_022354085.1	Shigella dysenteriae	na	ASM2235408v1	Complete Genome	reference genome	shigella	EIEC-like	na	Shigella dysenteriae
+GCF_028622335.1	Escherichia albertii	na	ASM2862233v1	Complete Genome	reference genome	species	na	na	Escherichia albertii species reference
+GCF_020097475.1	Escherichia fergusonii	na	ASM2009747v1	Complete Genome	reference genome	species	na	na	Escherichia fergusonii species reference
+GCF_902498915.1	Escherichia ruysiae	OPT1704	OPT1704	Contig	reference genome	species	na	na	Escherichia ruysiae species reference, cryptic clade
+GCF_014836715.1	Escherichia whittamii	na	ASM1483671v1	Scaffold	reference genome	species	na	na	Escherichia whittamii species reference
+GCF_029962465.1	Escherichia marmotae	na	ASM2996246v1	Complete Genome	reference genome	marmotae	na	O4:H56	Escherichia marmotae species reference
+GCF_002900365.1	Escherichia marmotae	HT073016	ASM290036v1	Complete Genome	na	marmotae	na	na	Escherichia marmotae HT073016, Marmota himalayana type strain
+GCF_988248215.1	Escherichia marmotae	CB240	301660L_long_read_assembly	Complete Genome	na	marmotae_invasive	na	na	E. marmotae CB240 human blood culture, UK NEKSUS PRJEB108305
+GCF_988254685.1	Escherichia marmotae	NB190	NB190_long_read_assembly	Complete Genome	na	marmotae_invasive	na	na	E. marmotae NB190 human blood culture, UK NEKSUS PRJEB108305
+GCF_988247975.1	Escherichia marmotae	AX421	302135L_long_read_assembly	Complete Genome	na	marmotae_invasive	na	na	E. marmotae AX421 human blood culture, UK NEKSUS PRJEB108305
+GCF_988257145.1	Escherichia marmotae	NB140	NB140_long_read_assembly	Complete Genome	na	marmotae_invasive	na	na	E. marmotae NB140 human blood culture, UK NEKSUS PRJEB108305
+GCF_916400015.1	Escherichia marmotae	HUSEmarmC1	HUSEmarmC1	Contig	na	marmotae_invasive	na	na	E. marmotae HUSEmarmC1 Norwegian human invasive isolate, Sivertsen et al. 2022 (mSphere), Haukeland University Hospital, PRJEB47670
+GCF_916397085.1	Escherichia marmotae	HUSEmarmC2	HUSEmarmC2	Contig	na	marmotae_invasive	na	na	E. marmotae HUSEmarmC2 Norwegian human invasive isolate, Sivertsen et al. 2022 (mSphere), Haukeland University Hospital, PRJEB47670
+GCF_916398445.1	Escherichia marmotae	HUSEmarmC3	HUSEmarmC3	Contig	na	marmotae_invasive	na	na	E. marmotae HUSEmarmC3 Norwegian human invasive isolate, Sivertsen et al. 2022 (mSphere), Haukeland University Hospital, PRJEB47670
+GCF_916401145.1	Escherichia marmotae	HUSEmarmC4a	HUSEmarmC4a	Contig	na	marmotae_invasive	na	na	E. marmotae HUSEmarmC4a Norwegian human invasive isolate, Sivertsen et al. 2022 (mSphere), Haukeland University Hospital, PRJEB47670
+GCF_002190105.1	Escherichia coli	ECOR01	ASM219010v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup A by EzClermont in this panel's screen
+GCF_002190145.1	Escherichia coli	ECOR02	ASM219014v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup A by EzClermont in this panel's screen
+GCF_002190205.1	Escherichia coli	ECOR05	ASM219020v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup A by EzClermont in this panel's screen
+GCF_002190625.1	Escherichia coli	ECOR26	ASM219062v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B1 by EzClermont in this panel's screen
+GCF_002190645.1	Escherichia coli	ECOR27	ASM219064v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B1 by EzClermont in this panel's screen
+GCF_002190675.1	Escherichia coli	ECOR28	ASM219067v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B1 by EzClermont in this panel's screen
+GCF_002189755.1	Escherichia coli	ECOR52	ASM218975v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B2 by EzClermont in this panel's screen
+GCF_002189745.1	Escherichia coli	ECOR53	ASM218974v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B2 by EzClermont in this panel's screen
+GCF_002189715.1	Escherichia coli	ECOR54	ASM218971v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup B2 by EzClermont in this panel's screen
+GCF_002190165.1	Escherichia coli	ECOR04	ASM219016v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup D by EzClermont in this panel's screen
+GCF_002190945.1	Escherichia coli	ECOR47	ASM219094v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup D by EzClermont in this panel's screen
+GCF_002190715.1	Escherichia coli	ECOR31	ASM219071v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup E by EzClermont in this panel's screen
+GCF_002190935.1	Escherichia coli	ECOR42	ASM219093v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup E by EzClermont in this panel's screen
+GCF_002190815.1	Escherichia coli	ECOR35	ASM219081v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup F by EzClermont in this panel's screen
+GCF_002190825.1	Escherichia coli	ECOR36	ASM219082v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup F by EzClermont in this panel's screen
+GCF_002191075.1	Escherichia coli	ECOR44	ASM219107v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup G by EzClermont in this panel's screen
+GCF_002190075.1	Escherichia coli	ECOR70	ASM219007v1	Contig	na	ecor	commensal	na	ECOR reference collection (PRJNA321606), phylogroup U by EzClermont in this panel's screen

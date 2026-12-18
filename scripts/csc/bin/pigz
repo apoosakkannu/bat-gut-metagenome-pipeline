@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# pigz for public_bats_download (`pigz -dc <file>`): the system or module pigz when there is one, else gzip, which
+# reads the same files. Before the module change, pigz may have come from one of the modules loaded in the job shell.
+self_dir=$(cd "$(dirname "$0")" && pwd)
+IFS=: read -ra parts <<< "$PATH"
+for p in "${parts[@]}"; do
+  [ "$(cd "$p" 2>/dev/null && pwd)" = "$self_dir" ] && continue
+  [ -x "$p/pigz" ] && exec "$p/pigz" "$@"
+done
+exec gzip "$@"

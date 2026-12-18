@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Rscript_ggtree for the set-level steps (patch 3): $ENV_ROOT/ggtree/bin/Rscript, the Tykky environment envs/csc/ggtree.yaml (the first
+# manuscript's lock), started through scripts/csc/bin/hostexec (outside the Snakemake container). Rules append
+# scripts/csc/post/bin to PATH, so a Rscript already on PATH wins (tests on the workstation).
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+[ -x "$ENV_ROOT/ggtree/bin/Rscript" ] || { echo "Rscript_ggtree: no $ENV_ROOT/ggtree/bin/Rscript (bash scripts/csc/build_software.sh ggtree)" >&2; exit 127; }
+exec "$top/scripts/csc/bin/hostexec" "$ENV_ROOT/ggtree/bin/Rscript" "$@"

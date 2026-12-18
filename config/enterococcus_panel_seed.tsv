@@ -1,0 +1,26 @@
+assembly_accession	assembly_name	group	source	note
+GCF_029024925.1	ASM2902492v1	faecalis_type	DSM 20478 type strain of the species	Enterococcus faecalis DSM 20478 type strain
+GCF_000007785.1	ASM778v1	faecalis_clinical	Homo sapiens, vancomycin-resistant clinical bloodstream isolate, USA	Enterococcus faecalis V583, first vancomycin-resistant clinical isolate sequenced, standard clinical reference
+GCF_000172575.2	ASM17257v2	faecalis_clinical	Homo sapiens oral cavity, laboratory reference strain	Enterococcus faecalis OG1RF, plasmid-free clinical reference strain
+GCF_014844235.1	ASM1484423v1	faecalis_animal	Gallus gallus domesticus faeces, Alberta Canada 2016	Enterococcus faecalis EGM183, poultry gut isolate
+GCF_050425945.1	ASM5042594v1	faecalis_environmental	wastewater, Adelaide Australia 2020	Enterococcus faecalis Efa-W12, environmental wastewater isolate
+GCF_029023785.1	ASM2902378v1	faecium	DSM 20477 type strain of the species	Enterococcus faecium DSM 20477 type strain
+GCF_009734005.1	ASM973400v2	faecium	Homo sapiens, hospital isolate, Hangzhou China 2017	Enterococcus faecium SRR24, RefSeq reference genome, hospital-adapted clade A
+GCF_019343125.1	ASM1934312v1	faecium	soil, Nanchang China 2019	Enterococcus lactis CX 2-6_2, former E. faecium clade B, RefSeq reference genome
+GCF_900474605.1	41594_C01	avian_associated	Gallus gallus caeca, NCTC12421 type strain of the species	Enterococcus cecorum NCTC12421 type strain, poultry commensal and pathogen
+GCF_000407225.1	Ente_colu_ATCC51263_V2	avian_associated	Columba livia (pigeon) intestine, type strain of the species	Enterococcus columbae DSM 7374 type strain, pigeon-associated species
+GCF_001465345.1	ASM146534v1	environmental	drinking water, Jablunkov Czech Republic 1995	Enterococcus rotai LMG 26678 type strain
+GCF_001730295.1	ASM173029v1	environmental	Aegopodium sp. flower, Lipina Czech Republic 2009	Enterococcus plantarum LMG 26214 type strain
+GCF_001730315.1	ASM173031v1	environmental	drinking water, Frydek-Mistek Czech Republic 1997	Enterococcus ureilyticus LMG 26676 type strain
+GCF_019218635.1	ASM1921863v1	environmental	Coffea arabica beans, Chiayi Taiwan 2012	Enterococcus alishanensis ALS3 type strain
+GCF_000271405.2	ASM27140v2	related_species	ATCC 9790 type strain of the species	Enterococcus hirae ATCC 9790 type strain, avian and mammalian gut species
+GCF_019048325.1	ASM1904832v1	related_species	FDAARGOS 1437 type strain of the species	Enterococcus durans FDAARGOS 1437 type strain
+GCF_021496385.1	ASM2149638v1	related_species	swine, Hefei China 2018	Enterococcus gallinarum EG81, intrinsically vancomycin-resistant VanC species
+GCF_016127635.1	ASM1612763v1	related_species	FDAARGOS_998 type strain of the species	Enterococcus casseliflavus FDAARGOS_998 type strain, VanC group
+GCF_002813755.1	ASM281375v1	related_species	soil, Germany 1986	Enterococcus mundtii DSM 4838 type strain, RefSeq reference genome
+GCF_003711125.1	ASM371112v1	related_species	Homo sapiens abscess, Washington DC USA 2015	Enterococcus avium FDAARGOS_184, avium species group
+GCF_000407205.1	Ente_vill_ATCC700913_V2	related_species	Sus scrofa intestine, ATCC 700913 type strain of the species	Enterococcus villorum ATCC 700913 type strain
+GCF_019175485.1	ASM1917548v1	related_species	stream surface water, Giubiasco Switzerland 2020	Enterococcus raffinosus F162_2, avium species group
+GCF_003343305.1	ASM334330v1	related_species	cow milk, Tsukuba Japan 2010	Enterococcus gilvus CR1, avium species group
+GCF_002290025.1	ASM229002v1	related_species	Ottawa Canada 2013	Enterococcus thailandicus a523, faecium species group
+GCF_053761725.1	ASM5376172v1	related_species	Canis lupus familiaris faeces, Belgium 1993	Enterococcus canintestini SS1787, faecalis-adjacent gut species

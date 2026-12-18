@@ -1,0 +1,5 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 10i; MAFFT and IQ-TREE per marker, DIAMOND once)
+# The trees are the whole cost: one MAFFT + IQ-TREE (-m MFP -B 1000, 4 threads) per marker that reaches four
+# sequences. The amsA pilot (27 sequences) took a few minutes; allow for the markers that carry most of the 270
+# animals. Raise the hours rather than the cores: the jobs are many and small.
+post_plant_trees_10i	8	24	8

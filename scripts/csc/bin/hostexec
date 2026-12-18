@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Start a tool OUTSIDE the Snakemake container (Anbu, Roihu, 2026-12-04: RAE_8 job 3709055 stopped in
+# public_bats_binning_depth with "[ ERROR ] Installation for .../csc_envs/metabat2/ is not mounted. Wrapper called from
+# another container?"). Snakemake runs inside its own Tykky container (csc_envs/snakemake), so every rule shell is a
+# process of that container, and a Tykky wrapper of another environment refuses to start there. Called through the
+# links of the same name in this folder (metabat2, jgi_summarize_bam_contig_depths, run_MaxBin.pl, metawrap, checkm,
+# pyrodigal, kma, amrfinder, rgi, genomad, abricate, args_oap (database folder bound, below), give_completeness, and the Python module tools concoct*, checkm2, gtdbtk,
+# emapper.py), or as `hostexec <command or absolute path> [args]` (VirulenceFinder: `hostexec
+# $ENV_ROOT/virulencefinder/bin/python -m virulencefinder ...`, scripts/csc/run_virulencefinder.sh).
+#   Inside a container: the command line (with the current folder and a few variables) is handed to the broker
+#     (scripts/csc/hostexec_broker.sh), which scripts/csc/bin/snakemake starts in the job shell beside Snakemake.
+#     The broker runs it in the job shell, outside every container, exactly as from a login shell; its stdout and
+#     stderr come back through two FIFOs, and its exit code is ours. stdin is NOT passed on (the tool gets /dev/null;
+#     no rule pipes data into these tools). A TERM/INT/HUP to us stops the tool's process group, and so does the end of Snakemake.
+#   Outside a container: module commands (config/csc/tool_modules.tsv) go to modtool, the others to the Tykky
+#     environment that has them ($ENV_ROOT/<env>/bin, TYKKY_ENVS order); `hostexec --which <command>` prints that path.
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../.." && pwd)
+cmd=$(basename "$0")
+if [ "$cmd" = hostexec ]; then
+  [ $# -ge 1 ] || { echo "usage: hostexec [--which] <command> [args]" >&2; exit 2; }
+  cmd=$1; shift
+fi
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+
+real_path() {  # <command>: modtool (module), absolute path, or the Tykky environment's wrapper
+  local c=$1 e
+  case $c in /*) echo "$c"; return 0 ;; esac
+  if awk -F'\t' -v c="$c" '!/^#/ && $1==c {f=1} END{exit !f}' "$top/config/csc/tool_modules.tsv"; then
+    echo "$self_dir/modtool"; return 0; fi
+  for e in $TYKKY_ENVS; do [ -x "$ENV_ROOT/$e/bin/$c" ] && { echo "$ENV_ROOT/$e/bin/$c"; return 0; }; done
+  return 1
+}
+if [ "$cmd" = --which ]; then real_path "$1" || { echo "not found"; exit 1; }; exit 0; fi
+
+# ARGs-OAP 3.2.4 reads gg85, ko30 and sarg (and their indexes) only from its own package folder site-packages/args_oap/db,
+# and on first use tries to build the indexes there; in the read-only Tykky image that fails ("Building databases ...",
+# UnboundLocalError: dbtype, make_db.py line 42; Anbu, screens job of RAE_8, 2026-12-07). So the database folder of
+# setup_databases.sh (same package files, indexes built there by `args_oap make_db`) is bound over that folder.
+argsoap_bind() {
+  local db=${ARGSOAP_DB_DIR:-$DB_ROOT/sarg_argsoap} f cache=$ENV_ROOT/args_oap/args_oap_db_path.txt dest
+  if [ ! -s "$cache" ]; then  # the package folder inside the image (once; it depends on the image's Python version)
+    "$ENV_ROOT/args_oap/bin/python" -I -c "import importlib.util as u, os; print(os.path.join(os.path.dirname(u.find_spec('args_oap').origin), 'db'))" \
+      > "$cache.$$" && mv "$cache.$$" "$cache" || { rm -f "$cache.$$"; echo "hostexec: args_oap: package folder not found" >&2; exit 127; }
+  fi
+  dest=$(cat "$cache")
+  # already bound by hand (SINGULARITY_BIND=<folder>:<dest> in the job, the 7 Dec workaround): keep that bind
+  case ",${SINGULARITY_BIND:-},${APPTAINER_BIND:-}," in *":$dest,"*|*":$dest:"*) return 0 ;; esac
+  for f in sarg.fasta.dmnd sarg.fasta.pdb ko30.fasta.dmnd ko30.fasta.pdb gg85.fasta.bwt gg85.fasta.ndb ko30_structure.txt \
+           single-component_structure.txt two-component_structure.txt multi-component_structure.txt; do
+    [ -e "$db/$f" ] || { echo "hostexec: args_oap: no $db/$f; build the indexes there first (rm $db/.done; bash scripts/csc/setup_databases.sh sarg)" >&2; exit 127; }
+  done
+  # SINGULARITY_BIND, as in Anbu's working run (job 3741579); the Tykky wrapper adds its own binds to it
+  export SINGULARITY_BIND="${SINGULARITY_BIND:+$SINGULARITY_BIND,}$db:$dest"
+}
+
+if [ -z "${APPTAINER_CONTAINER:-}${SINGULARITY_CONTAINER:-}${APPTAINER_NAME:-}${SINGULARITY_NAME:-}" ]; then
+  real=$(real_path "$cmd") || { echo "hostexec: $cmd is neither in tool_modules.tsv nor in a Tykky environment of $ENV_ROOT" >&2; exit 127; }
+  [ "$real" = "$self_dir/modtool" ] && exec "$real" "$cmd" "$@"
+  [ "$cmd" = args_oap ] && argsoap_bind
+  exec "$real" "$@"
+fi
+
+[ -n "${HOSTEXEC_DIR:-}" ] && [ -d "$HOSTEXEC_DIR" ] && [ -e "$HOSTEXEC_DIR/alive" ] || {
+  echo "hostexec: $cmd was called inside a container, but no broker runs (HOSTEXEC_DIR='${HOSTEXEC_DIR:-}')." >&2
+  echo "hostexec: start Snakemake through scripts/csc/bin/snakemake (env_setup.sh puts it first on PATH)." >&2
+  exit 127; }
+q=$(mktemp -d "$HOSTEXEC_DIR/req.XXXXXX")
+mkfifo "$q/out" "$q/err"
+{
+  printf 'cd %q || exit 126\n' "$PWD"
+  for v in T TMPDIR OMP_NUM_THREADS STALL_MIN ${HOSTEXEC_PASS_VARS:-}; do
+    [ -n "${!v+x}" ] && printf 'export %s=%q\n' "$v" "${!v}"
+  done
+  printf 'exec hostexec'; printf ' %q' "$cmd" "$@"; printf '\n'
+} > "$q/cmd.sh"
+trap 'touch "$q/kill"' TERM INT HUP
+cat "$q/out" & co=$!
+cat "$q/err" >&2 & ce=$!
+touch "$q/go"
+for p in $co $ce; do while kill -0 "$p" 2>/dev/null; do wait "$p" || true; done; done
+while [ ! -e "$q/rc" ]; do
+  [ -e "$HOSTEXEC_DIR/alive" ] || { echo "hostexec: the broker stopped before $cmd ended" >&2; exit 125; }
+  sleep 0.5
+done
+rc=$(cat "$q/rc"); rm -rf "$q"
+exit "$rc"

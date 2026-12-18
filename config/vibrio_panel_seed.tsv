@@ -1,0 +1,36 @@
+assembly_accession	assembly_name	group	source	note
+GCF_000006745.1	ASM674v1	pandemic_clinical	human clinical isolate, Bangladesh 1975	O1 El Tor N16961, seventh-pandemic reference genome
+GCF_000016245.1	ASM1624v1	pandemic_clinical	human clinical isolate, India 1960s	O1 classical O395, sixth-pandemic/classical biotype reference
+GCF_000021605.1	ASM2160v1	pandemic_clinical	human clinical isolate, Indonesia 1937	O1 El Tor M66-2, pre-seventh-pandemic El Tor lineage
+GCF_000166455.1	ASM16645v2	pandemic_clinical	human stool, Haiti 2010	O1 2010EL-1786, Haiti epidemic seventh-pandemic wave 3
+GCF_000765415.1	ASM76541v1	pandemic_clinical	human clinical isolate, Haiti 2012	O1 Ogawa 2012EL-2176, later Haiti epidemic isolate
+GCF_013085075.1	ASM1308507v1	pandemic_clinical	human clinical isolate, Peru 1991	O1 El Tor C6706, Latin American epidemic laboratory strain
+GCF_002892855.1	ASM289285v1	pandemic_clinical	human faecal sample, USA/Peru 1992	O1 El Tor Inaba A1552, widely used seventh-pandemic strain
+GCF_017948345.1	ASM1794834v1	pandemic_clinical	human clinical isolate, India 1993	O139 MO10, the O139 Bengal epidemic clone
+GCF_900324425.1	48853_H01	pandemic_clinical	human clinical isolate, Bangladesh 2013	O139 serogroup, later Bangladeshi O139 isolate
+GCF_937000115.1	CNRVC190247	pandemic_clinical	human stool, Yemen 2018	O1 El Tor, Yemen outbreak, seventh-pandemic wave 3
+GCF_052956585.1	ASM5295658v1	pandemic_clinical	human faecal sample, DR Congo 2022	O1 El Tor CTMA_1861, recent African epidemic isolate
+GCF_045689325.1	Assembly of V52	nonpandemic_clinical	human clinical isolate, Sudan 1968	Serogroup O37 V52, non-O1/non-O139 with a constitutive T6SS
+GCF_000969265.1	ASM96926v1	nonpandemic_clinical	human diarrhoeal stool, Philippines 1962	Serogroup O27 strain 10432-62, non-O1/non-O139
+GCF_000969235.1	ASM96923v1	nonpandemic_clinical	human diarrhoeal stool, India 1974	Serogroup O49 strain 1154-74, non-O1/non-O139
+GCF_055389885.1	ASM5538988v1	nonpandemic_clinical	human stool, Japan 1993	Serogroup O141 RIMD 2214379, non-O1/non-O139
+GCF_053220635.1	ASM5322063v1	nonpandemic_clinical	human clinical isolate, China 2019	Non-O1/non-O139 NOVC05, sporadic clinical lineage
+GCF_040805305.1	ASM4080530v1	nonpandemic_clinical	human bile, China 2022	Non-O1/non-O139 C3616, extraintestinal isolate
+GCF_008369605.1	ASM836960v1	environmental	lake water, USA 2017	RFB16, North Park Lake, temperate freshwater
+GCF_003063885.1	ASM306388v1	environmental	coastal water, USA 2004	Sa5Y, Californian coastal survey isolate
+GCF_013357605.1	ASM1335760v1	environmental	coastal water, USA 2004	W10G, Californian coastal survey isolate
+GCF_000788715.2	ASM78871v2	environmental	environmental water, Haiti 2012	2012Env-9, environmental counterpart of the Haiti epidemic
+GCF_001854425.1	ASM185442v1	environmental	environmental water, Haiti 2012	Env-390, Haitian aquatic reservoir isolate
+GCF_004328575.1	ASM432857v1	environmental	surface water, Russia 2016	Strain 20000, O1 from water without an associated outbreak
+GCF_008369465.1	ASM836946v1	waterbird	wild bird, Germany 2019	V918-19, German wild-bird surveillance set
+GCF_008369485.1	ASM836948v1	waterbird	wild bird, Germany 2019	V923-19, German wild-bird surveillance set
+GCF_008369865.1	ASM836986v1	waterbird	wild bird, Germany 2019	V917-19, German wild-bird surveillance set
+GCF_014281135.1	ASM1428113v1	waterbird	migratory bird, China 2017	C16-2-29, Wuliangsuhai wetland migratory-bird isolate
+GCF_019092625.1	ASM1909262v1	waterbird	migratory bird, China 2018	C19x.b, Chifeng migratory-bird isolate
+GCF_900538065.1	59617_E01	paracholerae	historical clinical collection, Egypt 1916	V. paracholerae NCTC 30, the oldest sequenced isolate of the species
+GCF_037672085.1	ASM3767208v1	paracholerae	seawater, USA 2011	V. paracholerae SIO, marine isolate
+GCF_000737015.1	GFC_21	paracholerae	human diarrhoeal stool, Thailand 1993	V. paracholerae 490-93, clinical isolate
+GCF_002097755.1	ASM209775v1	paracholerae	human stool, Mozambique 2008	V. paracholerae CISM_300506, clinical isolate
+GCF_001558475.2	ASM155847v2	mimicus_outgroup	lake water, USA	V. mimicus FDAARGOS_112, outgroup for the V. cholerae clade
+GCF_000176375.1	ASM17637v1	mimicus_outgroup	human diarrhoeal stool, Bangladesh	V. mimicus MB-451, outgroup for the V. cholerae clade
+GCF_036553415.2	ASM3655341v2	mimicus_outgroup	water, Japan 1990	V. mimicus VM343, outgroup for the V. cholerae clade

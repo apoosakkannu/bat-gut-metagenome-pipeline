@@ -1,0 +1,113 @@
+study	sample	runs	alias	host	host_record	diet	wild	country	sample_type	instrument	pairs	gz	bases
+PRJNA1185808	SAMN44728426	SRR31341440	SZ2202	Cynopterus sphinx	Cynopterus sphinx	frugivory	wild	China: Guangdong	feces	Illumina NovaSeq X	40617327	6009040606	12266432754
+PRJNA1185808	SAMN44728445	SRR31341444	XY1839	Ia io	Ia io	carnivory	wild	China: Guizhou	feces	Illumina NovaSeq X	42916033	6151950988	12960641966
+PRJNA1185808	SAMN44728442	SRR31341447	XY1834	Ia io	Ia io	carnivory	wild	China: Guizhou	feces	Illumina NovaSeq X	39460069	5678624905	11916940838
+PRJNA1185808	SAMN44728438	SRR31341452	YZ1903	Megaderma lyra	Megaderma lyr	carnivory	wild	China: Hunan	feces	Illumina NovaSeq X	42019480	6245192534	12689882960
+PRJNA1185808	SAMN44728437	SRR31341453	YZ1902	Megaderma lyra	Megaderma lyr	carnivory	wild	China: Hunan	feces	Illumina NovaSeq X	44310119	6500195778	13381655938
+PRJNA1185808	SAMN44728432	SRR31341458	BJ1920	Myotis ricketti	Myotis ricketti	piscivory	wild	China: Beijing	feces	Illumina NovaSeq X	46448578	6725622870	14027470556
+PRJNA1185808	SAMN44728423	SRR31341443	DL2206	Rousettus leschenaultii	Rousettus leschenaulti	frugivory	wild	China: Yunnan	feces	Illumina NovaSeq X	39837281	5780069282	12030858862
+PRJNA1185808	SAMN44728441	SRR31341448	XY1912	Ia io	Ia io	carnivory	wild	China: Guizhou	feces	Illumina NovaSeq X	50852601	6729124198	15357485502
+PRJNA1185808	SAMN44728433	SRR31341457	BJ1921	Myotis ricketti	Myotis ricketti	piscivory	wild	China: Beijing	feces	Illumina NovaSeq X	48933171	7055400629	14777817642
+PRJNA1185808	SAMN44728431	SRR31341459	KM1902	Rhinolophus affinis	Rhinolophus affinis	insectivory	wild	China: Yunnan	feces	Illumina NovaSeq X	44751227	6482543422	13514870554
+PRJNA1185808	SAMN44728428	SRR31341438	KM1915	Rhinolophus affinis	Rhinolophus affinis	insectivory	wild	China: Yunnan	feces	Illumina NovaSeq X	45927171	6629931834	13870005642
+PRJNA1185808	SAMN44728425	SRR31341441	SZ2201	Cynopterus sphinx	Cynopterus sphinx	frugivory	wild	China: Guangdong	feces	Illumina NovaSeq X	47265949	6940142959	14274316598
+PRJNA1185808	SAMN44728443	SRR31341446	XY1835	Ia io	Ia io	carnivory	wild	China: Guizhou	feces	Illumina NovaSeq X	40071352	5742816470	12101548304
+PRJNA1185808	SAMN44728420	SRR31341462	DL2202	Rousettus leschenaultii	Rousettus leschenaulti	frugivory	wild	China: Yunnan	feces	Illumina NovaSeq X	41884821	6158120598	12649215942
+PRJNA1185808	SAMN44728444	SRR31341445	XY1836	Ia io	Ia io	carnivory	wild	China: Guizhou	feces	Illumina NovaSeq X	41299283	5955024729	12472383466
+PRJNA1185808	SAMN44728422	SRR31341450	DL2205	Rousettus leschenaultii	Rousettus leschenaulti	frugivory	wild	China: Yunnan	feces	Illumina NovaSeq X	83905048	12416745947	25339324496
+PRJNA1185808	SAMN44728439	SRR31341451	YZ1907	Megaderma lyra	Megaderma lyr	carnivory	wild	China: Hunan	feces	Illumina NovaSeq X	45413604	6724831560	13714908408
+PRJNA1185808	SAMN44728421	SRR31341461	DL2203	Rousettus leschenaultii	Rousettus leschenaulti	frugivory	wild	China: Yunnan	feces	Illumina NovaSeq X	49315190	7258587719	14893187380
+PRJNA1185808	SAMN44728429	SRR31341437	KM1927	Rhinolophus affinis	Rhinolophus affinis	insectivory	wild	China: Yunnan	feces	Illumina NovaSeq X	46165704	6608232167	13942042608
+PRJNA1185808	SAMN44728427	SRR31341439	SZ2203	Cynopterus sphinx	Cynopterus sphinx	frugivory	wild	China: Guangdong	feces	Illumina NovaSeq X	46875906	6858911989	14156523612
+PRJNA1185808	SAMN44728424	SRR31341442	DL2207	Rousettus leschenaultii	Rousettus leschenaulti	frugivory	wild	China: Yunnan	feces	Illumina NovaSeq X	47457802	6901499880	14332256204
+PRJNA1185808	SAMN44728440	SRR31341449	YZ1908	Megaderma lyra	Megaderma lyr	carnivory	wild	China: Hunan	feces	Illumina NovaSeq X	45271055	6770870191	13671858610
+PRJNA1185808	SAMN44728436	SRR31341454	BJ2172	Myotis ricketti	Myotis ricketti	piscivory	wild	China: Beijing	feces	Illumina NovaSeq X	44528433	6440718226	13447586766
+PRJNA1185808	SAMN44728435	SRR31341455	BJ2166	Myotis ricketti	Myotis ricketti	piscivory	wild	China: Beijing	feces	Illumina NovaSeq X	38292151	5581777465	11564229602
+PRJNA1185808	SAMN44728434	SRR31341456	BJ1933	Myotis ricketti	Myotis ricketti	piscivory	wild	China: Beijing	feces	Illumina NovaSeq X	45346727	6478156710	13694711554
+PRJNA1185808	SAMN44728430	SRR31341460	KM1929	Rhinolophus affinis	Rhinolophus affinis	insectivory	wild	China: Yunnan	feces	Illumina NovaSeq X	53816650	7671265146	16252628300
+PRJNA415003	SAMN07811879	SRR6202109,SRR6202108	GB9_19	Macroderma gigas	Macroderma gigas	carnivory	wild	Australia: Pilbarra	feces	Illumina HiSeq 2000	180430	26386988	36446860
+PRJNA415003	SAMN07811891	SRR6202124	REF_3	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	29829	5142580	6025458
+PRJNA415003	SAMN07811849	SRR6202083	DESRmilk1	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Mexico	feces	BGISEQ-500	4529842	586937185	915028084
+PRJNA415003	SAMN07811853	SRR6202087	DESRvamp1	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	BGISEQ-500	49207977	6938515491	9940011354
+PRJNA415003	SAMN07811858	SRR6202091	DR_1508	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	6167858	805266450	1245907316
+PRJNA415003	SAMN07811862	SRR6202095	DR_542	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	20862325	2796100794	4214189650
+PRJNA415003	SAMN07811873	SRR6202098	EB_AK	Macroderma gigas	Macroderma gigas	extraction blank	wild	not given	feces	BGISEQ-500	106703	14553515	21554006
+PRJNA415003	SAMN07811877	SRR6202105,SRR6202106	GB2_2	Macroderma gigas	Macroderma gigas	carnivory	wild	Australia: Pilbarra	feces	BGISEQ-500,Illumina HiSeq 2000	177003	27755340	35754606
+PRJNA415003	SAMN07811880	SRR6202110,SRR6202111	RAE_10	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	35423707	5534643074	7155588814
+PRJNA415003	SAMN07811881	SRR6202112,SRR6202113	RAE_2	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	259831	41049937	52485862
+PRJNA415003	SAMN07811883	SRR6202115	RAE_4	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	102329	15723699	20670458
+PRJNA415003	SAMN07811888	SRR6202120	RAE_EB	Rousettus aegyptiacus	Rousettus aegyptiacus	extraction blank	captive (Copenhagen Zoo)	not given	feces	Illumina HiSeq 2000	5366	784319	1083932
+PRJNA415003	SAMN07811893	SRR6202127	RHIF_1	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	8793	1368011	1776186
+PRJNA415003	SAMN07811897	SRR6202130	RHIF_5	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	28477	4410099	5752354
+PRJNA415003	SAMN07811869	SRR6202136,SRR6202135	Vamp_5085	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	181331544	27848257542	36628971888
+PRJNA415003	SAMN07811850	SRR6202084	DESRmilk4	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Mexico	feces	BGISEQ-500	58491045	6170974825	11815191090
+PRJNA415003	SAMN07811854	SRR6202088	DESRvamp33	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	BGISEQ-500	5310870	731874622	1072795740
+PRJNA415003	SAMN07811857	SRR6202090	DR_02	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	13272365	1755731798	2681017730
+PRJNA415003	SAMN07811859	SRR6202092	DR_538	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	14941229	1992883930	3018128258
+PRJNA415003	SAMN07811863	SRR6202096	DR_554	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	1163939	153826424	235115678
+PRJNA415003	SAMN07811874	SRR6202099	EB_Lis	Macroderma gigas	Macroderma gigas	extraction blank	wild	not given	feces	BGISEQ-500	3555	501693	718110
+PRJNA415003	SAMN07811875	SRR6202101,SRR6202102,SRR6202100	GB10_9	Macroderma gigas	Macroderma gigas	carnivory	wild	Australia: Pilbarra	feces	BGISEQ-500	446685	66756543	90230370
+PRJNA415003	SAMN07811876	SRR6202103,SRR6202104	GB1_11	Macroderma gigas	Macroderma gigas	carnivory	wild	Australia: Pilbarra	feces	BGISEQ-500	152431	23001033	30791062
+PRJNA415003	SAMN07811886	SRR6202118	RAE_8	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	19175100	2613517690	3873370200
+PRJNA415003	SAMN07811892	SRR6202125	REF_5	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	99806	17408919	20160812
+PRJNA415003	SAMN07811895	SRR6202128	RHIF_2	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	9275	1457430	1873550
+PRJNA415003	SAMN07811896	SRR6202129	RHIF_3	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	30545	4755733	6170090
+PRJNA415003	SAMN07811898	SRR6202131	RHIF_EB	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	extraction blank	wild	not given	feces	Illumina HiSeq 2000	17026	2272758	3439252
+PRJNA415003	SAMN07811866	SRR6202132	Vamp_4336	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	44221672	5614956514	8932777744
+PRJNA415003	SAMN07811851	SRR6202085	DESRrectSwb1	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Mexico	rectal swab	BGISEQ-500	313157	45118409	63257714
+PRJNA415003	SAMN07811860	SRR6202093	DR_540	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	13943081	1863157209	2816502362
+PRJNA415003	SAMN07811861	SRR6202094	DR_541	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	14135604	1859950564	2855392008
+PRJNA415003	SAMN07811864	SRR6202097	DR_577	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	809387	108476829	163496174
+PRJNA415003	SAMN07811890	SRR6202123	REF_2	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	27947	4818831	5645294
+PRJNA415003	SAMN07811894	SRR6202126	RHIF_10	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	64951	9871549	13120102
+PRJNA415003	SAMN07811867	SRR6202133	Vamp_4997	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	13236462	1766493589	2673765324
+PRJNA415003	SAMN07811868	SRR6202134	Vamp_5078	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	28920272	3809989065	5841894944
+PRJNA415003	SAMN07811870	SRR6202137	Vamp_5436	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	9135519	1211667797	1845374838
+PRJNA415003	SAMN07811855	SRR6202082	DESR_02	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Mexico	feces	Illumina HiSeq 2000	49509059	7694914566	10000829918
+PRJNA415003	SAMN07811852	SRR6202086	DESRrectSwb2	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Mexico	rectal swab	BGISEQ-500	28646031	3337379718	5786498262
+PRJNA415003	SAMN07811856	SRR6202089	DR_01	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Costa Rica	feces	BGISEQ-500	13732860	1814257043	2774037720
+PRJNA415003	SAMN07811878	SRR6202107	GB7_17	Macroderma gigas	Macroderma gigas	carnivory	wild	Australia: Pilbarra	feces	Illumina HiSeq 2000	106167	15782690	21445734
+PRJNA415003	SAMN07811882	SRR6202114	RAE_3	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	77681	12740568	15691562
+PRJNA415003	SAMN07811884	SRR6202116	RAE_5	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	135356	20541429	27341912
+PRJNA415003	SAMN07811885	SRR6202117	RAE_6	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	62196080	8300579947	12563608160
+PRJNA415003	SAMN07811887	SRR6202119	RAE_9	Rousettus aegyptiacus	Rousettus aegyptiacus	frugivory	captive (Copenhagen Zoo)	Denmark: Copenhagen Zoo	feces	Illumina HiSeq 2000	76510	11856142	15455020
+PRJNA415003	SAMN07811865	SRR6202121	RectSwb_EB	Desmodus rotundus	Desmodus rotundus	extraction blank	wild	Mexico	rectal swab	Illumina HiSeq 2000	4337596	538336557	876194392
+PRJNA415003	SAMN07811889	SRR6202122	REF_1	Rhinolophus ferrumequinum	Rhinolophus ferrumequinum	insectivory	wild	United Kingdom	feces	Illumina HiSeq 2000	89436	13019789	18066072
+PRJNA415003	SAMN07811871	SRR6202138	Vamp_5447	Desmodus rotundus	Desmodus rotundus	sanguivory	wild	Peru	feces	Illumina HiSeq 2000	11278292	1468549750	2278214984
+PRJNA415003	SAMN07811872	SRR6202139	Vamp_EB	Desmodus rotundus	Desmodus rotundus	extraction blank	wild	Peru	feces	Illumina HiSeq 2000	821010	107716943	165844020
+PRJNA954561	SAMN34152251	SRR24146878	F_1384	Rhinolophus macrotis	Rhinolophus macrotis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	29433328	4248252672	8829998400
+PRJNA954561	SAMN34152249	SRR24146880	F_1381	Rhinolophus sinicus	Rhinolophus sinicus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	30052273	4295833729	9015681900
+PRJNA954561	SAMN34152276	SRR24146885	F_203130	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	24795302	3554422645	7438590600
+PRJNA954561	SAMN34152270	SRR24146892	F_202589	Hipposideros armiger	Hipposideros armiger	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	20820744	3000031514	6246223200
+PRJNA954561	SAMN34152269	SRR24146893	F_202586	Miniopterus fuliginosus	Miniopterus fuliginosus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	7946402	1110580645	2383920600
+PRJNA954561	SAMN34152268	SRR24146894	F_201918	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	25796380	3665723704	7738914000
+PRJNA954561	SAMN34152263	SRR24146899	F_200659	Eonycteris spelaea	Eonycteris spelaea	nectarivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	24598634	3520940486	7379590200
+PRJNA954561	SAMN34152244	SRR24146911	F_1364	Myotis longipes	Myotis longipes	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	27300916	3896343545	8190274800
+PRJNA954561	SAMN34152243	SRR24146912	F_1	Hipposideros armiger	Hipposideros armiger	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	29910449	4282259382	8973134700
+PRJNA954561	SAMN34152252	SRR24146877	F_1392	Hypsugo pulveratus	Hypsugo pulveratus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	26223428	3832274804	7867028400
+PRJNA954561	SAMN34152264	SRR24146898	F_201322	Rhinolophus sinicus	Rhinolophus sinicus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	22807327	3311716727	6842198100
+PRJNA954561	SAMN34152259	SRR24146904	F_2921	Myotis chinensis	Myotis chinensis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	25970333	3617170230	7791099900
+PRJNA954561	SAMN34152258	SRR24146905	F_2920	Myotis altarium	Myotis altarium	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	23598269	3399474016	7079480700
+PRJNA954561	SAMN34152257	SRR24146906	F_2918	Rhinolophus pearsonii	Rhinolophus pearsonii	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	41413942	5886675836	12424182600
+PRJNA954561	SAMN34152248	SRR24146881	F_1380	Rhinolophus luctus	Rhinolophus luctus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	31387075	4529753109	9416122500
+PRJNA954561	SAMN34152274	SRR24146887	F_202787	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	41228912	5860529024	12368673600
+PRJNA954561	SAMN34152273	SRR24146888	F_202626	Megaderma lyra	Lyroderma lyra	carnivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	24142938	3440223245	7242881400
+PRJNA954561	SAMN34152246	SRR24146889	F_1368	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	28622040	4095965364	8586612000
+PRJNA954561	SAMN34152265	SRR24146897	F_201338	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	24343736	3497956562	7303120800
+PRJNA954561	SAMN34152260	SRR24146903	F_2922	Ia io	Ia io	carnivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	27066476	3911879396	8119942800
+PRJNA954561	SAMN34152255	SRR24146908	F_2913	Rhinolophus pusillus	Rhinolophus pusillus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	25658642	3658803246	7697592600
+PRJNA954561	SAMN34152278	SRR24146883	F_203544	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	26554676	3834222191	7966402800
+PRJNA954561	SAMN34152271	SRR24146891	F_202599	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	21053307	3022378815	6315992100
+PRJNA954561	SAMN34152267	SRR24146895	F_201433	Myotis ricketti	Myotis pilosus	piscivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	22402695	3177465681	6720808500
+PRJNA954561	SAMN34152266	SRR24146896	F_201358	Myotis chinensis	Myotis chinensis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	26043680	3774058691	7813104000
+PRJNA954561	SAMN34152262	SRR24146901	F_2936	Eptesicus serotinus	Cnephaeus serotinus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	26654626	3835779848	7996387800
+PRJNA954561	SAMN34152261	SRR24146902	F_2925	Pipistrellus abramus	Pipistrellus abramus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	22236682	3244300334	6671004600
+PRJNA954561	SAMN34152254	SRR24146909	F_2912	Rhinolophus siamensis	Rhinolophus siamensis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	29720828	4293073026	8916248400
+PRJNA954561	SAMN34152250	SRR24146879	F_1383	Murina huttoni	Murina huttoni	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	27332927	3900765466	8199878100
+PRJNA954561	SAMN34152247	SRR24146882	F_1378	Murina aurata/feae	Murina feae	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	28018653	3861316328	8405595900
+PRJNA954561	SAMN34152277	SRR24146884	F_203146	Rousettus leschenaultii	Rousettus leschenaultii	frugivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	25463668	3649551045	7639100400
+PRJNA954561	SAMN34152275	SRR24146886	F_202789	Miniopterus pusillus	Miniopterus pusillus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	24060285	3454486869	7218085500
+PRJNA954561	SAMN34152272	SRR24146890	F_202607	Rhinolophus affinis	Rhinolophus affinis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	21843574	3162312389	6553072200
+PRJNA954561	SAMN34152245	SRR24146900	F_1366	Hipposideros larvatus	Hipposideros larvatus	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	26609892	3811406409	7982967600
+PRJNA954561	SAMN34152256	SRR24146907	F_2914	Myotis davidii	Myotis davidii	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	32059984	4606184773	9617995200
+PRJNA954561	SAMN34152253	SRR24146910	F_1394	Myotis indochinensis	Myotis indochinensis	insectivory	wild (not stated in record)	China (Guangdong, from lat_lon)	feces	Illumina NovaSeq 6000	25030519	3624496255	7509155700

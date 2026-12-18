@@ -1,0 +1,26 @@
+# Patch 37, item 3: the species whose PHI-base entries may become markers of the plant-pathogen panel extension.
+#
+# One row per species name as PHI-base 4.19 writes it (Pathogen_species of phi-base_v4-19_2026-03-25.csv), with the
+# species of Table S12bh it stands for. PHI-base still uses the old Acidovorax names for two Paracidovorax species,
+# and writes a pathovar after the species for four entries; both are listed here so that nothing is matched by a
+# prefix. Nothing else decides which entries are read: scripts/csc/post/plant_ext_candidates_37.py reads this file.
+#
+# s12bh_species is the species of config/csc/post/pathogen_calls_animal_plant.tsv (Table S12bh) that the row covers,
+# or NA when PHI-base has the genus but not that species; genus is the GTDB genus the screen reports.
+#
+# Acidovorax sacchari (Table S12bh, emerging) has no PHI-base entry of its own. It is covered at genus level by the
+# entries of Acidovorax avenae and Acidovorax citrulli, which is why those two names are here with their own rows.
+phibase_species	genus	s12bh_species	note
+Xanthomonas campestris	Xanthomonas	Xanthomonas campestris
+Xanthomonas campestris pv. campestris	Xanthomonas	Xanthomonas campestris	pathovar written into the species field
+Xanthomonas hortorum	Xanthomonas	Xanthomonas hortorum
+Xanthomonas oryzae	Xanthomonas	Xanthomonas oryzae
+Xanthomonas oryzae pv. oryzicola	Xanthomonas	Xanthomonas oryzae	pathovar written into the species field
+Ralstonia solanacearum	Ralstonia	Ralstonia solanacearum
+Ralstonia pseudosolanacearum	Ralstonia	Ralstonia pseudosolanacearum
+Burkholderia glumae	Burkholderia	Burkholderia glumae
+Burkholderia contaminans	Burkholderia	Burkholderia contaminans
+Paracidovorax avenae	Paracidovorax	NA	Paracidovorax avenae of Table S12bh is the row below under its old name
+Acidovorax avenae	Acidovorax	Paracidovorax avenae	old name of Paracidovorax avenae; also the genus cover of Acidovorax sacchari
+Paracidovorax citrulli	Paracidovorax	Paracidovorax citrulli
+Acidovorax citrulli	Acidovorax	Paracidovorax citrulli	old name of Paracidovorax citrulli; also the genus cover of Acidovorax sacchari

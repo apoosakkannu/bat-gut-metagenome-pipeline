@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 12; standard library only, reads every animal's contig_labels.tsv.gz)
+post_pathogen_contigs_12	1	8	2

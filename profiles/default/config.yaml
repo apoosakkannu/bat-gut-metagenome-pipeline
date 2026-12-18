@@ -1,0 +1,9 @@
+# Full sample set. Run from the repository root:
+#   snakemake --profile profiles/default
+software-deployment-method: conda
+conda-frontend: conda
+cores: 8
+printshellcmds: true
+keep-going: false
+rerun-incomplete: true
+show-failed-logs: true

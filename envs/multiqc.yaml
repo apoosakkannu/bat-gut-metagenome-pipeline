@@ -1,0 +1,15 @@
+name: multiqc
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - multiqc==1.25.1
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - humanize==4.16.0
+  - libxcb==1.16
+  - markdown-it-py==4.2.0
+  - numpy==2.5.4
+  - python-kaleido==1.5.0
+  - simplejson==4.2.0
+  - urllib3==2.7.0

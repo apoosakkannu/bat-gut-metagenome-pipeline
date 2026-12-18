@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# iqtree2 for the set-level steps (patch 3): $ENV_ROOT/iqtree/bin/iqtree2, the Tykky environment envs/csc/iqtree.yaml (the first
+# manuscript's lock), started through scripts/csc/bin/hostexec (outside the Snakemake container). Rules append
+# scripts/csc/post/bin to PATH, so a iqtree2 already on PATH wins (tests on the workstation).
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+[ -x "$ENV_ROOT/iqtree/bin/iqtree2" ] || { echo "iqtree2: no $ENV_ROOT/iqtree/bin/iqtree2 (bash scripts/csc/build_software.sh iqtree)" >&2; exit 127; }
+exec "$top/scripts/csc/bin/hostexec" "$ENV_ROOT/iqtree/bin/iqtree2" "$@"

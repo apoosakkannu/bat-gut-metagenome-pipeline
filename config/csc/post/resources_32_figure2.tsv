@@ -1,0 +1,4 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 32,
+# added in patch 33 where it was missing; matplotlib (treeplot_python), reads every animal's contig_labels.tsv.gz
+# through patch 26's screen, as patch 27 does.)
+post_figure2_32	1	16	3

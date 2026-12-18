@@ -1,0 +1,27 @@
+# Supplementary numbering of patch 11 (scripts/csc/post/rules/p11_paper_tables.smk): the tables the Results and Methods
+# cite that no earlier patch numbers (Anbu, 2026-12-14).
+#
+# Same columns as config/csc/post/paper_numbering_patch10f.tsv plus `columns`: when set, only those columns of the
+# source are copied, in that order. `source` is under results/public_bats_csc/post/<set>/, or a repository file when
+# it starts with config/ or docs/. post_paper_tables_11 copies each row to post/<set>/paper_11/<file name> with a
+# caption line in paper_11/captions.tsv.
+#
+# S14g-j continue Additional file 14 after patch 10f's S14a-f (shared on purpose: P11_SHARED_FILES). Additional file 18
+# is the first free number after patch 10i's 17. The numbers are layout only: change the numbers, file labels and
+# titles freely. S14g/S14h bins: S4 analysis_set = yes (high and medium quality) and bacterial = yes (which also
+# leaves out the bins the bin domain check flags as eukaryotic), patch 10's left-out bins removed; diet = the sheet's diet with fruit and nectar merged as plant. Lens columns: <scope><lens>_...
+# with scope '' (all PHI-base hits) or bacterial_ (bacterial PHI-base references only); human and animal read the
+# commensal filter, plant and shared the all-relatives filter (virulence_lens.lens_filter).
+# S18f (the bin tree's call-outs, old counts) dropped in patch 21 (Anbu, 14 Dec): Table S2c holds the call-outs (patch 18).
+# S18g keeps its letter, so S18f is unused.
+item	kind	additional_file	number	title	source	columns
+S14g	additional	14	S14g	Virulence host lens per analysed bacterial bin: bin_id, sample, study, species, diet (fruit and nectar as plant), quality, GTDB and Kraken2 majority genus, PHI-base hits per lens (all, diagnostic, commensal-diagnostic), lens flags, and VFDB, Victors and E. coli set hits per lens (references >= 450 bp); each lens column twice: on all contigs, and as <column>_bacteria_only on bacterial and unclassified contigs only (the set the text cites, as in every screen of the paper)	paper_11/work/lens_by_bin.tsv	
+S14h	additional	14	S14h	Virulence host lens per diet group (fruit and nectar as plant) over the analysed bacterial bins: animals, bins (high and medium quality), bins with a VFDB hit, VFDB, Victors and E. coli set hits and distinct genes, human and animal diagnostic PHI-base hits, and bins flagged for each lens (all and bacterial PHI-base references); row all = every diet; each count twice: on all contigs, and in the columns ending _bacteria_only on bacterial and unclassified contigs only (the set the text cites, as in every screen of the paper)	paper_11/work/lens_by_diet.tsv	
+S14i	additional	14	S14i	Genera of the bin flag per lens: a bin is flagged for a lens when its Kraken2 majority genus is listed and it carries at least min_diagnostic_hits diagnostic hits of the lens under the lens's filter; minimum reference length of VFDB, Victors and the E. coli set	paper_11/work/flag_genera.tsv	
+S14j	additional	14	S14j	Species-to-lens table of the VFDB, Victors and E. coli set source species: genus, species, databases, lens, reasoning, source status and citations (base table of the screen plus the review of the species found only in this study)	stage3f_virulence_lens/virulence_species_lens.tsv	
+S18a	additional	18	S18a	Studies: accession, batches, animals and runs in the sample sheet, animals left out, animals and runs analysed, bat species, diets and number of diets with fruit and nectar as plant	paper_11/work/studies.tsv	
+S18b	additional	18	S18b	Runs left out, before the start (batch checks of studies D to J) and after the start (too few reads), with study, run, host species record, read pairs and reason	paper_11/work/left_out_runs.tsv	
+S18c	additional	18	S18c	Software and databases of the contig and bin steps: tool, version, source (CSC module or Tykky environment with a locked version), database and use	paper_11/work/software.tsv	
+S18d	additional	18	S18d	Host genomes of the host read removal: study species, NCBI species, closeness, nuclear assembly accession, name and level, mitochondrial accession, its organism and closeness, samples and batches	paper_11/work/host_genomes.tsv	
+S18e	additional	18	S18e	Bat species of the analysed animals with their diet annotation: animals, studies, diet of the sheet, diet with fruit and nectar as plant, and how the diet was recorded	paper_11/work/species_diet.tsv	
+S18g	additional	18	S18g	MEGARes curation of the 796 MEGARes groups: group, draft category, reviewed category, decision, source, reason for the category, confidence and review note (139 groups changed category in review)	config/megares_curation.tsv	megares_group,draft_category,category,decision,source,category_reason,confidence,review_note

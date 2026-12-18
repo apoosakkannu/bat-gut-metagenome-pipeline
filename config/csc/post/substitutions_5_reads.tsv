@@ -1,0 +1,4 @@
+# Patch 5 (read-level taxonomy): constant lines of the base pipeline's scripts that change on a CSC set
+# (scripts/csc/post/firstms.py). Columns: script, old (exact text, must occur `count` times), new, count, note.
+script	old	new	count	note
+read_supported_taxonomy_templates.py	SETS = [("mallard", ""), ("blackbird", "_blackbird"), ("nathusius_bat", "_nathusius_bat"), ("wood_pigeon", "_wood_pigeon")]	SETS = {sets_pairs}	1	host sets of the set

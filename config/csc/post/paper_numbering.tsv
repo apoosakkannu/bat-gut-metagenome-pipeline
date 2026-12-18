@@ -1,0 +1,20 @@
+# Numbered tables of the second paper (patch 6, scripts/csc/post/rules/p6_tables.smk). Layout only: change the numbers,
+# file labels and titles freely; nothing else reads them. kind = table (main text) or additional (Additional file N:
+# Table Sx). One output file per row (the TSV named in `source`, relative to results/public_bats_csc/post/<set>/paper/work/),
+# copied to paper/<file name> with a caption line in paper/captions.tsv.
+item	kind	additional_file	number	title	source
+table1	table		1	Samples, sequencing, bacterial load, assembly and bins per host group	table1_display.tsv
+table2	table		2	Domain composition of the assemblies per host group	table2_domain_composition.tsv
+table3	table		3	Taxonomy of the bacterial analysis bins per host group	table3_bin_taxonomy.tsv
+function_summary	table		4	Function groups and specialist classes of the bacterial analysis bins per host group	function_summary.tsv
+function_genera	table		5	Function groups and the genera carrying them per host group	function_genera.tsv
+S1	additional	1	S1	Samples	S1_samples.tsv
+S3b	additional	3	S3b	Contig domains by length class	S3b_contig_domain.tsv
+S3c	additional	3	S3c	GTDB-Tk lineage of the bins	S3c_bin_gtdb.tsv
+S4	additional	4	S4	All metagenome-assembled bins	S4_bins.tsv
+S5a	additional	5	S5a	Bin function	S5a_bin_function.tsv
+S5b	additional	5	S5b	Function catalogue	S5b_function_catalogue.tsv
+S5c	additional	5	S5c	Genes per KEGG ortholog per bin	S5c_ko_matrix.tsv.gz
+S5d	additional	5	S5d	Genes per CAZy family per bin	S5d_cazy_matrix.tsv
+S11a	additional	11	S11a	Samples: project, host, assembly, bins and bacterial genera	S11a_public_bat_samples.tsv
+S11b	additional	11	S11b	Bins: quality and GTDB-Tk names	S11b_public_bat_bins.tsv

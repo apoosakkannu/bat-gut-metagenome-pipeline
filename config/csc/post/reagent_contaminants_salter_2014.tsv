@@ -1,0 +1,128 @@
+# Genera reported as reagent and laboratory contaminants.
+#
+# Source: Salter SJ, Cox MJ, Turek EM, Calus ST, Cookson WO, Moffatt MF, Turner P, Parkhill J, Loman NJ, Walker AW.
+#         Reagent and laboratory contamination can critically impact sequence-based microbiome analyses.
+#         BMC Biology 2014;12:87. doi:10.1186/s12915-014-0087-z, PMC4228153. This is reference 27 of the first
+#         manuscript (docs/manuscript_assembly_v2/manuscript_full_v2.md).
+#
+# Table 1 was transcribed from the paper on 12 December 2026 (Anbu) and replaces the list patch 9 shipped, which
+# had been written from memory and was wrong. All 92 genera of Table 1 are rows, with `table_1_group` recording
+# the group heading each one sits under in the table. Table 1's entry "unclassified Acidobacteria Gp2" is not a
+# genus and is deliberately not a row.
+#
+# The introduction genera are only PARTLY checked. Alcaligenes, Legionella and Leifsonia were read in the
+# introduction and are rows with verified = yes; the sentence naming them is longer than could be read in that
+# pass, so other genera named there are still missing from this file. Adding one is one line, source =
+# introduction. Nothing else in this file is unverified.
+#
+# What this list does, and does not do:
+#   * it is used by rule A only (scripts/csc/post/pathogen_extended.py, docs/csc/post/p9_pathogen_extension.md):
+#     a TARGET whose genus is a row here is left out when its carriers meet one of rule A's three conditions;
+#   * a genus that is a row here but is no taxon target is never excluded, only audited in
+#     reagent_contaminant_genera.tsv;
+#   * every rule A exclusion writes the entry it used (`rule_a_entry`), so each one traces to one line here.
+#
+# Matching is on the GTDB genus with its alphabet suffix removed, so this file holds the plain genus name and no
+# suffixed variant. Only the spellings the paper uses are rows: a genus renamed after 2014 (Propionibacterium ->
+# Cutibacterium, the Pseudomonas stutzeri group -> Stutzerimonas) is NOT matched under its new name, because this
+# file is the 2014 table and not a current contaminant list. Add a current-name row deliberately if that is
+# wanted, with a source of its own.
+#
+# Columns: genus, source (which part of the paper), verified (checked against the paper: yes/no),
+# table_1_group (the group heading in Table 1; empty for introduction rows), note.
+genus	source	verified	table_1_group	note
+Afipia	table_1	yes	Alphaproteobacteria	
+Aquabacterium	table_1	yes	Alphaproteobacteria	
+Asticcacaulis	table_1	yes	Alphaproteobacteria	
+Aurantimonas	table_1	yes	Alphaproteobacteria	
+Beijerinckia	table_1	yes	Alphaproteobacteria	
+Bosea	table_1	yes	Alphaproteobacteria	
+Bradyrhizobium	table_1	yes	Alphaproteobacteria	dominates Blank2 of the base pipeline; leaves out no target row (it is a row of neither taxon list) but is audited in reagent_contaminant_genera.tsv
+Brevundimonas	table_1	yes	Alphaproteobacteria	
+Caulobacter	table_1	yes	Alphaproteobacteria	
+Craurococcus	table_1	yes	Alphaproteobacteria	
+Devosia	table_1	yes	Alphaproteobacteria	
+Hoeflea	table_1	yes	Alphaproteobacteria	
+Mesorhizobium	table_1	yes	Alphaproteobacteria	
+Methylobacterium	table_1	yes	Alphaproteobacteria	
+Novosphingobium	table_1	yes	Alphaproteobacteria	
+Ochrobactrum	table_1	yes	Alphaproteobacteria	
+Paracoccus	table_1	yes	Alphaproteobacteria	
+Pedomicrobium	table_1	yes	Alphaproteobacteria	
+Phyllobacterium	table_1	yes	Alphaproteobacteria	
+Rhizobium	table_1	yes	Alphaproteobacteria	
+Roseomonas	table_1	yes	Alphaproteobacteria	
+Sphingobium	table_1	yes	Alphaproteobacteria	
+Sphingomonas	table_1	yes	Alphaproteobacteria	
+Sphingopyxis	table_1	yes	Alphaproteobacteria	
+Acidovorax	table_1	yes	Betaproteobacteria	
+Azoarcus	table_1	yes	Betaproteobacteria	
+Azospira	table_1	yes	Betaproteobacteria	
+Burkholderia	table_1	yes	Betaproteobacteria	
+Comamonas	table_1	yes	Betaproteobacteria	
+Cupriavidus	table_1	yes	Betaproteobacteria	
+Curvibacter	table_1	yes	Betaproteobacteria	
+Delftia	table_1	yes	Betaproteobacteria	
+Duganella	table_1	yes	Betaproteobacteria	
+Herbaspirillum	table_1	yes	Betaproteobacteria	
+Janthinobacterium	table_1	yes	Betaproteobacteria	
+Kingella	table_1	yes	Betaproteobacteria	
+Leptothrix	table_1	yes	Betaproteobacteria	
+Limnobacter	table_1	yes	Betaproteobacteria	
+Massilia	table_1	yes	Betaproteobacteria	
+Methylophilus	table_1	yes	Betaproteobacteria	
+Methyloversatilis	table_1	yes	Betaproteobacteria	
+Oxalobacter	table_1	yes	Betaproteobacteria	
+Pelomonas	table_1	yes	Betaproteobacteria	
+Polaromonas	table_1	yes	Betaproteobacteria	
+Ralstonia	table_1	yes	Betaproteobacteria	the genus of the paper's own contamination story; a blank genus of the base pipeline
+Schlegelella	table_1	yes	Betaproteobacteria	
+Sulfuritalea	table_1	yes	Betaproteobacteria	
+Undibacterium	table_1	yes	Betaproteobacteria	
+Variovorax	table_1	yes	Betaproteobacteria	
+Acinetobacter	table_1	yes	Gammaproteobacteria	the patch 8 list has the species target Acinetobacter baumannii
+Enhydrobacter	table_1	yes	Gammaproteobacteria	
+Enterobacter	table_1	yes	Gammaproteobacteria	a genus target of the patch 8 list. On the public bat set it is kept (36 animals over 7 studies), and it is audited in reagent_contaminant_genera.tsv.
+Escherichia	table_1	yes	Gammaproteobacteria	leaves out Escherichia fergusonii (1 animal below the floor); E. coli is kept by the study and depth conditions
+Nevskia	table_1	yes	Gammaproteobacteria	
+Pseudomonas	table_1	yes	Gammaproteobacteria	dominates Blank3 of the base pipeline; leaves out Pseudomonas aeruginosa (2 animals, 1 study)
+Pseudoxanthomonas	table_1	yes	Gammaproteobacteria	
+Psychrobacter	table_1	yes	Gammaproteobacteria	
+Stenotrophomonas	table_1	yes	Gammaproteobacteria	
+Xanthomonas	table_1	yes	Gammaproteobacteria	
+Aeromicrobium	table_1	yes	Actinobacteria	
+Arthrobacter	table_1	yes	Actinobacteria	
+Beutenbergia	table_1	yes	Actinobacteria	
+Brevibacterium	table_1	yes	Actinobacteria	
+Corynebacterium	table_1	yes	Actinobacteria	
+Curtobacterium	table_1	yes	Actinobacteria	
+Dietzia	table_1	yes	Actinobacteria	
+Geodermatophilus	table_1	yes	Actinobacteria	
+Janibacter	table_1	yes	Actinobacteria	
+Kocuria	table_1	yes	Actinobacteria	
+Microbacterium	table_1	yes	Actinobacteria	
+Micrococcus	table_1	yes	Actinobacteria	
+Microlunatus	table_1	yes	Actinobacteria	
+Patulibacter	table_1	yes	Actinobacteria	
+Propionibacterium	table_1	yes	Actinobacteria	renamed Cutibacterium in 2016. Only the 2014 spelling is a row, because this file is the paper's table; a bin GTDB names Cutibacterium does not match it.
+Rhodococcus	table_1	yes	Actinobacteria	
+Tsukamurella	table_1	yes	Actinobacteria	
+Abiotrophia	table_1	yes	Firmicutes	
+Bacillus	table_1	yes	Firmicutes	the patch 9 extension has the species targets Bacillus cereus and B. paranthracis, both kept by the study condition
+Brevibacillus	table_1	yes	Firmicutes	
+Brochothrix	table_1	yes	Firmicutes	
+Facklamia	table_1	yes	Firmicutes	
+Paenibacillus	table_1	yes	Firmicutes	
+Streptococcus	table_1	yes	Firmicutes	leaves out Streptococcus pasteurianus (3 animals, 1 study); S. dysgalactiae is kept by the study condition
+Chryseobacterium	table_1	yes	Bacteroidetes	a blank genus of the base pipeline
+Dyadobacter	table_1	yes	Bacteroidetes	
+Flavobacterium	table_1	yes	Bacteroidetes	
+Hydrotalea	table_1	yes	Bacteroidetes	
+Niastella	table_1	yes	Bacteroidetes	
+Olivibacter	table_1	yes	Bacteroidetes	
+Pedobacter	table_1	yes	Bacteroidetes	
+Wautersiella	table_1	yes	Bacteroidetes	
+Deinococcus	table_1	yes	Deinococcus-Thermus	
+Alcaligenes	introduction	yes		named in the introduction as a reported contaminant genus
+Legionella	introduction	yes		named in the introduction as a reported contaminant genus
+Leifsonia	introduction	yes		named in the introduction as a reported contaminant genus

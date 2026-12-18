@@ -1,0 +1,17 @@
+marker	plant_eating_samples	insect_eating_samples	plant_eating_median	plant_eating_range	insect_eating_median	insect_eating_range	cliffs_delta	cliffs_delta_ci	p_uncorrected	markers_tested	p_holm	p_holm_over_16
+amsA	1	0	99.8	99.8 (99.8-99.8)	NA	NA	NA	NA	NA	3	NA	NA
+amsB	1	0	100.0	100.0 (100.0-100.0)	NA	NA	NA	NA	NA	3	NA	NA
+amsC	1	0	98.7	98.7 (98.7-98.7)	NA	NA	NA	NA	NA	3	NA	NA
+amsF	1	0	99.7	99.7 (99.7-99.7)	NA	NA	NA	NA	NA	3	NA	NA
+amsG	2	4	84.8	84.8 (69.7-100.0)	67.5	67.5 (64.1-72.0)	0.750	0.009 to 0.959	0.2667	3	0.8000	1.0000
+amsH	6	7	73.9	73.9 (66.8-100.0)	78.8	78.8 (67.9-82.2)	-0.095	-0.644 to 0.518	0.8357	3	1.0000	1.0000
+amsI	4	4	68.7	68.7 (65.0-100.0)	73.1	73.1 (65.0-77.2)	-0.188	-0.791 to 0.600	0.7715	3	1.0000	1.0000
+amsJ	1	0	99.7	99.7 (99.7-99.7)	NA	NA	NA	NA	NA	3	NA	NA
+amsK	1	0	100.0	100.0 (100.0-100.0)	NA	NA	NA	NA	NA	3	NA	NA
+amsL	1	0	100.0	100.0 (100.0-100.0)	NA	NA	NA	NA	NA	3	NA	NA
+lsc	1	0	79.4	79.4 (79.4-79.4)	NA	NA	NA	NA	NA	3	NA	NA
+hrcJ	1	0	58.4	58.4 (58.4-58.4)	NA	NA	NA	NA	NA	3	NA	NA
+hrcN	2	0	69.4	69.4 (69.3-69.6)	NA	NA	NA	NA	NA	3	NA	NA
+hrcR	2	0	72.2	72.2 (72.0-72.5)	NA	NA	NA	NA	NA	3	NA	NA
+hrcS	2	0	82.1	82.1 (82.1-82.1)	NA	NA	NA	NA	NA	3	NA	NA
+hrcV	2	0	60.9	60.9 (60.7-61.0)	NA	NA	NA	NA	NA	3	NA	NA

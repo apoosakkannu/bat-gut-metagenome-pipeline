@@ -1,0 +1,3 @@
+source_id	kind	accession	strain	base_url	file	md5	bytes	note
+n16961_gff	refseq_gff	GCF_000006745.1	N16961	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/745/GCF_000006745.1_ASM674v1	GCF_000006745.1_ASM674v1_genomic.gff.gz	91683b65f4184fffac7a4a7e81dd03c1	352331	O1 El Tor N16961 annotation: the coordinates of every N16961 marker gene and of the four island anchor pairs
+am19226_gb	genbank	DQ124262.1	AM-19226	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=gbwithparts&retmode=text&id=DQ124262	DQ124262.gb	1bc63c03a3957bd9d691ec6a7edcce0d	65869	Dziejman 2005 AM-19226 contig 247, 31,576 bp: the only pinned record that carries the published gene names vcsC2, vcsN2 and vspD. N16961 has no T3SS, so these three cannot come from it.

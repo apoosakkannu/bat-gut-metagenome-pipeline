@@ -1,0 +1,17 @@
+marker	family_id	family	specific	sequences	hits	hits_animals	hits_public_bats	animals	public_samples	bins	panel_references	genome_references	outgroups
+amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	33	14	11	3	7	1	6	1	17	1
+amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	33	14	13	1	7	1	7	1	17	1
+amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	25	11	10	1	7	1	6	1	13	0
+amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	32	14	13	1	8	1	7	1	17	0
+amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	80	43	33	10	7	6	15	1	35	1
+amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	135	98	39	59	14	13	43	1	35	1
+amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	84	47	31	16	12	8	22	1	35	1
+amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	32	15	14	1	8	1	8	1	16	0
+amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	31	13	11	2	7	1	6	1	16	1
+amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	32	15	13	2	7	1	6	1	16	0
+lsc	levansucrase	levansucrase	false	26	8	6	2	5	1	4	1	17	0
+hrcJ	t3ss_hrc	hrc type III secretion system core	false	41	5	4	1	4	1	2	2	31	3
+hrcN	t3ss_hrc	hrc type III secretion system core	false	48	11	6	5	4	2	2	2	31	4
+hrcR	t3ss_hrc	hrc type III secretion system core	false	45	10	5	5	5	2	2	2	31	2
+hrcS	t3ss_hrc	hrc type III secretion system core	false	46	11	6	5	4	2	2	2	31	2
+hrcV	t3ss_hrc	hrc type III secretion system core	false	44	7	4	3	4	2	2	2	31	4

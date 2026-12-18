@@ -1,0 +1,2 @@
+gene	gene_group	source	locator	note
+ecoh	serotype	abricate	^(wzx|wzy|wzm|wzt|fliC|flkA|fllA|flmA|flnA)-[OH][0-9]	EcOH O and H antigen loci (Ingle et al.), the copy bundled with abricate; the gene row is one row for the whole database, the antigen is in the symbol

@@ -1,0 +1,20 @@
+# Stage 3l binning pilot: MaxBin2 + CONCOCT (run directly on the Stage 3c contigs/depths/BAM; MetaBAT2 uses envs/metabat2).
+# Helper packages pinned to the versions solved on 2026-11-19 (all >= 7 days old then).
+name: maxbin2_concoct
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - maxbin2==2.2.7
+  - concoct==1.1.0
+  - samtools==1.25
+  - time==1.10
+  - libglib==2.90.0
+  - gcc_linux-64==16.1.0
+  - gxx_linux-64==16.1.0
+  - cython==3.3.0
+  - sed==4.9
+  - biopython==1.87
+  - fontconfig==2.18.2
+  - narwhals==2.28.0

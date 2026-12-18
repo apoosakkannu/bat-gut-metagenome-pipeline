@@ -1,0 +1,99 @@
+# config/table_numbers.template.yaml - TEMPLATE. The author supplies config/table_numbers.yaml in this format;
+# until then the manuscript workflow uses this file and marks every output `numbering: provisional`.
+#
+# labels: <deliverable id of config/manuscript.yaml>: <printed label>. The label names the released file
+# (spaces become "_": "Table 1" -> results/manuscript/Table_1.tsv, its twin Table_1_unfiltered.tsv) and the
+# `table` column of manuscript_numbers.tsv. Leave a deliverable out (or set it to null) to keep it out of the
+# release; two deliverables may not share a label. Here every deliverable keeps its repository name.
+labels:
+  Table1: Table 1
+  Table2: Table 2
+  Table3: Table 3
+  Table4: Table 4
+  Table5: Table 5
+  Table6: Table 6
+  Table6b: Table 6b
+  Table6c: Table 6c
+  Table6d: Table 6d
+  Table7: Table 7
+  Table7b: Table 7b
+  Table8: Table 8
+  Table9: Table 9
+  Table10: Table 10
+  PathogenBins: PathogenBins
+  Fig1: Figure 1
+  Fig2: Figure 2
+  Fig3: Figure 3
+  Fig4: Figure 4
+  Fig5: Figure 5
+  Fig6: Figure 6
+  Fig7: Figure 7
+  Fig8: Figure 8
+  S1: S1
+  S2: S2
+  S3a: S3a
+  S3b: S3b
+  S3c: S3c
+  S3d: S3d
+  S3e: S3e
+  S4: S4
+  S5a: S5a
+  S5b: S5b
+  S5c: S5c
+  S5d: S5d
+  S5e: S5e
+  S5f: S5f
+  S6a: S6a
+  S6b: S6b
+  S6c: S6c
+  S6d: S6d
+  S6e: S6e
+  S6f: S6f
+  S6g: S6g
+  S6h: S6h
+  S6columns: S6columns
+  S7a: S7a
+  S7b: S7b
+  S7c: S7c
+  S7d: S7d
+  S7e: S7e
+  S7f: S7f
+  S7g: S7g
+  S7h: S7h
+  S7i: S7i
+  S7j: S7j
+  S7columns: S7columns
+  S8a: S8a
+  S8b: S8b
+  S8columns: S8columns
+  S9: S9
+  S10: S10
+  S10b: S10b
+  S10c: S10c
+  S10d: S10d
+  S10e: S10e
+  S10f: S10f
+  S10g: S10g
+  S11a: S11a
+  S11b: S11b
+  S11c: S11c
+  S11d: S11d
+  S11e: S11e
+  S11f: S11f
+  S11g: S11g
+  S12: S12
+  S13: S13
+  S14: S14
+  NoteBlankAudit: null   # supplementary-note table, not numbered
+  NoteBlankAuditParts: null   # supplementary-note table, not numbered
+  NoteBlankReadOrigin: null   # supplementary-note table, not numbered
+  NoteHostReads: null   # supplementary-note table, not numbered
+  NoteBinnedShare: null   # supplementary-note table, not numbered
+  NoteFunctionGenera: null   # supplementary-note table, not numbered
+  NoteLensTables: null   # supplementary-note table, not numbered
+  NoteAcquiredV5: null   # supplementary-note table, not numbered
+  NoteTaxonomyCleaning: null   # supplementary-note table, not numbered
+  NoteRawData: null   # supplementary-note table, not numbered
+  NoteAssemblyBins: null   # supplementary-note table, not numbered
+  NoteBinCounts: null   # supplementary-note table, not numbered
+  NoteHostSignal: null   # supplementary-note table, not numbered

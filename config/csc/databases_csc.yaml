@@ -1,0 +1,431 @@
+# Databases of the CSC route (second paper, latest versions as of 2026-12-03). One folder per database under
+# DB_ROOT (config/csc/route.env) for the ones we download; CSC copies are read through their module variables.
+# `downloaded` is filled in from <DB_ROOT>/<folder>/RECORD.tsv after scripts/csc/setup_databases.sh has run.
+# A sha256 of null = no published or earlier value; setup_databases.sh records the value it finds (RECORD.tsv).
+# Sources: the project notes Item 3, the project notes, config/databases.yaml (base pipeline).
+db_root_variable: DB_ROOT
+csc_copies:
+  # Roihu values checked by Anbu on 2026-12-03 (recorded as text; nothing downloaded). The job scripts use these
+  # paths through CSC_* in config/csc/route.env when no module sets the variable.
+  gtdbtk:
+    version: GTDB release 232, GTDB-Tk 2.7.2 (module py-gtdbtk/2.7.2)
+    variable: GTDBTK_DATA_PATH
+    path: /dataset/project_2020345/gtdbtk/release232
+    route: CSC copy, $GTDBTK_DATA_PATH after `module load bio-apps/v202603 py-gtdbtk/2.7.2`
+    checked_on_roihu: 2026-12-03
+    downloaded: CSC
+  eggnog:
+    version: emapperdb-5.0.2 (same as the base pipeline; the tool reports database 5.0.2 on Roihu)
+    variable: EGGNOG_DATA_DIR
+    path: /dataset/project_2020345/eggnog
+    route: CSC copy, $EGGNOG_DATA_DIR
+    checked_on_roihu: 2026-12-03
+    downloaded: CSC
+  checkm2:
+    version: CheckM2 database for CheckM2 1.1.0 (Zenodo record 14897628, 2025-02-20, database version 3)
+    variable: CHECKM2DB
+    path: /dataset/project_2020345/checkm2/CheckM2_database/uniref100.KO.1.dmnd
+    size: 2.9 GB
+    file_date: 2025-02-08
+    file_sha256: 1b86ef3eac0813c1853f53182c17657045e3763d66f384ec95747261a63ae46f
+    # This differs from the workstation file of the base pipeline, uniref100.KO.1.dmnd with sha256
+    # aff3badcd2bd389539e833b5a0d446c13fb257d71abcb6c73fac38e8ab070acb (3,082,500,605 bytes), which CheckM2 1.0.2's
+    # version_hashes_1.0.2.json lists as DIAMONDDB version 2 (DOI 10.5281/zenodo.5571251). The CSC copy is therefore
+    # NOT the database of the base pipeline; CheckM2 values of the two runs differ by tool AND database version.
+    workstation_sha256_v2: aff3badcd2bd389539e833b5a0d446c13fb257d71abcb6c73fac38e8ab070acb
+    route: CSC copy, $CHECKM2DB
+    source_md5_zenodo: 07c10655620843b517d0df0c160d911f
+    checked_on_roihu: 2026-12-03
+    downloaded: CSC
+  kraken2_pluspf_20260226:
+    # Decision (Anbu 2026-12-04): CSC's PlusPF instead of downloading Standard-16 (k2_standard_16_GB_20261022, which the
+    # base pipeline used). PlusPF = archaea, bacteria, viral, plasmid, human, UniVec_Core, protozoa and fungi.
+    version: k2_pluspf_20260226 (PlusPF, built 2026-02-26)
+    variable: KRAKEN2_DB (config/csc/route.env; written into the runtime config by write_runtime_config.sh)
+    path: /dataset/project_2020345/kraken2/k2_pluspf_20260226
+    files: [hash.k2d, opts.k2d, taxo.k2d, seqid2taxid.map, names.dmp, nodes.dmp, pluspf.md5]
+    hash_k2d_bytes: 111000701836
+    # pluspf.md5 lists 17 files and k2_pluspf_20260226.tar.gz; the archive line is ignored (not in the folder). Every
+    # listed file that is in the folder is checked against its md5 and its sha256 recorded by `setup_databases.sh
+    # kraken2` (a Slurm job) in <DB_ROOT>/kraken2_pluspf_20260226/RECORD.tsv; listed files not in the folder are
+    # recorded as absent (Kraken2 classification needs only the six data files above).
+    route: CSC copy, $KRAKEN2_DB
+    checked_on_roihu: null
+    downloaded: CSC
+downloads:
+  checkm1:
+    version: checkm_data_2015_01_16 (CheckM 1.0.12 inside metaWRAP-refinement 1.3.0)
+    source: https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
+    source_size_bytes: 288590617
+    source_sha256: 971ec469348bd6c3d9eb96142f567f12443310fa06c1892643940f35f86ac92c
+    folder_sha256_without_dmanifest: 1c15d2866776c58fdd55037c92fd23e3c923f2351ad857ca80417d0362287a0c
+    route: download
+    downloaded: null
+  card:
+    version: 4.0.2
+    source: https://card.mcmaster.ca/download/0/broadstreet-v4.0.2.tar.bz2
+    source_size_bytes: 4366637
+    source_sha256: 94b89501fc26daafbe65e4151c17a8b007dc1272c4f8201737e44e44cdd4c065
+    licence: commercial use needs written permission of McMaster University
+    route: download
+    downloaded: null
+  resfinder:
+    version: resfinder-4.7.3 (database 2.7.0), commit eb6c21ae9876b672950ee084630e7b3dfb1790e7 (HEAD on 2026-12-03)
+    source: https://bitbucket.org/genomicepidemiology/resfinder_db.git
+    fasta_sha256: e07b6b28e1c908f8d4ef97c9d3fdece6dd60ff50f159322733bfa344303aeaeb
+    route: download (git)
+    downloaded: null
+  resfinderfg:
+    version: commit 51d65e12c35f34a181933cff3a3e2d0b3d68dd2f (HEAD on 2026-12-03)
+    source: https://bitbucket.org/genomicepidemiology/resfinderfg_db.git
+    fasta_sha256: b80688b4c312706195e72887bf47a637ef18a3d0f7c732c8a3d9ca8c7ee9a71e
+    route: download (git)
+    downloaded: null
+  amrfinderplus:
+    version: 2026-10-29.1 (latest/version.txt on 2026-12-03), AMRFinderPlus 4.2.7
+    source: https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/4.2/2026-10-29.1/
+    amr_cds_sha256: 12edc653f90c83bf4bb636c0b65a12f58d93eeb8413f44e1fb32eec164e448bb
+    amrprot_sha256: c60040cddf242e012601cc50beb295bcb4e721d290b8d9fe9e1992034902319f
+    route: download
+    downloaded: null
+  megares:
+    version: 3.00 (zip) and 4.00 (GitHub tag v4_manuscript, commit d0dcb8b760faa2b153eb291847797f80ebd4f99b)
+    source: https://www.meglab.org/downloads/megares_v3.00.zip ; https://github.com/Microbial-Ecology-Group/MEGARes_db_maintenance
+    source_sha256: bcc0db61c2817fa2368dfa2ec875dd246f02aa806ff1a015209ed396def8550c
+    fasta_v3_sha256: db21c6779379937aec8ecde35bf134c444d07eb77c80876e61e2353154c101e5
+    fasta_v4_sha256: 6bc6ae2e0c9a83bf2f1f6a98e5b202249e46e9b02de54a8bd7104244850e4cf0
+    route: download
+    downloaded: null
+  sarg_argsoap:
+    # Pinned to the base pipeline's ARGs-OAP 3.2.4 (Anbu 2026-12-03), same package and checksums as
+    # config/databases.yaml (sarg, cell_count_markers); setup_databases.sh `sarg` stops on any difference.
+    version: ARGs-OAP 3.2.4 bundle (bioconda args_oap-3.2.4-pyhdfd78af_0), same as the base pipeline
+    source: https://conda.anaconda.org/bioconda/noarch/args_oap-3.2.4-pyhdfd78af_0.tar.bz2
+    source_size_bytes: 5243061
+    source_sha256: 1f8cb9ca685ed80a7635c5e8ed36b9cd914b9cc7503a94030203aa013d47625b
+    fasta_sha256: 2c1aba5afa715f96be4c5913b94464eb7a231e87d3d8e61f1bda9129fedc74a7
+    ko30_sha256: ca850df8aa4c37b19e0701c5e893058e6568b1ddaa3c0cda7ae71bd5440831db
+    route: download
+    downloaded: null
+  bacmet:
+    version: 2.0 (BacMet2_EXP, 753)
+    source: http://bacmet.biomedicine.gu.se/download/BacMet2_EXP_database.fasta (+ BacMet2_EXP.753.mapping.txt)
+    fasta_sha256: e62756aafc1c653cdd1408fdbf558fd396ce1ef7ad99f2af50b0a6b67d00dd45
+    mapping_sha256: d7f18a9a2b9bb5ae12a906dd37bef43147158e8ec43ecbe300f2c6776f374f8e
+    route: download
+    downloaded: null
+  abricate:
+    version: abricate 1.4.0 bundle (NCBI, ARG-ANNOT, VFDB, Victors, ecoli_vf)
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    source_size_bytes: 16364937
+    source_sha256: 757c2b5c9a3ae432da29cb8987691da67082a5482a3ddbe6ca49cfd957217302
+    fasta_sha256:
+      ncbi: 8ad5aa5610a6eb8a405aa900f1e4fce570ac0a6668674e20a79dbc35d91c0892
+      argannot: 8269a6c3d8224677032447dc1223e4a570ffef4c81da1ebef4336fe2915f6b6c
+      vfdb: e827dddb1841f7d31cd1bcf03dbfd45a0959648786ee70ae21a647475de15dce
+      victors: a3a94ca4d26f0db460d7794d87142996c6a2e024a6b44159db12ec51bb927342
+      ecoli_vf: dfb39a5b0e3c86ae66aa387098cb868128275aaa6c5c2c18f4f792ceef29dcd0
+    route: download
+    downloaded: null
+  phibase:
+    version: PHI-base 4.19 (FASTA 2026-11-23, table 2026-03-25)
+    source: https://github.com/PHI-base/data/raw/HEAD/releases/phi-base_v4-19_2026-11-23.fas ; .../phi-base_v4-19_2026-03-25.csv
+    fasta_size_bytes: 6134465
+    fasta_sha256: null
+    table_sha256: ddef5db169a91a432831f51a88b1042209ee46717e39546a6258399496d32ffc
+    route: download
+    downloaded: null
+  virulencefinder_db:
+    version: 2.1.0 (VERSION file), tag virulencefinder-3.2.1, commit 065b8d1ea87d1a3373f494833805136a9fb6141e (2026-06-18)
+    # Fifth virulence database (Anbu 2026-12-04): CGE VirulenceFinder's own database, read by the VirulenceFinder tool
+    # (envs/csc/virulencefinder.yaml) on the screens job's contigs >= 500 bp. Must be this copy so that CSC matches the
+    # workstation check (docs/virulencefinder_check, commit 7757132: bench/run/vfdb_cge).
+    source: https://bitbucket.org/genomicepidemiology/virulencefinder_db.git
+    fasta_sha256:
+      listeria.fsa: e6a875a577b032d3f8ff76d62dfe11d211d3e756f024583488c6bb4945b9cf14
+      s.aureus_exoenzyme.fsa: 7faf6990f48c1886bb60460d6553644106bc7ab5d84f84db48e132976c58ef6c
+      s.aureus_hostimm.fsa: bdeb211de379e8ad45ca8a79470ee8918f8c316684b3bdc89b91afa9bfd87cbc
+      s.aureus_toxin.fsa: 2fd2bc118998868ee9aba8d1e0bf9a0055612569658ea2f94cd2073aed076adc
+      stx.fsa: d38530ec5605612ce1e6309092c21e3bd88d2c8e1df062ee4667efa85d66830f
+      virulence_ecoli.fsa: e94e6c6d4dae1ca6b126edcd1572edda7c9a92efe14b42dd1663f971524fe2de
+      virulence_ent.fsa: 1f35ffb74dc58c7946e8ffcb1ea56c58bcad18ada70b0d724d328179e39149e9
+      virulence_entfm_entls.fsa: 6192034ee8bb64bae30bd8a7e91b6ee15a2b339189c75616b1e073336a382bc5
+    sequences: 5631  # virulence_ecoli 4942, s.aureus_toxin 209, stx 160, virulence_ent 104, listeria 92, entfm_entls 70, exoenzyme 35, hostimm 19
+    licence: ""  # Anbu fills in (tool and database) at download; the repository has no licence file
+    route: download (git; setup_databases.sh virulencefinder -> <DB_ROOT>/virulencefinder_db)
+    downloaded: null
+  genomad_db_v1.9:
+    version: 1.9 (for geNomad 1.10-1.13)
+    source: https://portal.nersc.gov/genomad/__data__/genomad_db_v1.9.tar.gz
+    source_size_bytes: 842023773
+    source_sha256: 47a54faa9584422d6ea1328550d0c78d5fc9ac82ddd1ca9532c1ed365c8e572c
+    # In place on Roihu (Anbu 2026-12-04): version.txt 1.9, 27 files, 1,471,630,421 bytes unpacked.
+    unpacked_files: 27
+    unpacked_bytes: 1471630421
+    route: download
+    downloaded: 2026-12-04
+host_genomes:
+  # Host read removal (scripts/csc/rules/host_removal.smk); approved by Anbu 2026-12-03. Full table with closeness,
+  # NCBI names and alternatives: docs/csc/host_genomes.tsv. Downloaded by `setup_databases.sh host_genomes` into
+  # <DB_ROOT>/host_genomes/<accession>/ (NCBI md5 checked, sha256 in RECORD.tsv) and <DB_ROOT>/host_genomes/mito/;
+  # one combined bowtie2 index per bat nuclear genome under <DB_ROOT>/host_index/<accession>/ (build_host_index.sh).
+  # sha256 null = recorded at download (RECORD.tsv); copy the values here afterwards.
+  human:
+    accession: GCF_009914755.1
+    assembly_name: T2T-CHM13v2.0
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/914/755/GCF_009914755.1_T2T-CHM13v2.0/GCF_009914755.1_T2T-CHM13v2.0_genomic.fna.gz
+    size_bytes: 932691275
+    sha256: 4bd19ff56f5e3d60c800386d43ad0ed94e3e67429f07b89e5015a5742ecbf362   # = base pipeline (config/databases.yaml)
+    mitochondrion: {accession: NC_012920.1, length_bp: 16569, sha256: fc392cde8e63b4d2e3a870bb97cc0626dea33d46dfb8abdebffada040f42ec92}
+  bats:
+    GCA_030015415.1:
+      organism: Cynopterus sphinx
+      assembly_name: ASM3001541v1
+      assembly_level: Chromosome
+      total_length_bp: 1857070059
+      for_species: ['Cynopterus sphinx']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/030/015/415/GCA_030015415.1_ASM3001541v1/GCA_030015415.1_ASM3001541v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_046902.1]
+      sha256: null
+    GCF_022682495.2:  # batches C and J
+      organism: Desmodus rotundus
+      assembly_name: HLdesRot8A.1
+      assembly_level: Chromosome
+      total_length_bp: 2119704833
+      for_species: ['Desmodus rotundus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/022/682/495/GCF_022682495.2_HLdesRot8A.1/GCF_022682495.2_HLdesRot8A.1_genomic.fna.gz
+      mito_in_assembly: NC_022423.1
+      mito_added: []
+      sha256: null
+    GCA_062009626.1:
+      organism: Eonycteris spelaea
+      assembly_name: ASM62009626v1
+      assembly_level: Chromosome
+      total_length_bp: 1894182083
+      for_species: ['Eonycteris spelaea']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/009/626/GCA_062009626.1_ASM62009626v1/GCA_062009626.1_ASM62009626v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_046904.1]
+      sha256: null
+    GCA_951640355.2:
+      organism: Cnephaeus nilssonii
+      assembly_name: mEptNil1.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 2087886806
+      for_species: ['Eptesicus serotinus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/951/640/355/GCA_951640355.2_mEptNil1.hap1.2/GCA_951640355.2_mEptNil1.hap1.2_genomic.fna.gz
+      mito_in_assembly: OX621305.2
+      mito_added: []
+      sha256: null
+    GCF_001890085.2:
+      organism: Hipposideros armiger
+      assembly_name: ASM189008v1
+      assembly_level: Scaffold
+      total_length_bp: 2236309530
+      for_species: ['Hipposideros armiger']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/890/085/GCF_001890085.2_ASM189008v1/GCF_001890085.2_ASM189008v1_genomic.fna.gz
+      mito_in_assembly: NC_018540.1
+      mito_added: []
+      sha256: null
+    GCA_031876335.1:
+      organism: Hipposideros larvatus
+      assembly_name: mHipLar1.pri
+      assembly_level: Chromosome
+      total_length_bp: 2338923724
+      for_species: ['Hipposideros larvatus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/031/876/335/GCA_031876335.1_mHipLar1.pri/GCA_031876335.1_mHipLar1.pri_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_061570.1]
+      sha256: null
+    GCA_044885105.2:
+      organism: Pipistrellus abramus
+      assembly_name: ASM4488510v2
+      assembly_level: Chromosome
+      total_length_bp: 1755815725
+      for_species: ['Hypsugo pulveratus', 'Pipistrellus abramus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/044/885/105/GCA_044885105.2_ASM4488510v2/GCA_044885105.2_ASM4488510v2_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_005436.1, NC_029939.1]
+      sha256: null
+    GCA_054824925.1:
+      organism: Ia io
+      assembly_name: mIaxIox2.hap1
+      assembly_level: Chromosome
+      total_length_bp: 2310617144
+      for_species: ['Ia io']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/054/824/925/GCA_054824925.1_mIaxIox2.hap1/GCA_054824925.1_mIaxIox2.hap1_genomic.fna.gz
+      mito_in_assembly: CM139571.1
+      mito_added: []
+      sha256: null
+    GCA_004026885.1:
+      organism: Lyroderma lyra
+      assembly_name: MegLyr_v1_BIUU
+      assembly_level: Scaffold
+      total_length_bp: 2620948449
+      for_species: ['Megaderma lyra']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/004/026/885/GCA_004026885.1_MegLyr_v1_BIUU/GCA_004026885.1_MegLyr_v1_BIUU_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_057635.1]
+      sha256: null
+    GCA_051201465.1:
+      organism: Miniopterus fuliginosus
+      assembly_name: ASM5120146v1
+      assembly_level: Contig
+      total_length_bp: 1947188938
+      for_species: ['Miniopterus fuliginosus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/051/201/465/GCA_051201465.1_ASM5120146v1/GCA_051201465.1_ASM5120146v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_044489.1]
+      sha256: null
+    GCF_964146895.1:
+      organism: Miniopterus schreibersii
+      assembly_name: mMinSch1.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 1850573702
+      for_species: ['Miniopterus pusillus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/964/146/895/GCF_964146895.1_mMinSch1.hap1.2/GCF_964146895.1_mMinSch1.hap1.2_genomic.fna.gz
+      mito_in_assembly: NW_027669850.1
+      mito_added: []
+      sha256: null
+    GCA_004026665.1:
+      organism: Murina feae
+      assembly_name: MurFea_v1_BIUU
+      assembly_level: Scaffold
+      total_length_bp: 2331551382
+      for_species: ['Murina aurata', 'Murina huttoni']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/004/026/665/GCA_004026665.1_MurFea_v1_BIUU/GCA_004026665.1_MurFea_v1_BIUU_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [KU521385.1, NC_025949.1]
+      sha256: null
+    GCA_056320405.1:
+      organism: Myotis evotis
+      assembly_name: mMyoEvo1.0
+      assembly_level: Chromosome
+      total_length_bp: 2070499288
+      for_species: ['Myotis altarium', 'Myotis chinensis', 'Myotis indochinensis', 'Myotis longipes']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/056/320/405/GCA_056320405.1_mMyoEvo1.0/GCA_056320405.1_mMyoEvo1.0_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_036313.1, PX957572.1]
+      sha256: null
+    GCF_000327345.1:
+      organism: Myotis davidii
+      assembly_name: ASM32734v1
+      assembly_level: Scaffold
+      total_length_bp: 2059799708
+      for_species: ['Myotis davidii']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/327/345/GCF_000327345.1_ASM32734v1/GCF_000327345.1_ASM32734v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_025568.1]
+      sha256: null
+    GCA_036010255.1:
+      organism: Myotis pilosus
+      assembly_name: ASM3601025v1
+      assembly_level: Contig
+      total_length_bp: 2000337603
+      for_species: ['Myotis ricketti']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/036/010/255/GCA_036010255.1_ASM3601025v1/GCA_036010255.1_ASM3601025v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_056111.1]
+      sha256: null
+    GCA_043728065.1:
+      organism: Rhinolophus affinis
+      assembly_name: ASM4372806v1
+      assembly_level: Chromosome
+      total_length_bp: 2302439935
+      for_species: ['Rhinolophus affinis']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/043/728/065/GCA_043728065.1_ASM4372806v1/GCA_043728065.1_ASM4372806v1_genomic.fna.gz
+      mito_in_assembly: CM093110.1
+      mito_added: []
+      sha256: null
+    GCF_057876585.1:
+      organism: Rhinolophus sinicus
+      assembly_name: RSI-T2T
+      assembly_level: Chromosome
+      total_length_bp: 2117228549
+      for_species: ['Rhinolophus luctus', 'Rhinolophus macrotis', 'Rhinolophus pearsonii', 'Rhinolophus pusillus', 'Rhinolophus siamensis', 'Rhinolophus sinicus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/057/876/585/GCF_057876585.1_RSI-T2T/GCF_057876585.1_RSI-T2T_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [KP257597.1, NC_018539.1, NC_026460.1, NC_046021.1, NC_061978.1, PQ427794.1]
+      sha256: null
+    GCA_014176215.2:
+      organism: Rousettus aegyptiacus
+      assembly_name: mRouAeg1.pri
+      assembly_level: Chromosome
+      total_length_bp: 1892781429
+      for_species: ['Rousettus aegyptiacus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/014/176/215/GCA_014176215.2_mRouAeg1.pri/GCA_014176215.2_mRouAeg1.pri_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_007393.1]
+      sha256: null
+    GCA_053538355.2:
+      organism: Rousettus leschenaultii
+      assembly_name: ASM5353835v2
+      assembly_level: Chromosome
+      total_length_bp: 1952227642
+      for_species: ['Rousettus leschenaultii']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/053/538/355/GCA_053538355.2_ASM5353835v2/GCA_053538355.2_ASM5353835v2_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_046927.1]
+      sha256: null
+    GCA_963693515.1:  # = base pipeline Stage 2 (config/databases.yaml host_genomes.nathusius_bat), batch N pending
+      organism: Pipistrellus nathusii
+      assembly_name: mPipNat.pri
+      assembly_level: Chromosome
+      total_length_bp: 1804495376
+      for_species: ["Pipistrellus nathusii (Nathusius' bat)"]
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/693/515/GCA_963693515.1_mPipNat.pri/GCA_963693515.1_mPipNat.pri_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [OY979138.1]
+      sha256: 25dd69d6fcd6d3d53b4a3ec5e6a3da182f084eb3603e17f53ef5d547d6117f29
+    # Batches F, G, H, J (2026-12-04): 5 new nuclear genomes (6 until N. noctula moved to the N. leisleri genome) (docs/csc/host_genomes.tsv); not downloaded yet.
+    GCA_965203405.2:
+      organism: Pipistrellus pipistrellus
+      assembly_name: mPipPip2.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 1915894624
+      for_species: ['Pipistrellus pipistrellus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/965/203/405/GCA_965203405.2_mPipPip2.hap1.2/GCA_965203405.2_mPipPip2.hap1.2_genomic.fna.gz
+      mito_in_assembly: OZ242163.2
+      mito_added: []
+      sha256: null
+    GCA_963259705.2:
+      organism: Myotis daubentonii
+      assembly_name: mMyoDau2.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 2167779971
+      for_species: ['Myotis daubentonii']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/259/705/GCA_963259705.2_mMyoDau2.hap1.2/GCA_963259705.2_mMyoDau2.hap1.2_genomic.fna.gz
+      mito_in_assembly: OY725382.2
+      mito_added: []
+      sha256: null
+    GCA_963924515.2:
+      organism: Vespertilio murinus
+      assembly_name: mVesMur1.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 1963609431
+      for_species: ['Vespertilio murinus']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/924/515/GCA_963924515.2_mVesMur1.hap1.2/GCA_963924515.2_mVesMur1.hap1.2_genomic.fna.gz
+      mito_in_assembly: OZ004724.2
+      mito_added: []
+      sha256: null
+    GCA_964264875.2:
+      organism: Nyctalus leisleri
+      assembly_name: mNycLei1.hap1.2
+      assembly_level: Chromosome
+      total_length_bp: 2226320811
+      for_species: ['Nyctalus leisleri', 'Nyctalus noctula']  # N. noctula: same genus, Anbu 2026-12-04 (was N. aviator GCA_036971965.2)
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/964/264/875/GCA_964264875.2_mNycLei1.hap1.2/GCA_964264875.2_mNycLei1.hap1.2_genomic.fna.gz
+      mito_in_assembly: OZ183647.2
+      mito_added: [NC_027237.1]  # N. noctula mitogenome
+      sha256: null
+    GCA_061612805.1:
+      organism: Vespertilio sinensis
+      assembly_name: ASM61612805v1
+      assembly_level: Chromosome
+      total_length_bp: 1849748025
+      for_species: ['Vespertilio sinensis']
+      source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/061/612/805/GCA_061612805.1_ASM61612805v1/GCA_061612805.1_ASM61612805v1_genomic.fna.gz
+      mito_in_assembly: no
+      mito_added: [NC_024558.1]
+      sha256: null

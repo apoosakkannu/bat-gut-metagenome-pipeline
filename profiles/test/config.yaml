@@ -1,0 +1,11 @@
+# Test set only (tests/test_samples.tsv, one smallest run per host):
+#   snakemake --profile profiles/test
+software-deployment-method: conda
+conda-frontend: conda
+cores: 8
+printshellcmds: true
+keep-going: false
+rerun-incomplete: true
+show-failed-logs: true
+config:
+  - sample_set=test

@@ -1,0 +1,61 @@
+shotgun_sample_name	host	id_16S	match_status	country_16S	site_16S	latitude_used	longitude_used	coordinate_source	latitude_16S_original	longitude_16S_original	date_16S	biosample_date	year	season	sex	age	raw_16S_reads	pathogen_reads_16S	prop_pathogenic_16S	bloomer_over_0.9	shotgun_cell_equivalents	note
+13_denmark	blackbird	13_denmark	matched	Denmark	Bagenkop	54.728	10.6952	BioSample lat_lon (16S sheet value corrupted or missing)	54.728	Oct.52	2020-09-14	2020-09-14	2020	Breeding	Male	Young	10616	386	0.386	no	112.6	
+14_denmark	blackbird	14_denmark	matched	Denmark	Hjulby	55.3422	10.7366	BioSample lat_lon (16S sheet value corrupted or missing)	55.3422	Oct.66	2020-09-20	2020-09-20	2020	Autumn	Male	Young	7603	203	0.203	no	355.4	
+14_vantaa	blackbird	14_vantaa	matched	Finland	Lansinnatus	60.249	25.118	16S sheet	60.249	25.118	2020-10-01	2020-10-01	2020	Autumn	Male	Adult	15590	884	0.884	no	3.4	
+2_vantaa	blackbird	2_vantaa	matched	Finland	Lansinnatus	60.249	25.118	16S sheet	60.249	25.118	2020-09-02	2020-09-02	2020	Breeding	Male	Young	7436	563	0.563	no	7.7	
+3_denmark	blackbird	3_denmark	matched	Denmark	Svendborg	55.055703	10.563112	BioSample lat_lon (16S sheet value corrupted or missing)	55.0557	Oct.31	2020-07-11	2020-07-11	2020	Breeding	Female	Adult	4797	278	0.278	no	98.6	
+8A85286	blackbird	8A85286	matched	Denmark	Tinning Mose	56.266	9.957	16S sheet	56.266	9.957	2020-08-19	2020-08-19	2020	Breeding	Male	Young	12336	338	0.338	no	14.4	
+8A85331	blackbird	8A85331	matched	Denmark	Tinning Mose	56.266	9.957	16S sheet	56.266	9.957	2020-08-28	2020-08-28	2020	Breeding	Male	Adult	13661	106	0.106	no	143.9	
+9_chize	blackbird	9_chize	matched	France	Chize forest	46.1523	0.437	16S sheet	46.1523	0.437	2021-05-20	2021-05-20	2021	Breeding	Male	Unknown	9740	522	0.522	no	13.6	
+9_vantaa	blackbird	9_vantaa	matched	Finland	Lansinnatus	60.249	25.118	16S sheet	60.249	25.118	2020-09-14	2020-09-14	2020	Breeding	Female	Young	16018	771	0.771	no	30.8	
+A686078	blackbird	A686078	matched	Finland	Karjaa	60.0715	23.662	16S sheet	60.0715	23.662	2020-06-04	2020-06-04	2020	Breeding	Male	Adult	5051	176	0.176	no	79.6	
+A686080	blackbird	A686080	matched	Finland	Karjaa	60.0715	23.662	16S sheet	60.0715	23.662	2020-09-23	2020-09-23	2020	Autumn	Male	Young	12312	644	0.644	no	24.4	
+A809585	blackbird	A809585	matched	Finland	Hanko	59.8283	22.9659	16S sheet	59.8283	22.9659	2020-08-11	2020-08-11	2020	Breeding	Male	Young	11282	642	0.642	no	204.5	
+A810982	blackbird	A810982	matched	Finland	Hanko	59.8283	22.9659	16S sheet	59.8283	22.9659	2021-03-22	1905-07-13	2021	Spring	Male	Adult	6632	870	0.87	no	51.1	BioSample date is a spreadsheet error; use date_16S
+A810991	blackbird	A810991	matched	Finland	Hanko	59.8283	22.9659	16S sheet	59.8283	22.9659	2021-03-25	1905-07-13	2021	Spring	Male	Adult	8510	758	0.758	no	2.9	BioSample date is a spreadsheet error; use date_16S
+A810992	blackbird	A810992	matched	Finland	Hanko	59.8283	22.9659	16S sheet	59.8283	22.9659	2021-03-25	1905-07-13	2021	Spring	Female	Adult	9802	730	0.73	no	8.4	BioSample date is a spreadsheet error; use date_16S
+D13	blackbird	D13	matched	France	Chize forest	46.1126	0.4495	16S sheet	46.1126	0.4495	2021-05-18	2021-05-18	2021	Breeding	Male	Unknown	11901	118	0.118	no	10.4	
+D26	blackbird	D26	matched	France	Chize forest	46.0979	0.4134	16S sheet	46.0979	0.4134	2021-05-20	2021-05-20	2021	Breeding	Female	Unknown	8501	269	0.269	no	50.3	
+LV07	blackbird	LV07	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-09-15	1905-07-12	2020	Breeding	Male	Adult	12561	61	0.061	no	3.7	BioSample date is a spreadsheet error; use date_16S
+LV09	blackbird	LV09	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-09-17	1905-07-12	2020	Autumn	Male	Young	12031	698	0.698	no	2.7	BioSample date is a spreadsheet error; use date_16S
+LV18	blackbird	LV18	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-09-19	1905-07-12	2020	Autumn	Female	Adult	8198	415	0.415	no	19.6	BioSample date is a spreadsheet error; use date_16S
+LV45	blackbird	LV45	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-09-30	1905-07-12	2020	Autumn	Male	Young	14954	461	0.461	no	1.3	BioSample date is a spreadsheet error; use date_16S
+11A_Sauvo_Mallard	mallard	11A_Sauvo_Mallard	matched	Finland	Sauvo	60.34	22.7	approximate centre of Sauvo municipality (my estimate)	66.9279	25.2929	2021-10-29	2021-10-29	2021	Autumn	Female	Adult	1458	315	0.315	no	356.0	original 66.9279 N 25.2929 E conflicts with the place name; coordinates replaced, confirm with the sampling team
+20_Saintes_Mallard	mallard	20_Saintes_Mallard	matched	France	Saintes Maries de la mer	43.4532	4.4291	BioSample lat_lon (16S sheet value corrupted or missing)	43.4532	Apr.91	2021-03-18	2021-01-08	2021	Spring	Male	Adult	4348	519	0.519	no	3585.9	BioSample date differs from 16S sheet
+21_Saintes_Mallard	mallard	21_Saintes_Mallard	matched	France	Saintes Maries de la mer	43.4532	4.4291	BioSample lat_lon (16S sheet value corrupted or missing)	43.4532	Apr.91	2021-01-08	2021-01-08	2021	Winter	Male	Adult	1770	477	0.477	no	4272.7	
+3A_Kuopio_Mallard	mallard	3A_Kuopio_Mallard	matched	Finland	Kuopio	62.8894	27.519	16S sheet	62.8894	27.519	2021-08-29	2021-08-29	2021	Autumn	Male	Young	4421	399	0.399	no	774.2	
+3A_Sauvo_Mallard	mallard	3A_Sauvo_Mallard	matched	Finland	Sauvo	60.34	22.7	approximate centre of Sauvo municipality (my estimate)	66.9279	25.2929	2021-10-29	2021-10-29	2021	Autumn	Male	Young	9293	343	0.343	no	124.2	original 66.9279 N 25.2929 E conflicts with the place name; coordinates replaced, confirm with the sampling team
+41_Saintes_Mallard	mallard	41_Saintes_Mallard	matched	France	Saintes Maries de la mer	43.4532	4.4291	BioSample lat_lon (16S sheet value corrupted or missing)	43.4532	Apr.91	2021-01-20	2021-01-20	2021	Winter	Female	Adult	8284	589	0.589	no	4552.1	
+5_Arrigny_Mallard	mallard	5_Arrigny_Mallard	matched	France	Arrigny	48.5693	4.7059	BioSample lat_lon (16S sheet value corrupted or missing)	48.5693	Apr.59	2020-08-18	2020-08-18	2020	Autumn	Male	Young	2766	257	0.257	no	71.5	
+62_Oye_Mallard	mallard	62_Oye_Mallard	matched	France	Oye Plage	51.0011	2.0556	BioSample lat_lon (16S sheet value corrupted or missing)	51.0011	20.556	2020-10-01	2020-10-01	2020	Autumn	Male	Young	2389	383	0.383	no	372.6	
+66_Oye_Mallard	mallard	66_Oye_Mallard	matched	France	Oye Plage	51.0011	2.0556	BioSample lat_lon (16S sheet value corrupted or missing)	51.0011	20.556	2020-10-07	2020-10-07	2020	Autumn	Male	Adult	8110	838	0.838	no	361.8	
+7A_Kuopio_Mallard	mallard	7A_Kuopio_Mallard	matched	Finland	Kuopio	62.8894	27.519	16S sheet	62.8894	27.519	2021-08-29	2021-08-29	2021	Autumn	Female	Young	2828	315	0.315	no	4462.6	
+7_Outines_Mallard	mallard	7_Outines_Mallard	no pathogen-proportion record			48.5549	4.6505	BioSample lat_lon (no 16S record)				2021-02-03					639				41.5	639 PacBio reads, dropped from the 16S analysis (under 1,000 reads)
+E5_Luhanka_Mallard	mallard	E5_Luhanka_Mallard	matched	Finland	Luhanka	61.7969	25.7036	16S sheet	61.7969	25.7036	2021-08-20	2021-08-20	2021	Autumn	Unknown	Adult	3404	709	0.709	no	6299.5	
+F2_Luhanka_Mallard	mallard	F2_Luhanka_Mallard	matched	Finland	Luhanka	61.7969	25.7036	16S sheet	61.7969	25.7036	2021-08-20	2021-08-20	2021	Autumn	Unknown	Young	3724	535	0.535	no	5200.3	
+10_7	nathusius_bat	10_7	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-10		2020	Migration	Female	Adult	11703	500	0.5	no		
+13_1	nathusius_bat	13_1	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-13		2020	Migration	Female	Juvenile	16765	103	0.103	no		
+17_19	nathusius_bat	17_19	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-17		2020	Migration	Male	Juvenile	14396	342	0.342	no		
+18_30	nathusius_bat	18_30	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-18		2020	Migration	Male	Juvenile	15298	800	0.8	no		
+18_33	nathusius_bat	18_33	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-18		2020	Migration	Female	Adult	15892	548	0.548	no		
+24_1	nathusius_bat	24_1	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-24		2020	Migration	Male	Adult	6704	457	0.457	no		
+25_10	nathusius_bat	25_10	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-24		2020	Migration	Female	Adult	18932	841	0.841	no		
+25_9	nathusius_bat	25_9	matched	Latvia	Pape	56.1625	21.0656	16S sheet	56.1625	21.0656	2020-08-24		2020	Migration	Female	Juvenile	13376	467	0.467	no		
+3551	nathusius_bat	3551	matched	Finland	Seurasaari	60.18402	24.88701	16S sheet	60.18402	24.88701	2020-07-21		2020	Breeding	Male	Adult	5182	138	0.138	no		
+4550	nathusius_bat	4550	matched	Finland	Seurasaari	60.18402	24.88701	16S sheet	60.18402	24.88701	2020-07-21		2020	Breeding	Female	Adult	10236	538	0.538	no		
+5572F	nathusius_bat	5572F	matched	Finland	Kellovuri bird tower	60.505	27.7287	16S sheet	60.505	27.7287	2021-07-21		2021	Breeding	Male	Juvenile	11023	769	0.769	no		
+5573F	nathusius_bat	5573F	matched	Finland	Kellovuri bird tower	60.505	27.7287	16S sheet	60.505	27.7287	2021-07-21		2021	Breeding	Female	Adult	12240	151	0.151	no		
+5574F	nathusius_bat	5574F	matched	Finland	Kellovuri bird tower	60.505	27.7287	16S sheet	60.505	27.7287	2021-07-21		2021	Breeding	Male	Juvenile	12065	651	0.651	no		
+91	nathusius_bat	91	matched	Poland	Wygon	52.6011	23.5836	16S sheet	52.6011	23.5836	2020-07-21		2020	Breeding	Female	Adult	11296	892	0.892	no		
+96	nathusius_bat	96	matched	Poland	Stara Bia≈Çowieza	52.7335	23.7895	16S sheet	52.7335	23.7895	2020-07-20		2020	Breeding	Male	Juvenile	6516	262	0.262	no		
+BA05380	nathusius_bat	BA05380	matched	Finland	Majakka	63.4216	21.0674	16S sheet	63.4216	21.0674	2020-09-07		2020	Migration	Male	Juvenile	13904	971	0.971	yes		
+BA05381	nathusius_bat	BA05381	matched	Finland	Majakka	63.4216	21.0674	16S sheet	63.4216	21.0674	2020-09-07		2020	Migration	Male	Subadult	18305	874	0.874	no		
+BA05554F	nathusius_bat	BA05554F	matched	Finland	Seurasaari	60.18402	24.88701	16S sheet	60.18402	24.88701	2021-07-14		2021	Breeding	Female	Adult	6498	177	0.177	no		
+12_Chize_wood	wood_pigeon	12_Chize_wood	matched	France	Chize forest	46.1643	0.4432	16S sheet	46.1643	0.4432	2021-05-13		2021	Breeding	Unknown	Unknown	10519	380	0.38	no		
+15A_Vilppula_wood	wood_pigeon	15A_Vilppula_wood	matched	Finland	Vilppula	61.9692	24.5188	16S sheet	61.9692	24.5188	2021-08-11		2021	Breeding	Unknown	Young	7781	945	0.945	yes		
+1A_1_Petaajavesi_wood	wood_pigeon	1A_1_Petaajavesi_wood	no pathogen-proportion record			62.1519	25.274	BioSample lat_lon (no 16S record)									2070					same name in 16S sample list (2,070 raw reads) but absent from the pathogen sheet
+2A_Kuortane_wood	wood_pigeon	2A_Kuortane_wood	matched	Finland	Kiimaneva	62.807	23.5069	16S sheet	62.807	23.5069	2021-08-10		2021	Breeding	Unknown	Adult	15945	922	0.922	yes		
+7A_Oittila_wood	wood_pigeon	A7_Oittila_wood	16S name A7_Oittila_wood, no reads			61.95	25.75	BioSample lat_lon (no 16S record)									0					code swapped (A7); 0 raw reads, one of the two samples that did not yield reads
+8A_kronoby_wood	wood_pigeon	8A_kronoby_wood	matched	Finland	Kronoby	63.6612	23.4116	16S sheet	63.6612	23.4116	2021-08-19		2021	Breeding	Unknown	Adult	9374	996	0.996	yes		
+B2_Lappajarvikk_wood	wood_pigeon	B2_Lappajarvikk_wood	matched	Finland	Lappajarvi	62.2248	23.6296	16S sheet	62.2248	23.6296	2021-08-10		2021	Breeding	Unknown	Adult	9829	974	0.974	yes		
+D22_Chize_wood	wood_pigeon	D22_Chize_wood	matched	France	Chize forest	46.1085	0.4448	16S sheet	46.1085	0.4448	2021-05-20		2021	Breeding	Unknown	Unknown	13174	651	0.651	no		16S sheet coordinates (46.1085 N 0.4448 E) differ from BioSample (46.0484 N 0.2536 E); 16S value kept, unverified

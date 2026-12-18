@@ -1,0 +1,5 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 33;
+# standard library for the tables and matplotlib (treeplot_python) for Figure 2. Both steps read every animal's
+# contig_labels.tsv.gz through patch 26's screen, as patch 27 does, and the tables step also loads the Kraken2
+# names.dmp and nodes.dmp when the MBPD and NEMESISdb files are there; patches 26 and 27 must have run.)
+post_human_combined_33	1	16	4

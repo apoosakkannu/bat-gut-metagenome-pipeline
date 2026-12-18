@@ -1,0 +1,136 @@
+"""Item 4 test (Anbu, 2026-12-04): every tool the route starts from a rule, called with --version/--help from inside the
+same kind of Snakemake run as the sample job (Tykky Snakemake through scripts/csc/bin/snakemake, config/csc/profile).
+No sample data; started by scripts/csc/test_nested_tools.sh. Writes <out>/tools/<name>.txt and <out>/summary.tsv.
+A rule never fails on a tool's exit code: every tool gets a line in summary.tsv (PASS/FAIL)."""
+import os
+import re
+
+# The same PATH in the rule shells as in the sample and screens jobs (scripts/csc/Snakefile).
+include: "../../rules/shell_path.smk"
+
+
+OUT = config["out"]
+ENV_ROOT = config["env_root"]
+VF_DB = config.get("vf_db", f"{ENV_ROOT}/../csc_db/virulencefinder_db")  # test_nested_tools.sh passes $DB_ROOT/virulencefinder_db
+ARGSOAP_DB = config.get("argsoap_db", f"{ENV_ROOT}/../csc_db/sarg_argsoap")  # test_nested_tools.sh passes $ARGSOAP_DB_DIR
+TOP = os.getcwd()
+GENES = f"{TOP}/scripts/csc/scripts/assembly_call_genes.py"     # the path rule assembly_genes uses
+FUNCGEN_GENES = f"{TOP}/scripts/csc/scripts/funcgen_genes.py"   # the path rule csc_function_bin_genes uses
+RANDOM_FA = "awk 'BEGIN{srand(7); print \">t1\"; for(i=0;i<6000;i++) printf \"%s\", substr(\"ACGT\",int(rand()*4)+1,1); print \"\"}' > t.fa"
+# name: (Tykky environment or kind, command, regex that must be in the output)
+TOOLS = {
+    "jgi_summarize_bam_contig_depths": ("metabat2", "jgi_summarize_bam_contig_depths --help", r"jgi_summarize_bam_contig_depths"),
+    "metabat2": ("metabat2", "metabat2 --help", r"MetaBAT"),
+    "run_MaxBin.pl": ("maxbin2", "run_MaxBin.pl -v", r"MaxBin"),
+    "metawrap": ("metawrap", "metawrap --version", r"[0-9]+\.[0-9]+"),
+    "checkm": ("metawrap", "checkm -h", r"CheckM"),
+    "pyrodigal": ("pyrodigal", "pyrodigal --version", r"[0-9]+\.[0-9]+"),
+    "python_genes": ("pyrodigal", f"{RANDOM_FA} && python -I {GENES} t.fa t 1 && head -n 3 t.gff", r"1 contigs, [0-9]+ genes"),
+    # single-genome training needs >= 20,000 bp (pyrodigal), so this row writes 25,000 bp
+    "python_funcgen_genes": ("pyrodigal", f"{RANDOM_FA.replace('6000', '25000')} && mkdir -p b && mv t.fa b/t.fa && printf 'bin\\nt\\n' > bins.tsv && "
+                             f"python -I {FUNCGEN_GENES} t b bins.tsv 0.05 0.70 o.faa o.tsv o.gff 1 && head -n 2 o.tsv",
+                             r"t: 1 contigs, [0-9]+ genes, table"),
+    "give_completeness": ("kegg_completeness", "give_completeness --help", r"(?i)usage"),
+    "kma": ("kma", "kma -v", r"[0-9]+\.[0-9]+"),
+    "amrfinder": ("amrfinderplus", "amrfinder --version", r"[0-9]+\.[0-9]+"),
+    "rgi": ("rgi", "rgi main --version", r"6\.0\.3"),
+    "genomad": ("genomad", "genomad --version", r"[0-9]+\.[0-9]+"),
+    "abricate": ("abricate", "abricate --version", r"abricate [0-9]"),
+    "args_oap": ("args_oap", "args_oap --version || args_oap -h", r"(?i)args.?oap|3\.2\.4"),
+    # A real stage one, as rule reads_resistance_args_oap calls it (2026-12-07: --version passed while the first real
+    # call failed in the read-only image, "Building databases ..." / UnboundLocalError: dbtype). 20 read pairs of 100 bp
+    # cut from the first gg85 sequence: 40 reads and n16S > 0 must come back, without "Building databases" and without
+    # ARGs-OAP's "Something is wrong" (it skips a file whose bwa/blastn/diamond call failed and still exits 0).
+    "args_oap_stage_one": ("args_oap", f"D={ARGSOAP_DB} && "
+                           "awk '/^>/{n++; next} n==1{printf \"%s\", $0} n>1{exit}' $D/gg85.fasta > s.txt && mkdir -p in && "
+                           "for m in 1 2; do awk -v m=$m -v s=\"$(cat s.txt)\" 'BEGIN{for(i=0;i<20;i++){r=substr(s,1+i*20,100); q=r; "
+                           "gsub(/./,\"I\",q); printf \"@r%d/%s\\n%s\\n+\\n%s\\n\", i, m, r, q}}' | gzip > in/t_$m.fq.gz; done && "
+                           "{ args_oap stage_one -i in -o out -f fq.gz -t 1 --database $D/sarg.fasta > so.log 2>&1 || { cat so.log; false; }; } && "
+                           "cat so.log out/metadata.txt && ! grep -q -e 'Building databases' -e 'Something is wrong' so.log && "
+                           "awk -F'\\t' 'NR==2 && $2==40 && $3>0 {print \"argsoap-ok\"; f=1} END{exit !f}' out/metadata.txt",
+                           r"argsoap-ok"),
+    # CGE VirulenceFinder 3.2.1 (2026-12-04, Anbu's call on Roihu): a Python module, no program in the environment's bin.
+    # Version from the package metadata, then the real call (scripts/csc/run_virulencefinder.sh = hostexec
+    # $ENV_ROOT/virulencefinder/bin/python -m virulencefinder -ifa ... -b $ENV_ROOT/virulencefinder/bin/blastn) and
+    # virulencefinder_hits.py on (1) the first sequence of virulence_ecoli.fsa alone (AslA, 1,656 bp; Anbu's test: must
+    # come back at 100 % identity and 100 % coverage) and (2) a contig with a colon in its name (the same sequence
+    # between random flanks): the contig name must come back whole. Needs setup_databases.sh virulencefinder.
+    "virulencefinder_version": ("virulencefinder", f"hostexec {ENV_ROOT}/virulencefinder/bin/python -c "
+                                "'import importlib.metadata as m; print(\"virulencefinder\", m.version(\"virulencefinder\"))'",
+                                r"virulencefinder [0-9]+\.[0-9]+"),
+    "virulencefinder_run": ("virulencefinder", f"D={VF_DB} && awk '/^>/{{n++}} n==1' $D/virulence_ecoli.fsa > test.fa && "
+                            "g=$(head -1 test.fa | cut -c2- | cut -d: -f1) && "
+                            f"bash {TOP}/scripts/csc/run_virulencefinder.sh test.fa $D virulence_ecoli vf/virulence_ecoli && "
+                            "ls vf/virulence_ecoli && "
+                            f"python -I {TOP}/scripts/csc/virulencefinder_hits.py hits.tsv vf/virulence_ecoli && cat hits.tsv && "
+                            "awk -F'\\t' -v g=\"$g\" 'NR>1 && tolower($6)==tolower(g) && $4==\"virulence_ecoli\" && $5==\"Escherichia coli\" "
+                            "&& $7==100 && $8==100 && $11==1 {print \"vf-ok\", $6, $1; f=1} END{exit !f}' hits.tsv",
+                            r"vf-ok"),
+    "virulencefinder_contig": ("virulencefinder", f"{RANDOM_FA.replace('6000', '1500')} && D={VF_DB} && "
+                               "awk '/^>/{n++} n==1' $D/virulence_ecoli.fsa > ref.fa && "
+                               "(echo '>k141_7:x:2 flag=1 multi=2.0'; (grep -v '>' t.fa; grep -v '>' ref.fa; grep -v '>' t.fa) | tr -d '\\n' | fold -w 80; echo) > c.fa && "
+                               f"bash {TOP}/scripts/csc/run_virulencefinder.sh c.fa $D virulence_ecoli vf/virulence_ecoli && "
+                               f"python -I {TOP}/scripts/csc/virulencefinder_hits.py hits.tsv vf/virulence_ecoli && cat hits.tsv && "
+                               "awk -F'\\t' 'NR>1 && $1==\"k141_7:x:2\" && $2==1501 && $7==100 {print \"vf-contig-ok\", $1; f=1} END{exit !f}' hits.tsv",
+                               r"vf-contig-ok"),
+    "concoct": ("module py-concoct", "concoct --version", r"concoct"),
+    "cut_up_fasta.py": ("module py-concoct", "cut_up_fasta.py -h", r"(?i)usage"),
+    "checkm2": ("module checkm2", "checkm2 --version", r"1\.1\.0"),
+    "gtdbtk": ("module py-gtdbtk", "gtdbtk --version", r"2\.7\.2"),
+    "emapper.py": ("module eggnog-mapper", "emapper.py --version", r"emapper"),
+    # Snakemake's own Python (rules' table scripts) and two module tools that already worked inside (controls)
+    "python_snakemake": ("snakemake", "python -I -c 'import sys, pandas, snakemake; print(sys.executable, pandas.__version__, snakemake.__version__)'", r"[0-9]+\.[0-9]+"),
+    "kraken2": ("module kraken2 (control)", "kraken2 --version", r"Kraken version"),
+    "samtools": ("module samtools (control)", "samtools --version", r"samtools 1\."),
+    # A stopped tool is stopped on the host as well (TERM to the caller -> TERM to the tool's process group)
+    "stop": ("hostexec", "timeout -s TERM 5 hostexec /bin/bash -c 'trap \"touch got_term; exit 143\" TERM; sleep 120 & wait' || true; sleep 3; ls got_term && echo stop-ok", r"stop-ok"),
+    # Control: the Tykky wrapper itself, not through hostexec, must still fail here (the RAE_8 error)
+    "control_direct_wrapper": ("metabat2 (expected error)", f"{ENV_ROOT}/metabat2/bin/metabat2 --help", r"is not mounted"),
+    "info": ("info", "echo APPTAINER_CONTAINER=${APPTAINER_CONTAINER:-} SINGULARITY_CONTAINER=${SINGULARITY_CONTAINER:-}; "
+             "echo python=$(command -v python); echo apptainer=$(command -v apptainer || true) singularity=$(command -v singularity || true)", r"APPTAINER_CONTAINER=\S"),
+}
+# Rows that must also end with exit=0 (our own scripts; several tools exit non-zero on --help/-v)
+NEED_RC0 = {"python_genes", "python_funcgen_genes", "python_snakemake", "args_oap_stage_one"}
+BAD = re.compile(r"is not mounted|Wrapper called from another container|^hostexec:|^modtool:|command not found|No module named")
+
+
+rule all:
+    input:
+        f"{OUT}/summary.tsv",
+
+
+rule one_tool:
+    output:
+        f"{OUT}/tools/{{t}}.txt",
+    params:
+        cmd=lambda w: TOOLS[w.t][1],
+        dir=lambda w: f"{OUT}/tools/{w.t}.d",
+    shell:
+        # exit= is the exit code of the row's command (its last command); it goes on its own line even when the output
+        # does not end with a newline (test job 3712347 recorded exit=0 for a crash: the command ended with `; echo`).
+        "mkdir -p {params.dir} && cd {params.dir} && rc=0 && ( {params.cmd} ) > {output}.part 2>&1 || rc=$?; "
+        "[ ! -s {output}.part ] || [ -z \"$(tail -c 1 {output}.part)\" ] || echo >> {output}.part; "
+        "echo \"exit=$rc\" >> {output}.part; mv {output}.part {output}"
+
+
+rule summary:
+    input:
+        expand(f"{OUT}/tools/{{t}}.txt", t=TOOLS),
+    output:
+        f"{OUT}/summary.tsv",
+    run:
+        rows, bad = [], 0
+        for t, (kind, cmd, pat) in TOOLS.items():
+            text = open(f"{OUT}/tools/{t}.txt").read()
+            found = re.search(pat, text) is not None
+            if t == "control_direct_wrapper":
+                ok = found
+            else:
+                ok = found and not any(BAD.search(x) for x in text.splitlines())
+            if t in NEED_RC0:
+                ok = ok and text.strip().splitlines()[-1] == "exit=0"
+            bad += not ok
+            first = next((x for x in text.splitlines() if x.strip() and not x.startswith("exit=")), "")
+            rows.append(f"{t}\t{kind}\t{'PASS' if ok else 'FAIL'}\t{text.strip().splitlines()[-1]}\t{first[:120]}")
+        with open(output[0], "w") as h:
+            h.write("name\tsource\tresult\texit\tfirst_line\n" + "\n".join(rows) + "\n")

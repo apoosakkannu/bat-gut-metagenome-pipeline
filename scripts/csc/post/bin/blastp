@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# blastp for the set-level steps (acquired_v3_calls.py): the CSC `blast` module of config/csc/tool_modules.tsv
+# (BLAST+ 2.17.0, the module of blastn/blastx), loaded alone after `module purge`, as scripts/csc/bin/modtool does.
+# A separate file because modtool only starts commands listed in tool_modules.tsv, which running jobs read.
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+mod=$(awk -F'\t' '!/^#/ && $1=="blastn" {print $2; exit}' "$top/config/csc/tool_modules.tsv")
+if ! type module > /dev/null 2>&1; then
+  if [ -n "${LMOD_CMD:-}" ]; then module() { eval "$("$LMOD_CMD" bash "$@")"; }
+  elif [ -f /usr/share/lmod/lmod/init/bash ]; then source /usr/share/lmod/lmod/init/bash
+  else echo "blastp: no Lmod (module command) found" >&2; exit 127; fi
+fi
+clean=""
+IFS=: read -ra parts <<< "$PATH"
+for p in "${parts[@]}"; do
+  [ -z "$p" ] && continue
+  case $p in "$self_dir"|"$top/scripts/csc/bin"|"$ENV_ROOT"/*) continue ;; esac
+  clean=${clean:+$clean:}$p
+done
+export PATH=$clean
+unset PYTHONPATH PYTHONHOME
+module purge > /dev/null 2>&1
+module load "$BIOAPPS" "$mod" || { echo "blastp: module load $BIOAPPS $mod failed" >&2; exit 127; }
+real=$(type -P blastp) || { echo "blastp: not found after module load $BIOAPPS $mod" >&2; exit 127; }
+exec "$real" "$@"

@@ -1,0 +1,16 @@
+name: kegg_completeness
+# KEGG module completeness per bin from its eggNOG KO list (module definitions ship with the package).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.*
+  - kegg-pathways-completeness==1.4.4
+  # Transitive pins for the 7-day package-age gate (solved 2026-11-21).
+  - ca-certificates<2026.11.20
+  - fontconfig<2.18.3
+  - gdk-pixbuf<2.44.8
+  - gts==0.7.6=h977cf35_4
+  - numpy<2.5.5
+  - biopython<1.88

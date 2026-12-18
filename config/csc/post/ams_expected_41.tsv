@@ -1,0 +1,39 @@
+# The hand counts of 17 December (Anbu, items 2 and 4 of patch 41), written down so that
+# post_ams_trees_41_genera can compare them with the tables it builds. Every row becomes a row of
+# ams_trees_41/ams_checks.tsv with the observed value beside it and agree yes/no. Nothing here changes a table;
+# a disagreement does NOT stop the step, because the point of the patch is to find out which number is right.
+#
+# scope:
+#   genus         bins of `key` carrying `marker` at `tier`; the value is the number of bins
+#   genera_total  how many different genera carry `marker` at `tier`; `key` is NA
+#   genera_named  how many genera the hand list of item 2 names; `key` is NA. Together with genera_total this is
+#                 the one inconsistency in the two lists: item 2 names 9 genera for amsH at sens60 and item 4
+#                 says there are 17, so 8 genera have no hand number and the readability sample still takes five
+#                 bins from each of them.
+#
+# tier: main (the rule the paper's trees are built on) or sens60 (identity >= 60 %).
+#
+# The genus of a bin is its GTDB-Tk genus where it has one and otherwise the commonest Kraken2 genus of the
+# contigs its marker genes lie on, which is the rule of Table S17o. A hand count made on a different genus column
+# will disagree here, and genus_source in Tables S17u and S17v says which rule each bin was counted under.
+marker	tier	scope	key	expected	note
+amsH	main	genus	Erwinia	10	item 4, amsH at 80 %
+amsH	main	genus	Pantoea	7	item 4, amsH at 80 %
+amsH	sens60	genera_total	NA	17	item 4
+amsH	sens60	genera_named	NA	9	item 2 names nine genera for amsH at sens60
+amsH	sens60	genus	Escherichia	70	item 2 and item 4
+amsH	sens60	genus	Serratia	47	item 2 and item 4
+amsH	sens60	genus	Enterobacter	36	item 2 and item 4
+amsH	sens60	genus	Klebsiella	31	item 2 and item 4
+amsH	sens60	genus	Rahnella	11	item 2
+amsH	sens60	genus	Erwinia	10	item 2
+amsH	sens60	genus	Pantoea	7	item 2
+amsH	sens60	genus	Gibbsiella	3	item 2
+amsH	sens60	genus	Lonsdalea	1	item 2
+amsI	sens60	genera_named	NA	6	item 2 names six genera for amsI at sens60
+amsI	sens60	genus	Escherichia	70	item 2
+amsI	sens60	genus	Serratia	21	item 2
+amsI	sens60	genus	Erwinia	10	item 2
+amsI	sens60	genus	Pantoea	7	item 2
+amsI	sens60	genus	Gibbsiella	1	item 2
+amsI	sens60	genus	Lonsdalea	1	item 2

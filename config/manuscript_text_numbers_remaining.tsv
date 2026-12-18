@@ -1,0 +1,102 @@
+quantity_id	disposition	rule	new_table	new_column	missing_input	reference	note
+text.acds_pqq_plant_genera_share	missing_input				a per-hit genus assignment of the plant-association marker hits; results/plant_association_markers/ writes hits and per-marker summaries, but no hit x genus table		
+text.adef_identity_max	missing_input				as adef_identity_min		
+text.adef_identity_min	missing_input				the per-call identity of the intrinsic adeF homologues to their CARD reference; results/manuscript/ keeps identity for the acquired set only		
+text.ams_protein_identity_max	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.ams_protein_identity_min	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.amsh_identity	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bartonella_pair_ani_min	missing_input				a bin x bin ANI between the two Bartonella bins; results/bartonella_check writes bin vs reference ANI only		
+text.best_identity_unrelated_genera	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrc_max	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrc_min	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrp_max	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrp_max_discussion	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrp_min	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_hrp_min_discussion	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_10_7_markers	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_dspef	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_hrcc	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_hrcj	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_hrpa	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_hrpt	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_3551_markers	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_4550_hrc_max	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_4550_hrc_min	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_4550_hrplrs	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.bin_4550_markers	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.blank2_lnua_reads	missing_input				the per-gene read count of the two blanks; results/reads_resistance keeps per-sample gene tables for the animals, and the blank read tables were not kept per gene		
+text.blank2_matching_assemblies_pct	missing_input				a mapping of the blank reads against the animal assemblies; results/blank_read_removal maps the animal reads against the blank assemblies, which is the other direction		
+text.blank3_matching_assemblies_pct	missing_input				as blank2_matching_assemblies_pct		
+text.blank_phibase_genes_contigs	missing_input				a PHI-base call on the blank contigs; the virulence family run covers the 60 animals only		
+text.blank_phibase_genes_reads	missing_input				a PHI-base read filter on the blanks; the virulence family run covers the 60 animals only		
+text.carriers_with_identity_floor	missing_input				the carrier count under an 80 % identity floor applied to every database, not only CARD; the v5 call tables apply the floor to CARD alone		
+text.chlamydia_species_reference_ani	missing_input				a value column for the species-reference ANI; S14 carries it in a free-text note column only		
+text.decoy_candidate_genes	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_decoy_losses.tsv	genes_removed of row TOTAL (348) and of row CANDIDATES (1,061)			
+text.decoy_flagellar_atpase_genes	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_decoy_losses.tsv	genes_removed of decoy_marker fliI			the rule now gives the number: 138 genes go to fliI, the flagellar export ATPase, and 202 to the whole flagellar decoy family; neither is the 184 of the text
+text.decoy_removed_genes	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_decoy_losses.tsv	genes_removed of row TOTAL (348) and of row CANDIDATES (1,061)			
+text.diet_pa_delta	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.diet_pa_holm	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.diet_pa_p	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.diet_pp_delta	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.diet_pp_holm	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.diet_pp_p	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/comparisons.tsv	effect / p_value / p_holm, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.ecoli_reference_genomes	missing_input				Supplementary Table S7k, which is not in the repository; results/escherichia_pathotype/genomes.tsv has the panel, and a rule could count it once S7k is defined		
+text.ecoli_virulence_genes_searched	missing_input				Supplementary Table S7k, as ecoli_reference_genomes; config/escherichia_genes.tsv holds the query set		
+text.erwinia_pantoea_ananatis_ani	missing_input				as erwinia_pantoea_ani_min, against Pantoea ananatis		
+text.erwinia_pantoea_ani_max	missing_input				as erwinia_pantoea_ani_min		
+text.erwinia_pantoea_ani_min	missing_input				a bin x reference ANI of the Erwinia and Pantoea bins against E. amylovora; the erwiniaceae run writes gene identities, not genome ANI		
+text.hrcc_identity	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.hrpt_identity	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	identity_min / identity_max / genes, per bin_id and marker			
+text.lit_esbl_july	literature					12,13	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_esbl_may	literature					12,13	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_esbl_sentinel	literature					12,13	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_esbl_share	literature					12,13	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_guangdong_positive	literature					2,4	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_guangdong_samples	literature					2,4	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_mallard_isolates	literature					11,23	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_teto_isolates	literature					11,23	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.lit_wild_bird_metagenomes	literature					2,4	a value quoted from the cited publication, not measured here; the reference numbers are the citations of the same sentence (config/manuscript_text_parameters.yaml). The bibliography itself is not in the repository, so the reference is given by its number
+text.marker_closeness_comparisons	missing_input				the marker-copy-closeness working tables (docs/marker_copy_closeness/ holds the matrix, not the 152 tests)		
+text.marker_closeness_smallest_p	missing_input				as marker_closeness_comparisons		
+text.markers_reached_by_bats_max	missing_input				a per-marker count of Nathusius bats reaching 99 % identity; docs/plant_marker_gene_trees/nearest_reference.tsv is per sequence, not per marker and host		
+text.markers_reached_by_bats_min	missing_input				as markers_reached_by_bats_max		
+text.mcr_homolog_identity_max	missing_input				as mcr_homolog_identity_min		
+text.mcr_homolog_identity_min	missing_input				a blastp of the bat 4550 mcr-like gene against the MCR reference proteins; no such comparison is in the repository		
+text.nifh_unrelated_genera_share	missing_input				as acds_pqq_plant_genera_share: no hit x genus table for the plant-association panel		
+text.oqxb_identity_about_90	missing_input				the AMRFinderPlus and SARG identity of the oqxB calls to the CARD reference; neither database route writes a per-call identity against CARD		
+text.pada_unrelated_genera_share	missing_input				as acds_pqq_plant_genera_share: no hit x genus table for the plant-association panel		
+text.pananatis_identity_max	missing_input				nothing is missing: as pananatis_identity_min		
+text.pananatis_identity_min	missing_input				nothing is missing: Table 7b gives the ANIb range 97.12 to 99.84 %, and the text rounds its ends		
+text.phosphatase_animals	missing_input				as phosphatase_bins		
+text.phosphatase_bins	missing_input				the marker the text calls a widely distributed phosphatase is not named; no marker of the committed marker summary reaches 23 bins of 12 animals, and acdS is a deaminase		
+text.plant_pathogen_decoys	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_panel.tsv	reference_proteins summed over role=marker (125); rows with role=decoy (36)			
+text.plant_pathogen_reference_proteins	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_panel.tsv	reference_proteins summed over role=marker (125); rows with role=decoy (36)			
+text.pp_animals_sens40_loose	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_summary.tsv	markers / contigs / animals			
+text.pp_contigs_sens40_loose	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_summary.tsv	markers / contigs / animals			
+text.pp_genes_90pct	missing_input				a definition, not an input: there is no 90 % identity tier in the contig rules, and the text does not say which covers it uses. The loose-tier rule of this commit would produce it from one more tier row once the thresholds are decided		
+text.pp_markers_sens40_loose	rule_written	plant_markers_loose_tier	results/plant_markers_loose_tier/loose_tier_summary.tsv	markers / contigs / animals			
+text.pqqe_unrelated_genera_share	missing_input				as acds_pqq_plant_genera_share: no hit x genus table for the plant-association panel		
+text.public_bat_pa_genes_primary	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pa_genes_sens40	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pa_genes_sens60	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pp_genes_primary	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pp_genes_sens40	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pp_genes_sens60	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bat_pp_markers_primary	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/tier_summary.tsv	marker_genes / markers_found, per panel and tier			the run is unchanged and was not repeated; only its result tables are committed
+text.public_bats_other_with_marker	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/markers_by_sample.tsv	samples with at least one marker gene			the run is unchanged and was not repeated; only its result tables are committed
+text.rae6_ams_contigs	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/markers_by_contig_plant_pathogen_sens40.tsv.gz	rows of sample RAE_6 and the amylovoran markers, with their identity			protein identity; the text quotes nucleotide identity of the same contigs, which the run does not write
+text.rae6_ams_identity_max	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/markers_by_contig_plant_pathogen_sens40.tsv.gz	rows of sample RAE_6 and the amylovoran markers, with their identity			protein identity; the text quotes nucleotide identity of the same contigs, which the run does not write
+text.rae6_ams_identity_min	rule_written	public_bat_plant_markers_23	results/public_bat_plant_markers_23/markers_by_contig_plant_pathogen_sens40.tsv.gz	rows of sample RAE_6 and the amylovoran markers, with their identity			protein identity; the text quotes nucleotide identity of the same contigs, which the run does not write
+text.rae6_pseudomonas_identity_max	missing_input				as rae6_pseudomonas_identity_min		
+text.rae6_pseudomonas_identity_min	missing_input				the per-contig marker identity of the two RAE_6 Pseudomonas contigs in the 23-sample public bat run; the run writes identities per gene, and those two contigs carry no accepted marker gene		
+text.specialists_four_genes	missing_input				as specialists_three_genes		
+text.specialists_four_genes_total	missing_input				as specialists_three_genes		
+text.specialists_serratia	missing_input				as specialists_three_genes		
+text.specialists_three_genes	missing_input				the three-gene and four-gene specialist rules; no committed table applies either rule		
+text.specialists_three_genes_total	missing_input				as specialists_three_genes		
+text.unassembled_marker_share	missing_input				a read-level marker search; both marker panels were searched against called genes on contigs only		
+text.vibrio_ani_min	missing_input				the lowest panel ANI of the Vibrio bin; results/vibrio_check keeps the best hit, and Table 6d carries only that		
+text.vibrio_marker_genes	missing_input				Supplementary Table S7m, which is not in the repository; config/vibrio_marker_genes.tsv holds the panel		
+text.vibrio_size_excess_kb	missing_input				Supplementary Table S7m, as vibrio_marker_genes		
+text.virulence_family_pairs_candidates	rule_written	virulence_family_pair_counts	results/text_number_followups/virulence_family_pair_counts.tsv	candidate_pairs / kept_pairs			the counts are a by-product of rule virulence_families_table, which prints them to its log and writes no table; the new rule replays the same call over the same hit tables and writes them. It is wired but not run in this commit: it re-reads ~8 GB of blastn hit tables. The value it has to reproduce, 22,994 candidates and 1,785 calls, is in logs/virulence_families/table.log
+text.virulence_family_pairs_kept	rule_written	virulence_family_pair_counts	results/text_number_followups/virulence_family_pair_counts.tsv	candidate_pairs / kept_pairs			the counts are a by-product of rule virulence_families_table, which prints them to its log and writes no table; the new rule replays the same call over the same hit tables and writes them. It is wired but not run in this commit: it re-reads ~8 GB of blastn hit tables. The value it has to reproduce, 22,994 candidates and 1,785 calls, is in logs/virulence_families/table.log

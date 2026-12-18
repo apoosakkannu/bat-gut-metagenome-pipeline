@@ -1,0 +1,10 @@
+# Stage 2b test: the smallest mallard run (by ENA file size, as in
+# tests/test_samples.tsv) and the smaller blank control, plus the
+# with/without host removal comparison on the mallard run.
+#   snakemake sample_path --profile profiles/default --cores 16 --configfile tests/config_stage2b_test.yaml
+sample_path:
+  batch: mallard
+  include_controls: true
+  runs: [SRR31861005, SRR31860989]
+  resistance:
+    compare_without_host_removal: [SRR31861005]

@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 11; Anbu 2026-12-14 on CSC: sized like patch 6 post_paper_tables, no measured peak)
+post_paper_tables_11	2	16	2

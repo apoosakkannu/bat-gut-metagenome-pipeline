@@ -1,0 +1,8 @@
+name: mafft
+# Stage 3n: per-gene protein alignments for the Erwiniaceae tree.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - mafft==7.526

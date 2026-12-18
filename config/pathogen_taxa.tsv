@@ -1,0 +1,55 @@
+label	rank	ncbi_name	gtdb_aliases	note
+Campylobacter jejuni	species	Campylobacter jejuni		GTDB splits Campylobacter into Campylobacter, Campylobacter_A..._E; the suffix is removed before matching.
+Campylobacter coli	species	Campylobacter coli		
+Campylobacter lari	species	Campylobacter lari		
+Campylobacter novaezeelandiae	species	Campylobacter novaezeelandiae		
+Salmonella	genus	Salmonella		
+Escherichia coli	species	Escherichia coli		
+Escherichia marmotae	species	Escherichia marmotae		
+Escherichia albertii	species	Escherichia albertii		
+Escherichia fergusonii	species	Escherichia fergusonii		
+Shigella	genus	Shigella	Escherichia flexneri;Escherichia sonnei;Escherichia boydii;Escherichia dysenteriae	GTDB r220 places Shigella inside Escherichia, so the bin side matches those four species names; the read side uses the NCBI genus Shigella.
+Vibrio cholerae	species	Vibrio cholerae		
+Vibrio parahaemolyticus	species	Vibrio parahaemolyticus		
+Yersinia	genus	Yersinia		
+Listeria	genus	Listeria		
+Clostridium perfringens	species	Clostridium perfringens		
+Clostridium botulinum	species	Clostridium botulinum		
+Clostridioides difficile	species	Clostridioides difficile		
+Helicobacter	genus	Helicobacter		GTDB splits Helicobacter into Helicobacter, Helicobacter_A..._H; the suffix is removed before matching.
+Staphylococcus aureus	species	Staphylococcus aureus		
+Streptococcus pyogenes	species	Streptococcus pyogenes		
+Streptococcus agalactiae	species	Streptococcus agalactiae		
+Streptococcus suis	species	Streptococcus suis		
+Streptococcus gallolyticus	species	Streptococcus gallolyticus		
+Streptococcus pasteurianus	species	Streptococcus pasteurianus		NCBI ranks it as the subspecies S. gallolyticus subsp. pasteurianus; GTDB keeps the species name.
+Enterococcus faecalis	species	Enterococcus faecalis		
+Enterococcus faecium	species	Enterococcus faecium		GTDB places E. faecium in Enterococcus_B; the suffix is removed before matching.
+Enterococcus cecorum	species	Enterococcus cecorum		
+Klebsiella	genus	Klebsiella		
+Pseudomonas aeruginosa	species	Pseudomonas aeruginosa		GTDB splits Pseudomonas into Pseudomonas, Pseudomonas_A..._E; the suffix is removed before matching.
+Acinetobacter baumannii	species	Acinetobacter baumannii		
+Aeromonas	genus	Aeromonas		
+Serratia marcescens	species	Serratia marcescens		GTDB splits Serratia into Serratia, Serratia_A..._J; the suffix is removed before matching.
+Proteus	genus	Proteus		
+Enterobacter	genus	Enterobacter		
+Citrobacter	genus	Citrobacter		
+Hafnia	genus	Hafnia		
+Morganella	genus	Morganella		
+Providencia	genus	Providencia		
+Raoultella	genus	Raoultella		NCBI merged Raoultella into Klebsiella in 2022, so the Kraken2 taxonomy has no Raoultella and the read side is empty; GTDB still carries the genus.
+Plesiomonas	genus	Plesiomonas		
+Arcobacter	genus	Arcobacter		GTDB keeps the Aliarcobacter/Malacobacter splits of this genus under their own names; only bins named Arcobacter match.
+Fusobacterium	genus	Fusobacterium		GTDB splits Fusobacterium into Fusobacterium and Fusobacterium_A; the suffix is removed before matching.
+Pasteurella multocida	species	Pasteurella multocida		
+Riemerella anatipestifer	species	Riemerella anatipestifer		
+Erysipelothrix	genus	Erysipelothrix		
+Chlamydia	genus	Chlamydia	Chlamydophila	NCBI merged Chlamydophila into Chlamydia; GTDB keeps Chlamydophila, so both names match on the bin side.
+Mycobacterium avium	species	Mycobacterium avium		
+Avibacterium	genus	Avibacterium		
+Ornithobacterium	genus	Ornithobacterium		
+Bartonella	genus	Bartonella		GTDB splits Bartonella into Bartonella, Bartonella_A and Bartonella_B; the suffix is removed before matching.
+Leptospira	genus	Leptospira		
+Brucella	genus	Brucella		
+Coxiella	genus	Coxiella		
+Rickettsia	genus	Rickettsia		Kraken2 species under this genus include many insect endosymbionts; the read side is the genus total.

@@ -1,0 +1,24 @@
+gene	gene_group	match	organism_match	note
+cdtA	toxin	^cdtA$	Campylobacter	cytolethal distending toxin subunit A
+cdtB	toxin	^cdtB$	Campylobacter	cytolethal distending toxin subunit B, the active nuclease
+cdtC	toxin	^cdtC$	Campylobacter	cytolethal distending toxin subunit C
+flaA	motility	^flaA$	Campylobacter	flagellin A
+flaB	motility	^flaB$	Campylobacter	flagellin B, beside flaA for the flagellin pair
+ciaB	invasion	^ciaB$	Campylobacter	Campylobacter invasion antigen B
+cadF	adhesion	^cadF$	Campylobacter	fibronectin-binding adhesin
+jlpA	adhesion	^jlpA$	Campylobacter	surface-exposed lipoprotein adhesin
+wlaN	los	^wlaN$	Campylobacter	beta-1,3-galactosyltransferase, ganglioside mimicry
+waaC	los	^waaC$	Campylobacter	LOS inner core heptosyltransferase I
+waaF	los	^waaF$	Campylobacter	LOS inner core heptosyltransferase II
+waaV	los	^waaV$	Campylobacter	LOS core glycosyltransferase
+cstIII	los	^cstIII$	Campylobacter	alpha-2,3-sialyltransferase, ganglioside mimicry
+htrB	los	^htrB$	Campylobacter	lipid A acyltransferase
+hddA	los	^hddA$	Campylobacter	D-glycero-D-manno-heptose-7-phosphate kinase
+gmhA2	los	^gmhA2$	Campylobacter	phosphoheptose isomerase
+kpsC	capsule	^kpsC$	Campylobacter	capsule transport
+kpsD	capsule	^kpsD$	Campylobacter	capsule transport
+kpsE	capsule	^kpsE$	Campylobacter	capsule transport
+kpsF	capsule	^kpsF$	Campylobacter	arabinose-5-phosphate isomerase
+kpsM	capsule	^kpsM$	Campylobacter	capsule ABC transporter permease
+kpsS	capsule	^kpsS$	Campylobacter	capsule polysaccharide export
+kpsT	capsule	^kpsT$	Campylobacter	capsule ABC transporter ATP-binding protein

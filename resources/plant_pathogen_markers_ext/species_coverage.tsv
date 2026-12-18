@@ -1,0 +1,28 @@
+phibase_species	genus	entries	in_species_file	s12bh_species
+Acidovorax avenae	Acidovorax	25	yes	Paracidovorax avenae
+Acidovorax citrulli	Acidovorax	40	yes	Paracidovorax citrulli
+Acidovorax oryzae	Acidovorax	9	no	NA
+Burkholderia cenocepacia	Burkholderia	103	no	NA
+Burkholderia cepacia	Burkholderia	1	no	NA
+Burkholderia contaminans	Burkholderia	2	yes	Burkholderia contaminans
+Burkholderia gladioli	Burkholderia	17	no	NA
+Burkholderia glumae	Burkholderia	86	yes	Burkholderia glumae
+Burkholderia mallei	Burkholderia	1	no	NA
+Burkholderia plantarii	Burkholderia	1	no	NA
+Burkholderia pseudomallei	Burkholderia	112	no	NA
+Burkholderia thailandensis	Burkholderia	4	no	NA
+Paracidovorax citrulli	Paracidovorax	45	yes	Paracidovorax citrulli
+Ralstonia pickettii	Ralstonia	1	no	NA
+Ralstonia pseudosolanacearum	Ralstonia	7	yes	Ralstonia pseudosolanacearum
+Ralstonia solanacearum	Ralstonia	969	yes	Ralstonia solanacearum
+Xanthomonas albilineans	Xanthomonas	13	no	NA
+Xanthomonas axonopodis	Xanthomonas	11	no	NA
+Xanthomonas campestris	Xanthomonas	340	yes	Xanthomonas campestris
+Xanthomonas campestris pv. campestris	Xanthomonas	1	yes	Xanthomonas campestris
+Xanthomonas citri	Xanthomonas	157	no	NA
+Xanthomonas euvesicatoria	Xanthomonas	18	no	NA
+Xanthomonas hortorum	Xanthomonas	2	yes	Xanthomonas hortorum
+Xanthomonas oryzae	Xanthomonas	655	yes	Xanthomonas oryzae
+Xanthomonas oryzae pv. oryzicola	Xanthomonas	2	yes	Xanthomonas oryzae
+Xanthomonas perforans	Xanthomonas	5	no	NA
+Xanthomonas translucens	Xanthomonas	9	no	NA

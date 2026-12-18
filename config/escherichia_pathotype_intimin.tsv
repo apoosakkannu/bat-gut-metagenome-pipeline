@@ -1,0 +1,7 @@
+subtype	reference_accession	strain	serotype	note
+alpha1	GCF_000026545.1	E2348/69	O127:H6	typical EPEC prototype; RefSeq names the gene eaeA here and its product string says intimin type alpha
+beta1	GCF_000091005.1	11368	O26:H11	EHEC O26
+gamma1	GCF_000008865.2	Sakai	O157:H7	EHEC O157, the gamma1 reference
+gamma1	GCF_000025165.1	CB9615	O55:H7	the O157:H7 ancestral clone, also gamma1
+epsilon	GCF_000010745.1	12009	O103:H2	EHEC O103
+theta_gamma2	GCF_000010765.1	11128	O111:H-	EHEC O111; the subtype is called theta or gamma2 in the literature and the RefSeq product string of this allele says intimin type gamma

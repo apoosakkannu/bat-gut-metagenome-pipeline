@@ -1,0 +1,12 @@
+# Rule B: named species that are NOT reported as pathogens, and are therefore left out of the pathogen table even
+# when their genus is a target (decision of 12 December).
+#
+# Rule B only ever applies to a bin GTDB has named to species. A bin named only to the genus is not affected: it
+# keeps the grain flag of patch 8 (genus or genus_fallback) and stays in the table, because there is no species
+# name to judge. That is why the two belong together — rule B is the species-level half of the same question the
+# `grain` column asks at genus level.
+#
+# Columns: species (the NCBI/GTDB species name, without the GTDB alphabet suffix), genus (the target it would
+# otherwise be counted under), reason, source.
+species	genus	reason	source
+Yersinia entomophaga	Yersinia	An insect pathogen. It is not reported as a pathogen of vertebrates, so a bin of this species is not evidence of a vertebrate-disease taxon.	Patch 8 already removed the Yersinia genus row for this reason (docs/csc/post/p8_pathotype.md); this row keeps the decision when a Yersinia genus target is used.

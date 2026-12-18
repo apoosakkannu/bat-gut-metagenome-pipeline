@@ -1,0 +1,48 @@
+# Genera whose species are searched by patch 27's PubMed screen whatever their number of animals (patch 28, Anbu
+# 16 December 2026, request D3b). Every SPECIES row of Table S12an whose first word is one of these genus names is
+# put into the screen with `source` plant_genus, beside the species found in at least five animals, the species of
+# Bartlett et al. 2022's list found on contigs, and config/csc/post/pubmed_extra_species.tsv. Table S12ar carries
+# `searched_because` (at_least_5_animals, bartlett_list, extra_list, plant_genus; joined with ";" when more than one
+# reason applies).
+#
+# The list is Anbu's of 16 December, plus the genera of the 56 plant-pathogen taxa of Table S12u
+# (config/csc/post/plant_list_patch16.tsv) that are not on it: Rathayibacter only - Acidovorax, Agrobacterium,
+# Burkholderia, Clavibacter, Curtobacterium, Dickeya, Erwinia, Gibbsiella, Lonsdalea, Pantoea, Pectobacterium,
+# Pseudomonas, Ralstonia, Rhizobium, Spiroplasma, Streptomyces, Xanthomonas and Xylella are already on it.
+#
+# TWO GENERA REACH NO SPECIES THROUGH THIS FILE, and that is a property of the names, not of the screen:
+#   Candidatus Liberibacter and Candidatus Phytoplasma - their species names are three words and begin with
+#   `Candidatus`, which Anbu's species filter has always skipped (pubmed_skipped.tsv says so for each of them). They
+#   are listed here so the file is complete and so the skipped rows can be read against it; a search for them needs a
+#   rule for three-word names, which this patch does not introduce.
+# `Rhizobium` is searched whole: only the Agrobacterium-type species are of interest, and which species those are is
+# a reading of the titles, not something the screen decides. The calls stay Anbu's.
+#
+# Hand-edited file. Add a row to widen the screen; nothing here changes a call.
+genus	source	note
+Xanthomonas	Anbu 2026-12-16
+Pseudomonas	Anbu 2026-12-16
+Pectobacterium	Anbu 2026-12-16
+Dickeya	Anbu 2026-12-16
+Ralstonia	Anbu 2026-12-16
+Erwinia	Anbu 2026-12-16
+Pantoea	Anbu 2026-12-16
+Xylella	Anbu 2026-12-16
+Agrobacterium	Anbu 2026-12-16
+Rhizobium	Anbu 2026-12-16	only the Agrobacterium-type species are of interest; the genus is searched whole and the reading decides
+Clavibacter	Anbu 2026-12-16
+Curtobacterium	Anbu 2026-12-16
+Acidovorax	Anbu 2026-12-16
+Paracidovorax	Anbu 2026-12-16
+Burkholderia	Anbu 2026-12-16
+Brenneria	Anbu 2026-12-16
+Lonsdalea	Anbu 2026-12-16
+Gibbsiella	Anbu 2026-12-16
+Rahnella	Anbu 2026-12-16
+Serratia	Anbu 2026-12-16
+Enterobacter	Anbu 2026-12-16
+Streptomyces	Anbu 2026-12-16
+Spiroplasma	Anbu 2026-12-16
+Rathayibacter	Table S12u (config/csc/post/plant_list_patch16.tsv)	the only genus of the 56 taxa of S12u that is not on Anbu's list
+Candidatus Liberibacter	Anbu 2026-12-16	no species reached: the species names are three words and begin with Candidatus, which the species filter skips
+Candidatus Phytoplasma	Anbu 2026-12-16	no species reached: same reason; `Phytoplasma-related names where a species name exists` needs a rule for three-word names

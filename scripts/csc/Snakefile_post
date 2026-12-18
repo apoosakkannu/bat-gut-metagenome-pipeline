@@ -1,0 +1,131 @@
+"""Set-level steps of the second paper on the finished CSC results: the base pipeline's set-level rules (resistance
+categories, virulence lens, bins, plant follow-up, tables) applied to one CSC job set, after the sample, screens,
+function and GTDB-Tk jobs. No rule here runs or changes a sample, screens, function or GTDB-Tk job, and none of those
+jobs reads anything written here. docs/csc/post/README.md.
+
+Why a separate entry file: scripts/csc/Snakefile is read by the running and queued jobs and must not change; the first
+manuscript's rule files are hard-wired to its 60 animals and four host sets. This file includes only
+scripts/csc/post/rules/*.smk (one file per patch, alphabetical), which run the base pipeline's scripts unchanged in
+method through scripts/csc/post/firstms.py on views of the CSC results (scripts/csc/post/view.py).
+
+Run (scripts/csc/run_post.sh does this, inside a Slurm job; submit_post.sh submits it, --dry runs `snakemake -n`):
+  snakemake -s scripts/csc/Snakefile_post <target> --configfile config/config.yaml config/csc/csc.yaml \
+    config/csc/post.yaml <runtime.yaml>
+The runtime file names the set and its samples (post_set: {name, samples, db_root}).
+"""
+import csv
+import glob
+import json
+import os
+
+from snakemake.exceptions import WorkflowError
+from snakemake.utils import min_version
+
+min_version("8.30.0")
+
+# Rule shells find scripts/csc/bin first (python, samtools, diamond, ... through modtool / hostexec), as in the route.
+include: "rules/shell_path.smk"
+
+
+R = config["paths"]["results_dir"].rstrip("/")
+P = config["post"]
+PS = config.get("post_set") or {}
+if not PS.get("name"):
+    raise WorkflowError("no post_set in the configuration: start this file through scripts/csc/run_post.sh")
+SET = PS["name"]
+DB = PS["db_root"].rstrip("/")
+PB = f"{R}/{P['samples_dir']}"
+S3B = f"{R}/{P['stage3b_dir']}"
+S3C = f"{R}/{P['stage3c_dir']}"
+S3F = f"{R}/{P['stage3f_dir']}"
+CELLS = f"{R}/{P['cells_dir']}"
+TABLES = f"{R}/{P['tables_dir']}/{SET}/stage3b_reads"
+FNS = f"{R}/{P['function_dir']}/{SET}"
+
+
+def gtdbtk_outs(top, name):
+    """The set's GTDB-Tk out folders: <set>/out and <set>_deep_last/out (one classify_wf over the set; listed even when
+    absent, the readers skip absent ones), then every <set>_gNN/out that exists, sorted (the set's bins split over
+    several classify_wf jobs). Other folders, such as <set>_old_job, are never read. One classify_wf over the set and
+    the group jobs both hold every bin, so both together would count each bin twice: that stops here."""
+    import re
+    single = [f"{top}/{name}/out", f"{top}/{name}_deep_last/out"]
+    groups = sorted(d for d in glob.glob(f"{top}/{glob.escape(name)}_g*/out")
+                    if re.fullmatch(rf"{re.escape(name)}_g\d+", os.path.basename(os.path.dirname(d))) and os.path.isdir(d))
+    if groups and os.path.isdir(single[0]):
+        raise WorkflowError(f"GTDB-Tk results of {name} twice: {single[0]} and the group folders "
+                            f"{', '.join(groups)}; move one of them out of {top}")
+    return single + groups
+
+
+GTDB_OUTS = gtdbtk_outs(f"{R}/{P['gtdbtk_dir']}", SET)
+POSTW = f"{R}/{P['out_dir']}"           # per-sample views shared by all sets (Stage 3m bin tables)
+O = f"{POSTW}/{SET}"                     # plays the base pipeline's results/ folder for this set
+PLOGS = f"{config['paths']['logs_dir'].rstrip('/')}/post/{SET}"
+FMS = "workflow/scripts"                 # the base pipeline's scripts, run unchanged
+POST = "scripts/csc/post"
+FIRSTMS = f"python -I {POST}/firstms.py {O}/context.json"
+SHEET = "config/csc/samples.tsv"
+
+
+def first_ms_constant(rule_file, name):
+    """A constant of one of the base pipeline's rule files (`NAME = <literal>` on one line), so the settings those
+    rule files fix in code (not in config.yaml) are read from them, never copied."""
+    import ast
+    import re
+    for line in open(f"workflow/rules/{rule_file}"):
+        m = re.match(rf"^{name}\s*=\s*(.+)$", line.rstrip())
+        if m:
+            return ast.literal_eval(m.group(1))
+    raise WorkflowError(f"{name} not found in workflow/rules/{rule_file}")
+
+
+# ---- the set's samples: those of the runtime list whose finished results the steps need ---------------------------
+with open(SHEET, newline="") as _h:
+    SHEET_ROWS = {r["sample"]: r for r in csv.DictReader(_h, delimiter="\t")}
+REQUIRED = {
+    "sample job (summary.tsv)": f"{PB}/{{s}}/summary.tsv",
+    "screens: Stage 3b .sample_done": f"{S3B}/runs/{{s}}/.sample_done",
+    "screens: Stage 3c status": f"{S3C}/runs/{{s}}/status",
+    "screens: Stage 3f .sample_done": f"{S3F}/runs/{{s}}/.sample_done",
+    "screens: cells.tsv": f"{CELLS}/{{s}}/cells.tsv",
+}
+_read_table_samples = set()
+if os.path.exists(f"{TABLES}/samples.tsv"):
+    with open(f"{TABLES}/samples.tsv", newline="") as _h:
+        _read_table_samples = {r["run_accession"] for r in csv.DictReader(_h, delimiter="\t")}
+SAMPLES, LEFT_OUT = [], []
+for _s in PS["samples"]:
+    _miss = [k for k, p in REQUIRED.items() if not os.path.exists(p.format(s=_s))]
+    if not _miss and _s not in _read_table_samples:
+        _miss = [f"not in the set's read tables {TABLES}/samples.tsv (submit_tables.sh {SET})"]
+    if not _miss and open(f"{S3C}/runs/{_s}/status").read().strip() != "done":
+        _miss = ["Stage 3c status is not `done`"]
+    (LEFT_OUT.append({"sample": _s, "missing": "; ".join(_miss)}) if _miss else SAMPLES.append(_s))
+# Bin-level steps: samples of the set's function job (its funcgen layout has runs/<s>/genes.tsv for every sample,
+# bins or not) and GTDB-Tk.
+BIN_SAMPLES = [s for s in SAMPLES if os.path.exists(f"{FNS}/runs/{s}/genes.tsv")]
+_present = {SHEET_ROWS[s][P["group_column"]] for s in SAMPLES} - {"control"}
+GROUPS = [g for g in P["group_order"] if g in _present] + sorted(_present - set(P["group_order"]))
+if not os.environ.get("POST_QUIET"):
+    print(f"post set {SET}: {len(SAMPLES)} of {len(PS['samples'])} samples with finished screens, "
+          f"{len(BIN_SAMPLES)} of them in the function set {FNS}; host groups ({P['group_column']}): {GROUPS}")
+    for _r in LEFT_OUT[:10]:
+        print(f"  left out {_r['sample']}: {_r['missing']}")
+    if len(LEFT_OUT) > 10:
+        print(f"  ... and {len(LEFT_OUT) - 10} more (written to {O}/samples_left_out.tsv)")
+
+
+def group_of(s):
+    return SHEET_ROWS[s][P["group_column"]]
+
+
+# Per-sample rows of the base pipeline's sample sheet that its binning scripts read (host = species, batch =
+# host group).
+BIN_SHEET = [{"run_accession": s, "sample_id": SHEET_ROWS[s].get("sample_id") or s, "host": SHEET_ROWS[s]["species"], "batch": group_of(s)}
+             for s in PS["samples"]]
+
+
+for _f in sorted(f for f in glob.glob(os.path.join(workflow.basedir, "post", "rules", "*.smk")) if not f.endswith("p5_reads.smk")):
+
+    include: _f

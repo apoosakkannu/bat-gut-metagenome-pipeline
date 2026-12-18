@@ -1,0 +1,10 @@
+name: args_oap
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - args_oap==3.2.4=pyhdfd78af_0
+  # Transitive packages pinned to versions older than 7 days so every package passes the package-age gate (2026-11-17).
+  - diamond==2.1.10
+  - numpy==2.3.5

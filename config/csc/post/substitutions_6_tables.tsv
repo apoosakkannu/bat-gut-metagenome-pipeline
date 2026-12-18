@@ -1,0 +1,12 @@
+# Patch 6 (paper tables): constant lines of the base pipeline's table scripts that change on a CSC set
+# (scripts/csc/post/firstms.py). Columns: script, old (exact text, must occur `count` times), new, count, note.
+script	old	new	count	note
+make_table2.py	HOSTS = ["Mallard", "Nathusius bat", "Blackbird", "Wood pigeon"]	HOSTS = [label for _, label in {host_labels}]	1	host-group labels of the set (S3b names)
+make_table2.py	LABEL = {"Mallard": "Mallard", "Nathusius bat": "Nathusius' bat", "Blackbird": "Blackbird", "Wood pigeon": "Wood pigeon", "blank control": "Blank control"}	LABEL = dict([(label, label) for _, label in {host_labels}] + [("blank control", "Blank control")])	1	labels of the set
+make_table3.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"), ("wood_pigeon", "Wood pigeon")]	HOSTS = {host_labels}	1	host groups and labels of the set
+make_function_summary.py	HOST_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	HOST_ORDER = list({hosts_tuple})	1	host groups of the set
+make_function_genera.py	HOST_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	HOST_ORDER = list({hosts_tuple})	1	host groups of the set
+make_function_genera.py	EXPECTED_BINS = 509	EXPECTED_BINS = {n_bins}	1	bacterial analysis bins of the set, read from the same table
+supplement_s5.py	HOST_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	HOST_ORDER = list({hosts_tuple})	1	host groups of the set
+supplement_s5.py	    "host_group": ("Host group: mallard, nathusius_bat, blackbird or wood_pigeon.", BFT_SRC),	    "host_group": ("Host group (diet group of config/csc/samples.tsv).", BFT_SRC),	1	column description of the host group
+supplement_s11.py	    ("gtdb_classification", "GTDB-Tk classify_wf classification (release 220, --skip_ani_screen, as the Stage 3m "	    ("gtdb_classification", "GTDB-Tk 2.7.2 classify_wf classification (GTDB release 232, ANI screen on, --place_species, once over all "	1	CSC GTDB-Tk version, release and options (2026-12-07); the base pipeline's text says release 220, --skip_ani_screen

@@ -1,0 +1,432 @@
+marker	role	tree_label	source	accession	organism	identity
+amsA	panel_reference	ref|panel|WP_004158326.1|Erwinia_amylovora	refseq	WP_004158326.1	Erwinia amylovora	NA
+amsA	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1022	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	72.1
+amsA	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2147	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsA	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2078	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsA	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2059	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsA	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2301	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	81.0
+amsA	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2990	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	76.2
+amsA	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1212	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	73.3
+amsA	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1472	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	83.3
+amsA	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2210	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	90.5
+amsA	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_56	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	71.8
+amsA	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2276	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	92.6
+amsA	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3035	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	83.6
+amsA	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1328	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	88.0
+amsA	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3500	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	71.3
+amsA	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1748	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	73.0
+amsA	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1525	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	73.7
+amsA	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1145	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	73.8
+amsA	outgroup	out|wzc|decoy_capsule|P76387	decoy_capsule	P76387	Escherichia coli (strain K12)	NA
+amsB	panel_reference	ref|panel|WP_004158325.1|Erwinia_amylovora	refseq	WP_004158325.1	Erwinia amylovora	NA
+amsB	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1023	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	74.1
+amsB	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2146	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsB	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2077	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsB	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2058	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsB	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2302	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	78.7
+amsB	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2989	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	74.4
+amsB	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1211	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	73.4
+amsB	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1473	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	78.1
+amsB	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2209	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	91.7
+amsB	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_55	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	70.1
+amsB	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2275	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	94.0
+amsB	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3034	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	79.1
+amsB	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1329	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	86.7
+amsB	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3498	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	71.4
+amsB	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1750	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	74.4
+amsB	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1527	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	74.1
+amsB	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1143	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	73.4
+amsB	outgroup	out|wcaA|decoy_capsule|P77414	decoy_capsule	P77414	Escherichia coli (strain K12)	NA
+amsC	panel_reference	ref|panel|WP_004158324.1|Erwinia_amylovora	refseq	WP_004158324.1	Erwinia amylovora	NA
+amsC	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1024	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	66.7
+amsC	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2145	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsC	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2076	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsC	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2057	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsC	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2303	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	73.5
+amsC	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1210	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	70.7
+amsC	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1474	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	74.6
+amsC	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2208	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	92.0
+amsC	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_54	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	70.4
+amsC	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2274	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	95.2
+amsC	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3033	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	73.8
+amsC	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1330	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	76.5
+amsC	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3497	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	69.9
+amsF	panel_reference	ref|panel|WP_004162445.1|Erwinia_amylovora	refseq	WP_004162445.1	Erwinia amylovora	NA
+amsF	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1027	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	61.9
+amsF	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2142	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsF	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2073	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsF	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2054	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsF	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2306	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	63.4
+amsF	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2983	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	63.0
+amsF	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1207	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	62.3
+amsF	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1477	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	63.6
+amsF	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2205	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	90.0
+amsF	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_51	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	62.1
+amsF	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2271	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	91.8
+amsF	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3030	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	63.2
+amsF	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1333	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	70.4
+amsF	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3494	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	62.6
+amsF	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1753	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	60.7
+amsF	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1530	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	60.4
+amsF	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1140	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	60.7
+amsG	panel_reference	ref|panel|WP_004158333.1|Erwinia_amylovora	refseq	WP_004158333.1	Erwinia amylovora	NA
+amsG	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1019	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	78.2
+amsG	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1344	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	62.1
+amsG	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_1925	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	60.5
+amsG	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2150	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsG	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_1856	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	60.5
+amsG	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2081	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsG	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_1839	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	60.5
+amsG	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2062	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsG	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000001.1_751	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	63.3
+amsG	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2298	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	88.1
+amsG	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2482	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	64.2
+amsG	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2993	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	81.3
+amsG	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1215	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	79.5
+amsG	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000012.1_290	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	63.7
+amsG	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1469	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	84.5
+amsG	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1974	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	64.2
+amsG	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_1962	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	62.4
+amsG	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2213	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	92.5
+amsG	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_59	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	79.7
+amsG	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000005.1_2997	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	63.7
+amsG	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2037	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	61.3
+amsG	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2279	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	96.4
+amsG	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_2581	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	63.6
+amsG	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3038	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	84.1
+amsG	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1325	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	91.2
+amsG	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1554	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	62.4
+amsG	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3503	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	80.7
+amsG	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1745	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	78.6
+amsG	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_2116	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	64.8
+amsG	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1522	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	77.8
+amsG	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1982	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	64.5
+amsG	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1148	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	77.4
+amsG	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_611	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	65.1
+amsG	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_1385	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	66.3
+amsG	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_290	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	66.1
+amsG	outgroup	out|wcaJ|decoy_capsule|P71241	decoy_capsule	P71241	Escherichia coli (strain K12)	NA
+amsH	panel_reference	ref|panel|WP_169799810.1|Erwinia_amylovora	refseq	WP_169799810.1	Erwinia amylovora	NA
+amsH	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_2830	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	70.6
+amsH	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_1284	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	70.9
+amsH	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_1343	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	70.4
+amsH	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_1360	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	70.9
+amsH	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_3054	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	70.6
+amsH	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_1285	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	70.4
+amsH	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1020	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	80.6
+amsH	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2149	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsH	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2080	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsH	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2061	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsH	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2299	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	91.0
+amsH	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2992	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	87.5
+amsH	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1214	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	82.5
+amsH	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1470	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	90.5
+amsH	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2212	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	95.8
+amsH	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_58	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	84.2
+amsH	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2278	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	97.3
+amsH	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3037	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	89.9
+amsH	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1326	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	92.3
+amsH	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3502	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	82.2
+amsH	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000006.1_2580	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	70.6
+amsH	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1110	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	70.4
+amsH	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000001.1_1938	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	70.4
+amsH	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1746	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	82.5
+amsH	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1523	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	82.0
+amsH	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1147	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	82.8
+amsH	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_1382	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	71.1
+amsH	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_287	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	74.9
+amsH	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_59	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	72.9
+amsH	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_2893	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	74.3
+amsH	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_1459	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	74.8
+amsH	genome_reference	ref|genome|pectobacterium_parmentieri|NZ_CP015749.1_696	plant_pathogen_taxa.tsv	GCF_001742145.1	Pectobacterium parmentieri	73.3
+amsH	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_339	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	74.3
+amsH	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_1491	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	74.3
+amsH	genome_reference	ref|genome|pectobacterium_wasabiae|NZ_CP015750.1_3143	plant_pathogen_taxa.tsv	GCF_001742185.1	Pectobacterium wasabiae	71.4
+amsH	outgroup	out|wza|decoy_capsule|P0A930	decoy_capsule	P0A930	Escherichia coli (strain K12)	NA
+amsI	panel_reference	ref|panel|WP_004158327.1|Erwinia_amylovora	refseq	WP_004158327.1	Erwinia amylovora	NA
+amsI	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_2829	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	70.1
+amsI	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_1285	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	69.4
+amsI	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_1344	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	68.1
+amsI	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_1361	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	69.4
+amsI	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_3055	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	68.8
+amsI	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_1286	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	71.5
+amsI	genome_reference	ref|genome|duffyella_gerundensis_AR|NZ_CP073262.1_1021	databases.yaml erwiniaceae_references	GCF_020342335.1	Duffyella gerundensis	68.1
+amsI	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2148	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsI	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2079	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsI	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2060	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsI	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2300	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	86.1
+amsI	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2991	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	85.4
+amsI	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1213	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	79.2
+amsI	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1471	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	88.9
+amsI	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2211	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	91.0
+amsI	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_57	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	83.3
+amsI	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2277	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	94.4
+amsI	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3036	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	88.2
+amsI	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1327	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	86.8
+amsI	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3501	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	81.9
+amsI	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000006.1_2579	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	65.3
+amsI	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1111	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	65.3
+amsI	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000001.1_1937	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	66.7
+amsI	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1747	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	70.1
+amsI	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1524	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	69.4
+amsI	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1146	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	68.8
+amsI	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_1383	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	69.4
+amsI	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_288	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	72.2
+amsI	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_58	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	71.5
+amsI	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_2892	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	72.2
+amsI	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_1460	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	71.5
+amsI	genome_reference	ref|genome|pectobacterium_parmentieri|NZ_CP015749.1_697	plant_pathogen_taxa.tsv	GCF_001742145.1	Pectobacterium parmentieri	69.4
+amsI	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_340	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	72.2
+amsI	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_1492	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	70.8
+amsI	genome_reference	ref|genome|pectobacterium_wasabiae|NZ_CP015750.1_3144	plant_pathogen_taxa.tsv	GCF_001742185.1	Pectobacterium wasabiae	72.2
+amsI	outgroup	out|wzb|decoy_capsule|P0AAB2	decoy_capsule	P0AAB2	Escherichia coli (strain K12)	NA
+amsJ	panel_reference	ref|panel|WP_004158314.1|Erwinia_amylovora	refseq	WP_004158314.1	Erwinia amylovora	NA
+amsJ	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2141	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsJ	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2072	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsJ	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2053	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsJ	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2307	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	80.8
+amsJ	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2982	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	82.2
+amsJ	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1206	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	78.4
+amsJ	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1478	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	80.0
+amsJ	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2204	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	90.1
+amsJ	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_50	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	77.2
+amsJ	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2270	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	94.2
+amsJ	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3029	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	80.0
+amsJ	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1334	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	89.4
+amsJ	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3493	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	72.9
+amsJ	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1754	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	69.0
+amsJ	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1531	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	70.0
+amsJ	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1139	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	70.0
+amsK	panel_reference	ref|panel|WP_004158313.1|Erwinia_amylovora	refseq	WP_004158313.1	Erwinia amylovora	NA
+amsK	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2140	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsK	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2071	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsK	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2052	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsK	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2308	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	84.3
+amsK	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2981	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	79.9
+amsK	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1205	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	76.9
+amsK	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1479	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	85.3
+amsK	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2203	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	91.4
+amsK	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_49	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	76.4
+amsK	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2269	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	93.1
+amsK	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3028	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	85.5
+amsK	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1335	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	87.7
+amsK	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3492	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	73.7
+amsK	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1755	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	74.4
+amsK	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1532	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	73.9
+amsK	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1138	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	73.4
+amsK	outgroup	out|wcaL|decoy_capsule|P71243	decoy_capsule	P71243	Escherichia coli (strain K12)	NA
+amsL	panel_reference	ref|panel|WP_004158311.1|Erwinia_amylovora	refseq	WP_004158311.1	Erwinia amylovora	NA
+amsL	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_2139	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+amsL	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2070	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+amsL	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_2051	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+amsL	genome_reference	ref|genome|erwinia_aphidicola_JCM21238|NZ_BAAGWJ010000002.1_2309	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_054780415.1	Erwinia aphidicola	89.4
+amsL	genome_reference	ref|genome|erwinia_billingiae_Eb661|NC_014306.1_2980	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000196615.1	Erwinia billingiae Eb661	86.8
+amsL	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000001.1_1204	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	84.9
+amsL	genome_reference	ref|genome|erwinia_persicina_Cp2|NZ_CP082141.1_1480	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019844095.1	Erwinia persicina	87.4
+amsL	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000015.1_2202	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	95.1
+amsL	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000001.1_48	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	84.7
+amsL	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_2268	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	93.5
+amsL	genome_reference	ref|genome|erwinia_rhapontici_BY21311|NZ_CP085627.1_3027	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_020683125.1	Erwinia rhapontici	88.1
+amsL	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_1336	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	92.6
+amsL	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_3491	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	79.1
+amsL	genome_reference	ref|genome|pantoea_agglomerans_FDAARGOS1447|NZ_CP077366.1_1756	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_019048385.1	Pantoea agglomerans	76.7
+amsL	genome_reference	ref|genome|pantoea_ananatis_PA13|NC_017554.1_1533	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000233595.1	Pantoea ananatis PA13	76.7
+amsL	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049115.1_1137	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	76.5
+lsc	panel_reference	ref|panel|Q46654|Erwinia_amylovora	uniprot	Q46654	Erwinia amylovora	NA
+lsc	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_28	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	99.8
+lsc	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_3370	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	99.8
+lsc	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_3372	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	99.8
+lsc	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000023.1_3561	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	88.9
+lsc	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_3488	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	89.9
+lsc	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000015.1_881	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	70.1
+lsc	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_614	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	70.1
+lsc	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000013.1_2536	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	71.3
+lsc	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000018.1_3894	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	72.7
+lsc	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_2138	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	75.2
+lsc	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_5135	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	78.8
+lsc	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_007274.1_5402	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	78.8
+lsc	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_2123	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	77.1
+lsc	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_753	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	77.8
+lsc	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1484	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	78.3
+lsc	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_2325	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	78.0
+lsc	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004633.1_5745	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	78.2
+hrcJ	panel_reference	ref|panel|WP_004155361.1|Erwinia_amylovora	refseq	WP_004155361.1	Erwinia amylovora	NA
+hrcJ	panel_reference	ref|panel|Q60241|Pseudomonas_syringae_pv._syringae	uniprot	Q60241	Pseudomonas syringae pv. syringae	NA
+hrcJ	genome_reference	ref|genome|dickeya_aquatica|NZ_LT615367.1_2155	plant_pathogen_taxa.tsv	GCF_900095885.1	Dickeya aquatica	65.8
+hrcJ	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_1878	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	68.5
+hrcJ	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_2373	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	69.6
+hrcJ	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_2333	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	68.8
+hrcJ	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_2347	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	68.8
+hrcJ	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_4064	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	70.0
+hrcJ	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_2291	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	68.4
+hrcJ	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_611	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+hrcJ	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2788	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+hrcJ	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_527	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+hrcJ	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000003.1_2775	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	88.4
+hrcJ	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000006.1_525	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	93.3
+hrcJ	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000002.1_1909	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	91.3
+hrcJ	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_560	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	95.8
+hrcJ	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_533	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	85.3
+hrcJ	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_4357	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	88.9
+hrcJ	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000001.1_173	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	64.5
+hrcJ	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1477	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	64.5
+hrcJ	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000002.1_712	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	66.4
+hrcJ	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049116.1_4510	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	82.5
+hrcJ	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_2409	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	64.9
+hrcJ	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_1112	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	64.5
+hrcJ	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_3652	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	63.5
+hrcJ	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_1973	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	63.5
+hrcJ	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_2094	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	63.5
+hrcJ	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_1228	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	63.1
+hrcJ	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_2412	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	63.1
+hrcJ	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_1323	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	94.4
+hrcJ	genome_reference	ref|genome|pseudomonas_savastanoi_pv_savastanoi|NZ_CP008742.1_2020	plant_pathogen_taxa.tsv	GCF_000164015.3	Pseudomonas savastanoi pv. savastanoi	94.0
+hrcJ	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_1206	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	98.1
+hrcJ	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1416	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	90.3
+hrcJ	outgroup	out|ssaJ|decoy_spi2|P74852	decoy_spi2	P74852	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcJ	outgroup	out|prgK|decoy_spi1|P41786	decoy_spi1	P41786	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcJ	outgroup	out|fliF|decoy_flagellar|P25798	decoy_flagellar	P25798	Escherichia coli (strain K12)	NA
+hrcN	panel_reference	ref|panel|WP_004155347.1|Erwinia_amylovora	refseq	WP_004155347.1	Erwinia amylovora	NA
+hrcN	panel_reference	ref|panel|Q52371|Pseudomonas_syringae_pv._syringae	uniprot	Q52371	Pseudomonas syringae pv. syringae	NA
+hrcN	genome_reference	ref|genome|dickeya_aquatica|NZ_LT615367.1_2165	plant_pathogen_taxa.tsv	GCF_900095885.1	Dickeya aquatica	78.4
+hrcN	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_1868	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	79.7
+hrcN	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_2383	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	79.1
+hrcN	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_2344	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	79.8
+hrcN	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_2357	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	79.6
+hrcN	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_4075	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	78.9
+hrcN	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_2301	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	80.7
+hrcN	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_600	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+hrcN	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2799	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+hrcN	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_516	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+hrcN	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000003.1_2765	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	90.7
+hrcN	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000006.1_515	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	94.7
+hrcN	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000002.1_1919	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	93.0
+hrcN	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_550	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	97.6
+hrcN	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_523	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	95.6
+hrcN	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_4367	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	90.5
+hrcN	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000001.1_163	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	77.5
+hrcN	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1467	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	77.5
+hrcN	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000002.1_722	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	77.7
+hrcN	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049116.1_4520	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	85.2
+hrcN	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_2420	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	78.4
+hrcN	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_1123	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	78.2
+hrcN	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_3663	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	78.4
+hrcN	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_1962	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	78.0
+hrcN	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_2083	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	78.4
+hrcN	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_1239	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	78.2
+hrcN	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_2423	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	78.2
+hrcN	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_1339	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	94.0
+hrcN	genome_reference	ref|genome|pseudomonas_savastanoi_pv_savastanoi|NZ_CP008742.1_2037	plant_pathogen_taxa.tsv	GCF_000164015.3	Pseudomonas savastanoi pv. savastanoi	93.8
+hrcN	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_1224	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	98.9
+hrcN	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1432	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	95.1
+hrcN	outgroup	out|ssaN|decoy_spi2|P74857	decoy_spi2	P74857	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcN	outgroup	out|escN|decoy_lee|O52140	decoy_lee	O52140	Escherichia coli	NA
+hrcN	outgroup	out|invC|decoy_spi1|P0A1B9	decoy_spi1	P0A1B9	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcN	outgroup	out|fliI|decoy_flagellar|P52612	decoy_flagellar	P52612	Escherichia coli (strain K12)	NA
+hrcR	panel_reference	ref|panel|WP_004155342.1|Erwinia_amylovora	refseq	WP_004155342.1	Erwinia amylovora	NA
+hrcR	panel_reference	ref|panel|A5YJ93|Pseudomonas_syringae_pv._syringae	uniprot	A5YJ93	Pseudomonas syringae pv. syringae	NA
+hrcR	genome_reference	ref|genome|dickeya_aquatica|NZ_LT615367.1_2169	plant_pathogen_taxa.tsv	GCF_900095885.1	Dickeya aquatica	77.9
+hrcR	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_1864	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	77.0
+hrcR	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_2387	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	78.3
+hrcR	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_2348	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	78.3
+hrcR	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_2361	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	77.4
+hrcR	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_4079	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	78.8
+hrcR	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_2305	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	76.0
+hrcR	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_596	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+hrcR	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2803	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+hrcR	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_512	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+hrcR	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000003.1_2761	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	98.2
+hrcR	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000006.1_511	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	97.7
+hrcR	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000002.1_1923	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	97.2
+hrcR	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_546	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	99.1
+hrcR	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_519	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	97.7
+hrcR	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_4371	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	97.2
+hrcR	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000001.1_159	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	78.3
+hrcR	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1463	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	78.3
+hrcR	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000002.1_726	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	77.0
+hrcR	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049116.1_4524	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	93.5
+hrcR	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_2424	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	77.0
+hrcR	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_1127	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	77.0
+hrcR	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_3667	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	77.4
+hrcR	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_1958	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	77.4
+hrcR	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_2079	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	77.0
+hrcR	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_1243	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	77.4
+hrcR	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_2427	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	77.4
+hrcR	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_1334	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	98.1
+hrcR	genome_reference	ref|genome|pseudomonas_savastanoi_pv_savastanoi|NZ_CP008742.1_2032	plant_pathogen_taxa.tsv	GCF_000164015.3	Pseudomonas savastanoi pv. savastanoi	98.1
+hrcR	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_1219	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	99.0
+hrcR	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1427	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	92.3
+hrcR	outgroup	out|spaP|decoy_spi1|P40700	decoy_spi1	P40700	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcR	outgroup	out|fliP|decoy_flagellar|P0AC05	decoy_flagellar	P0AC05	Escherichia coli (strain K12)	NA
+hrcS	panel_reference	ref|panel|WP_004155341.1|Erwinia_amylovora	refseq	WP_004155341.1	Erwinia amylovora	NA
+hrcS	panel_reference	ref|panel|C8BNU8|Pseudomonas_syringae_pv._syringae	uniprot	C8BNU8	Pseudomonas syringae pv. syringae	NA
+hrcS	genome_reference	ref|genome|dickeya_aquatica|NZ_LT615367.1_2170	plant_pathogen_taxa.tsv	GCF_900095885.1	Dickeya aquatica	80.2
+hrcS	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_1863	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	77.9
+hrcS	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_2388	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	78.8
+hrcS	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_2349	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	79.1
+hrcS	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_2362	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	79.1
+hrcS	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_4080	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	77.6
+hrcS	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_2306	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	76.7
+hrcS	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_595	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+hrcS	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2804	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+hrcS	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_511	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+hrcS	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000003.1_2760	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	96.5
+hrcS	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000006.1_510	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	97.7
+hrcS	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000002.1_1924	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	94.2
+hrcS	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_545	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	97.7
+hrcS	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_518	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	97.7
+hrcS	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_4372	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	95.3
+hrcS	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000001.1_158	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	76.7
+hrcS	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1462	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	76.7
+hrcS	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000002.1_727	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	80.7
+hrcS	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049116.1_4525	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	94.2
+hrcS	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_2425	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	76.2
+hrcS	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_1128	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	76.2
+hrcS	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_3668	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	77.4
+hrcS	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_1957	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	77.4
+hrcS	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_2078	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	77.4
+hrcS	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_1244	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	77.4
+hrcS	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_2428	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	77.4
+hrcS	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_1333	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	82.4
+hrcS	genome_reference	ref|genome|pseudomonas_savastanoi_pv_savastanoi|NZ_CP008742.1_2031	plant_pathogen_taxa.tsv	GCF_000164015.3	Pseudomonas savastanoi pv. savastanoi	82.4
+hrcS	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_1218	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	80.0
+hrcS	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1426	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	80.0
+hrcS	outgroup	out|spaQ|decoy_spi1|P0A1L7	decoy_spi1	P0A1L7	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcS	outgroup	out|fliQ|decoy_flagellar|P0AC07	decoy_flagellar	P0AC07	Escherichia coli (strain K12)	NA
+hrcV	panel_reference	ref|panel|WP_004155349.1|Erwinia_amylovora	refseq	WP_004155349.1	Erwinia amylovora	NA
+hrcV	panel_reference	ref|panel|Q9F0H9|Pseudomonas_syringae_pv._tomato	uniprot	Q9F0H9	Pseudomonas syringae pv. tomato	NA
+hrcV	genome_reference	ref|genome|dickeya_aquatica|NZ_LT615367.1_2163	plant_pathogen_taxa.tsv	GCF_900095885.1	Dickeya aquatica	78.5
+hrcV	genome_reference	ref|genome|dickeya_chrysanthemi|NC_012912.1_1870	plant_pathogen_taxa.tsv	GCF_000023565.1	Dickeya chrysanthemi	78.4
+hrcV	genome_reference	ref|genome|dickeya_dadantii|NZ_CP023467.1_2381	plant_pathogen_taxa.tsv	GCF_003049785.1	Dickeya dadantii	78.2
+hrcV	genome_reference	ref|genome|dickeya_dianthicola|NZ_CP031560.1_2342	plant_pathogen_taxa.tsv	GCF_003403135.1	Dickeya dianthicola	78.7
+hrcV	genome_reference	ref|genome|dickeya_fangzhongdai|NZ_CP025003.1_2355	plant_pathogen_taxa.tsv	GCF_002812485.1	Dickeya fangzhongdai	78.6
+hrcV	genome_reference	ref|genome|dickeya_solani|NZ_CP015137.1_4073	plant_pathogen_taxa.tsv	GCF_001644705.1	Dickeya solani	78.5
+hrcV	genome_reference	ref|genome|dickeya_zeae|NZ_CP025799.1_2299	plant_pathogen_taxa.tsv	GCF_002887555.1	Dickeya zeae	77.8
+hrcV	genome_reference	ref|genome|erwinia_amylovora|NZ_CP171267.1_602	plant_pathogen_taxa.tsv	GCF_043228865.1	Erwinia amylovora	100.0
+hrcV	genome_reference	ref|genome|erwinia_amylovora_ATCC49946|NC_013971.1_2797	databases.yaml erwiniaceae_references	GCF_000027205.1	Erwinia amylovora ATCC 49946	100.0
+hrcV	genome_reference	ref|genome|erwinia_amylovora_CFBP1430|NC_013961.1_518	databases.yaml erwiniaceae_references	GCF_000091565.1	Erwinia amylovora CFBP1430	100.0
+hrcV	genome_reference	ref|genome|erwinia_mallotivora|NZ_VFIH01000003.1_2767	plant_pathogen_taxa.tsv	GCF_025388845.1	Erwinia mallotivora	90.9
+hrcV	genome_reference	ref|genome|erwinia_piriflorinigrans|NZ_CAHS01000006.1_517	plant_pathogen_taxa.tsv	GCF_001050515.1	Erwinia piriflorinigrans	95.1
+hrcV	genome_reference	ref|genome|erwinia_psidii|NZ_RHHM01000002.1_1917	plant_pathogen_taxa.tsv	GCF_003846135.1	Erwinia psidii	90.0
+hrcV	genome_reference	ref|genome|erwinia_pyrifoliae|NZ_CP023567.1_552	plant_pathogen_taxa.tsv	GCF_002952315.1	Erwinia pyrifoliae	97.6
+hrcV	genome_reference	ref|genome|erwinia_tasmaniensis_Et1_99|NC_010694.1_525	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_000026185.1	Erwinia tasmaniensis Et1/99	95.1
+hrcV	genome_reference	ref|genome|erwinia_tracheiphila|NZ_CP089932.1_4365	plant_pathogen_taxa.tsv	GCF_021365465.1	Erwinia tracheiphila	88.8
+hrcV	genome_reference	ref|genome|lonsdalea_populi_L6_4B|NZ_RJUJ01000001.1_165	databases.yaml erwiniaceae_references	GCF_003730085.1	Lonsdalea populi	75.9
+hrcV	genome_reference	ref|genome|lonsdalea_populi_N_5_1|NZ_CP065534.1_1469	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_015999465.1	Lonsdalea populi	75.9
+hrcV	genome_reference	ref|genome|lonsdalea_quercina|NZ_FNQS01000002.1_720	plant_pathogen_taxa.tsv	GCF_900107885.1	Lonsdalea quercina	75.6
+hrcV	genome_reference	ref|genome|pantoea_stewartii_ZJ_FGZX1|NZ_CP049116.1_4518	databases.yaml erwiniaceae_references + plant_pathogen_taxa.tsv	GCF_011044475.1	Pantoea stewartii	87.4
+hrcV	genome_reference	ref|genome|pectobacterium_atrosepticum|NZ_CP009125.1_2418	plant_pathogen_taxa.tsv	GCF_000740965.1	Pectobacterium atrosepticum	77.6
+hrcV	genome_reference	ref|genome|pectobacterium_betavasculorum|NZ_JQHM01000001.1_1121	plant_pathogen_taxa.tsv	GCF_000749845.1	Pectobacterium betavasculorum	78.1
+hrcV	genome_reference	ref|genome|pectobacterium_brasiliense|NZ_CP047495.1_3661	plant_pathogen_taxa.tsv	GCF_009873295.1	Pectobacterium brasiliense	77.3
+hrcV	genome_reference	ref|genome|pectobacterium_carotovorum|NZ_CP051652.1_1964	plant_pathogen_taxa.tsv	GCF_013488025.1	Pectobacterium carotovorum	77.4
+hrcV	genome_reference	ref|genome|pectobacterium_odoriferum|NZ_CP034938.1_2085	plant_pathogen_taxa.tsv	GCF_009931295.1	Pectobacterium odoriferum	77.5
+hrcV	genome_reference	ref|genome|pectobacterium_polaris|NZ_CP017482.1_1237	plant_pathogen_taxa.tsv	GCF_002288545.1	Pectobacterium polaris	77.2
+hrcV	genome_reference	ref|genome|pectobacterium_versatile|NZ_CP034276.1_2421	plant_pathogen_taxa.tsv	GCF_003932035.1	Pectobacterium versatile	77.5
+hrcV	genome_reference	ref|genome|pseudomonas_savastanoi_pv_phaseolicola|NC_005773.3_1341	plant_pathogen_taxa.tsv	GCF_000012205.1	Pseudomonas savastanoi pv. phaseolicola	91.7
+hrcV	genome_reference	ref|genome|pseudomonas_savastanoi_pv_savastanoi|NZ_CP008742.1_2039	plant_pathogen_taxa.tsv	GCF_000164015.3	Pseudomonas savastanoi pv. savastanoi	92.1
+hrcV	genome_reference	ref|genome|pseudomonas_syringae_pv_syringae|NC_007005.1_1226	plant_pathogen_taxa.tsv	GCF_000012245.1	Pseudomonas syringae pv. syringae	91.8
+hrcV	genome_reference	ref|genome|pseudomonas_syringae_pv_tomato|NC_004578.1_1434	plant_pathogen_taxa.tsv	GCF_000007805.1	Pseudomonas syringae pv. tomato	99.1
+hrcV	outgroup	out|invA|decoy_spi1|P0A1I3	decoy_spi1	P0A1I3	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcV	outgroup	out|ssaV|decoy_spi2|P74856	decoy_spi2	P74856	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	NA
+hrcV	outgroup	out|escV|decoy_lee|O52139	decoy_lee	O52139	Escherichia coli	NA
+hrcV	outgroup	out|flhA|decoy_flagellar|P76298	decoy_flagellar	P76298	Escherichia coli (strain K12)	NA

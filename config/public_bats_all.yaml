@@ -1,0 +1,50 @@
+# Second public bat set (Anbu 2026-12-03): true faeces only, 58 samples in three studies, run one study at a time.
+# Second config on top of config/config.yaml: same public_bats rules and settings, written to results/public_bats_all,
+# logs/public_bats_all and benchmarks/public_bats_all. results/public_bats and its config stay untouched.
+# Batch A = PRJNA1185808 (14). Batch B (PRJNA954561) and C (PRJNA415003) are added only after approval.
+public_bats:
+  results_name: public_bats_all
+  work_dir: WORKDIR/public-bats-all-1203/work
+  # Run only the new samples. The 23 of the first set are listed (unchanged, from config.yaml) so the modules that check
+  # their sample lists against public_bats.samples still parse; their files stay in results/public_bats.
+  run_samples: [BJ1920, BJ1921, BJ1933, BJ2166, BJ2172, XY1834, XY1835, XY1836, XY1839, XY1912, YZ1902, YZ1903, YZ1907, YZ1908]
+  samples:
+    - {sample: SZ2202, group: test, project: PRJNA1185808, runs: [SRR31341440], read_pairs: 40617327, sra_gb: 4.06}
+    - {sample: DL2206, group: test, project: PRJNA1185808, runs: [SRR31341443], read_pairs: 39837281, sra_gb: 3.90}
+    - {sample: SZ2201, group: test, project: PRJNA1185808, runs: [SRR31341441], read_pairs: 47265949, sra_gb: 4.67}
+    - {sample: DL2202, group: test, project: PRJNA1185808, runs: [SRR31341462], read_pairs: 41884821, sra_gb: 4.13}
+    - {sample: DL2205, group: test, project: PRJNA1185808, runs: [SRR31341450], read_pairs: 83905048, sra_gb: 8.35}
+    - {sample: DL2203, group: test, project: PRJNA1185808, runs: [SRR31341461], read_pairs: 49315190, sra_gb: 4.89}
+    - {sample: SZ2203, group: test, project: PRJNA1185808, runs: [SRR31341439], read_pairs: 46875906, sra_gb: 4.61}
+    - {sample: DL2207, group: test, project: PRJNA1185808, runs: [SRR31341442], read_pairs: 47457802, sra_gb: 4.65}
+    - {sample: RAE_10, group: test, project: PRJNA415003, runs: [SRR6202110, SRR6202111], read_pairs: 35423707, sra_gb: 4.02}
+    - {sample: RAE_8, group: test, project: PRJNA415003, runs: [SRR6202118], read_pairs: 19175100, sra_gb: 1.80}
+    - {sample: RAE_6, group: test, project: PRJNA415003, runs: [SRR6202117], read_pairs: 62196080, sra_gb: 5.72}
+    - {sample: F_200659, group: test, project: PRJNA954561, runs: [SRR24146899], read_pairs: 24598634, sra_gb: 2.44}
+    - {sample: F_203146, group: test, project: PRJNA954561, runs: [SRR24146884], read_pairs: 25463668, sra_gb: 2.49}
+    - {sample: KM1902, group: control, project: PRJNA1185808, runs: [SRR31341459], read_pairs: 44751227, sra_gb: 4.33}
+    - {sample: KM1915, group: control, project: PRJNA1185808, runs: [SRR31341438], read_pairs: 45927171, sra_gb: 4.48}
+    - {sample: KM1927, group: control, project: PRJNA1185808, runs: [SRR31341437], read_pairs: 46165704, sra_gb: 4.43}
+    - {sample: KM1929, group: control, project: PRJNA1185808, runs: [SRR31341460], read_pairs: 53816650, sra_gb: 5.13}
+    - {sample: F_2918, group: control, project: PRJNA954561, runs: [SRR24146906], read_pairs: 41413942, sra_gb: 4.11}
+    - {sample: F_2914, group: control, project: PRJNA954561, runs: [SRR24146907], read_pairs: 32059984, sra_gb: 3.19}
+    - {sample: F_1, group: control, project: PRJNA954561, runs: [SRR24146912], read_pairs: 29910449, sra_gb: 2.92}
+    - {sample: F_202789, group: control, project: PRJNA954561, runs: [SRR24146886], read_pairs: 24060285, sra_gb: 2.37}
+    - {sample: F_1378, group: control, project: PRJNA954561, runs: [SRR24146882], read_pairs: 28018653, sra_gb: 2.82}
+    - {sample: F_2936, group: control, project: PRJNA954561, runs: [SRR24146901], read_pairs: 26654626, sra_gb: 2.65}
+    - {sample: BJ1920, group: all, project: PRJNA1185808, runs: [SRR31341458], read_pairs: 46448578, sra_gb: 4.55}
+    - {sample: BJ1921, group: all, project: PRJNA1185808, runs: [SRR31341457], read_pairs: 48933171, sra_gb: 4.77}
+    - {sample: BJ1933, group: all, project: PRJNA1185808, runs: [SRR31341456], read_pairs: 45346727, sra_gb: 4.38}
+    - {sample: BJ2166, group: all, project: PRJNA1185808, runs: [SRR31341455], read_pairs: 38292151, sra_gb: 3.77}
+    - {sample: BJ2172, group: all, project: PRJNA1185808, runs: [SRR31341454], read_pairs: 44528433, sra_gb: 4.35}
+    - {sample: XY1834, group: all, project: PRJNA1185808, runs: [SRR31341447], read_pairs: 39460069, sra_gb: 3.84}
+    - {sample: XY1835, group: all, project: PRJNA1185808, runs: [SRR31341446], read_pairs: 40071352, sra_gb: 3.88}
+    - {sample: XY1836, group: all, project: PRJNA1185808, runs: [SRR31341445], read_pairs: 41299283, sra_gb: 4.03}
+    - {sample: XY1839, group: all, project: PRJNA1185808, runs: [SRR31341444], read_pairs: 42916033, sra_gb: 4.16}
+    - {sample: XY1912, group: all, project: PRJNA1185808, runs: [SRR31341448], read_pairs: 50852601, sra_gb: 4.55}
+    - {sample: YZ1902, group: all, project: PRJNA1185808, runs: [SRR31341453], read_pairs: 44310119, sra_gb: 4.39}
+    - {sample: YZ1903, group: all, project: PRJNA1185808, runs: [SRR31341452], read_pairs: 42019480, sra_gb: 4.22}
+    - {sample: YZ1907, group: all, project: PRJNA1185808, runs: [SRR31341451], read_pairs: 45413604, sra_gb: 4.55}
+    - {sample: YZ1908, group: all, project: PRJNA1185808, runs: [SRR31341449], read_pairs: 45271055, sra_gb: 4.58}
+supplement_s11:
+  samples: []

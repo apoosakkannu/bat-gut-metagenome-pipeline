@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<RecordSet><DocumentSummary uid="954561">
+    <Project>
+        <ProjectID>
+            <ArchiveID accession="PRJNA954561" archive="NCBI" id="954561"/>
+            <LocalID>bp0</LocalID>
+            <LocalID>bp0</LocalID>
+        </ProjectID>
+        <ProjectDescr>
+            <Title>Metagenomic sequencing of 36 bat fecal samples</Title>
+            <Description>We hypothesized that host factors, e.g., phylogeny and dietary habits, can affect the diversity of gut microbiota and compared the compositions of gut microbiota in bats of different phylogenies and those of insect-eating (insectivores) bats, fruit-eating (frugivores) bats, and bats that feed on both insects and fish.</Description>
+            <Relevance>
+                <Other>The host - microbe interplays</Other>
+            </Relevance>
+        </ProjectDescr>
+        <ProjectType>
+            <ProjectTypeSubmission>
+                <Target capture="eWhole" material="eGenome" sample_scope="eMultispecies"/>
+                <Method method_type="eSequencing"/>
+                <Objectives>
+                    <Data data_type="eRawSequenceReads"/>
+                </Objectives>
+                <IntendedDataTypeSet>
+                    <DataType>raw sequence reads</DataType>
+                </IntendedDataTypeSet>
+                <ProjectDataTypeSet>
+                    <DataType>raw sequence reads</DataType>
+                </ProjectDataTypeSet>
+            </ProjectTypeSubmission>
+        </ProjectType>
+    </Project>
+    <Submission last_update="2023-04-12" submission_id="SUB13035130" submitted="2023-04-12">
+        <Description>
+            <!-- Submitter information has been removed -->
+            <Organization role="owner" type="institute">
+                <Name>Institute of Zoology, Guangdong Academy of Sciences</Name>
+                <!-- Contact information has been removed -->
+            </Organization>
+            <Access>public</Access>
+        </Description>
+        <Action action_id="SUB13035130-bp0"/>
+    </Submission>
+</DocumentSummary>
+
+</RecordSet>

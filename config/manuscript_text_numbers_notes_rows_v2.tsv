@@ -1,0 +1,21 @@
+row	id	value	quantity_id	round_to	note
+1	SNote1.new.1	538	bins_all		number as given in the request
+2	SNote1.new.1	442	bins_high		number as given in the request
+3	SNote1.new.1	75	bins_medium		number as given in the request
+4	SNote1.new.1	21	bins_low		number as given in the request
+5	SNote1.new.1	8	bins_nonbacterial_excluded		number as given in the request
+6	SNote1.new.1	1	bins_blank_dominated		number as given in the request
+7	SNote1.new.1	1,896	dropped_bin_blank_reads_per_mb		number as given in the request
+8	SNote1.new.1	1.66%	contigs_nonbacterial_domain_pct		number as given in the request
+9	SNote1.new.1	5.3%	euk_bases_pct_nathusius_bat		number as given in the request
+10	SNote1.new.1	4.3%	euk_bases_pct_wood_pigeon		number as given in the request
+11	SNote1.new.1	2.8%	euk_bases_pct_blackbird		number as given in the request
+12	SNote1.new.1	0.7%	euk_bases_pct_mallard		number as given in the request
+13	SNote1.new.1	46%	unclassified_bases_pct_all		number as given in the request
+14	SNote6.split.1	384	note6_genes_in_bins		number as given in the request
+15	SNote6.split.1	46	note6_markers_in_bins		number as given in the request
+16	SNote6.split.1	256	note6_contigs_in_bins		number as given in the request
+17	SNote6.split.1	140	note6_bins_in_bins		number as given in the request
+18	SNote6.split.1	322	note6_genes_outside_bins		number as given in the request
+19	SNote6.split.1	44	note6_markers_outside_bins		number as given in the request
+20	SNote6.split.1	224	note6_contigs_outside_bins		number as given in the request

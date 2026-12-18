@@ -1,0 +1,9 @@
+name: pyrodigal
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # Stage 3c gene calling on assembled contigs (meta mode). Locked with workflow/scripts/lock_envs.py (7-day package-age gate, 2026-11-17).
+  - python==3.12.*
+  - pyrodigal==3.7.1

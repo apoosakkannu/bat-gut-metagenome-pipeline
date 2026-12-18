@@ -1,0 +1,22 @@
+assembly_accession	assembly_name	group	source	note
+GCF_002000985.1	ASM200098v1	gallolyticus_group	Phascolarctos cinereus (koala) faeces, Brisbane Australia 1992	Streptococcus gallolyticus subsp. gallolyticus DSM 16831 type strain
+GCF_000270145.1	ASM27014v1	gallolyticus_group	Homo sapiens blood, endocarditis isolate	Streptococcus gallolyticus subsp. gallolyticus ATCC 43143, clinical biotype I reference
+GCF_013267695.1	ASM1326769v1	gallolyticus_group	Homo sapiens heart, Virginia USA	Streptococcus gallolyticus FDAARGOS_755, RefSeq reference genome for the species
+GCF_055380925.1	ASM5538092v1	gallolyticus_group	Homo sapiens cerebrospinal fluid, JCM 12261 type strain of the species	Streptococcus pasteurianus JCM 12261 type strain, formerly S. gallolyticus subsp. pasteurianus
+GCF_033100235.1	ASM3310023v1	gallolyticus_group	healthy pig, Hainan China 2023	Streptococcus pasteurianus WUSP082, porcine isolate of the pasteurianus lineage
+GCF_029866925.1	ASM2986692v1	gallolyticus_group	CIP 105683, dairy origin, France	Streptococcus macedonicus SGM CIP105683, formerly S. gallolyticus subsp. macedonicus, RefSeq reference genome
+GCF_000283635.1	ASM28363v1	gallolyticus_group	traditional Greek Kasseri cheese	Streptococcus macedonicus ACA-DC 198, dairy lineage of the macedonicus clade
+GCF_049393805.1	ASM4939380v1	bovis_complex	bovine nasopharynx, Nyemo County Tibet China 2023	Streptococcus equinus NM-A1, RefSeq reference genome for the species
+GCF_000747195.1	ASM74719v1	bovis_complex	cow dung, ATCC 33317 type strain of the species	Streptococcus equinus ATCC 33317 type strain, senior synonym of S. bovis
+GCF_900475675.1	45473_D02	bovis_complex	NCTC13774 type strain of the species	Streptococcus lutetiensis NCTC13774 type strain, RefSeq reference genome
+GCF_016127275.1	ASM1612727v1	bovis_complex	FDAARGOS_1019 type strain of the species	Streptococcus infantarius FDAARGOS_1019 type strain, RefSeq reference genome
+GCF_000154985.1	ASM15498v1	bovis_complex	Homo sapiens, ATCC BAA-102 type strain of the subspecies	Streptococcus infantarius subsp. infantarius ATCC BAA-102 type strain
+GCF_042649785.1	ASM4264978v1	bovis_complex	CCUG 27297 type strain of the species	Streptococcus alactolyticus CCUG 27297 type strain, RefSeq reference genome, pig and poultry gut lineage
+GCF_027474505.1	ASM2747450v1	bovis_complex	pig colonic digesta, Nanjing China 2022	Streptococcus alactolyticus LGM, complete genome of the porcine gut lineage
+GCF_040545695.1	ASM4054569v1	avian_associated	DSM 15349 type strain of the species	Streptococcus gallinaceus DSM 15349 type strain, RefSeq reference genome, poultry species
+GCF_053206485.1	ASM5320648v1	avian_associated	Gallus gallus, broiler parent sepsis, Copenhagen Denmark 2001	Streptococcus gallinaceus SS1736, broiler isolate
+GCF_002953735.1	ASM295373v1	related_species	cattle milk, Henan China 2015	Streptococcus pluranimalium TH11417, multi-host species also reported from birds, RefSeq reference genome
+GCF_000376985.1	ASM37698v1	related_species	Equus caballus caecum, Australia	Streptococcus henryi DSM 19005 type strain, RefSeq reference genome, bovis-complex relative
+GCF_000379985.1	ASM37998v1	related_species	Equus caballus rectum, Australia 2004	Streptococcus caballi DSM 19004 type strain, RefSeq reference genome, bovis-complex relative
+GCF_000026745.1	ASM2674v1	outgroup_streptococcus	Homo sapiens meningitis case, Ho Chi Minh City Viet Nam 2004	Streptococcus suis BM407, pyogenic-group outgroup outside the bovis complex
+GCA_019116645.1	ASM1911664v1	faecavium_mag	chicken gut metagenome-assembled genome, the only public genome of the species	GenBank exception: Candidatus Streptococcus faecavium has no RefSeq genome, so this GenBank MAG (GCA, contig level, 1.49 Mb, not RefSeq-curated and likely incomplete) is pinned instead; the six mallard bins called S. faecavium have no other same-species reference

@@ -1,0 +1,661 @@
+quantity_id	kind	expr	scale	unit	state	parameter_key	parameter_link	note	topic
+abstract_date_checked_day	parameter	25	1			abstract_date_checked_day		day of the date the journal guidelines were checked	text
+abstract_word_limit	parameter	350	1			abstract_word_limit		journal abstract word limit	text
+abstract_word_count	parameter	348	1			abstract_word_count		word count of the abstract	text
+gene_16s	parameter	'16S'	1			gene_16s		16S rRNA gene name	identifier
+animals	data	n('S1',{'group':'sample'})	1	animals	cleaned				samples
+public_bat_samples	data	n('supplement/S11a_public_bat_samples.tsv')	1	samples	cleaned				public bats
+load80_animals	data	n('S1',{'group':'sample','cell_equivalents>=':80})	1	animals	cleaned				samples
+load_low	parameter	80	1			load_low	config/manuscript.yaml params.load_low		threshold
+load_high	parameter	350	1			load_high	config/manuscript.yaml params.load_high		threshold
+strain_sharing_ani	parameter	99.9	1			strain_sharing_ani		ANI at which a strain counts as shared	threshold
+birds	data	n('S1',{'group':'sample','host':['Mallard','Black bird','Wood pigeon']})	1	animals	cleaned				samples
+bats	data	n('S1',{'group':'sample','host':'Nathusius bat'})	1	animals	cleaned				samples
+mallards	data	n('S1',{'group':'sample','host':'Mallard'})	1	animals	cleaned				samples
+blackbirds	data	n('S1',{'group':'sample','host':'Black bird'})	1	animals	cleaned				samples
+wood_pigeons	data	n('S1',{'group':'sample','host':'Wood pigeon'})	1	animals	cleaned				samples
+raw_gbp_total	data	sm(vals('S1','raw_bases_gbp',{'group': 'sample'}))	1	Gbp	cleaned				samples
+raw_gbp_min	data	cell('NOTE1','value',{'quantity':'sequencing yield, minimum','group':'All animals'})	1	Gbp	cleaned				Supplementary Note 1
+raw_gbp_max	data	cell('NOTE1','value',{'quantity':'sequencing yield, maximum','group':'All animals'})	1	Gbp	cleaned				Supplementary Note 1
+raw_gbp_median	data	cell('NOTE1','value',{'quantity':'sequencing yield, median','group':'All animals'})	1	Gbp	cleaned				Supplementary Note 1
+q30_floor	parameter	90	1			q30_floor		every library has Q30 above this share; the lowest is min(S2 q30_share_before_qc) = 90.9%, registered as q30_min_before_qc	threshold
+q30_min_before_qc	data	cell('NOTE1','value',{'quantity':'Q30 base share before QC, minimum'})	1	%	cleaned			"checks the ""Q30 above 90%"" statement"	Supplementary Note 1
+qc_loss_median_low	data	min(med(vals('S2','trimming_loss_share',{'host':h})) for h in ['Mallard','Nathusius bat','Black bird','Wood pigeon'])	100	%	cleaned			lowest host-group median of the reads removed by quality filtering (mallards)	Supplementary Note 1
+qc_loss_median_high	data	max(med(vals('S2','trimming_loss_share',{'host':h})) for h in ['Mallard','Nathusius bat','Black bird','Wood pigeon'])	100	%	cleaned			highest host-group median (wood pigeons)	Supplementary Note 1
+blank_gbp_median	data	cell('NOTE1','value',{'quantity':'sequencing yield, median','group':'Blanks'})	1	Gbp	cleaned				samples
+host_share_median_mallard	data	med(vals('S1','host_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				samples
+host_share_min_mallard	data	mn(vals('S1','host_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				samples
+host_share_max_mallard	data	mx(vals('S1','host_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				samples
+host_share_median_bat	data	med(vals('S1','host_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				samples
+host_share_min_bat	data	mn(vals('S1','host_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				samples
+host_share_max_bat	data	mx(vals('S1','host_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				samples
+host_share_median_blackbird_woodpigeon	data	med(vals('S1','host_share',{'group':'sample','host':['Black bird','Wood pigeon']}))	100	%	cleaned				samples
+host_free_pairs_mallard_m	data	sm(vals('S1','host_free_pairs',{'group': 'sample', 'host': 'Mallard'}))	1e-06	million pairs	cleaned				samples
+host_free_pairs_bat_m	data	sm(vals('S1','host_free_pairs',{'group': 'sample', 'host': 'Nathusius bat'}))	1e-06	million pairs	cleaned				samples
+host_free_pairs_blackbird_m	data	sm(vals('S1','host_free_pairs',{'group': 'sample', 'host': 'Black bird'}))	1e-06	million pairs	cleaned			cleaned (after blank removal) 30.44 million; the unfiltered S1 gives 30.5 (q host_free_pairs_blackbird_m_unfiltered)	samples
+host_free_pairs_blackbird_m_unfiltered	data	sm(vals('S1u','host_free_pairs',{'group': 'sample', 'host': 'Black bird'}))	1e-06	million pairs	unfiltered			not quoted; registered beside the cleaned value	samples
+host_free_pairs_woodpigeon_m	data	sm(vals('S1','host_free_pairs',{'group': 'sample', 'host': 'Wood pigeon'}))	1e-06	million pairs	cleaned				samples
+blank_removal_pct_pairs	data	share(sm(vals('S3d','pairs_removed')), sm(vals('S3d','host_free_pairs')))	100	%	cleaned				blank removal
+host_free_pairs_total_m_unfiltered	data	sm(vals('S3d','host_free_pairs'))	1e-06	million pairs	unfiltered			pairs entering blank removal (before it), explicitly the unfiltered total	blank removal
+blank_removal_pct_min	data	mn(vals('S3d','pct_pairs_removed'))	1	%	cleaned				blank removal
+blank_removal_pct_max	data	mx(vals('S3d','pct_pairs_removed'))	1	%	cleaned				blank removal
+cells_median_mallard	data	med(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Mallard'}))	1	cell equivalents	cleaned				samples
+cells_min_mallard	data	mn(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Mallard'}))	1	cell equivalents	cleaned				samples
+cells_max_mallard	data	mx(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Mallard'}))	1	cell equivalents	cleaned				samples
+cells_median_bat	data	med(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Nathusius bat'}))	1	cell equivalents	cleaned				samples
+cells_min_bat	data	mn(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Nathusius bat'}))	1	cell equivalents	cleaned				samples
+cells_max_bat	data	mx(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Nathusius bat'}))	1	cell equivalents	cleaned				samples
+cells_median_blackbird	data	med(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Black bird'}))	1	cell equivalents	cleaned				samples
+cells_min_blackbird	data	mn(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Black bird'}))	1	cell equivalents	cleaned				samples
+cells_max_blackbird	data	mx(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Black bird'}))	1	cell equivalents	cleaned				samples
+cells_median_woodpigeon	data	med(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Wood pigeon'}))	1	cell equivalents	cleaned				samples
+cells_min_woodpigeon	data	mn(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Wood pigeon'}))	1	cell equivalents	cleaned				samples
+cells_max_woodpigeon	data	mx(vals('S1','cell_equivalents',{'group': 'sample', 'host': 'Wood pigeon'}))	1	cell equivalents	cleaned				samples
+cells_max_drop_pct	data	mx([(r1-r2)/r1 for r1, r2 in zip(vals('S3d','cell_equivalents_before'), vals('S3d','cell_equivalents_after'))])	100	%	cleaned			"largest per-animal fall of cell equivalents in blank removal (3.6%); the text says ""less than 4%"""	blank removal
+cells_drop_bound	parameter	4	1			cells_drop_bound		upper bound quoted for the fall of cell equivalents; the largest fall is registered as cells_max_drop_pct (3.6%)	threshold
+load80_mallard	data	n('S1',{'group':'sample','host':'Mallard','cell_equivalents>=':80})	1	animals	cleaned				samples
+load80_bat	data	n('S1',{'group':'sample','host':'Nathusius bat','cell_equivalents>=':80})	1	animals	cleaned				samples
+load80_blackbird	data	n('S1',{'group':'sample','host':'Black bird','cell_equivalents>=':80})	1	animals	cleaned				samples
+load350_animals	data	n('S1',{'group':'sample','cell_equivalents>=':350})	1	animals	cleaned				samples
+assembly_mb_median_mallard	data	med(vals('S1','assembly_size_mb',{'group': 'sample', 'host': 'Mallard'}))	1	Mb	cleaned				assembly
+assembly_mb_median_bat	data	med(vals('S1','assembly_size_mb',{'group': 'sample', 'host': 'Nathusius bat'}))	1	Mb	cleaned				assembly
+assembly_mb_median_blackbird	data	med(vals('S1','assembly_size_mb',{'group': 'sample', 'host': 'Black bird'}))	1	Mb	cleaned				assembly
+assembly_mb_median_woodpigeon	data	med(vals('S1','assembly_size_mb',{'group': 'sample', 'host': 'Wood pigeon'}))	1	Mb	cleaned				assembly
+contigs_ge_1500	data	sm(vals('S1','contigs_ge_1500bp',{'group': 'sample'}))	1	contigs	cleaned				assembly
+primary_min_kb	parameter	1.5	1			primary_min_kb	config/manuscript.yaml params.primary_min_bp (1500)		threshold
+bins_all	data	n('S4')	1	bins	cleaned				bins
+bins_high	data	n('S4',{'quality':'high'})	1	bins	cleaned				bins
+bins_medium	data	n('S4',{'quality':'medium'})	1	bins	cleaned				bins
+bins_low	data	n('S4',{'quality':'low'})	1	bins	cleaned				bins
+sample_13_denmark	parameter	'13_denmark'	1			sample_13_denmark			identifier
+dropped_bin_blank_reads_per_mb	data	cell('S4','blank_reads_per_mb',{'analysis_set_exclusion_reason':'blank_similar_bin_rule'})	1	blank reads per Mb	cleaned				bins
+bacterial_analysis_bins	data	n('S4',{'analysis_set':'yes','bacterial':'yes'})	1	bins	cleaned				bins
+bacterial_analysis_bins_ge70	data	n('S4',{'analysis_set':'yes','bacterial':'yes','checkm2_completeness>=':70})	1	bins	cleaned				bins
+tree_min_completeness	parameter	70	1			tree_min_completeness	config/config.yaml bin_phylogeny min completeness (70)		threshold
+bins_median_mallard	data	med(vals('S1','bins_bacterial_analysis_set',{'group': 'sample', 'host': 'Mallard'}))	1	bins per sample	cleaned				bins
+bins_median_bat	data	med(vals('S1','bins_bacterial_analysis_set',{'group': 'sample', 'host': 'Nathusius bat'}))	1	bins per sample	cleaned				bins
+blackbirds_with_bin	data	n('S1',{'group':'sample','host':'Black bird','bins_bacterial_analysis_set>=':1})	1	animals	cleaned				bins
+woodpigeons_with_bin	data	n('S1',{'group':'sample','host':'Wood pigeon','bins_bacterial_analysis_set>=':1})	1	animals	cleaned				bins
+contigs_nonbacterial_domain_pct	data	cell('NOTE1','value',{'quantity':'contigs labelled eukaryotic, archaeal or viral'})	1	%	unfiltered			eukaryotic + archaeal + viral contigs over all contigs >= 500 bp of the 60 animals; S3b has no cleaning step	Supplementary Note 1
+euk_bases_pct_nathusius_bat	data	cell('NOTE1','value',{'quantity':'eukaryotic bases','group':'Nathusius bat'})	1	%	cleaned			from the Kraken2 domain of every contig >= 500 bp (S3b), which has no cleaning step	Supplementary Note 1
+euk_bases_pct_wood_pigeon	data	cell('NOTE1','value',{'quantity':'eukaryotic bases','group':'Wood pigeon'})	1	%	cleaned			from the Kraken2 domain of every contig >= 500 bp (S3b), which has no cleaning step	Supplementary Note 1
+euk_bases_pct_blackbird	data	cell('NOTE1','value',{'quantity':'eukaryotic bases','group':'Black bird'})	1	%	cleaned			from the Kraken2 domain of every contig >= 500 bp (S3b), which has no cleaning step	Supplementary Note 1
+euk_bases_pct_mallard	data	cell('NOTE1','value',{'quantity':'eukaryotic bases','group':'Mallard'})	1	%	cleaned			from the Kraken2 domain of every contig >= 500 bp (S3b), which has no cleaning step	Supplementary Note 1
+unclassified_bases_pct_all	data	cell('DOM','bases_share_B_clean_density',{'host_group':'All animals','length_class':'all_tiers','domain':'unclassified'})	100	%	cleaned				assembly
+kraken2_bacterial_med_mallard	data	med(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				reads
+kraken2_bacterial_mn_mallard	data	mn(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				reads
+kraken2_bacterial_mx_mallard	data	mx(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Mallard'}))	100	%	cleaned				reads
+kraken2_bacterial_med_bat	data	med(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				reads
+kraken2_bacterial_mn_bat	data	mn(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				reads
+kraken2_bacterial_mx_bat	data	mx(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Nathusius bat'}))	100	%	cleaned				reads
+kraken2_bacterial_med_blackbird	data	med(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Black bird'}))	100	%	cleaned				reads
+kraken2_bacterial_mn_blackbird	data	mn(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Black bird'}))	100	%	cleaned				reads
+kraken2_bacterial_mx_blackbird	data	mx(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Black bird'}))	100	%	cleaned				reads
+kraken2_bacterial_med_woodpigeon	data	med(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Wood pigeon'}))	100	%	cleaned				reads
+kraken2_bacterial_mn_woodpigeon	data	mn(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Wood pigeon'}))	100	%	cleaned				reads
+kraken2_bacterial_mx_woodpigeon	data	mx(vals('S1','kraken2_bacterial_share',{'group': 'sample', 'host': 'Wood pigeon'}))	100	%	cleaned				reads
+blank_removed_cutibacterium_acnes	data	sm(vals('BRM_TAXA','kraken2_pairs_removed',{'rank':'species','taxon':'Cutibacterium acnes'}))	1	read pairs	cleaned				blank removal
+blank_removed_bradyrhizobium	data	sm(vals('BRM_TAXA','kraken2_pairs_removed',{'rank':'species','taxon~':'^Bradyrhizobium'}))	1	read pairs	cleaned			species rows of taxa_losing_most.tsv (lists only the top taxa per animal) sum to 2,557; the genus rows give 6,708; 2,558 is the Blank2-only count of the 10-animal pilot (results/blank_read_removal/pilot/kmer/blank_organisms.tsv), not the full run	blank removal
+gut_taxon_loss_threshold	parameter	1	1			gut_taxon_loss_threshold		named gut taxa losing at least this share; none does (q gut_taxa_losing_1pct = 0)	threshold
+gut_taxa_losing_1pct	data	n('BRM_GUT',{'loses_over_1pct':'yes'})	1	taxon x animal	cleaned			supports the 1% statement	blank removal
+escherichia_max_pairs_removed	data	mx(vals('BRM_GUT','kraken2_pairs_removed',{'taxon':'Escherichia'}))	1	read pairs	cleaned				blank removal
+escherichia_max_share_mallard	data	mx(vals('S3e','share_of_bacterial_reads',{'rank':'genus','taxon':'Escherichia','host':'Mallard'}))	100	%	cleaned				reads
+escherichia_dominated_bats_min	data	mn([v for v in vals('S3e','share_of_bacterial_reads',{'rank':'genus','taxon':'Escherichia','host':'Nathusius bat'}) if v >= 0.5])	100	%	cleaned				reads
+escherichia_dominated_bats_max	data	mx(vals('S3e','share_of_bacterial_reads',{'rank':'genus','taxon':'Escherichia','host':'Nathusius bat'}))	100	%	cleaned				reads
+escherichia_dominated_bats	data	n('S3e',{'rank':'genus','taxon':'Escherichia','host':'Nathusius bat','share_of_bacterial_reads>=':0.5})	1	bats	cleaned			"the ""four"" bats dominated by Escherichia (written as a word)"	reads
+assembled_mb_animals	data	sm(vals('S1','assembly_size_mb',{'group': 'sample'}))	1	Mb	cleaned				assembly
+bacterial_bases_pct_all	data	cell('DOM','bases_share_B_clean_density',{'host_group':'All animals','length_class':'all_tiers','domain':'bacteria'})	100	%	cleaned			cleaned (B_clean_density) 50.24%; the unfiltered S3b / Table 2 gives 50.3%	assembly
+eukaryotic_bases_pct_all	data	cell('DOM','bases_share_B_clean_density',{'host_group':'All animals','length_class':'all_tiers','domain':'eukaryota'})	100	%	cleaned				assembly
+archaeal_bases_pct_all	data	cell('DOM','bases_share_B_clean_density',{'host_group':'All animals','length_class':'all_tiers','domain':'archaea'})	100	%	cleaned				assembly
+viral_bases_pct_all	data	cell('DOM','bases_share_B_clean_density',{'host_group':'All animals','length_class':'all_tiers','domain':'viruses'})	100	%	cleaned				assembly
+long_contig_kb	parameter	5	1			long_contig_kb		contigs of 5 kb or more	threshold
+unclassified_ge5kb_pct_all_animals	data	cell('T2N','unclassified_ge5kb_pct_B_clean_density',{'length_tier':'all_tiers','group':'All animals'})	1	%	cleaned				assembly
+unclassified_ge5kb_pct_mallard	data	cell('T2N','unclassified_ge5kb_pct_B_clean_density',{'length_tier':'all_tiers','group':'Mallard'})	1	%	cleaned				assembly
+unclassified_ge5kb_pct_nathusius_bat	data	"cell('T2N','unclassified_ge5kb_pct_B_clean_density',{'length_tier':'all_tiers','group':""Nathusius' bat""})"	1	%	cleaned				assembly
+unclassified_ge5kb_pct_wood_pigeon	data	cell('T2N','unclassified_ge5kb_pct_B_clean_density',{'length_tier':'all_tiers','group':'Wood pigeon'})	1	%	cleaned				assembly
+unclassified_ge5kb_pct_blackbird	data	cell('T2N','unclassified_ge5kb_pct_B_clean_density',{'length_tier':'all_tiers','group':'Blackbird'})	1	%	cleaned				assembly
+bins_gtdb_bacteria	data	n('S4',{'gtdb_domain':'Bacteria'})	1	bins	cleaned				bins
+bins_species_95ani	data	cell('T3','bins with a species at 95% ANI (n)',{'Group':'All animals'})	1	bins	cleaned				taxonomy
+species_ani	parameter	95	1			species_ani	config/config.yaml (GTDB-Tk species ANI 95%, skani clustering 95%)		threshold
+species_bins_placeholder	data	n('S4',{'analysis_set':'yes','bacterial':'yes','species_at_95ani':'yes','placeholder_species':'yes'})	1	bins	cleaned				taxonomy
+distinct_species	data	cell('T3','distinct species (n)',{'Group':'All animals'})	1	species	cleaned				taxonomy
+distinct_genera	data	cell('T3','distinct genera (n)',{'Group':'All animals'})	1	genera	cleaned				taxonomy
+distinct_families	data	cell('T3','distinct families (n)',{'Group':'All animals'})	1	families	cleaned				taxonomy
+distinct_species_mallard	data	cell('T3','distinct species (n)',{'Group':'Mallard'})	1	species	cleaned				taxonomy
+distinct_species_nathusius_bat	data	"cell('T3','distinct species (n)',{'Group':""Nathusius' bat""})"	1	species	cleaned				taxonomy
+distinct_species_blackbird	data	cell('T3','distinct species (n)',{'Group':'Blackbird'})	1	species	cleaned				taxonomy
+distinct_species_wood_pigeon	data	cell('T3','distinct species (n)',{'Group':'Wood pigeon'})	1	species	cleaned				taxonomy
+bins_no_species	data	cell('T3','bins (n)',{'Group':'All animals'}) - cell('T3','bins with a species at 95% ANI (n)',{'Group':'All animals'})	1	bins	cleaned				taxonomy
+bins_no_genus	data	cell('T3','bins with no genus (n)',{'Group':'All animals'})	1	bins	cleaned				taxonomy
+likely_new_genera	data	cell('T3','likely new genera (bins)',{'Group':'All animals'})	1	bins	cleaned				taxonomy
+likely_new_families	data	cell('T3','likely new families (bins)',{'Group':'All animals'})	1	bins	cleaned				taxonomy
+c_novaezeelandiae_ani	data	mn(vals('S4','gtdb_closest_ani',{'analysis_set':'yes','host':'Black bird','gtdb_species~':'novaezeelandiae'}))	1	% ANI	cleaned			"GTDB closest-reference ANI of the blackbird C. novaezeelandiae bins (text: ""about 97%"")"	taxonomy
+gtdb_release	parameter	220	1			gtdb_release	config/databases.yaml GTDB r220		parameter
+tree_bins	data	n('TIPS')	1	bins	cleaned				phylogeny
+species_clusters	data	nd('CL','cluster')	1	clusters	cleaned				phylogeny
+tree_reference_genomes	data	n('ANN',{'tip_kind':'reference'})	1	genomes	cleaned				phylogeny
+single_host_clusters	data	sm(vals('CHS','clusters',{'host_status':'single_host'}))	1	clusters	cleaned				phylogeny
+tree_genera	data	len([g for g in groupset(join('CL','bin_id','S4','bin_id'),'r.gtdb_genus','r.host_group') if g])	1	genera	cleaned				phylogeny
+tree_genera_multi_host	data	len([g for g, s in groupset(join('CL','bin_id','S4','bin_id'),'r.gtdb_genus','r.host_group').items() if g and len(s) > 1])	1	genera	cleaned			"the ""nine"" genera in more than one host group (written as a word)"	phylogeny
+host_changes_observed	data	cell('HS','observed',{'tree_set':'all_cluster_members','statistic':'parsimony_host_changes','permute':'samples'})	1	changes	cleaned				phylogeny
+host_changes_expected	data	cell('HS','null_mean',{'tree_set':'all_cluster_members','statistic':'parsimony_host_changes','permute':'samples'})	1	changes	cleaned				phylogeny
+host_changes_p	data	cell('HS','p_value',{'tree_set':'all_cluster_members','statistic':'parsimony_host_changes','permute':'samples'})	1	p	cleaned				phylogeny
+permanova_samples	data	cell('PM','n_samples',{'min_bins_per_sample':'1','scope':'all_samples','factor':'host'})	1	samples	cleaned				phylogeny
+permanova_host_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'all_samples','factor':'host'})	100	%	cleaned				phylogeny
+permanova_host_r2_raw	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'all_samples','factor':'host'})	1	R2	cleaned				phylogeny
+permanova_host_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'all_samples','factor':'host'})	1	p	cleaned				phylogeny
+permanova_country_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'all_samples','factor':'country'})	100	%	cleaned			R2 0.1457 rounds to 15%	phylogeny
+permanova_country_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'all_samples','factor':'country'})	1	p	cleaned				phylogeny
+permanova_country_dispersion_p	data	cell('PM','dispersion_p',{'min_bins_per_sample':'1','scope':'all_samples','factor':'country'})	1	p	cleaned				phylogeny
+permanova_sample_type_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'all_samples','factor':'sample_type'})	100	%	cleaned				phylogeny
+permanova_sample_type_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'all_samples','factor':'sample_type'})	1	p	cleaned				phylogeny
+permanova_mallard_country_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'country'})	100	%	cleaned				phylogeny
+permanova_mallard_country_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'country'})	1	p	cleaned				phylogeny
+permanova_mallard_sex_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'sex'})	100	%	cleaned				phylogeny
+permanova_mallard_sex_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'sex'})	1	p	cleaned				phylogeny
+permanova_mallard_age_r2	data	cell('PM','R2',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'age'})	100	%	cleaned				phylogeny
+permanova_mallard_age_p	data	cell('PM','p_value',{'min_bins_per_sample':'1','scope':'within_mallard','factor':'age'})	1	p	cleaned				phylogeny
+permanova3_samples	data	cell('PM','n_samples',{'min_bins_per_sample':'3','scope':'all_samples','factor':'host'})	1	samples	cleaned				phylogeny
+permanova3_host_r2	data	cell('PM','R2',{'min_bins_per_sample':'3','scope':'all_samples','factor':'host'})	100	%	cleaned				phylogeny
+permanova3_host_p	data	cell('PM','p_value',{'min_bins_per_sample':'3','scope':'all_samples','factor':'host'})	1	p	cleaned				phylogeny
+permanova3_country_r2	data	cell('PM','R2',{'min_bins_per_sample':'3','scope':'all_samples','factor':'country'})	100	%	cleaned				phylogeny
+permanova3_country_p	data	cell('PM','p_value',{'min_bins_per_sample':'3','scope':'all_samples','factor':'country'})	1	p	cleaned				phylogeny
+median_mallard_starch_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_starch_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_host_glycan_mucin_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_host_glycan_mucin_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_bile_salt_hydrolase_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'bile_salt_hydrolase_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_bile_salt_hydrolase_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'bile_salt_hydrolase_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_urease_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'urease_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_urease_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'urease_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_butyrate_terminal_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'butyrate_terminal_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_butyrate_terminal_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'butyrate_terminal_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_bat_uric_acid_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_uric_acid_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+s10c_rows	data	n('S10C',{'version':'B_clean_density'})	1	tests	cleaned				function
+starch_delta_min	data	mn([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+starch_delta_max	data	mx([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'starch_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+mucin_delta_min	data	mn([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+mucin_delta_max	data	mx([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'host_glycan_mucin_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+uric_acid_delta_weakest	data	mx([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+uric_acid_delta_strongest	data	mn([cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','effect',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 350'})])	1	Cliff's delta	cleaned				function
+alpha	parameter	0.05	1			alpha		significance level	threshold
+uric_acid_holm_below_005_subsets	data	len([p for p in [cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'}), cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 80'}), cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'cell equivalents >= 350'})] if p < 0.05])	1	subsets	cleaned			"the ""two of three"" subsets (words)"	function
+butyrate_holm_p	data	cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'butyrate_terminal_genes_per_mb','subset':'all animals'})	1	p (Holm)	cleaned				function
+median_bat_chitin_per_mb	data	cell('S10C','bat_value',{'version':'B_clean_density','comparison_id':'chitin_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+median_mallard_chitin_per_mb	data	cell('S10C','mallard_value',{'version':'B_clean_density','comparison_id':'chitin_genes_per_mb','subset':'all animals'})	1	genes/Mb	cleaned				function
+uric_acid_holm_per_mb	data	cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'uric_acid_genes_per_mb','subset':'all animals'})	1	p (Holm)	cleaned				function
+uric_acid_holm_per_cell	data	cell('S10C','p_holm',{'version':'B_clean_density','comparison_id':'uric_acid_depth_per_cell','subset':'all animals'})	1	p (Holm)	cleaned				function
+cross_cohort_bats	data	cell('XCF','group2_n',{'comparison':'d','animal_set':'all','function_id':'starch'})	1	bats	cleaned				public bats
+cross_cohort_five_holm_max	data	mx([cell('XCF','p_holm',{'comparison':'d','animal_set':'all','function_id':f}) for f in ['starch','host_glycan_mucin','butyrate_terminal','propionate_succinate','bile_salt_hydrolase']])	1	p (Holm)	cleaned			"largest Holm p of the five functions that stay higher in mallards; supports ""below 0.05 for all five"""	public bats
+median_woodpigeon_starch_per_mb	data	cell('S5EG','median_genes_per_mb',{'host_group':'Wood pigeon','family_id':'starch'})	1	genes/Mb	cleaned				function
+uric_acid_animals_mallard	data	n('S5E_BY',{'host':'Mallard','family_id':'uric_acid','length_tier':'primary','genes_B_clean_density>':0})	1	animals	cleaned				function
+uric_acid_animals_nathusius_bat	data	n('S5E_BY',{'host':'Nathusius bat','family_id':'uric_acid','length_tier':'primary','genes_B_clean_density>':0})	1	animals	cleaned				function
+uric_acid_animals_black_bird	data	n('S5E_BY',{'host':'Black bird','family_id':'uric_acid','length_tier':'primary','genes_B_clean_density>':0})	1	animals	cleaned			B_clean_density; set B before blank cleaning gives 5 blackbirds	function
+uric_acid_animals_wood_pigeon	data	n('S5E_BY',{'host':'Wood pigeon','family_id':'uric_acid','length_tier':'primary','genes_B_clean_density>':0})	1	animals	cleaned				function
+urease_animals_mallard	data	cell('S10G','mallard_with_any',{'comparison_id':'urease_genes_per_mb','subset':'all animals'})	1	animals	cleaned				function
+urease_animals_bat	data	cell('S10G','bat_with_any',{'comparison_id':'urease_genes_per_mb','subset':'all animals'})	1	animals	cleaned			Kraken2-Bacteria contigs (S10g); on set B (S5e) 9 bats carry urease genes	function
+uric_acid_clusters	data	n('UAC')	1	clusters	cleaned				function
+uric_acid_cluster_bins	data	n(join('UAC_BIN','bin_id','S4','bin_id'),{'carries_cluster':'yes','r.analysis_set':'yes','r.bacterial':'yes'})	1	bins	cleaned				function
+reductive_cluster_holm_min	data	mn([cell('S10G','p_holm',{'comparison_id':'reductive_cluster_clusters_per_mb','subset':s}) for s in ['all animals','cell equivalents >= 80','cell equivalents >= 350']])	1	p (Holm)	cleaned				function
+reductive_cluster_holm_max	data	mx([cell('S10G','p_holm',{'comparison_id':'reductive_cluster_clusters_per_mb','subset':s}) for s in ['all animals','cell equivalents >= 80','cell equivalents >= 350']])	1	p (Holm)	cleaned				function
+urease_per_cell_holm	data	cell('S10G','p_holm',{'comparison_id':'urease_depth_per_cell','subset':'all animals'})	1	p (Holm)	cleaned				function
+bin_genes	data	sm(vals('S5A','genes'))	1	genes	cleaned				bin function
+bin_genes_with_ko_pct	data	share(sm(vals('S5A','genes_with_ko')), sm(vals('S5A','genes')))	100	%	cleaned				bin function
+bins_insufficient_evidence	data	cell('T9','insufficient_evidence_bins',{'host_group':'all'})	1	bins	cleaned				bin function
+bin_genes_unknown_pct	data	share(sm(vals('S5A','genes_unknown_function')), sm(vals('S5A','genes')))	100	%	cleaned				bin function
+bins_mallard	data	cell('T9','bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_carbohydrate	data	cell('T9','carbohydrate_use_bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_scfa	data	cell('T9','fermentation_scfa_bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_plant_polymer	data	cell('T9','plant_polymer_specialist_bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_mucin	data	cell('T9','mucin_specialist_bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_chitinase	data	cell('T9','chitinase_specialist_bins',{'host_group':'mallard'})	1	bins	cleaned				bin function
+bins_mallard_host_interface	data	cell('T9','host_interface_bins',{'host_group':'mallard'})	1	bins	cleaned			flagella sit in the host_interface group	bin function
+bins_bat	data	cell('T9','bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_carbohydrate	data	cell('T9','carbohydrate_use_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_scfa	data	cell('T9','fermentation_scfa_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_vitamin	data	cell('T9','vitamin_cofactor_supply_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_vitamin_pseudomonadota	data	n('S5A',{'host_group':'nathusius_bat','vitamin_cofactor_supply_present':'1','gtdb_phylum':'Pseudomonadota'})	1	bins	cleaned				bin function
+bins_bat_chitinase	data	cell('T9','chitinase_specialist_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_plant_polymer	data	cell('T9','plant_polymer_specialist_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_bat_mucin	data	cell('T9','mucin_specialist_bins',{'host_group':'nathusius_bat'})	1	bins	cleaned				bin function
+bins_chitinase_all	data	cell('T9','chitinase_specialist_bins',{'host_group':'all'})	1	bins	cleaned				bin function
+binned_share_mallard	data	cell('BSH','pooled_share_of_assembled_pct',{'host_group':'Mallard'})	1	%	cleaned				bins
+binned_share_bat	data	cell('BSH','pooled_share_of_assembled_pct',{'host_group':'Nathusius bat'})	1	%	cleaned			pooled 20.3%; the per-sample median is 21.4% (median_sample_share_of_assembled_pct)	bins
+binned_share_all	data	cell('BSH','pooled_share_of_assembled_pct',{'host_group':'All animals'})	1	%	cleaned				bins
+binned_share_all_ge1500	data	cell('BSH','pooled_share_of_ge_1500_pct',{'host_group':'All animals'})	1	%	cleaned				bins
+genes_in_bins_mallard_min	data	mn([med(v) for v in [vals('S5E','pct_genes_in_bins',{'host':'Mallard','family_id':f,'genes>':0}) for f in ['cellulose', 'hemicellulose', 'pectin', 'chitin', 'host_glycan_mucin', 'starch', 'butyrate_terminal', 'propionate_propanediol', 'propionate_succinate', 'bile_salt_hydrolase', 'urease', 'uric_acid', 'sulfate_reduction']] if v and med(v) > 0])	1	%	cleaned			per family, the median over animals of the share of the animal's marker genes in bins; the lowest family median is 41.4%	bins
+genes_in_bins_mallard_max	data	mx([med(v) for v in [vals('S5E','pct_genes_in_bins',{'host':'Mallard','family_id':f,'genes>':0}) for f in ['cellulose', 'hemicellulose', 'pectin', 'chitin', 'host_glycan_mucin', 'starch', 'butyrate_terminal', 'propionate_propanediol', 'propionate_succinate', 'bile_salt_hydrolase', 'urease', 'uric_acid', 'sulfate_reduction']] if v and med(v) > 0])	1	%	cleaned				bins
+genes_in_bins_bat_min	data	mn([med(v) for v in [vals('S5E','pct_genes_in_bins',{'host':'Nathusius bat','family_id':f,'genes>':0}) for f in ['cellulose', 'hemicellulose', 'pectin', 'chitin', 'host_glycan_mucin', 'starch', 'butyrate_terminal', 'propionate_propanediol', 'propionate_succinate', 'bile_salt_hydrolase', 'urease', 'uric_acid', 'sulfate_reduction']] if v and med(v) > 0])	1	%	cleaned			families with a non-zero median; the lowest is 24.4% (hemicellulose)	bins
+genes_in_bins_bat_max	data	mx([med(v) for v in [vals('S5E','pct_genes_in_bins',{'host':'Nathusius bat','family_id':f,'genes>':0}) for f in ['cellulose', 'hemicellulose', 'pectin', 'chitin', 'host_glycan_mucin', 'starch', 'butyrate_terminal', 'propionate_propanediol', 'propionate_succinate', 'bile_salt_hydrolase', 'urease', 'uric_acid', 'sulfate_reduction']] if v and med(v) > 0])	1	%	cleaned				bins
+bins_blackbird	data	cell('T9','bins',{'host_group':'blackbird'})	1	bins	cleaned				bin function
+bins_woodpigeon	data	cell('T9','bins',{'host_group':'wood_pigeon'})	1	bins	cleaned				bin function
+acquired_carriers_mallard	data	nums(cell('T4','carriers_acquired_v5',{'host_group':'Mallard'}))[0]	1	animals	cleaned				resistance
+acquired_carriers_nathusius_bat	data	"nums(cell('T4','carriers_acquired_v5',{'host_group':""Nathusius' bat""}))[0]"	1	animals	cleaned				resistance
+acquired_carriers_blackbird	data	nums(cell('T4','carriers_acquired_v5',{'host_group':'Blackbird'}))[0]	1	animals	cleaned				resistance
+acquired_carriers_wood_pigeon	data	nums(cell('T4','carriers_acquired_v5',{'host_group':'Wood pigeon'}))[0]	1	animals	cleaned				resistance
+acquired_carriers_pct_mallard	data	cell('S10D','mallard_value',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	%	cleaned				resistance
+acquired_carriers_pct_bat	data	cell('S10D','bat_value',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	%	cleaned				resistance
+acquired_genes_holm	data	cell('S10D','p_holm_within_version',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'})	1	p (Holm)	cleaned				resistance
+acquired_carriers_or	data	cell('S10D','effect',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	odds ratio	cleaned				resistance
+ci_level	parameter	95	1			ci_level		confidence interval level	parameter
+acquired_carriers_or_ci_low	data	cell('S10D','ci_low',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	odds ratio	cleaned				resistance
+acquired_carriers_or_ci_high	data	cell('S10D','ci_high',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	odds ratio	cleaned				resistance
+acquired_carriers_p	data	cell('S10D','p_value',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	p	cleaned				resistance
+acquired_carriers_holm	data	cell('S10D','p_holm_within_version',{'comparison_id':'1_acquired_v5_carriers','subset':'all animals'})	1	p (Holm)	cleaned				resistance
+acquired80_carriers_mallard	data	nums(cell('S10D','mallard_summary',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'}))[0]	1	animals	cleaned				resistance
+acquired80_mallards	data	cell('S10D','mallard_n',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	animals	cleaned				resistance
+acquired80_carriers_bat	data	nums(cell('S10D','bat_summary',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'}))[0]	1	animals	cleaned				resistance
+acquired80_bats	data	cell('S10D','bat_n',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	animals	cleaned				resistance
+acquired80_or	data	cell('S10D','effect',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	odds ratio	cleaned				resistance
+acquired80_or_ci_low	data	cell('S10D','ci_low',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	odds ratio	cleaned				resistance
+acquired80_or_ci_high	data	cell('S10D','ci_high',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	odds ratio	cleaned				resistance
+acquired80_p	data	cell('S10D','p_value',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	p	cleaned				resistance
+acquired80_holm	data	cell('S10D','p_holm_within_version',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 80'})	1	p (Holm)	cleaned				resistance
+acquired350_carriers_mallard	data	nums(cell('S10D','mallard_summary',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'}))[0]	1	animals	cleaned				resistance
+acquired350_mallards	data	cell('S10D','mallard_n',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'})	1	animals	cleaned				resistance
+acquired350_carriers_bat	data	nums(cell('S10D','bat_summary',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'}))[0]	1	animals	cleaned				resistance
+acquired350_bats	data	cell('S10D','bat_n',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'})	1	animals	cleaned				resistance
+acquired350_or	data	cell('S10D','effect',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'})	1	odds ratio	cleaned				resistance
+acquired350_p	data	cell('S10D','p_value',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'})	1	p	cleaned				resistance
+acquired350_holm	data	cell('S10D','p_holm_within_version',{'comparison_id':'1_acquired_v5_carriers','subset':'cell equivalents >= 350'})	1	p (Holm)	cleaned				resistance
+acquired_genes_median_mallard	data	nums(cell('S10D','mallard_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[0]	1	genes per animal	cleaned				resistance
+acquired_genes_min_mallard	data	nums(cell('S10D','mallard_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[1]	1	genes per animal	cleaned				resistance
+acquired_genes_max_mallard	data	nums(cell('S10D','mallard_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[2]	1	genes per animal	cleaned				resistance
+acquired_genes_median_bat	data	nums(cell('S10D','bat_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[0]	1	genes per animal	cleaned				resistance
+acquired_genes_min_bat	data	nums(cell('S10D','bat_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[1]	1	genes per animal	cleaned				resistance
+acquired_genes_max_bat	data	nums(cell('S10D','bat_summary',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'}))[2]	1	genes per animal	cleaned				resistance
+acquired_genes_delta	data	cell('S10D','effect',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'})	1	Cliff's delta	cleaned				resistance
+acquired_genes_delta_ci_low	data	cell('S10D','ci_low',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'})	1	Cliff's delta	cleaned				resistance
+acquired_genes_delta_ci_high	data	cell('S10D','ci_high',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'all animals'})	1	Cliff's delta	cleaned				resistance
+acquired80_genes_median_mallard	data	cell('S10D','mallard_value',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'cell equivalents >= 80'})	1	genes per animal	cleaned				resistance
+acquired80_genes_median_bat	data	cell('S10D','bat_value',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'cell equivalents >= 80'})	1	genes per animal	cleaned				resistance
+acquired80_genes_delta	data	cell('S10D','effect',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'cell equivalents >= 80'})	1	Cliff's delta	cleaned				resistance
+acquired80_genes_holm	data	cell('S10D','p_holm_within_version',{'comparison_id':'2_acquired_v5_genes_per_animal','subset':'cell equivalents >= 80'})	1	p (Holm)	cleaned				resistance
+acquired_genes_contig_mallard	data	cell('T4','acquired_v5_genes_contig',{'host_group':'Mallard'})	1	genes	cleaned				resistance
+fosa5_card_identity	data	"cell('CARD2','card_identity_max',{'host_group':""Nathusius' bat"",'gene_unit':'fosa5'})"	1	% identity	cleaned				resistance
+oqxb_identity_about_90	none		1					no repository table holds the AMRFinderPlus/SARG identity of the oqxB calls to the CARD reference	no source
+short_tier_min_bp	parameter	500	1			short_tier_min_bp	config/manuscript.yaml params.short_tier_min_bp		threshold
+short_tier_max_bp	parameter	1499	1			short_tier_max_bp	config/manuscript.yaml params.primary_min_bp - 1		threshold
+mcr_homolog_identity_min	none		1					no repository table holds the 85.7% protein identity of the bat 4550 mcr-like gene	no source
+mcr_homolog_identity_max	none		1					no repository table holds the 91.1% protein identity of the bat 4550 mcr-like gene	no source
+read_supported_calls	data	n('S6B')	1	calls	cleaned				resistance
+read_supported_genes	data	nd('S6B','gene')	1	genes	cleaned				resistance
+read_supported_animals	data	nd('S6B','sample_id')	1	animals	cleaned				resistance
+read_supported_reads	data	cell('RST','supporting_reads',{'host_group':'all'})	1	reads	unfiltered				resistance
+read_supported_reads_bacterial_pct	data	cell('RST','share_bacterial',{'host_group':'all'})	1	%	unfiltered				resistance
+read_supported_reads_unclassified_pct	data	cell('RST','share_unclassified',{'host_group':'all'})	1	%	unfiltered				resistance
+read_supported_cpc_median_low	data	mn([med(vals('S6B','copies_per_cell',{'gene':g})) for g in set(r['gene'] for r in tab('S6B'))])	1	copies per cell	cleaned				resistance
+read_supported_cpc_median_high	data	mx([med(vals('S6B','copies_per_cell',{'gene':g})) for g in set(r['gene'] for r in tab('S6B'))])	1	copies per cell	cleaned			highest per-gene median of copies per cell is 0.053; no repository table gives 0.07	resistance
+read_supported_cpc_max	data	mx(vals('S6B','copies_per_cell'))	1	copies per cell	cleaned				resistance
+acquired_genes_reads_all	data	cell('T4','acquired_genes_read_supported',{'host_group':'All animals'})	1	genes	cleaned				resistance
+acquired_genes_contig_all	data	cell('T4','acquired_v5_genes_contig',{'host_group':'All animals'})	1	genes	cleaned				resistance
+acquired_genes_reads_mallard	data	cell('T4','acquired_genes_read_supported',{'host_group':'Mallard'})	1	genes	cleaned				resistance
+acquired_genes_bin_mallard	data	cell('T4','acquired_v5_genes_bin_508',{'host_group':'Mallard'})	1	genes	cleaned				resistance
+acquired_genes_reads_bat	data	"cell('T4','acquired_genes_read_supported',{'host_group':""Nathusius' bat""})"	1	genes	cleaned				resistance
+acquired_genes_contig_bat	data	"cell('T4','acquired_v5_genes_contig',{'host_group':""Nathusius' bat""})"	1	genes	cleaned				resistance
+acquired_genes_bin_bat	data	"cell('T4','acquired_v5_genes_bin_508',{'host_group':""Nathusius' bat""})"	1	genes	cleaned				resistance
+acquired_genes_reads_blackbird	data	cell('T4','acquired_genes_read_supported',{'host_group':'Blackbird'})	1	genes	cleaned				resistance
+acquired_genes_contig_blackbird	data	cell('T4','acquired_v5_genes_contig',{'host_group':'Blackbird'})	1	genes	cleaned				resistance
+acquired_genes_bin_blackbird	data	cell('T4','acquired_v5_genes_bin_508',{'host_group':'Blackbird'})	1	genes	cleaned				resistance
+intrinsic_in_bins_min	data	"mn([share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Mallard'}), cell('T4','intrinsic_genes_contig',{'host_group':'Mallard'})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':""Nathusius' bat""}), cell('T4','intrinsic_genes_contig',{'host_group':""Nathusius' bat""})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Blackbird'}), cell('T4','intrinsic_genes_contig',{'host_group':'Blackbird'})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Wood pigeon'}), cell('T4','intrinsic_genes_contig',{'host_group':'Wood pigeon'}))])"	100	%	cleaned				resistance
+intrinsic_in_bins_max	data	"mx([share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Mallard'}), cell('T4','intrinsic_genes_contig',{'host_group':'Mallard'})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':""Nathusius' bat""}), cell('T4','intrinsic_genes_contig',{'host_group':""Nathusius' bat""})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Blackbird'}), cell('T4','intrinsic_genes_contig',{'host_group':'Blackbird'})), share(cell('T4','intrinsic_genes_bin_508',{'host_group':'Wood pigeon'}), cell('T4','intrinsic_genes_contig',{'host_group':'Wood pigeon'}))])"	100	%	cleaned				resistance
+biocide_in_bins_min	data	"mn([share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Mallard'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Mallard'})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':""Nathusius' bat""}), cell('T4','biocide_metal_genes_contig',{'host_group':""Nathusius' bat""})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Blackbird'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Blackbird'})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Wood pigeon'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Wood pigeon'}))])"	100	%	cleaned				resistance
+biocide_in_bins_max	data	"mx([share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Mallard'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Mallard'})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':""Nathusius' bat""}), cell('T4','biocide_metal_genes_contig',{'host_group':""Nathusius' bat""})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Blackbird'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Blackbird'})), share(cell('T4','biocide_metal_genes_bin_508',{'host_group':'Wood pigeon'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Wood pigeon'}))])"	100	%	cleaned				resistance
+intrinsic_genes_min	data	"mn([cell('T4','intrinsic_genes_contig',{'host_group':'Mallard'}), cell('T4','intrinsic_genes_contig',{'host_group':""Nathusius' bat""}), cell('T4','intrinsic_genes_contig',{'host_group':'Blackbird'}), cell('T4','intrinsic_genes_contig',{'host_group':'Wood pigeon'})])"	1	genes	cleaned				resistance
+intrinsic_genes_max	data	"mx([cell('T4','intrinsic_genes_contig',{'host_group':'Mallard'}), cell('T4','intrinsic_genes_contig',{'host_group':""Nathusius' bat""}), cell('T4','intrinsic_genes_contig',{'host_group':'Blackbird'}), cell('T4','intrinsic_genes_contig',{'host_group':'Wood pigeon'})])"	1	genes	cleaned				resistance
+species_intrinsic_bat	data	"cell('T4','species_intrinsic_genes_contig',{'host_group':""Nathusius' bat""})"	1	genes	cleaned				resistance
+biocide_genes_min	data	"mn([cell('T4','biocide_metal_genes_contig',{'host_group':'Mallard'}), cell('T4','biocide_metal_genes_contig',{'host_group':""Nathusius' bat""}), cell('T4','biocide_metal_genes_contig',{'host_group':'Blackbird'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Wood pigeon'})])"	1	genes	cleaned				resistance
+biocide_genes_max	data	"mx([cell('T4','biocide_metal_genes_contig',{'host_group':'Mallard'}), cell('T4','biocide_metal_genes_contig',{'host_group':""Nathusius' bat""}), cell('T4','biocide_metal_genes_contig',{'host_group':'Blackbird'}), cell('T4','biocide_metal_genes_contig',{'host_group':'Wood pigeon'})])"	1	genes	cleaned				resistance
+adef_identity_min	none		1					no repository table holds the 41% identity of the adeF homologues	no source
+adef_identity_max	none		1					no repository table holds the 72% identity of the adeF homologues	no source
+blaacc_bats	data	n('S6E',{'panel_gene':'blaACC'})	1	bats	cleaned				resistance
+blaacc_identity_min	data	mn(vals('S6E','identity',{'panel_gene':'blaACC'}))	1	% identity	cleaned				resistance
+blaacc_identity_max	data	mx(vals('S6E','identity',{'panel_gene':'blaACC'}))	1	% identity	cleaned				resistance
+mobile_element_window_kb	parameter	10	1			mobile_element_window_kb		window searched for mobile elements around a panel call	threshold
+oxa48like_identity	data	cell('S6E','identity',{'panel_gene':'blaOXA-48-like'})	1	% identity	cleaned				resistance
+qnrb_identity_min	data	mn(vals('S6E','identity',{'panel_gene':'qnrB'}))	1	% identity	cleaned				resistance
+qnrb_identity_max	data	mx(vals('S6E','identity',{'panel_gene':'qnrB'}))	1	% identity	cleaned				resistance
+lens_human_hits_mallard	data	cell('T6','human_hits_commensal',{'host_group':'Mallard'})	1	hits	cleaned				virulence
+lens_animal_hits_mallard	data	cell('T6','animal_hits_commensal',{'host_group':'Mallard'})	1	hits	cleaned				virulence
+lens_shared_hits_mallard	data	cell('T6','plant_hits_commensal',{'host_group':'Mallard'})	1	hits	cleaned				virulence
+lens_human_share_mallard	data	share(cell('T6','human_hits_commensal',{'host_group':'Mallard'}), cell('T6','human_hits_commensal',{'host_group':'Mallard'}) + cell('T6','animal_hits_commensal',{'host_group':'Mallard'}))	100	%	cleaned				virulence
+lens_animal_share_mallard	data	100 - share(cell('T6','human_hits_commensal',{'host_group':'Mallard'}), cell('T6','human_hits_commensal',{'host_group':'Mallard'}) + cell('T6','animal_hits_commensal',{'host_group':'Mallard'})) * 100	1	%	cleaned				virulence
+lens_human_hits_nathusius_bat	data	"cell('T6','human_hits_commensal',{'host_group':""Nathusius' bat""})"	1	hits	cleaned				virulence
+lens_animal_hits_nathusius_bat	data	"cell('T6','animal_hits_commensal',{'host_group':""Nathusius' bat""})"	1	hits	cleaned				virulence
+lens_shared_hits_nathusius_bat	data	"cell('T6','shared_hits_commensal',{'host_group':""Nathusius' bat""})"	1	hits	cleaned				virulence
+lens_human_share_nathusius_bat	data	"share(cell('T6','human_hits_commensal',{'host_group':""Nathusius' bat""}), cell('T6','human_hits_commensal',{'host_group':""Nathusius' bat""}) + cell('T6','animal_hits_commensal',{'host_group':""Nathusius' bat""}))"	100	%	cleaned				virulence
+lens_animal_share_nathusius_bat	data	"100 - share(cell('T6','human_hits_commensal',{'host_group':""Nathusius' bat""}), cell('T6','human_hits_commensal',{'host_group':""Nathusius' bat""}) + cell('T6','animal_hits_commensal',{'host_group':""Nathusius' bat""})) * 100"	1	%	cleaned				virulence
+lens_human_hits_blackbird	data	cell('T6','human_hits_commensal',{'host_group':'Blackbird'})	1	hits	cleaned				virulence
+lens_animal_hits_blackbird	data	cell('T6','animal_hits_commensal',{'host_group':'Blackbird'})	1	hits	cleaned				virulence
+lens_human_share_blackbird	data	share(cell('T6','human_hits_commensal',{'host_group':'Blackbird'}), cell('T6','human_hits_commensal',{'host_group':'Blackbird'}) + cell('T6','animal_hits_commensal',{'host_group':'Blackbird'}))	100	%	cleaned				virulence
+lens_animal_share_blackbird	data	100 - share(cell('T6','human_hits_commensal',{'host_group':'Blackbird'}), cell('T6','human_hits_commensal',{'host_group':'Blackbird'}) + cell('T6','animal_hits_commensal',{'host_group':'Blackbird'})) * 100	1	%	cleaned				virulence
+lens_human_hits_wood_pigeon	data	cell('T6','human_hits_commensal',{'host_group':'Wood pigeon'})	1	hits	cleaned				virulence
+lens_animal_hits_wood_pigeon	data	cell('T6','animal_hits_commensal',{'host_group':'Wood pigeon'})	1	hits	cleaned				virulence
+lens_human_share_wood_pigeon	data	share(cell('T6','human_hits_commensal',{'host_group':'Wood pigeon'}), cell('T6','human_hits_commensal',{'host_group':'Wood pigeon'}) + cell('T6','animal_hits_commensal',{'host_group':'Wood pigeon'}))	100	%	cleaned				virulence
+lens_animal_share_wood_pigeon	data	100 - share(cell('T6','human_hits_commensal',{'host_group':'Wood pigeon'}), cell('T6','human_hits_commensal',{'host_group':'Wood pigeon'}) + cell('T6','animal_hits_commensal',{'host_group':'Wood pigeon'})) * 100	1	%	cleaned				virulence
+vfdb_hits_mallard	data	cell('T6V','vfdb_hits_final',{'host_group':'Mallard'})	1	hits	cleaned				virulence
+vfdb_genes_mallard	data	cell('T6V','vfdb_genes_final',{'host_group':'Mallard'})	1	genes	cleaned				virulence
+vfdb_hits_nathusius_bat	data	"cell('T6V','vfdb_hits_final',{'host_group':""Nathusius' bat""})"	1	hits	cleaned				virulence
+vfdb_genes_nathusius_bat	data	"cell('T6V','vfdb_genes_final',{'host_group':""Nathusius' bat""})"	1	genes	cleaned				virulence
+vfdb_hits_blackbird	data	cell('T6V','vfdb_hits_final',{'host_group':'Blackbird'})	1	hits	cleaned				virulence
+vfdb_genes_blackbird	data	cell('T6V','vfdb_genes_final',{'host_group':'Blackbird'})	1	genes	cleaned				virulence
+vfdb_hits_wood_pigeon	data	cell('T6V','vfdb_hits_final',{'host_group':'Wood pigeon'})	1	hits	cleaned				virulence
+vfdb_genes_wood_pigeon	data	cell('T6V','vfdb_genes_final',{'host_group':'Wood pigeon'})	1	genes	cleaned				virulence
+vfdb_human_hits	data	cell('S7C','vfdb_human_hits',{'host_group':'All animals','length_tier':'primary'})	1	hits	cleaned				virulence
+vfdb_animal_hits	data	cell('S7C','vfdb_animal_hits',{'host_group':'All animals','length_tier':'primary'})	1	hits	cleaned				virulence
+bins_flagged_human	data	cell('T6','bins_flagged_human',{'host_group':'All animals'})	1	bins	cleaned				virulence
+bins_flagged_animal	data	cell('T6','bins_flagged_animal',{'host_group':'All animals'})	1	bins	cleaned				virulence
+bins_flagged_plant	data	cell('T6','bins_flagged_plant',{'host_group':'All animals'})	1	bins	cleaned				virulence
+bins_flagged_human_or_animal	data	cell('T6','bins_flagged_human_or_animal',{'host_group':'All animals'})	1	bins	cleaned				virulence
+bins_flagged_bat	data	"cell('T6','bins_flagged_human_or_animal',{'host_group':""Nathusius' bat""})"	1	bins	cleaned				virulence
+bins_flagged_bat_animal	data	"n('S7B',{'host_group':""Nathusius' bat"",'lens_flag':'animal'})"	1	bins	cleaned			bins flagged for the animal lens alone; 7 more carry both lenses, giving the 18 of the sentence before	virulence
+virulence_family_pairs_kept	none		1					no repository table holds the 1,785 contig x family pairs kept by the strict rule	no source
+virulence_family_pairs_candidates	none		1					no repository table holds the 22,994 candidate contig x family pairs	no source
+virulence_families_primary	data	cell('VFAM','families_B_clean_density',{'host_group':'All animals','length_tier':'primary'})	1	families	cleaned				virulence
+pathogen_taxa_master	data	n('S15')	1	taxa	cleaned				pathogens
+pathogen_taxa_with_bin	data	n('S15',{'status':'with_bin'})	1	taxa	cleaned				pathogens
+pathogen_taxa_read_only	data	n('S15',{'status':'read_only'})	1	taxa	cleaned				pathogens
+pathogen_read_threshold_pct	parameter	0.1	1			pathogen_read_threshold_pct	config/pipeline_1126.yaml pathogen_taxa_master read threshold		threshold
+pathogen_taxa_absent	data	n('S15',{'status':'absent'})	1	taxa	cleaned				pathogens
+ecoli_bins_completeness_min	data	mn(vals('T6B','checkm2_completeness'))	1	%	cleaned				pathogens
+ecoli_bins_completeness_max	data	mx(vals('T6B','checkm2_completeness'))	1	%	cleaned				pathogens
+ecoli_reference_genomes	none		1					the 62 reference genomes of the Escherichia comparison are in S7k, which is not in the repository	no source
+ecoli_virulence_genes_searched	none		1					the 51 virulence genes searched are in S7k, which is not in the repository	no source
+bat_ecoli_pairwise_ani_min	data	mn(vals('ECA','ani',{'comparison':'bat-bat'}))	1	% ANI	cleaned				pathogens
+bat_ecoli_pairwise_ani_max	data	mx(vals('ECA','ani',{'comparison':'bat-bat'}))	1	% ANI	cleaned				pathogens
+id_Nissle_1917	parameter	'Nissle 1917'	1			id_Nissle_1917		E. coli strain name	identifier
+bat_ecoli_nearest_ref_ani_min	data	mn(vals('ECR','ani',{'bin_id':['SRR31861040__bin.3', 'SRR31861042__bin.1', 'SRR31861043__bin.2']}))	1	% ANI	cleaned				pathogens
+bat_ecoli_nearest_ref_ani_max	data	mx(vals('ECR','ani',{'bin_id':['SRR31861040__bin.3', 'SRR31861042__bin.1', 'SRR31861043__bin.2']}))	1	% ANI	cleaned				pathogens
+bat_ecoli_lee_genes	data	mn(vals('T6B','lee_genes_present',{'host_group':'nathusius_bat'}))	1	genes	cleaned				pathogens
+lee_genes_tested	data	mx(vals('T6B','lee_genes_tested'))	1	genes	cleaned				pathogens
+bat_ecoli_intimin_identity	data	mx(vals('INT','identity',{'kind':'bin','genome_id':['SRR31861040__bin.3','SRR31861042__bin.1','SRR31861043__bin.2']}))	1	% identity	cleaned			v2: 3' variable region against the intimin-typed references (results/escherichia_pathotype/intimin.tsv, dc51738); Table 6b's 93.7 is the whole eae query, a different measurement	pathogens
+bat_ecoli_bird_ani_min	data	mn(vals('ECA','ani',{'query_bin':['SRR31861040__bin.3', 'SRR31861042__bin.1', 'SRR31861043__bin.2'],'reference_bin':['SRR31860993__bin.1', 'SRR31861009__bin.16']}))	1	% ANI	cleaned			nearest bird bins (wood pigeon 8A, mallard F2); the blackbird bin is further away at 90.9 to 91.5%	pathogens
+bat_ecoli_bird_ani_max	data	mx(vals('ECA','ani',{'query_bin':['SRR31861040__bin.3', 'SRR31861042__bin.1', 'SRR31861043__bin.2'],'reference_bin':['SRR31860993__bin.1', 'SRR31861009__bin.16']}))	1	% ANI	cleaned				pathogens
+bird_ecoli_ehec_ani	data	cell('T6B','refseq_hit1_ani',{'host_group':'wood_pigeon'})	1	% ANI	cleaned				pathogens
+date_ba05554f_day	parameter	14	1			date_ba05554f_day		day of the collection date 14 July 2021	text
+vibrio_bin_completeness	data	cell('T6D','checkm2_completeness')	1	%	cleaned				pathogens
+vibrio_bin_size_mb	data	cell('T6D','size_bp')	1e-06	Mb	cleaned				pathogens
+vibrio_bin_contigs	data	cell('T6D','contigs')	1	contigs	cleaned				pathogens
+vibrio_ani_min	none		1					Table 6d holds only the best panel ANI (98.34%); the lowest (98.2%) is in no repository table	no source
+vibrio_ani_max	data	cell('T6D','best_ani')	1	% ANI	cleaned				pathogens
+vibrio_panel_genomes	data	cell('T6D','references_total')	1	genomes	cleaned				pathogens
+vibrio_same_lineage_ani	parameter	99.5	1			vibrio_same_lineage_ani		ANI quoted as the same-lineage level	threshold
+vibrio_marker_genes	none		1					the 21 marker genes are in S7m, which is not in the repository	no source
+vibrio_size_excess_kb	none		1					the 125 kb size excess is in S7m, which is not in the repository	no source
+campylobacter_reference_genomes	data	mx(vals('T6C','references_total'))	1	genomes	cleaned				pathogens
+c_jejuni_bin_completeness	data	cell('T6C','checkm2_completeness',{'bin_id':'SRR31861030__bin.3'})	1	%	cleaned				pathogens
+c_jejuni_bin_best_ani	data	cell('T6C','best_ani',{'bin_id':'SRR31861030__bin.3'})	1	% ANI	cleaned				pathogens
+mallard_campylobacter_rm5004_ani	data	med(vals('T6C','best_ani',{'best_ani_strain~':'RM5004'}))	1	% ANI	cleaned			"median best ANI of the mallard bins nearest RM5004 (the text says ""about 97.8%"")"	pathogens
+mallard_campylobacter_rm12651_ani	data	mx(vals('T6C','best_ani',{'best_ani_strain~':'RM12651'}))	1	% ANI	cleaned				pathogens
+c_novaezeelandiae_bin_best_ani	data	cell('T6C','best_ani',{'bin_id':'SRR31861035__bin.1'})	1	% ANI	cleaned				pathogens
+chlamydia_bin_completeness	data	cell('S4','checkm2_completeness',{'bin_id':'SRR31861007__bin.41'})	1	%	cleaned				pathogens
+chlamydia_bin_size_mb	data	cell('S4','size_bp',{'bin_id':'SRR31861007__bin.41'})	1e-06	Mb	cleaned				pathogens
+chlamydia_bin_panel_ani	data	cell('S14','best_panel_ani_pct',{'bin_id':'SRR31861007__bin.41'})	1	% ANI	cleaned				pathogens
+chlamydia_isolate_year	parameter	2015	1			chlamydia_isolate_year		year of the nearest isolate (mallard, Poland 2015)	text
+chlamydia_species_reference_ani	none		1					the 98.2% to the species reference is only in the S14 free-text note column, not as a value	no source
+e_cecorum_ani	data	cell('S14','best_panel_ani_pct',{'bin_id':'SRR31861003__bin.15'})	1	% ANI	cleaned				pathogens
+bartonella_ani	data	mn(vals('S14','best_panel_ani_pct',{'final_species_call~':'Bartonella'}))	1	% ANI	cleaned			the two Bartonella bins are 98.38 and 98.45% ANI to Bartonella sp. LJL80; the lower one is registered	pathogens
+s_pasteurianus_ani	data	cell('S14','best_panel_ani_pct',{'bin_id':'SRR31861030__bin.2'})	1	% ANI	cleaned				pathogens
+plant_association_panel_markers	data	cell('PMT','panel_markers',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	markers	cleaned				plant
+plant_pathogen_panel_markers	data	cell('PMT','panel_markers',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	markers	cleaned				plant
+plant_bins_compared	data	n('SSB',{'cohort':'animals','included':'yes'})	1	bins	cleaned				plant
+plant_bins_bats	data	nd('SSB','animal',{'cohort':'animals','included':'yes'})	1	bats	cleaned				plant
+plant_bins_asaia	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Asaia'})	1	bins	cleaned				plant
+plant_bins_erwinia	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Erwinia'})	1	bins	cleaned				plant
+plant_bins_serratia	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Serratia'})	1	bins	cleaned				plant
+plant_bins_rahnella	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Rahnella'})	1	bins	cleaned				plant
+plant_bins_pseudomonas	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Pseudomonas'})	1	bins	cleaned				plant
+plant_bins_pantoea	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Pantoea'})	1	bins	cleaned				plant
+plant_bins_lonsdalea	data	n('SSB',{'cohort':'animals','included':'yes','genus':'Lonsdalea'})	1	bins	cleaned				plant
+lonsdalea_populi_ani	data	cell('S7E','anib_species_ani',{'run_accession':'SRR31861013','bin':'bin.3'})	1	% ANI	cleaned			v2: ANIb of the pair (S7e anib_species_ani), the text's '99.1% by ANIb'; the skani value 99.41 is the new quantity lonsdalea_populi_ani_skani	plant
+erwiniaceae_controls	data	n('SSB',{'cohort':'control','included':'yes'})	1	genomes	cleaned				plant
+public_bat_bins_compared	data	n('SSB',{'cohort':'public_bats','included':'yes'})	1	bins	cleaned				plant
+ani_aligned_fraction_floor	parameter	60	1			ani_aligned_fraction_floor	config/config.yaml strain_sharing aligned-fraction floor		threshold
+public_bat_pair_ani	data	mx(vals('SSP','ani',{'comparison':'public_bats-public_bats','same_gtdb_species':'yes'}))	1	% ANI	cleaned				plant
+lineage_sharing_ani	parameter	99	1			lineage_sharing_ani	config/config.yaml strain_sharing lineage ANI		threshold
+serratia_liquefaciens_ani_min	data	mn(vals('SSP','ani',{'species_a~':'Serratia.*liquefaciens','species_b~':'Serratia.*liquefaciens','comparison':'animals-animals'}))	1	% ANI	cleaned			ANI between the Serratia liquefaciens bins of our bats	plant
+serratia_liquefaciens_ani_max	data	mx(vals('SSP','ani',{'species_a~':'Serratia.*liquefaciens','species_b~':'Serratia.*liquefaciens','comparison':'animals-animals'}))	1	% ANI	cleaned				plant
+plant_association_decoys	parameter	38	1			plant_association_decoys	config/plant_association panel decoys		parameter
+pa_genes_primary	data	cell('PMT','genes',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	genes	cleaned				plant
+pa_markers_primary	data	cell('PMT','markers',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	markers	cleaned				plant
+pa_bins_primary	data	cell('PMT','bins',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	bins	cleaned				plant
+pa_animals_primary	data	cell('PMT','animals',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	animals	cleaned				plant
+marker_primary_identity	parameter	80	1			marker_primary_identity	config/manuscript.yaml plant marker primary tier (80% identity and cover)		threshold
+pa_genes_sens60	data	cell('PMT','genes',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60'})	1	genes	cleaned				plant
+marker_sens60_identity	parameter	60	1			marker_sens60_identity	config/manuscript.yaml plant marker sens60 tier		threshold
+pa_genes_sens40	data	cell('PMT','genes',{'panel':'plant_association','version':'B_clean_density','length_tier':'primary','panel_tier':'sens40'})	1	genes	cleaned				plant
+marker_sens40_identity	parameter	40	1			marker_sens40_identity	config/manuscript.yaml plant marker sens40 tier		threshold
+public_bat_pa_genes_primary	data	cell('PBT','marker_genes',{'panel':'plant_association','tier':'primary'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+public_bat_pa_genes_sens60	data	cell('PBT','marker_genes',{'panel':'plant_association','tier':'sens60'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+public_bat_pa_genes_sens40	data	cell('PBT','marker_genes',{'panel':'plant_association','tier':'sens40'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+nifh_unrelated_genera_share	none		1					no committed table gives the share of nifH hits in genera unrelated to plants	no source
+pada_unrelated_genera_share	none		1					no committed table gives the share of padA hits in genera unrelated to plants	no source
+pqqe_unrelated_genera_share	none		1					no committed table gives the share of pqqE hits in genera unrelated to plants	no source
+acds_pqq_plant_genera_share	none		1					no committed table gives the 94% plant-genus share of acdS and the PQQ genes	no source
+plant_marker_comparisons	data	n('PMC')	1	comparisons	cleaned				plant
+plant_eating_public_bats	data	cell('XCF','group1_n',{'comparison':'a','animal_set':'all','function_id':'starch','source':'S5e'})	1	bats	cleaned			the diet comparison uses 13 plant-eating public bats; the plant-marker panel comparisons use 11 (plant association) and 9 (plant pathogen)	plant
+insect_eating_bats	data	cell('XCF','group2_n',{'comparison':'a','animal_set':'all','function_id':'starch','source':'S5e'})	1	bats	cleaned				plant
+plant_pathogen_reference_proteins	data	sm(vals('LTP','reference_proteins',{'role':'marker'}))	1	proteins	n/a			v2: dc51738 table, rule plant_markers_loose_tier	no source
+plant_pathogen_decoys	data	n('LTP',{'role':'decoy'})	1	decoy markers	n/a			v2: dc51738 table, rule plant_markers_loose_tier	no source
+decoy_removed_genes	data	cell('LTD','genes_removed',{'decoy_marker':'TOTAL'})	1	genes	unfiltered			v2: dc51738 table, rule plant_markers_loose_tier	no source
+decoy_candidate_genes	data	cell('LTD','genes_removed',{'decoy_marker':'CANDIDATES'})	1	genes	unfiltered			v2: dc51738 table, rule plant_markers_loose_tier	no source
+decoy_flagellar_atpase_genes	data	cell('LTD','genes_removed',{'decoy_marker':'fliI'})	1	genes	unfiltered			v2: dc51738 table, rule plant_markers_loose_tier; fliI is the flagellar export ATPase (138); the whole flagellar decoy family removes 202; neither is 184	no source
+pp_genes_sens40_loose	data	cell('PMT','genes',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens40'})	1	genes	cleaned			the text quotes 713 marker genes of 52 markers on 486 contigs of 37 animals at 40% identity with the looser cover; the committed sens40 tier (50% cover) gives 401 genes of 43 markers on 210 contigs of 29 animals	plant
+pp_markers_sens40_loose	data	cell('LTS','markers',{'version':'B_clean_density','panel_tier':'sens40_loose'})	1	markers	cleaned			v2: the loose-cover 40% tier (40% identity, both covers 50%, the published run's acceptance), B-clean-density, rule plant_markers_loose_tier (dc51738); 7766c57 read the committed sens40 tier at 80% covers	no source
+pp_contigs_sens40_loose	data	cell('LTS','contigs',{'version':'B_clean_density','panel_tier':'sens40_loose'})	1	contigs	cleaned			v2: the loose-cover 40% tier (40% identity, both covers 50%, the published run's acceptance), B-clean-density, rule plant_markers_loose_tier (dc51738); 7766c57 read the committed sens40 tier at 80% covers	no source
+pp_animals_sens40_loose	data	cell('LTS','animals',{'version':'B_clean_density','panel_tier':'sens40_loose'})	1	animals	cleaned			v2: the loose-cover 40% tier (40% identity, both covers 50%, the published run's acceptance), B-clean-density, rule plant_markers_loose_tier (dc51738); 7766c57 read the committed sens40 tier at 80% covers	no source
+pp_genes_sens60	data	cell('PMT','genes',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60'})	1	genes	cleaned				plant
+pp_genes_primary	data	cell('PMT','genes',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	genes	cleaned				plant
+pp_markers_primary	data	cell('PMT','markers',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	markers	cleaned				plant
+pp_bins_primary	data	cell('PMT','bins',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	bins	cleaned				plant
+pp_animals_primary	data	cell('PMT','animals',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'primary'})	1	animals	cleaned				plant
+pp_genes_90pct	none		1					there is no 90% identity tier in the committed tier table	no source
+marker_90_identity	parameter	90	1			marker_90_identity		identity tier quoted in the text but not computed by any rule	threshold
+tree_sequences	data	sm(vals('GT','hits'))	1	proteins	cleaned				gene trees
+tree_markers	data	n('GT')	1	markers	cleaned				gene trees
+tree_hits_animals	data	sm(vals('GT','hits_animals'))	1	proteins	cleaned				gene trees
+tree_hits_public_bats	data	sm(vals('GT','hits_public_bats'))	1	proteins	cleaned				gene trees
+tree_min_sequences	parameter	4	1			tree_min_sequences		markers with at least four sequences get a tree	threshold
+ams_bats	data	nd('GTN','sample',{'marker~':'^ams','cohort':'animals'})	1	bats	cleaned			15 bats carry an ams gene in the tree set; the text names five whose amylovoran genes sit with E. aphidicola	gene trees
+ams_identity_min	data	mn(vals('GTN','nearest_reference_identity',{'marker~':'^ams','sample_id':['3551_shotgun', '10_7_shotgun', '4550_shotgun', '13_1_shotgun', '96_shotgun'],'nearest_reference_species~':'aphidicola'}))	1	% identity	cleaned			identity of the bat amylovoran genes to their nearest reference (E. aphidicola)	gene trees
+ams_identity_max	data	mx(vals('GTN','nearest_reference_identity',{'marker~':'^ams','sample_id':['3551_shotgun', '10_7_shotgun', '4550_shotgun', '13_1_shotgun', '96_shotgun'],'nearest_reference_species~':'aphidicola'}))	1	% identity	cleaned				gene trees
+markers_reached_by_bats_min	none		1					the per-marker count of Nathusius bats reaching 99% identity is in no committed table	no source
+markers_reached_by_bats_max	none		1					the per-marker count of Nathusius bats reaching 99% identity is in no committed table	no source
+rae6_markers	data	nd('GTN','marker',{'sample':'RAE_6'})	1	markers	cleaned				gene trees
+rae6_ams_contigs	none		1					the 40 ams contigs of RAE_6 come from the uncommitted public-bat marker run; the committed tree set holds 25 RAE_6 ams genes	no source
+rae6_ams_identity_min	none		1					the 97 to 99.8% nucleotide identity of the RAE_6 ams contigs is from the uncommitted public-bat run; the committed tree table holds protein identities	no source
+rae6_ams_identity_max	none		1					see rae6_ams_identity_min	no source
+public_bats_other_with_marker	data	len([r for r in rows('PBS',{'panel':'plant_pathogen','tier':'sens60','marker_set':'all','genes>':0}) if r['sample'] not in ('RAE_6','RAE_8')])	1	samples	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; public bats other than RAE_6 and RAE_8 with a plant-pathogen marker gene at the 60% tier	no source
+rae6_pseudomonas_identity_min	none		1					no committed table holds the 43% identity on the two Pseudomonas contigs	no source
+rae6_pseudomonas_identity_max	none		1					no committed table holds the 82% identity on the two Pseudomonas contigs	no source
+pananatis_contigs	data	cell('T7B','n',{'row':'contigs_ani95'})	1	contigs	cleaned				plant
+pananatis_depth_min	data	nums(cell('T7B','depth_range',{'row':'contigs_ani95'}))[0]	1	x	cleaned				plant
+pananatis_depth_max	data	nums(cell('T7B','depth_range',{'row':'contigs_ani95'}))[1]	1	x	cleaned			the contig depth range is 4.09 to 7.40x; the text rounds it to 4 to 7x	plant
+pananatis_identity_min	none		1					Table 7b gives ANIb 97.12 to 99.84%; the 97% lower bound is the rounded value	no source
+pananatis_identity_max	none		1					Table 7b gives ANIb 97.12 to 99.84%, not 99.8% as a value of its own	no source
+pananatis_breadth	data	cell('T7B','breadth_pct',{'row':'reads_identity'})	1	%	cleaned				plant
+pananatis_mean_depth	data	cell('T7B','mean_depth',{'row':'reads_identity'})	1	x	cleaned				plant
+public_bat_bins	data	n('S11B')	1	bins	cleaned				public bats
+public_bat_bins_species	data	n('S11B',{'gtdb_lowest_rank':'species','quality':['high','medium']})	1	bins	cleaned				public bats
+public_bat_bins_hq_mq	data	n('S11B',{'quality':['high','medium']})	1	bins	cleaned				public bats
+public_bat_pp_genes_primary	data	cell('PBT','marker_genes',{'panel':'plant_pathogen','tier':'primary'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+public_bat_pp_markers_primary	data	cell('PBT','markers_found',{'panel':'plant_pathogen','tier':'primary'})	1	markers	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+public_bat_pp_genes_sens60	data	cell('PBT','marker_genes',{'panel':'plant_pathogen','tier':'sens60'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+public_bat_pp_genes_sens40	data	cell('PBT','marker_genes',{'panel':'plant_pathogen','tier':'sens40'})	1	genes	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; the 23-sample run, read only	no source
+diet_pp_p	data	cell('PBC','p_value',{'panel':'plant_pathogen','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	p	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_pp_delta	data	cell('PBC','effect',{'panel':'plant_pathogen','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	Cliff's delta	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_pp_holm	data	cell('PBC','p_holm',{'panel':'plant_pathogen','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	p	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_pa_p	data	cell('PBC','p_value',{'panel':'plant_association','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	p	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_pa_delta	data	cell('PBC','effect',{'panel':'plant_association','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	Cliff's delta	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_pa_holm	data	cell('PBC','p_holm',{'panel':'plant_association','tier':'sens40','marker_set':'all','sample_set':'23_samples','measure':'markers_per_mb'})	1	p	unfiltered			v2: dc51738 table, rule public_bat_plant_markers_23; markers per Mb, 40% tier, all markers, 23 samples	no source
+diet_identity_holm_min	data	mn(vals('GTD','p_holm'))	1	p (Holm)	cleaned				gene trees
+diet_identity_holm_max	data	mx(vals('GTD','p_holm_over_16'))	1	p (Holm)	cleaned				gene trees
+marker_closeness_comparisons	none		1					the 152 species-level closeness comparisons are in the marker-copy-closeness working tables, not committed here	no source
+marker_closeness_smallest_p	none		1					the smallest raw p of those comparisons is not committed	no source
+pp_mallard_bat_bat_median	data	cell('PMC','median2',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60','marker_subset':'all','comparison':'mallard vs Nathusius bat','measure':'genes_per_mb'})	1	genes/Mb	cleaned				plant
+pp_mallard_bat_mallard_median	data	cell('PMC','median1',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60','marker_subset':'all','comparison':'mallard vs Nathusius bat','measure':'genes_per_mb'})	1	genes/Mb	cleaned				plant
+pp_mallard_bat_delta	data	cell('PMC','effect',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60','marker_subset':'all','comparison':'mallard vs Nathusius bat','measure':'genes_per_mb'})	1	Cliff's delta	cleaned				plant
+pp_mallard_bat_p	data	cell('PMC','p_value',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60','marker_subset':'all','comparison':'mallard vs Nathusius bat','measure':'genes_per_mb'})	1	p	cleaned				plant
+pp_mallard_bat_holm	data	cell('PMC','p_holm',{'panel':'plant_pathogen','version':'B_clean_density','length_tier':'primary','panel_tier':'sens60','marker_subset':'all','comparison':'mallard vs Nathusius bat','measure':'genes_per_mb'})	1	p (Holm)	cleaned				plant
+best_identity_unrelated_genera	none		1					the per-bin marker identities come from the loose-cover 40% tier, whose detail table is not committed	no source
+hrpt_identity	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'marker':'hrpT'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; best identity of the marker in any animal bin	no source
+hrcc_identity	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'marker':'hrcC'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; best identity of the marker in any animal bin	no source
+amsh_identity	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'marker':'amsH'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; best identity of the marker in any animal bin	no source
+bin_3551_markers	data	nd('LTB','marker',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2'})	1	markers	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; distinct markers of the bin at the loose tier, B-clean-density	no source
+bin_3551_hrpt	data	cell('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2','marker':'hrpT'})	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_3551_hrcc	data	cell('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2','marker':'hrcC'})	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_3551_hrpa	data	cell('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2','marker':'hrpA'})	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_3551_hrcj	data	cell('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2','marker':'hrcJ'})	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_3551_dspef	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861034__bin.2','marker':['dspE','dspF']}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_10_7_markers	data	nd('LTB','marker',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3'})	1	markers	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; distinct markers of the bin at the loose tier, B-clean-density	no source
+bin_10_7_hrc_min	data	mn(vals('LTB','identity_min',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrc'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_10_7_hrc_max	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrc'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_10_7_hrp_min	data	mn(vals('LTB','identity_min',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrp'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_10_7_hrp_max	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrp'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_4550_markers	data	nd('LTB','marker',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861024__bin.31'})	1	markers	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; distinct markers of the bin at the loose tier, B-clean-density	no source
+bin_4550_hrc_min	data	mn(vals('LTB','identity_min',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861024__bin.31','family_id':'t3ss_hrc'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_4550_hrc_max	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861024__bin.31','family_id':'t3ss_hrc'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_4550_hrplrs	data	mean(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861024__bin.31','marker':['hrpL','hrpR','hrpS']}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier; mean of the three best identities (50.0, 47.8, 49.0); the text says 'about 50%', checked to the nearest 10	no source
+ams_protein_identity_min	none		1					the per-bin marker identities come from the loose-cover 40% tier, whose detail table is not committed	no source
+ams_protein_identity_max	none		1					the per-bin marker identities come from the loose-cover 40% tier, whose detail table is not committed	no source
+bin_10_7_hrp_min_discussion	data	mn(vals('LTB','identity_min',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrp'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+bin_10_7_hrp_max_discussion	data	mx(vals('LTB','identity_max',{'cohort':'animals','genes_in_B_clean_density>':0,'bin_id':'SRR31861013__bin.3','family_id':'t3ss_hrp'}))	1	% identity	cleaned			v2: dc51738 table, rule plant_markers_loose_tier	no source
+erwinia_pantoea_ani_min	none		1					no committed table holds the 72 to 85% ANI of the Erwinia and Pantoea bins to E. amylovora	no source
+erwinia_pantoea_ani_max	none		1					see erwinia_pantoea_ani_min	no source
+erwinia_pantoea_ananatis_ani	none		1					no committed table holds the about 79% ANI to Pantoea ananatis	no source
+phosphatase_bins	none		1					the widely distributed phosphatase gene of the text matches no marker of the committed marker summary (acdS is a deaminase; no marker reaches 23 bins of 12 animals)	no source
+phosphatase_animals	none		1					see phosphatase_bins	no source
+public_insectivores	data	cell('XCF','group2_n',{'comparison':'b','animal_set':'all','function_id':'starch','source':'S5e'})	1	bats	cleaned			the insect-eating public bats of the diet comparison	plant
+cells_median_mallard_bat	data	med(vals('S1','cell_equivalents',{'group':'sample','host':['Mallard','Nathusius bat']}))	1	cell equivalents	cleaned			"the text says ""about 700 in mallards and bats""; the pooled median is 707"	samples
+strong_delta	parameter	0.9	1			strong_delta		Cliff’s delta quoted as the strength of the starch and mucin results	threshold
+specialists_three_genes	none		1					the three-gene specialist rule counts (16 of 20, 13 Serratia) are in no committed table	no source
+specialists_three_genes_total	none		1					see specialists_three_genes	no source
+specialists_serratia	none		1					see specialists_three_genes	no source
+specialists_four_genes	none		1					the four-gene specialist rule counts (7 of 9) are in no committed table	no source
+specialists_four_genes_total	none		1					see specialists_four_genes	no source
+animals_below_load_low	data	n('S1',{'group':'sample','cell_equivalents<':80})	1	animals	cleaned				samples
+carrier_mallards_tetracycline	data	len(set(r['sample_id'] for r in rows('V5A', {'host_group':'Mallard','class':'tetracycline'}) if r['contigs'] and r['rule'] != 'excluded from the acquired set'))	1	animals	cleaned			v2: acquired v5 call table (dc51738 proposal); 7766c57 read the S8a gene-unit flags, five v5 calls carry contig_v5 = 0	resistance
+carrier_mallards	data	len(set(r['sample_id'] for r in rows('S8A',{'host_group':'mallard','contig_v5':'1'})))	1	animals	cleaned				resistance
+carrier_mallards_mls	data	len([a for a in set(r['sample_id'] for r in tab('S8A')) if any(g[:3] in ('erm','mef','lnu','mrm') for g in [r['gene'] for r in rows('S8A',{'sample_id':a,'host_group':'mallard','contig_v5':'1'})])])	1	animals	cleaned				resistance
+carrier_mallards_betalactam	data	len(set(r['sample_id'] for r in rows('V5A', {'host_group':'Mallard','class':'beta-lactam'}) if r['contigs'] and r['rule'] != 'excluded from the acquired set'))	1	animals	cleaned			v2: acquired v5 call table by class (dc51738 proposal); the 7766c57 prefix test counted catS, a phenicol gene	resistance
+lit_esbl_share	none		1					a value quoted from a cited publication, not from these data	literature
+lit_esbl_may	none		1					a value quoted from a cited publication, not from these data	literature
+lit_esbl_july	none		1					a value quoted from a cited publication, not from these data	literature
+lit_esbl_sentinel	none		1					a value quoted from a cited publication, not from these data	literature
+lit_teto_isolates	none		1					a value quoted from a cited publication, not from these data	literature
+lit_mallard_isolates	none		1					a value quoted from a cited publication, not from these data	literature
+lit_wild_bird_metagenomes	none		1					a value quoted from a cited publication, not from these data	literature
+lit_guangdong_positive	none		1					a value quoted from a cited publication, not from these data	literature
+lit_guangdong_samples	none		1					a value quoted from a cited publication, not from these data	literature
+blank2_lnua_reads	none		1					the 7 reads of the Staphylococcus lnu(A) in Blank2 are in no committed table	no source
+card_only_carriers	data	n('CARDA',{'card_carrier':'1'})	1	animals	cleaned				resistance
+qac_identity_min	data	cell('CARD2','card_identity_min',{'host_group':'All animals','gene_unit':'qacg'})	1	% identity	cleaned			the text names qacJ; the committed gene unit is qacg, whose identity range is 31.7 to 53.8%	resistance
+qac_identity_max	data	cell('CARD2','card_identity_max',{'host_group':'All animals','gene_unit':'qacg'})	1	% identity	cleaned				resistance
+qac_animals	data	cell('CARD2','card_animals_n',{'host_group':'All animals','gene_unit':'qacg'})	1	animals	cleaned				resistance
+carriers_with_identity_floor	none		1					the carrier count after the 80% identity floor (16) is in no committed table	no source
+carriers_v5_all	data	nums(cell('T4','carriers_acquired_v5',{'host_group':'All animals'}))[0]	1	animals	cleaned				resistance
+bartonella_pair_ani_min	none		1					the 96 to 99% ANI between the two Bartonella species is in no committed table	no source
+unassembled_marker_share	none		1					the 45% of marker hits on unassembled sequence is in no committed table	no source
+marker_sens40_cover	parameter	50	1			marker_sens40_cover	config/manuscript.yaml plant marker sens40 tier cover		threshold
+albertii_max_read_share	data	mx(vals('S3e','share_of_bacterial_reads',{'rank':'species','taxon':'Escherichia albertii','host':'missing'}))	100	%	cleaned			v2: maximum over the two extraction blanks only (dc51738 proposal); 7766c57 took the maximum over every sample, an animal	pathogens
+blank_phibase_genes_reads	none		1					the 76 PHI-base genes passing the read filter in the blanks are in no committed table	no source
+blank_phibase_genes_contigs	none		1					the 17 PHI-base genes on blank contigs are in no committed table	no source
+blank2_matching_assemblies_pct	none		1					the 2.2% of Blank2 reads matching the animal assemblies is in no committed table	no source
+blank3_matching_assemblies_pct	none		1					the 7.9% of Blank3 reads matching the animal assemblies is in no committed table	no source
+blank_match_identity	parameter	99	1			blank_match_identity		identity at which blank reads were matched to the assemblies	threshold
+id_sample_96	parameter	'96'	1			id_sample_96		bat sample name	identifier
+id_sample_4550	parameter	'4550'	1			id_sample_4550		bat sample name	identifier
+id_sample_3551	parameter	'3551'	1			id_sample_3551		bat sample name	identifier
+label_section_6	parameter	6	1			label_section_6	Results section 6	cross-reference to a Results section	label
+id_OXA_48	parameter	'OXA-48'	1			id_OXA_48		sample, gene or locus name	identifier
+label_fig_1	parameter	'1'	1			label_fig_1	config/manuscript.yaml deliverables: Fig1		label
+label_note_1	parameter	'1'	1			label_note_1	Supplementary Note 1		label
+label_fig_2	parameter	'2'	1			label_fig_2	config/manuscript.yaml deliverables: Fig2		label
+label_note_2	parameter	'2'	1			label_note_2	Supplementary Note 2		label
+label_table_3	parameter	'3'	1			label_table_3	config/manuscript.yaml deliverables: Table3		label
+label_fig_3	parameter	'3'	1			label_fig_3	config/manuscript.yaml deliverables: Fig3		label
+label_fig_4	parameter	'4'	1			label_fig_4	config/manuscript.yaml deliverables: Fig4		label
+label_note_3	parameter	'3'	1			label_note_3	Supplementary Note 3		label
+label_table_4	parameter	'4'	1			label_table_4	config/manuscript.yaml deliverables: Table4		label
+id_blaOXA_85	parameter	'blaOXA-85'	1			id_blaOXA_85		sample, gene or locus name	identifier
+id_in20_Saintes	parameter	'in20_Saintes'	1			id_in20_Saintes		sample, gene or locus name	identifier
+id_14_denmark	parameter	'14_denmark'	1			id_14_denmark		sample, gene or locus name	identifier
+id_10_7	parameter	'10_7'	1			id_10_7		sample, gene or locus name	identifier
+id_13_1	parameter	'13_1'	1			id_13_1		sample, gene or locus name	identifier
+id_17_19	parameter	'17_19'	1			id_17_19		sample, gene or locus name	identifier
+id_5574F	parameter	'5574F'	1			id_5574F		sample, gene or locus name	identifier
+id_and5574F	parameter	'and5574F'	1			id_and5574F		sample, gene or locus name	identifier
+id_bat91and	parameter	'bat91and'	1			id_bat91and		sample, gene or locus name	identifier
+id_mcr_1to	parameter	'mcr-1to'	1			id_mcr_1to		sample, gene or locus name	identifier
+id_mcr_10gene	parameter	'mcr-10gene'	1			id_mcr_10gene		sample, gene or locus name	identifier
+id_bat4550resembles	parameter	'bat4550resembles'	1			id_bat4550resembles		sample, gene or locus name	identifier
+id_mcr_9to	parameter	'mcr-9to'	1			id_mcr_9to		sample, gene or locus name	identifier
+id_mcr_11	parameter	'mcr-11'	1			id_mcr_11		sample, gene or locus name	identifier
+id_blaOXA_48	parameter	'blaOXA-48'	1			id_blaOXA_48		sample, gene or locus name	identifier
+id_bat24_1	parameter	'bat24_1'	1			id_bat24_1		sample, gene or locus name	identifier
+id_OXA_54enzyme	parameter	'OXA-54enzyme'	1			id_OXA_54enzyme		sample, gene or locus name	identifier
+id_bat17_19	parameter	'bat17_19'	1			id_bat17_19		sample, gene or locus name	identifier
+label_table_6	parameter	'6'	1			label_table_6	config/manuscript.yaml deliverables: Table6		label
+label_table_8	parameter	'8'	1			label_table_8	config/manuscript.yaml deliverables: Table8		label
+label_note_4	parameter	'4'	1			label_note_4	Supplementary Note 4		label
+id_5572F	parameter	'5572F'	1			id_5572F		sample, gene or locus name	identifier
+id_in5574F	parameter	'in5574F'	1			id_in5574F		sample, gene or locus name	identifier
+id_VPI_1VSP	parameter	'VPI-1VSP'	1			id_VPI_1VSP		sample, gene or locus name	identifier
+id_ST_1959which	parameter	'ST-1959which'	1			id_ST_1959which		sample, gene or locus name	identifier
+id_blaOXA_636and	parameter	'blaOXA-636and'	1			id_blaOXA_636and		sample, gene or locus name	identifier
+id_or23S	parameter	'or23S'	1			id_or23S		sample, gene or locus name	identifier
+id_7A_Kuopio	parameter	'7A_Kuopio'	1			id_7A_Kuopio		sample, gene or locus name	identifier
+id_bat10_7	parameter	'bat10_7'	1			id_bat10_7		sample, gene or locus name	identifier
+id_bat3551	parameter	'bat3551'	1			id_bat3551		sample, gene or locus name	identifier
+id_bat13_1	parameter	'bat13_1'	1			id_bat13_1		sample, gene or locus name	identifier
+id_bat4550	parameter	'bat4550'	1			id_bat4550		sample, gene or locus name	identifier
+label_fig_9	parameter	'9'	1			label_fig_9	config/manuscript.yaml deliverables: Fig9		label
+citation_1	parameter	'1'	1			citation_1		reference number in the text	citation
+citation_7	parameter	'7'	1			citation_7		reference number in the text	citation
+citation_12	parameter	'12'	1			citation_12		reference number in the text	citation
+citation_13	parameter	'13'	1			citation_13		reference number in the text	citation
+id_blaOXA_184family	parameter	'blaOXA-184family'	1			id_blaOXA_184family		sample, gene or locus name	identifier
+id_and23S	parameter	'and23S'	1			id_and23S		sample, gene or locus name	identifier
+citation_11	parameter	'11'	1			citation_11		reference number in the text	citation
+id_blaOXA_636	parameter	'blaOXA-636'	1			id_blaOXA_636		sample, gene or locus name	identifier
+id_OXA_54is	parameter	'OXA-54is'	1			id_OXA_54is		sample, gene or locus name	identifier
+id_OXA_48and	parameter	'OXA-48and'	1			id_OXA_48and		sample, gene or locus name	identifier
+id_OXA_54of	parameter	'OXA-54of'	1			id_OXA_54of		sample, gene or locus name	identifier
+id_OXA_48not	parameter	'OXA-48not'	1			id_OXA_48not		sample, gene or locus name	identifier
+id_CGB_1belongs	parameter	'CGB-1belongs'	1			id_CGB_1belongs		sample, gene or locus name	identifier
+citation_2	parameter	'2'	1			citation_2		reference number in the text	citation
+citation_4	parameter	'4'	1			citation_4		reference number in the text	citation
+citation_9	parameter	'9'	1			citation_9		reference number in the text	citation
+citation_18,19	parameter	'18,19'	1			citation_18,19		reference number in the text	citation
+citation_20	parameter	'20'	1			citation_20		reference number in the text	citation
+citation_22	parameter	'22'	1			citation_22		reference number in the text	citation
+citation_24	parameter	'24'	1			citation_24		reference number in the text	citation
+citation_8	parameter	'8'	1			citation_8		reference number in the text	citation
+citation_25	parameter	'25'	1			citation_25		reference number in the text	citation
+load_per_million_median_mallard	data	med(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Mallard'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_min_mallard	data	mn(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Mallard'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_max_mallard	data	mx(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Mallard'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_median_bat	data	med(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Nathusius bat'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_min_bat	data	mn(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Nathusius bat'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_max_bat	data	mx(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Nathusius bat'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_median_blackbird	data	med(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Black bird'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_min_blackbird	data	mn(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Black bird'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_max_blackbird	data	mx(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Black bird'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_median_woodpigeon	data	med(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Wood pigeon'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_min_woodpigeon	data	mn(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Wood pigeon'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+load_per_million_max_woodpigeon	data	mx(vals('S1','cell_equivalents_per_million_host_free_pairs',{'group':'sample','host':'Wood pigeon'}))	1	cell equivalents per million host-free pairs	cleaned			S1 (blank-cleaned, _v2) cell_equivalents_per_million_host_free_pairs; the range is minimum to maximum	v2
+mixed_bats_flagged_species_share_min	data	mn(vals('S3d','flagged_species_share_after',{'sample_id':['25_10_shotgun','5573F_shotgun','BA05381_shotgun']}))	100	%	cleaned			the three bats with mixed profiles (the 18 bats less the 9 dominated by Hafnia/Erwinia/Serratia/Rahnella/Rickettsia, the 4 Escherichia and the 2 Lactococcus/Vibrio bats; S3e genus tops): share of bacterial reads in blank-flagged species after cleaning (S3d flagged_species_share_after: 32.1, 29.5, 4.1)	v2
+mixed_bats_flagged_species_share_max	data	mx(vals('S3d','flagged_species_share_after',{'sample_id':['25_10_shotgun','5573F_shotgun','BA05381_shotgun']}))	100	%	cleaned			the three bats with mixed profiles (the 18 bats less the 9 dominated by Hafnia/Erwinia/Serratia/Rahnella/Rickettsia, the 4 Escherichia and the 2 Lactococcus/Vibrio bats; S3e genus tops): share of bacterial reads in blank-flagged species after cleaning (S3d flagged_species_share_after: 32.1, 29.5, 4.1)	v2
+pp_genes_loose_cover	data	cell('LTS','genes',{'version':'B_clean_density','panel_tier':'sens40_loose'})	1	genes	cleaned			the loose-cover 40% tier (40% identity, both covers 50%), B-clean-density, rule plant_markers_loose_tier (dc51738); pp_genes_sens40_loose stays the committed 80%-cover sens40 tier (401), which rows 6.5.2 and Discussion.8.11 quote	v2
+lonsdalea_populi_ani_skani	data	cell('S4','gtdb_closest_ani',{'bin_id':'SRR31861013__bin.3'})	1	% ANI	cleaned			skani ANI of SRR31861013__bin.3 to L. populi GCF_015999465.1 (S4 gtdb_closest_ani; S7e skani_best_ani is the same pair)	v2
+label_three_prime	parameter	'3'	1			label_three_prime		the 3 of 3-prime (3' variable region)	label
+bins_nonbacterial_excluded	data	n('S4',{'analysis_set':'yes','bacterial':'no'})	1	bins	cleaned			high/medium bins with bacterial = no: 2 GTDB Archaea + 6 GTDB Bacteria flagged eukaryotic by the bin domain check	v2
+bins_blank_dominated	data	n('S4',{'analysis_set_exclusion_reason':'blank_similar_bin_rule'})	1	bins	cleaned			the contig-rules v5 bin rule	v2
+note6_genes_in_bins	data	n('LTG',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'yes'})	1	genes	cleaned			loose-cover 40% tier, B-clean-density, analysis bins = the 508	v2
+note6_markers_in_bins	data	nd('LTG','marker',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'yes'})	1	markers	cleaned			loose-cover 40% tier, B-clean-density	v2
+note6_contigs_in_bins	data	len(set((r['unit'], r['contig']) for r in rows('LTG',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'yes'})))	1	contigs	cleaned			loose-cover 40% tier, B-clean-density; a contig is (run, contig id)	v2
+note6_genes_outside_bins	data	n('LTG',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'no'})	1	genes	cleaned			loose-cover 40% tier, B-clean-density, analysis bins = the 508	v2
+note6_markers_outside_bins	data	nd('LTG','marker',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'no'})	1	markers	cleaned			loose-cover 40% tier, B-clean-density	v2
+note6_contigs_outside_bins	data	len(set((r['unit'], r['contig']) for r in rows('LTG',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'no'})))	1	contigs	cleaned			loose-cover 40% tier, B-clean-density; a contig is (run, contig id)	v2
+note6_bins_in_bins	data	nd('LTG','bin_id',{'cohort':'animals','in_B_clean_density':'yes','in_analysis_bins':'yes'})	1	bins	cleaned			analysis bins carrying a loose-tier marker gene	v2

@@ -1,0 +1,18 @@
+gene	gene_group	source	locator	note
+iss	colv	abricate	(?i)^iss2?$	increased serum survival; the ecoli_vf symbol `iss2` is the iss coding sequence
+iutA	colv	abricate	(?i)^iutA$	ferric aerobactin receptor
+hlyF	colv	nuccore	MN158992.1:58593-59702	HlyF (369 aa); no gene-name annotation in the abricate databases or the panel assemblies, so the coding sequence is pinned by accession and range
+ompT	colv	abricate	(?i)^ompT$	omptin outer membrane protease; this query does not separate chromosomal ompT from the episomal ompT-P of a ColV plasmid
+iroN	colv	abricate	(?i)^iroN$	salmochelin siderophore receptor
+cvaC	colv	abricate	(?i)^cvaC$	microcin ColV structural gene
+sitA	colv	abricate	(?i)^sitA$	iron and manganese ABC transporter binding protein
+fyuA	uropathogenic	abricate	(?i)^fyuA$	yersiniabactin receptor, high-pathogenicity island
+irp2	uropathogenic	abricate	(?i)^irp2$	yersiniabactin synthetase, high-pathogenicity island
+sfa	uropathogenic	abricate	(?i)^sfa[ABCDEFGHSXY]$	S fimbrial operon; a family row, present when any subunit passes, with the members listed
+afa	uropathogenic	abricate	(?i)^afa[A-H](-[IVX]+)?$	Afa/Dr adhesin operon; a family row, present when any subunit passes, with the members listed
+hlyA	uropathogenic	abricate	(?i)^hlyA$	alpha-haemolysin
+cnf1	uropathogenic	abricate	(?i)^cnf1$	cytotoxic necrotising factor 1
+aaiC	eaec	abricate	(?i)^aaiC$	type VI secretion effector of the aai locus, chromosomal EAEC marker
+aatA	eaec	abricate	(?i)^aatA$	dispersin transporter of the pAA plasmid
+pic	eaec	abricate	(?i)^pic$	serine protease autotransporter Pic
+sat	eaec	abricate	(?i)^sat$	secreted autotransporter toxin; also common in uropathogenic lineages

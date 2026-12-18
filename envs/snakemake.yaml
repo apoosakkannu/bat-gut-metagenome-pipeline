@@ -1,0 +1,19 @@
+name: snakemake
+# Workflow driver: run Snakemake from this environment (not a rule env).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.8
+  - snakemake==8.30.0
+  - pytest==8.3.4
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - annotated-doc==0.0.5
+  - markdown-it-py==4.2.0
+  - numpy==2.5.4
+  - psutil==7.2.1
+  - slack-sdk==3.46.0
+  - slack_sdk==3.46.0
+  - typer==0.28.0
+  - urllib3==2.7.0

@@ -1,0 +1,19 @@
+label	category	basis
+Yersinia enterocolitica	established_human	second paper: yersiniosis in people
+Yersinia pseudotuberculosis	established_human	second paper: gut infection in people
+Yersinia pestis	established_human	second paper: plague
+Yersinia ruckeri	established_animal	second paper: fish disease
+Edwardsiella tarda	established_animal	second paper: fish pathogen
+Edwardsiella ictaluri	established_animal	second paper: catfish disease
+Lactococcus garvieae	established_animal	second paper: fish and cattle infections
+Lactococcus petauri	emerging_animal	second paper: recently described fish disease
+Lactococcus formosensis	emerging_animal	second paper: recently described
+Streptococcus dysgalactiae	established_animal	second paper: cattle mastitis
+Mannheimia varigena	established_animal	second paper: cattle and pig lung disease
+Staphylococcus chromogenes	established_animal	second paper: cattle mastitis
+Bacillus cereus	established_human	second paper: food poisoning
+Bacillus paranthracis	emerging_human	second paper: B. cereus group, recent cases
+Kluyvera	emerging_human	second paper: rare infections, genus level
+Yokenella	emerging_human	second paper: rare infections, genus level
+Cedecea	emerging_human	second paper: rare infections, genus level
+Leminorella	emerging_human	second paper: rare infections, genus level

@@ -1,0 +1,22 @@
+marker	kind	group	source_id	key_type	key_left	key_right	expected_in_n16961	note
+ctxA	gene	CTX prophage	n16961_gff	locus_tag	VC_RS07055		yes	cholera toxin A subunit, old locus tag VC1457
+ctxB	gene	CTX prophage	n16961_gff	locus_tag	VC_RS07050		yes	cholera toxin B subunit, old locus tag VC1456
+zot	gene	CTX prophage	n16961_gff	locus_tag	VC_RS07060		yes	zonula occludens toxin, old locus tag VC1458
+ace	gene	CTX prophage	n16961_gff	locus_tag	VC_RS07065		yes	accessory cholera enterotoxin, old locus tag VC1459
+tcpA	gene	TCP (VPI-1)	n16961_gff	locus_tag	VC_RS04120		yes	toxin-coregulated pilus major subunit, old locus tag VC0828
+tcpP	gene	TCP regulation	n16961_gff	locus_tag	VC_RS04110		yes	ToxR-family activator TcpP, old locus tag VC0826
+tcpH	gene	TCP regulation	n16961_gff	locus_tag	VC_RS04115		yes	TcpP partner protein TcpH, old locus tag VC0827
+toxR	gene	regulation	n16961_gff	locus_tag	VC_RS04865		yes	master regulator ToxR, old locus tag VC0984; RefSeq carries no gene= name for it, so it is pinned by locus tag
+toxT	gene	regulation	n16961_gff	locus_tag	VC_RS04170		yes	ToxT, the direct activator of ctxAB and tcp, old locus tag VC0838
+hlyA	gene	other toxin	n16961_gff	locus_tag	VC_RS14385		yes	haemolysin HlyA, old locus tag VCA0219
+rtxA	gene	other toxin	n16961_gff	locus_tag	VC_RS07025		yes	MARTX toxin RtxA, 13,638 bp, old locus tag VC1451
+hcp-1	gene	type VI	n16961_gff	locus_tag	VC_RS06845		yes	Hcp, chromosome 1 copy, old locus tag VC1415; current RefSeq names both copies hcp-2
+hcp-2	gene	type VI	n16961_gff	locus_tag	VC_RS13490		yes	Hcp, chromosome 2 copy, old locus tag VCA0017; same protein WP_001142947.1 as the chromosome 1 copy
+vasK	gene	type VI	n16961_gff	locus_tag	VC_RS13945		yes	VasK, old locus tag VCA0120; the current RefSeq gene name is tssM, so it is pinned by locus tag
+vcsC2	gene	type III	am19226_gb	gene	vcsC2		no	secretin of the AM-19226 T3SS-2; N16961 has no T3SS, so this gene cannot be taken from it
+vcsN2	gene	type III	am19226_gb	gene	vcsN2		no	T3SS-2 ATPase; current RefSeq spells the same gene vscN2
+vspD	gene	type III	am19226_gb	gene	vspD		no	T3SS-2 VspD
+VPI-1	island	island	n16961_gff	old_locus_tag	VC0819	VC0847	yes	Vibrio pathogenicity island 1, the tcp/acf island, taken as the span of its first and last gene
+VPI-2	island	island	n16961_gff	old_locus_tag	VC1758	VC1809	yes	Vibrio pathogenicity island 2, the nan-nag sialometabolism island
+VSP-I	island	island	n16961_gff	old_locus_tag	VC0175	VC0185	yes	Vibrio seventh pandemic island I
+VSP-II	island	island	n16961_gff	old_locus_tag	VC0490	VC0516	yes	Vibrio seventh pandemic island II

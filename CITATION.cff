@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this pipeline, please cite the article and this archive.
+title: Pipeline for gut metagenomes of bats (assembly, binning, pathogen, resistance and function screens)
+type: software
+authors:
+  - family-names: Poosakkannu
+    given-names: Anbu
+license: MIT
+# To complete before the release: version, date-released, doi (Zenodo), repository-code, further authors,
+# and the article under preferred-citation once it has a DOI.

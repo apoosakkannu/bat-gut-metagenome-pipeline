@@ -1,0 +1,10 @@
+# Supplementary numbering of patch 16 (scripts/csc/post/rules/p16_plant_contigs.smk): the plant-pathogen list (53
+# species of config/plant_pathogen_taxa.tsv + Gibbsiella quercinecans, Pantoea allii, Xylella) on bacterial and
+# unclassified contigs >= 500 bp with S12x's presence rule, and the Gibbsiella quercinecans bins (Anbu, 2026-12-14).
+# S12u and S12v REPLACE the rows of the same numbers in config/csc/post/paper_numbering_patch9.tsv, which patch 16
+# removes there (the check compares additional file and number together and stops while both are numbered). S12ah is the next letter
+# after patch 12's S12ag.
+item	kind	additional_file	number	title	source
+S12u	additional	12	S12u	Plant-pathogen list taxa (53 species of the plant-pathogen reference table plus Gibbsiella quercinecans, Pantoea allii and Xylella) on bacterial and unclassified contigs >= 500 bp per taxon: animals in which the taxon is present (its contigs >= 0.05 % of the animal's bacterial and unclassified contigs; 0.1 % and any contig as checks), contigs, and the analysed bins of the taxon (GTDB-Tk names; ANI screen and patch 9 counts beside)	taxa_contigs.tsv
+S12v	additional	12	S12v	Plant-pathogen list taxa present (contigs >= 0.05 % of the animal's bacterial and unclassified contigs; 0.1 % as a check) per diet: carrier animals of n per diet and the permutation chi-square test with its asymptotic p and Benjamini-Hochberg q, per taxon, list group and the whole list, for all animals, animals with >= 20 Mb of contigs and the two studies with more than two diets	tests.tsv
+S12ah	additional	12	S12ah	Gibbsiella quercinecans bins: GTDB-Tk closest reference genome, average nucleotide identity (ANI) and aligned fraction (AF), CheckM2 completeness and contamination, animal and diet	gibbsiella_quercinecans_bins_ani.tsv

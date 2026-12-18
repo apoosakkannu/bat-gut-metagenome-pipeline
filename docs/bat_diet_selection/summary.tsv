@@ -1,0 +1,25 @@
+test_median_pairs	41884821
+n_test	13
+n_control	10
+n_total	23
+total_compressed_gb	135.3
+total_sra_gb	92.2
+total_sra_gb_test	55.7
+total_sra_gb_control	36.4
+largest_sample_sra_fastq_temp_gb	8.4 + 74.5 + 74.5 = 157.4
+total_gbp	270.8
+total_pairs_M	936.8
+largest_sample	SRR31341450 sra 8.35 GB, gz 12.42 GB, 83.9 M pairs
+megahit_8t_wall_h_per_M_pairs_median	0.0476
+megahit_8t_wall_h_per_M_pairs_range	0.0106-0.0581
+megahit_8t_n_runs	4
+megahit_total_h_median	45
+megahit_total_h_range	10-54
+megahit_peak_gb_per_M_pairs	0.242
+over_100M_selected	none
+over_100M_in_studies_not_selected	SRR6202136,SRR6202135 (181 M pairs, ~44 GB)
+controls_PRJNA1185808_insectivory	eligible 4, feces 4, chosen 4
+controls_PRJNA415003_insectivory	eligible 0, feces 0, chosen 0
+controls_PRJNA954561_insectivory	eligible 23, feces 23, chosen 6
+studies_without_control	PRJNA415003
+excluded_species	Desmodus rotundus: blood-feeding (obligate sanguivore; Greenhall et al. 1983, Mammalian Species 202); Myotis ricketti: eats fish (= M. pilosus; Ma et al. 2003, J. Zool. 261:245; PRJNA954561 BioProject: "bats that feed on both insects and fish"); Ia io: eats birds as well as insects (Thabah et al. 2007, J. Mammal. 88:728); no plant matter reported; Megaderma lyra: eats frogs, fish, rodents, birds and other bats as well as insects (Audet et al. 1991, Biotropica 23:63); no plant matter reported; Macroderma gigas: eats vertebrates (Hudson & Wilson 1986, Mammalian Species 260); no plant matter reported

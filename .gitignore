@@ -1,0 +1,21 @@
+# Large or regenerable data: never committed
+results/
+logs/
+benchmarks/
+.snakemake/
+reads/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.cram
+*.sam
+*.part
+__pycache__/
+*.pyc
+.pytest_cache/
+.resi/
+data/
+results/*/.layers/

@@ -1,0 +1,9 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only;
+# patch 38c, check only. All three rules are local: one more pass over the 4,592 headers of the abricate VFDB
+# sequence file for the source species and the review names, one pass over
+# stage3f_virulence_lens/virulence_lens_contigs.tsv (the table patches 38 and 38b already read, well under a
+# minute), reads of Table S4, patch 29's bin-species map, patch 11's lens_by_bin and the two pathogen lists, and a
+# copy of six tables. Nothing is screened, aligned or downloaded.)
+# patch 38d (17 December) adds no target: the same three local rules rerun, the lens step reading the set's
+# species-to-lens table (already built for Tables S14k and S14l) and S14ad gaining its distinct rows; same resources.
+post_vfdb_effectors_38c_paper	1	8	1

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# treeplot_python for the set-level steps (patch 3): $ENV_ROOT/treeplot/bin/python, the Tykky environment envs/csc/treeplot.yaml (the first
+# manuscript's lock), started through scripts/csc/bin/hostexec (outside the Snakemake container). Rules append
+# scripts/csc/post/bin to PATH, so a python already on PATH wins (tests on the workstation).
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+[ -x "$ENV_ROOT/treeplot/bin/python" ] || { echo "treeplot_python: no $ENV_ROOT/treeplot/bin/python (bash scripts/csc/build_software.sh treeplot)" >&2; exit 127; }
+exec "$top/scripts/csc/bin/hostexec" "$ENV_ROOT/treeplot/bin/python" "$@"

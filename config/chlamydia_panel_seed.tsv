@@ -1,0 +1,21 @@
+assembly_accession	assembly_name	group	source	note
+GCF_900416705.2	G2_hybrid	abortus_avian	Anas platyrhynchos (mallard) cloacal swab, Poland 2015	Chlamydia abortus 15-49d3, avian C. abortus clade from a mallard, closest published host match to the bin
+GCF_900416725.2	G1_hybrid	abortus_avian	Anas crecca (Eurasian teal) cloacal swab, Poland 2015	Chlamydia abortus 15-70d24, avian C. abortus clade from a dabbling duck
+GCF_905143135.2	1V_hybrid	abortus_avian	Pica pica (Eurasian magpie) cloacal swab, Poland 2015	Chlamydia abortus 15-58d44, avian C. abortus clade from a passerine
+GCF_008329805.1	ASM832980v1	abortus_avian	parrot, Germany 1984	Chlamydia abortus 84/2334, historical psittacine isolate of the avian abortus clade
+GCF_002895085.1	ASM289508v1	abortus_mammal	sheep with enzootic abortion of ewes, Utah USA 1962	Chlamydia abortus B577 type strain, classical ruminant lineage
+GCF_040235295.1	ASM4023529v1	abortus_mammal	Homo sapiens bronchoalveolar lavage, Netherlands 2023	Chlamydia abortus NL2354-2D, RefSeq reference genome for the species
+GCF_006385615.1	ASM638561v1	abortus_mammal	sheep, Russia 2017	Chlamydophila parapsittaci Rostinovo-70 type strain, sister taxon of C. abortus
+GCF_000204255.1	ASM20425v1	psittaci	parrot, type strain of the species	Chlamydia psittaci 6BC type strain and RefSeq reference genome
+GCF_000298415.1	ASM29841v1	psittaci	Anas platyrhynchos (duck), Germany 1960	Chlamydia psittaci GR9, duck isolate of genotype C
+GCF_000583875.1	ASM58387v1	avian_other	Polytelis sp. (parrot) spleen, Germany 2010	Chlamydia avium 10DC88 type strain, psittacine and pigeon associated species
+GCF_000471025.2	ASM47102v2	avian_other	Gallus gallus cloacal swab, France 2008	Chlamydia gallinacea 08-1274/3 type strain and RefSeq reference genome
+GCF_019056495.1	ASM1905649v1	avian_other	Buteo jamaicensis (red-tailed hawk), California USA 2017	Chlamydia buteonis IDL17-4553, RefSeq reference genome for the raptor-associated species
+GCF_902807005.1	14-2711_R47	avian_other	Phoenicopterus roseus (greater flamingo) cloacal swab, France 2014	Chlamydiifrater phoenicopteri 14-2711_R47 type strain, avian sister genus within Chlamydiaceae
+GCF_000204135.1	ASM20413v1	other_chlamydiaceae	ruminant, type strain of the species	Chlamydia pecorum E58 type strain
+GCF_000007605.1	ASM760v1	other_chlamydiaceae	guinea pig conjunctiva, type strain of the species	Chlamydia caviae GPIC type strain and RefSeq reference genome
+GCF_000009945.1	ASM994v1	other_chlamydiaceae	Felis catus, Japan	Chlamydia felis Fe/C-56, RefSeq reference genome for the species
+GCF_000007205.1	ASM720v1	other_chlamydiaceae	Homo sapiens respiratory tract, type strain of the species	Chlamydia pneumoniae TW-183 type strain and RefSeq reference genome
+GCF_000008725.1	ASM872v1	other_chlamydiaceae	Homo sapiens, serovar D urogenital reference strain	Chlamydia trachomatis D/UW-3/CX, RefSeq reference genome for the species
+GCF_000006685.1	ASM668v1	other_chlamydiaceae	Mus musculus, type strain of the species	Chlamydia muridarum Nigg type strain and RefSeq reference genome
+GCF_900149385.2	4-29b_chromosome	other_chlamydiaceae	Sus scrofa rectal swab, Switzerland 2013	Chlamydia suis 4-29b, RefSeq reference genome for the species

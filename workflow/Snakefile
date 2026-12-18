@@ -1,0 +1,272 @@
+"""Birds and a bat AMR metagenomics (PRJNA1204523).
+
+Stage 1: download the paired FASTQ files of every run in the sample sheet
+from ENA (SRA Toolkit fallback), verify them and write the read manifest.
+Stage 2a: the combined, masked host reference and its bowtie2 index
+(target `host_reference`).
+Stage 2b: the per-sample path for one batch: download from the NCBI SRA copy
+on AWS, fastp, host removal, ResFinder genes (KMA) and ko30 cell counts
+(target `sample_path`).
+Stage 3b: resistance genes on the host-free reads, every database (target `reads_resistance`).
+Stage 3c: assembly route - MEGAHIT contigs, genes, resistance databases, taxonomy, plasmid calls (target `assembly`).
+Stage 3f: virulence databases on the same reads and contigs, PHI-base included (target `virulence`).
+Stage 3d: Kraken2 + Bracken profile of the host-free reads (target `reads_profile`).
+Stage 3m: metaWRAP consensus binning of the Stage 3c assemblies (target `binning`).
+Stage 3g: MetaBAT2-only binning of the Stage 3c assemblies with CheckM2, Kraken2 bin taxonomy, ANIb to the nearest
+NCBI reference and the target-family carrier contigs per bin (target `metabat2_bins`).
+Stage 3f host lens: the PHI-base contig hits labelled by the host of their reference gene's source organism,
+per sample, per host group and per Stage 3m bin (target `virulence_lens`).
+Public bat diet metagenomes: SRA download, fastp, MEGAHIT, Kraken2 host labels and Stage 3m bins per sample
+(target `public_bats`).
+Bacteria-only contig filter: the Kraken2 domain of every contig of all 62 assemblies, the contigs it drops
+(target `contig_domain`), and the per-host-group report of what the rebuilt contig-level tables lose
+(target `bacteria_only_report`). Every contig-level table is built twice, with and without the filter, and
+the two passes stand side by side in one table; docs/bacteria_only/README.md says which read-level results
+cannot be filtered this way and gives the per-bacterial-read columns instead.
+Stage 3h: Campylobacter lineages - the Kraken2 Campylobacter contigs binned on their own, CheckM2, FastANI and
+ANIb against a RefSeq Campylobacter reference set and 16S against SILVA, high- and medium-quality bins only
+(target `campylobacter_lineages`).
+Stage 3k: Campylobacter read mapping, one reference per bowtie2 index, with the C. jejuni carriage call, the AMR
+targets and alleles of the carriers and AMRFinderPlus on the Campylobacter bins (target `campylobacter_mapping`).
+Bacteria of the vertebrate-disease taxon list detected in the existing read, contig, bin, ANI and virulence
+results, one row per sample and taxon (target `host_disease_bacteria`).
+Stage 3n: the Erwiniaceae contigs behind the high-confidence plant pathogen
+call, against RefSeq Erwiniaceae reference genomes - nearest reference, the
+amylovoran (ams) genes, and a maximum-likelihood tree of the shared genes
+(target `erwiniaceae_comparison`).
+Stage 3n continued: the Erwiniaceae-genus bins of the bat samples against
+that reference panel by ANIb, the one Lonsdalea bin among them, and its
+protein secretion systems (target `frugivore_bins`).
+MEGARes curation draft: one row per MEGARes group hit in Stage 3b/3c with flags, support, hits per host group and a
+proposed category (target `megares_curation_draft`); reviewed into config/megares_curation.tsv (target
+`megares_curation`), which the acquired-gene tables read, old and curated side by side (target `resistome_curated`).
+Bin resistome and virulome: per Stage 3m bin, curated resistance + host-lens virulence + geNomad calls of the gene
+contigs, and a per-host-group summary (target `bin_omes`).
+Reads / contigs / bins comparison of the resistome and virulome per sample and host group (target `level_comparison`).
+Read-supported acquired genes: curated headline acquired gene units seen at the read level by both ResFinder
+and MEGARes, in copies per cell, beside the contig-route carriage headline (target `read_supported_acquired`).
+Culture-comparable gene panel (Stage 3i sample QC + Stage 3j panel) per table set (target `culture_panel`).
+Functional genomics of the Stage 3m bins: genes, eggNOG, KEGG module completeness and GTDB-Tk taxonomy (target `funcgen`).
+Bin role profiles: per Stage 3m bin, host-beneficial / lens / acquired resistance / plant-benefit / insufficient
+evidence tags with their evidence, joined from funcgen and bin_omes (target `bin_roles`).
+Per-bin function table: identity, quality, COG categories and the eight curated function groups of
+config/function_catalogue.tsv per Stage 3m bin, raw and per 1,000 genes, with valence labels, flags, a host-group
+summary and a shortlist of key bins (target `bin_function_table`).
+Pantoea ananatis contigs: the plant taxa contig screen hits whose best match is P. ananatis, with ANIb against
+every Pantoea reference, their Stage 3m bin relation and their genes (target `pananatis_contigs`).
+Origin of the Nathusius bat culture-panel calls: closest reference and its species, the contig of the call with
+its Kraken2 label, geNomad scores and mobile-element neighbours, and a native or acquired call
+(target `bat_panel_origin`).
+Escherichia genome check: the Escherichia bins of the Stage 3m analysis set with their completeness, the
+closest RefSeq reference genomes by ANI, the seven-gene MLST sequence type, the phylogroup and a fixed
+virulence and colonisation gene panel (target `escherichia_check`).
+Escherichia pathotype comparison: the same bins against a pinned panel of characterised E. coli, Shigella and
+E. marmotae reference genomes, with the ANI to every panel genome, a core-gene tree, the serotype from the O
+and H antigen loci, the intimin subtype and LEE insertion site, and the ColV, urinary and enteroaggregative
+marker genes (target `escherichia_pathotype`).
+Genome size, gene count and GC content of those bins and of that panel, with the range per pathotype
+group (target `escherichia_genome_sizes`).
+"""
+
+import platform
+
+from snakemake.utils import min_version, validate
+
+min_version("8.30.0")
+
+
+configfile: "config/config.yaml"
+
+
+validate(config, "../config/config.schema.yaml")
+
+
+include: "rules/common.smk"
+include: "rules/download.smk"
+include: "rules/provenance.smk"
+include: "rules/reference.smk"
+include: "rules/plant_pathogen.smk"
+include: "rules/erwiniaceae.smk"
+include: "rules/frugivore_bins.smk"
+include: "rules/sample_path_common.smk"
+include: "rules/sample_path.smk"
+include: "rules/reads_profile.smk"
+include: "rules/reads_resistance.smk"
+include: "rules/assembly.smk"
+include: "rules/virulence.smk"
+include: "rules/binning.smk"
+include: "rules/metabat2_bins.smk"
+include: "rules/contig_domain.smk"
+include: "rules/virulence_lens.smk"
+include: "rules/public_bats.smk"
+include: "rules/megares_curation.smk"
+include: "rules/bin_omes.smk"
+include: "rules/level_comparison.smk"
+include: "rules/read_supported_acquired.smk"
+include: "rules/read_supported_taxonomy.smk"
+include: "rules/culture_panel.smk"
+include: "rules/funcgen.smk"
+include: "rules/bin_roles.smk"
+include: "rules/bin_domain_check.smk"
+include: "rules/bin_function_table.smk"
+include: "rules/bacteria_only_report.smk"
+include: "rules/plant_taxa_screen.smk"
+include: "rules/plant_taxa_contigs.smk"
+include: "rules/pananatis_contigs.smk"
+include: "rules/pananatis_mapping.smk"
+include: "rules/bat_panel_origin.smk"
+include: "rules/bin_phylogeny.smk"
+include: "rules/campylobacter.smk"
+include: "rules/bartonella_check.smk"
+include: "rules/opportunist_check.smk"
+include: "rules/enterococcus_check.smk"
+include: "rules/streptococcus_check.smk"
+include: "rules/rickettsia_check.smk"
+include: "rules/chlamydia_check.smk"
+include: "rules/campylobacter_check.smk"
+include: "rules/vibrio_check.smk"
+include: "rules/vibrio_typing.smk"
+include: "rules/vibrio_markers.smk"
+include: "rules/host_disease.smk"
+include: "rules/intrinsic_genes_card.smk"
+include: "rules/supplement.smk"
+include: "rules/supplement_bins.smk"
+include: "rules/supplement_s12.smk"
+include: "rules/supplement_s5.smk"
+include: "rules/supplement_s6.smk"
+include: "rules/supplement_s7.smk"
+include: "rules/supplement_s11.smk"
+include: "rules/supplement_s7j.smk"
+include: "rules/supplement_s8.smk"
+include: "rules/supplement_s10.smk"
+include: "rules/supplement_s10b.smk"
+include: "rules/supplement_s10c.smk"
+include: "rules/supplement_s10d.smk"
+include: "rules/supplement_s10e.smk"
+include: "rules/supplement_s10f.smk"
+include: "rules/supplement_s10g.smk"
+include: "rules/supplement_s13.smk"
+include: "rules/table1_fig1.smk"
+include: "rules/table2.smk"
+include: "rules/table3.smk"
+include: "rules/table4.smk"
+include: "rules/table4_v2.smk"
+include: "rules/table5.smk"
+include: "rules/table6.smk"
+include: "rules/table6_v2.smk"
+include: "rules/table6_v3.smk"
+include: "rules/table6_v4.smk"
+include: "rules/blank_audit.smk"
+include: "rules/blank_audit_parts.smk"
+include: "rules/host_reads_by_genome.smk"
+include: "rules/table7.smk"
+include: "rules/table7_v2.smk"
+include: "rules/table7b.smk"
+include: "rules/table8.smk"
+include: "rules/card_acquired.smk"
+include: "rules/card_acquired_v2.smk"
+include: "rules/acquired_genes_v3.smk"
+include: "rules/acquired_v3_calls.smk"
+include: "rules/acquired_genes_v4.smk"
+include: "rules/acquired_genes_v5.smk"
+include: "rules/function_summary.smk"
+include: "rules/function_genera.smk"
+include: "rules/binned_share.smk"
+include: "rules/bin_set_508.smk"
+include: "rules/contig_function_annotation.smk"
+include: "rules/contig_function_counts.smk"
+include: "rules/contig_function_blanks.smk"
+include: "rules/contig_marker_figure.smk"
+include: "rules/nitrogen_recycling.smk"
+include: "rules/uric_acid_cluster.smk"
+include: "rules/blank_read_origin.smk"
+include: "rules/virulence_families.smk"
+include: "rules/plant_pathogen_markers.smk"
+include: "rules/plant_pathogen_markers_public.smk"
+include: "rules/public_bat_function.smk"
+include: "rules/pathogen_profile.smk"
+include: "rules/escherichia_check.smk"
+include: "rules/escherichia_pathotype.smk"
+include: "rules/escherichia_genome_sizes.smk"
+include: "rules/taxonomy_figure.smk"
+include: "rules/resistome_figure.smk"
+include: "rules/pathogen_overview_figure.smk"
+include: "rules/genome_checks_figure.smk"
+include: "rules/plant_association.smk"
+include: "rules/strain_sharing.smk"
+include: "rules/plabase_annotation.smk"
+include: "rules/plant_interaction_profile.smk"
+include: "rules/plant_association_markers.smk"
+include: "rules/public_bat_function_set_b.smk"
+include: "rules/blank_filtered_plant_markers.smk"
+include: "rules/blank_similar_contigs.smk"
+include: "rules/public_bat_plant_markers_23.smk"
+include: "rules/bin_habitat.smk"
+
+
+rule all:
+    input:
+        MANIFEST,
+        MANIFEST_PROVENANCE,
+    default_target: True
+
+
+rule host_reference:
+    """Stage 2a target: masked combined host reference, index and mapping test."""
+    input:
+        HOST_INDEX_FILES,
+        rules.combine_host_reference.output.regions,
+        rules.combine_host_reference.output.summary,
+        rules.summarise_host_index_test.output.summary,
+        expand(rules.fetch_host_genome.output.record, genome=HOSTS),
+        rules.fetch_resfinder_db.output.record,
+        rules.fetch_marker_genes.output.record,
+
+
+rule sample_path:
+    """Stage 2b target: every selected run finished, plus the batch tables."""
+    input:
+        expand(f"{SPRUN}/done.tsv", run=SP_RUNS),
+        f"{SP_TABLES}/download_manifest.tsv",
+        f"{PROV}/sample_path_manifest.{SP_TAG}.tsv",
+        f"{SP_TABLES}/samples.tsv",
+        f"{SP_TABLES}/marker_reads.tsv",
+        f"{SP_TABLES}/resistance_genes.tsv",
+        f"{SP_TABLES}/control_overlap.tsv",
+        f"{SP_TABLES}/host_removal_comparison.tsv",
+        f"{RESULTS}/reference/downloads/resfinder_kma.tsv",
+
+rule binning:
+    """Stage 3m target: metaWRAP bins of every run in `binning.batches`."""
+    input:
+        rules.binning_tables.output,
+        rules.binning_analysis_tables.output,
+
+
+rule metabat2_bins:
+    """Stage 3g target: MetaBAT2 bin and carrier tables of every `metabat2_bins.table_sets` entry."""
+    input:
+        expand(f"{RESULTS}/stage3g_binning_{{set}}/bins.tsv", set=MB_SETS),
+
+rule reads_profile:
+    """Stage 3d target: Kraken2 + Bracken profile tables of every `reads_profile.table_sets` entry."""
+    input:
+        expand(f"{RPW}/{{set}}/summary.tsv", set=RP_SETS),
+
+
+rule reads_resistance:
+    """Stage 3b target: tables of every `reads_resistance.table_sets` entry."""
+    input:
+        expand(f"{RESULTS}/stage3b_reads_{{set}}/samples.tsv", set=RR_SETS),
+
+
+rule assembly:
+    """Stage 3c target: tables of every `assembly.table_sets` entry."""
+    input:
+        expand(f"{RESULTS}/stage3c_assembly_{{set}}/assembly_stats.tsv", set=AS_SETS),
+
+
+rule public_bats:
+    """Public bat diet metagenomes: per-sample summaries and the combined table of `public_bats.run_samples`."""
+    input:
+        rules.public_bats_table.output,

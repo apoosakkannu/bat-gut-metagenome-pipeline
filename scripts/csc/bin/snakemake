@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Snakemake of the Tykky environment csc_envs/snakemake, with the hostexec broker beside it (scripts/csc/bin/hostexec):
+# rules run inside the Snakemake container, and the tools of the other Tykky environments (and the Python module
+# tools) are started by the broker in the job shell instead, because a Tykky wrapper does not start inside another
+# Tykky container ("Installation for ... is not mounted. Wrapper called from another container?", RAE_8, 2026-12-04).
+# run_sample.sh, run_gtdbtk.sh and run_screens.sh call `snakemake`, which is this file (scripts/csc/bin first on PATH).
+set -uo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../.." && pwd)
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+real=$ENV_ROOT/snakemake/bin/snakemake
+export CSC_BIN=$self_dir   # scripts/csc/rules/shell_path.smk: first on PATH in every rule shell
+[ -x "$real" ] || { echo "scripts/csc/bin/snakemake: no $real (build_software.sh snakemake)" >&2; exit 127; }
+if [ -n "${APPTAINER_CONTAINER:-}${SINGULARITY_CONTAINER:-}" ]; then exec "$real" "$@"; fi
+# The folder must be visible inside the container: under the repository (logs/), which the rules write to anyway.
+mkdir -p "$top/logs/public_bats_csc/hostexec"
+HOSTEXEC_DIR=$(mktemp -d "$top/logs/public_bats_csc/hostexec/${SLURM_JOB_ID:-local}.XXXXXX"); export HOSTEXEC_DIR
+bash "$top/scripts/csc/hostexec_broker.sh" "$HOSTEXEC_DIR" & b=$!
+for i in $(seq 50); do [ -e "$HOSTEXEC_DIR/alive" ] && break; sleep 0.1; done
+# Only while the folder exists: the normal end below removes it, and an unconditional `touch` in the EXIT trap then
+# printed "touch: cannot touch .../stop: No such file or directory" at the end of every job (exit code still 0).
+trap '[ -d "$HOSTEXEC_DIR" ] && touch "$HOSTEXEC_DIR/stop"' EXIT
+"$real" "$@"; rc=$?
+touch "$HOSTEXEC_DIR/stop"; wait "$b" 2>/dev/null
+rm -rf "$HOSTEXEC_DIR"
+exit $rc

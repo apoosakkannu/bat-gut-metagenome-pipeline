@@ -1,0 +1,75 @@
+# Pathogen taxa of the second paper (patch 8). A copy of config/pathogen_taxa.tsv, which is a frozen input of the
+# base pipeline (its 54 groups feed pathogen_taxa_master / S15 and the manuscript number register) and is NOT
+# changed by this patch. Two differences, both from the public bat bins (decision of 11 December):
+#
+#   Yersinia   the genus row is replaced by four species rows. The Yersinia bins of this set are Y. entomophaga (an
+#              insect pathogen) and an unnamed species, so a genus target counted them as a vertebrate-disease taxon.
+#   grain      a new column saying at which rank the target is meant to be read:
+#                species         the target is a species and matches on the species name
+#                genus           the genus is the intended grain: the whole genus is of the reported disease kind
+#                                (Salmonella, Shigella, Listeria) or is reported as an opportunist at genus level
+#                genus_fallback  the genus is a fallback because GTDB gives these bins no species name
+#                                (Helicobacter, Bartonella, Chlamydia, Erysipelothrix, Rickettsia). A match is a
+#                                genus-level call only; it does not say the bin is the disease-causing species.
+#
+# pathogen_bins.py writes `species_named_bins` and `bins` per target beside this column, so a genus_fallback target
+# shows how many of its bins GTDB actually named. Rickettsia keeps its own note: the Kraken2 species under the genus
+# include many insect endosymbionts.
+label	rank	ncbi_name	gtdb_aliases	grain	note
+Campylobacter jejuni	species	Campylobacter jejuni		species	GTDB splits Campylobacter into Campylobacter, Campylobacter_A..._E; the suffix is removed before matching.
+Campylobacter coli	species	Campylobacter coli		species	
+Campylobacter lari	species	Campylobacter lari		species	
+Campylobacter novaezeelandiae	species	Campylobacter novaezeelandiae		species	
+Salmonella	genus	Salmonella		genus	
+Escherichia coli	species	Escherichia coli		species	
+Escherichia marmotae	species	Escherichia marmotae		species	
+Escherichia albertii	species	Escherichia albertii		species	
+Escherichia fergusonii	species	Escherichia fergusonii		species	
+Shigella	genus	Shigella	Escherichia flexneri;Escherichia sonnei;Escherichia boydii;Escherichia dysenteriae	genus	GTDB r220 places Shigella inside Escherichia, so the bin side matches those four species names; the read side uses the NCBI genus Shigella.
+Vibrio cholerae	species	Vibrio cholerae		species	
+Vibrio parahaemolyticus	species	Vibrio parahaemolyticus		species	
+Yersinia enterocolitica	species	Yersinia enterocolitica		species	yersiniosis in birds and mammals
+Yersinia pseudotuberculosis	species	Yersinia pseudotuberculosis		species	pseudotuberculosis in birds and mammals
+Yersinia pestis	species	Yersinia pestis		species	plague; the third member of the pathogenic trio
+Yersinia ruckeri	species	Yersinia ruckeri		species	enteric redmouth disease in fish
+Listeria	genus	Listeria		genus	
+Clostridium perfringens	species	Clostridium perfringens		species	
+Clostridium botulinum	species	Clostridium botulinum		species	
+Clostridioides difficile	species	Clostridioides difficile		species	
+Helicobacter	genus	Helicobacter		genus_fallback	GTDB splits Helicobacter into Helicobacter, Helicobacter_A..._H; the suffix is removed before matching.
+Staphylococcus aureus	species	Staphylococcus aureus		species	
+Streptococcus pyogenes	species	Streptococcus pyogenes		species	
+Streptococcus agalactiae	species	Streptococcus agalactiae		species	
+Streptococcus suis	species	Streptococcus suis		species	
+Streptococcus gallolyticus	species	Streptococcus gallolyticus		species	
+Streptococcus pasteurianus	species	Streptococcus pasteurianus		species	NCBI ranks it as the subspecies S. gallolyticus subsp. pasteurianus; GTDB keeps the species name.
+Enterococcus faecalis	species	Enterococcus faecalis		species	
+Enterococcus faecium	species	Enterococcus faecium		species	GTDB places E. faecium in Enterococcus_B; the suffix is removed before matching.
+Enterococcus cecorum	species	Enterococcus cecorum		species	
+Klebsiella	genus	Klebsiella		genus	
+Pseudomonas aeruginosa	species	Pseudomonas aeruginosa		species	GTDB splits Pseudomonas into Pseudomonas, Pseudomonas_A..._E; the suffix is removed before matching.
+Acinetobacter baumannii	species	Acinetobacter baumannii		species	
+Aeromonas	genus	Aeromonas		genus	
+Serratia marcescens	species	Serratia marcescens		species	GTDB splits Serratia into Serratia, Serratia_A..._J; the suffix is removed before matching.
+Proteus	genus	Proteus		genus	
+Enterobacter	genus	Enterobacter		genus	
+Citrobacter	genus	Citrobacter		genus	
+Hafnia	genus	Hafnia		genus	
+Morganella	genus	Morganella		genus	
+Providencia	genus	Providencia		genus	
+Raoultella	genus	Raoultella		genus	NCBI merged Raoultella into Klebsiella in 2022, so the Kraken2 taxonomy has no Raoultella and the read side is empty; GTDB still carries the genus.
+Plesiomonas	genus	Plesiomonas		genus	
+Arcobacter	genus	Arcobacter		genus	GTDB keeps the Aliarcobacter/Malacobacter splits of this genus under their own names; only bins named Arcobacter match.
+Fusobacterium	genus	Fusobacterium		genus	GTDB splits Fusobacterium into Fusobacterium and Fusobacterium_A; the suffix is removed before matching.
+Pasteurella multocida	species	Pasteurella multocida		species	
+Riemerella anatipestifer	species	Riemerella anatipestifer		species	
+Erysipelothrix	genus	Erysipelothrix		genus_fallback	
+Chlamydia	genus	Chlamydia	Chlamydophila	genus_fallback	NCBI merged Chlamydophila into Chlamydia; GTDB keeps Chlamydophila, so both names match on the bin side.
+Mycobacterium avium	species	Mycobacterium avium		species	
+Avibacterium	genus	Avibacterium		genus	
+Ornithobacterium	genus	Ornithobacterium		genus	
+Bartonella	genus	Bartonella		genus_fallback	GTDB splits Bartonella into Bartonella, Bartonella_A and Bartonella_B; the suffix is removed before matching.
+Leptospira	genus	Leptospira		genus	
+Brucella	genus	Brucella		genus	
+Coxiella	genus	Coxiella		genus	
+Rickettsia	genus	Rickettsia		genus_fallback	Kraken2 species under this genus include many insect endosymbionts; the read side is the genus total.

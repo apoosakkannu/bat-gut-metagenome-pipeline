@@ -1,0 +1,21 @@
+assembly_accession	assembly_name	group	source	note
+GCF_000012385.1	ASM1238v1	ancestral	Dermacentor variabilis tick, type strain of the species	Rickettsia bellii RML369-C type strain, ancestral group, RefSeq reference genome
+GCF_000283915.1	ASM28391v1	ancestral	Haemaphysalis leporispalustris tick, California USA	Rickettsia canadensis CA410, ancestral group, RefSeq reference genome
+GCF_059738645.1	ASM5973864v1	ancestral	Ixodes turdus nymph, Fukuoka Japan 2006	Candidatus Rickettsia mendelii It06094, basal lineage outside the four classical groups
+GCF_000012145.1	ASM1214v1	transitional	Ctenocephalides felis (cat flea), type strain of the species	Rickettsia felis URRWFXCal2 type strain, transitional group, RefSeq reference genome
+GCF_000018205.1	ASM1820v1	transitional	Homo sapiens rickettsialpox case, mite-borne	Rickettsia akari Hartford, transitional group, RefSeq reference genome
+GCF_000284155.1	ASM28415v1	transitional	Ixodes holocyclus tick, Australia	Rickettsia australis Cutlack, transitional group, RefSeq reference genome
+GCF_028571405.1	ASM2857140v1	transitional	Ctenocephalides orientis flea, Perak Malaysia 2019	Rickettsia asembonensis, flea-associated member of the R. felis group
+GCF_000018225.1	ASM1822v1	spotted_fever	Dermacentor tick, type strain of the species	Rickettsia rickettsii Sheila Smith type strain, spotted fever group, RefSeq reference genome
+GCF_000007025.1	ASM702v1	spotted_fever	Rhipicephalus sanguineus tick, type strain of the species	Rickettsia conorii Malish 7 type strain, spotted fever group, RefSeq reference genome
+GCF_005549115.1	ASM554911v1	spotted_fever	Amblyomma ovale tick, Necocli Colombia 2010	Rickettsia parkeri Atlantic Rainforest strain, spotted fever group
+GCF_000023005.1	ASM2300v1	spotted_fever	Amblyomma variegatum (cattle tick), Ethiopia	Rickettsia africae ESF-5, African tick bite fever agent
+GCF_000016625.1	ASM1662v1	spotted_fever	Rhipicephalus turanicus tick, Mediterranean	Rickettsia massiliae MTU5, spotted fever group
+GCF_000284175.1	ASM28417v1	spotted_fever	Dermacentor variabilis tick, Oklahoma USA	Rickettsia montanensis OSU 85-930, non-pathogenic spotted fever group member
+GCF_000283595.1	ASM28359v1	spotted_fever	Haemaphysalis longicornis tick, type strain of the species	Rickettsia japonica YH type strain, spotted fever group, RefSeq reference genome
+GCF_000499665.2	RMONA_1	spotted_fever	Ixodes ricinus tick, Munich Germany, type strain of the species	Rickettsia monacensis IrR/Munich type strain, Ixodes-borne spotted fever group
+GCF_963970025.1	OB144_Rh	spotted_fever	Ixodes ricinus tick, Germany 2013	Rickettsia helvetica OB144, Ixodes-borne spotted fever group, RefSeq reference genome
+GCF_001273795.1	ASM127379v1	spotted_fever	Amblyomma cajennense tick, Rondonia Brazil 2004	Rickettsia amblyommatis Ac37, widespread Amblyomma endosymbiont-like lineage
+GCF_000277165.1	ASM27716v1	typhus	Homo sapiens epidemic typhus, body louse vector	Rickettsia prowazekii Chernikova, typhus group, RefSeq reference genome
+GCF_000008045.1	ASM804v1	typhus	Xenopsylla cheopis (rat flea), type strain of the species	Rickettsia typhi Wilmington type strain, typhus group, RefSeq reference genome
+GCF_900327255.1	UT76	outgroup_rickettsiaceae	Leptotrombidium mite, scrub typhus agent	Orientia tsutsugamushi UT76, Rickettsiaceae outgroup outside Rickettsia

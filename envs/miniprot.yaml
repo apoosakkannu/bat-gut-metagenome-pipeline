@@ -1,0 +1,7 @@
+name: miniprot
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - miniprot==0.18

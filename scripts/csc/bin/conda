@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# NOT conda. CSC has no conda and this route deploys no conda environments (tools come from modules and Tykky), but
+# Snakemake 8.30 still runs `conda info --json`, `conda --version` and `conda config --get channel_priority --json`
+# for rules with a conda: line when it reports a failed job; without an answer it hangs instead of exiting (found in the
+# simulated run, 2026-12-03). This shim answers exactly those three calls and refuses everything else.
+case "$*" in
+  "info --json") printf '{"conda_prefix": "%s", "platform": "linux-64", "conda_version": "24.11.3", "envs_dirs": [], "pkgs_dirs": []}\n' "${ENV_ROOT:-/nonexistent}/snakemake" ;;
+  "--version") echo "conda 24.11.3" ;;
+  "config --get channel_priority --json") echo '{"get": {"channel_priority": "strict"}, "rc_path": null, "success": true, "warnings": []}' ;;
+  *) echo "scripts/csc/bin/conda: not a real conda (only answers Snakemake's checks); called with: $*" >&2; exit 1 ;;
+esac

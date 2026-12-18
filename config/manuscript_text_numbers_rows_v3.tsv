@@ -1,0 +1,807 @@
+row	id	value	quantity_id	round_to	note
+1	Abstract.1.1	25	abstract_date_checked_day		
+2	Abstract.1.1	350	abstract_word_limit		
+3	Abstract.1.2	348	abstract_word_count		
+4	Abstract.2.3	16	gene_16s		
+5	Abstract.2.4	60	animals		
+6	Abstract.2.4	23	public_bat_samples		
+7	Abstract.3.2	641	cells_median_bat		new or changed in v3
+8	Abstract.3.2	774	cells_median_mallard		new or changed in v2
+9	Abstract.3.2	16	cells_median_woodpigeon		new or changed in v2
+10	Abstract.3.2	20	cells_median_blackbird		new or changed in v2
+11	Abstract.3.3	284	host_specific_clusters		new or changed in v3
+12	Abstract.3.3	285	species_clusters		new or changed in v3
+13	Abstract.3.4	9	acquired_carriers_mallard		
+14	Abstract.3.4	13	mallards		
+15	Abstract.3.4	5	acquired_carriers_nathusius_bat		
+16	Abstract.3.4	18	bats		
+17	Abstract.3.4	1	acquired_carriers_blackbird		
+18	Abstract.3.4	21	blackbirds		
+19	Abstract.3.4	8	wood_pigeons		
+20	1.1.2	60	animals		
+21	1.1.2	42	birds		
+22	1.1.2	18	bats		
+23	1.1.2	896.4 Gbp	raw_gbp_total		
+24	1.1.2	1	label_fig_1		
+25	1.1.3	10.6	raw_gbp_min		
+26	1.1.3	20.0 Gbp	raw_gbp_max		
+27	1.1.3	14.7 Gbp	raw_gbp_median		
+28	1.1.3	90%	q30_floor		
+29	1.1.3	1.2	qc_loss_median_low		
+30	1.1.3	2.2%	qc_loss_median_high		
+31	1.1.3	1	label_note_1		
+32	1.1.4	0.22 Gbp	blank_gbp_median		
+33	1.2.1	83%	host_share_median_mallard		
+34	1.2.1	12	host_share_min_mallard		
+35	1.2.1	98%	host_share_max_mallard		
+36	1.2.1	79%	host_share_median_bat		
+37	1.2.1	1	host_share_min_bat		
+38	1.2.1	97%	host_share_max_bat		
+39	1.2.1	98%	host_share_median_blackbird_woodpigeon		
+40	1.2.1	1	label_fig_1		
+41	1.2.1	237	host_free_pairs_mallard_m		
+42	1.2.1	383	host_free_pairs_bat_m		
+43	1.2.1	30.4	host_free_pairs_blackbird_m		new or changed in v2
+44	1.2.1	5.0	host_free_pairs_woodpigeon_m		
+45	1.3.1	0.049%	blank_removal_pct_pairs		
+46	1.3.1	655.2	host_free_pairs_total_m_unfiltered		
+47	1.3.1	0.0006	blank_removal_pct_min		
+48	1.3.1	2.9%	blank_removal_pct_max		
+49	1.3.1	774	cells_median_mallard		
+50	1.3.1	41.2	cells_min_mallard		
+51	1.3.1	6,299	cells_max_mallard		
+52	1.3.1	641	cells_median_bat		
+53	1.3.1	52.4	cells_min_bat		
+54	1.3.1	4,780	cells_max_bat		
+55	1.3.1	19.5	cells_median_blackbird		
+56	1.3.1	1.3	cells_min_blackbird		
+57	1.3.1	355	cells_max_blackbird		
+58	1.3.1	16.0	cells_median_woodpigeon		
+59	1.3.1	3.1	cells_min_woodpigeon		
+60	1.3.1	52.0	cells_max_woodpigeon		
+61	1.3.1	1	label_fig_1		
+62	1.3.1	4%	cells_drop_bound		
+63	1.3.2	60	animals		
+64	1.3.2	80	load_low		
+65	1.3.2	11	load80_mallard		
+66	1.3.2	17	load80_bat		
+67	1.3.2	5	load80_blackbird		
+68	1.3.2	21	load350_animals		
+69	1.3.2	350,	load_high		new or changed in v2
+70	1.3.3	118.5	load_per_million_median_mallard		new or changed in v2
+71	1.3.3	47.8	load_per_million_min_mallard		new or changed in v2
+72	1.3.3	169.6	load_per_million_max_mallard		new or changed in v2
+73	1.3.3	74.9	load_per_million_median_bat		new or changed in v2
+74	1.3.3	13.0	load_per_million_min_bat		new or changed in v2
+75	1.3.3	287.8	load_per_million_max_bat		new or changed in v2
+76	1.3.3	29.9	load_per_million_median_blackbird		new or changed in v2
+77	1.3.3	3.9	load_per_million_min_blackbird		new or changed in v2
+78	1.3.3	65.2	load_per_million_max_blackbird		new or changed in v2
+79	1.3.3	29.7	load_per_million_median_woodpigeon		new or changed in v2
+80	1.3.3	5.6	load_per_million_min_woodpigeon		new or changed in v2
+81	1.3.3	56.2	load_per_million_max_woodpigeon		new or changed in v2
+82	1.4.1	84.5 Mb	assembly_mb_median_mallard		
+83	1.4.1	61.4	assembly_mb_median_bat		
+84	1.4.1	6.3	assembly_mb_median_blackbird		
+85	1.4.1	8.6	assembly_mb_median_woodpigeon		
+86	1.4.1	523,897	contigs_ge_1500		
+87	1.4.1	1.5 kb	primary_min_kb		
+88	1.4.1	60	animals		
+89	1.4.2	538	bins_all		
+90	1.4.2	508	bacterial_analysis_bins		
+91	1.4.2	433	bacterial_analysis_bins_ge70		new or changed in v2
+92	1.4.2	70%	tree_min_completeness		
+93	1.4.3	19	bins_median_mallard		
+94	1.4.3	5	bins_median_bat		
+95	1.4.3	9	blackbirds_with_bin		
+96	1.4.3	21	blackbirds		
+97	1.4.3	4	woodpigeons_with_bin		
+98	1.4.3	8	wood_pigeons		
+99	1.4.3	1	label_fig_1		
+100	2.1.2	8.5%	kraken2_bacterial_med_mallard		
+101	2.1.2	1.7	kraken2_bacterial_mn_mallard		
+102	2.1.2	26.3%	kraken2_bacterial_mx_mallard		
+103	2.1.2	7.0%	kraken2_bacterial_med_bat		
+104	2.1.2	0.5	kraken2_bacterial_mn_bat		
+105	2.1.2	49.2%	kraken2_bacterial_mx_bat		
+106	2.1.2	2.8%	kraken2_bacterial_med_blackbird		
+107	2.1.2	0.4	kraken2_bacterial_mn_blackbird		
+108	2.1.2	36.2%	kraken2_bacterial_mx_blackbird		
+109	2.1.2	1.1%	kraken2_bacterial_med_woodpigeon		
+110	2.1.2	0.2	kraken2_bacterial_mn_woodpigeon		
+111	2.1.2	19.7%	kraken2_bacterial_mx_woodpigeon		
+112	2.1.2	0.92	bracken_kraken2_rho_median		new or changed in v3
+113	2.1.2	0.46	bracken_kraken2_rho_min		new or changed in v3
+114	2.1.2	0.99	bracken_kraken2_rho_max		new or changed in v3
+115	2.1.3	15,588	blank_removed_cutibacterium_acnes		
+116	2.1.3	2,558	blank_removed_bradyrhizobium		
+117	2.1.3	1%	gut_taxon_loss_threshold		
+118	2.1.3	6	escherichia_max_pairs_removed		
+119	2.2.1	2	label_fig_2		
+120	2.2.2	27%	escherichia_max_share_mallard		new or changed in v2
+121	2.2.3	18	bats		
+122	2.2.3	92	escherichia_dominated_bats_min		
+123	2.2.3	99%	escherichia_dominated_bats_max		
+124	2.2.3	4.1	mixed_bats_flagged_species_share_min		new or changed in v2
+125	2.2.3	32.1%	mixed_bats_flagged_species_share_max		new or changed in v2
+126	2.2.4	2	label_note_2		
+127	2.3.1	4,337 Mb	assembled_mb_animals		
+128	2.3.1	60	animals		
+129	2.3.1	50.2%	bacterial_bases_pct_all		new or changed in v2
+130	2.3.1	46.5%	unclassified_bases_pct_all		new or changed in v2
+131	2.3.1	3.2%	eukaryotic_bases_pct_all		
+132	2.3.1	0.1%	archaeal_bases_pct_all		"the text gives archaea and viruses ""at 0.1% each""; viruses are q viral_bases_pct_all"
+133	2.3.2	5 kb	long_contig_kb		
+134	2.3.2	12.2%	unclassified_ge5kb_pct_all_animals		
+135	2.3.2	4.8%	unclassified_ge5kb_pct_mallard		
+136	2.3.2	18.0%	unclassified_ge5kb_pct_nathusius_bat		
+137	2.3.2	26.4%	unclassified_ge5kb_pct_wood_pigeon		
+138	2.3.2	39.5%	unclassified_ge5kb_pct_blackbird		new or changed in v2
+139	2.4.1	535	bins_gtdb_bacteria		
+140	2.4.1	538	bins_all		
+141	2.4.2	508	bacterial_analysis_bins		
+142	2.4.2	3	label_table_3		
+143	2.4.2	188	bins_species_95ani		
+144	2.4.2	95%	species_ani		
+145	2.4.2	65	species_bins_placeholder		
+146	2.4.2	104	distinct_species		
+147	2.4.2	180	distinct_genera		
+148	2.4.2	83	distinct_families		
+149	2.4.2	66	distinct_species_mallard		
+150	2.4.2	35,	distinct_species_nathusius_bat		
+151	2.4.2	4,	distinct_species_blackbird		
+152	2.4.2	1	distinct_species_wood_pigeon		
+153	2.4.3	320	bins_no_species		
+154	2.4.3	54	bins_no_genus		
+155	2.4.3	52	likely_new_genera		new or changed in v2
+156	2.4.3	2	likely_new_families		new or changed in v2
+157	2.4.3	3	label_table_3		new or changed in v2
+158	2.4.4	97%	c_novaezeelandiae_ani	0	
+159	2.5.1	3.	label_table_3		
+160	2.5.2	508	bacterial_analysis_bins		
+161	2.5.2	220	gtdb_release		
+162	2.5.2	95%	species_ani		
+163	2.5.2	52	likely_new_genera		
+164	2.5.2	2	likely_new_families		
+165	2.6.1	362	tree_bins		
+166	2.6.1	285	species_clusters		
+167	2.6.1	95%	species_ani		
+168	2.6.1	90	tree_reference_genomes		
+169	2.6.1	3	label_fig_3		
+170	2.6.1	284	single_host_clusters		
+171	2.6.1	285	species_clusters		
+172	2.6.1	433	bacterial_analysis_bins_ge70		
+173	2.6.1	70%	tree_min_completeness		
+174	2.6.2	162	tree_genera		
+175	2.6.3	34	host_changes_observed		
+176	2.6.3	122	host_changes_expected		
+177	2.6.3	0.001	host_changes_p		
+178	2.6.4	43	permanova_samples		
+179	2.6.4	70%	tree_min_completeness		
+180	2.6.4	20%	permanova_host_r2		
+181	2.6.4	0.20	permanova_host_r2_raw		
+182	2.6.4	0.001	permanova_host_p		
+183	2.6.4	15%	permanova_country_r2		new or changed in v2
+184	2.6.4	0.013	permanova_country_p		
+185	2.6.4	0.004	permanova_country_dispersion_p		
+186	2.6.4	10%	permanova_sample_type_r2		
+187	2.6.4	0.001	permanova_sample_type_p		
+188	2.6.5	19%	permanova_mallard_country_r2		
+189	2.6.5	0.030	permanova_mallard_country_p		
+190	2.6.5	10%	permanova_mallard_sex_r2		
+191	2.6.5	0.55	permanova_mallard_sex_p		
+192	2.6.5	7%	permanova_mallard_age_r2		
+193	2.6.5	0.62	permanova_mallard_age_p		
+194	2.6.6	23	permanova3_samples		
+195	2.6.6	26%	permanova3_host_r2		
+196	2.6.6	0.001	permanova3_host_p		
+197	2.6.6	24%	permanova3_country_r2		
+198	2.6.6	0.006	permanova3_country_p		
+199	3.1.1	1.5 kb	primary_min_kb		
+200	3.1.1	508	bacterial_analysis_bins		
+201	3.2.1	4	label_fig_4		
+202	3.2.2	3.4	median_mallard_starch_per_mb		
+203	3.2.2	1.0	median_mallard_host_glycan_mucin_per_mb		
+204	3.2.2	0.26	median_mallard_bile_salt_hydrolase_per_mb		
+205	3.2.2	0.37	median_mallard_urease_per_mb		
+206	3.2.2	0.25	median_mallard_butyrate_terminal_per_mb		
+207	3.2.2	1.3	median_bat_starch_per_mb		
+208	3.2.2	0.17	median_bat_host_glycan_mucin_per_mb		
+209	3.2.2	0.09	median_bat_bile_salt_hydrolase_per_mb		
+210	3.2.2	0.03	median_bat_urease_per_mb		
+211	3.2.2	0.41	median_bat_uric_acid_per_mb		
+212	3.2.2	0.13	median_mallard_uric_acid_per_mb		
+213	3.2.3	13	mallards		
+214	3.2.3	18	bats		
+215	3.2.3	78	s10c_rows		
+216	3.2.3	0.91	starch_delta_min		
+217	3.2.3	1.0	starch_delta_max		
+218	3.2.3	0.94	mucin_delta_min		
+219	3.2.3	0.96	mucin_delta_max		
+220	3.2.3	0.72	uric_acid_delta_weakest		
+221	3.2.3	0.88	uric_acid_delta_strongest		
+222	3.2.3	0.05	alpha		
+223	3.2.3	0.044	butyrate_holm_p		
+224	3.2.4	0.17	median_bat_chitin_per_mb		
+225	3.2.4	0.07	median_mallard_chitin_per_mb		
+226	3.2.5	0.034	uric_acid_holm_per_mb		
+227	3.2.5	1.0	uric_acid_holm_per_cell		
+228	3.2.6	23	public_bat_samples		
+229	3.2.6	41	cross_cohort_bats		
+230	3.2.6	0.05	alpha		
+231	3.2.7	0.76	median_woodpigeon_starch_per_mb		
+232	3.3.1	10	uric_acid_animals_mallard		
+233	3.3.1	13	mallards		
+234	3.3.1	16	uric_acid_animals_nathusius_bat		
+235	3.3.1	18	bats		
+236	3.3.1	4	uric_acid_animals_black_bird		new or changed in v2
+237	3.3.1	21	blackbirds		
+238	3.3.1	2	uric_acid_animals_wood_pigeon		
+239	3.3.1	8	wood_pigeons		
+240	3.3.1	12	urease_animals_mallard		
+241	3.3.1	13	mallards		
+242	3.3.1	8	urease_animals_bat		
+243	3.3.1	18	bats		
+244	3.3.2	148	uric_acid_clusters		
+245	3.3.2	108	uric_acid_cluster_bins		
+246	3.3.2	0.07	reductive_cluster_holm_min		
+247	3.3.2	0.30	reductive_cluster_holm_max		
+248	3.3.2	0.042	urease_per_cell_holm		
+249	3.4.1	508	bacterial_analysis_bins		
+250	3.4.1	1,060,770	bin_genes		
+251	3.4.1	58.5%	bin_genes_with_ko_pct		
+252	3.4.1	62	bins_insufficient_evidence		
+253	3.4.2	318	bins_mallard		
+254	3.4.2	226	bins_mallard_carbohydrate		
+255	3.4.2	67,	bins_mallard_scfa		
+256	3.4.2	74	bins_mallard_plant_polymer		
+257	3.4.2	95	bins_mallard_mucin		
+258	3.4.2	10	bins_mallard_chitinase		
+259	3.4.2	43	bins_mallard_host_interface		
+260	3.4.3	171	bins_bat		
+261	3.4.3	106	bins_bat_carbohydrate		
+262	3.4.3	15	bins_bat_scfa		
+263	3.4.3	63	bins_bat_vitamin		
+264	3.4.3	55	bins_bat_vitamin_pseudomonadota		
+265	3.4.3	31	bins_bat_chitinase		
+266	3.4.3	13	bins_bat_mucin		new or changed in v3
+267	3.4.3	31	bins_bat_plant_polymer		
+268	3.4.4	318	bins_mallard		
+269	3.4.4	171	bins_bat		
+270	3.4.4	34%	binned_share_mallard		
+271	3.4.4	20%	binned_share_bat		new or changed in v2
+272	3.4.5	41	genes_in_bins_mallard_min		new or changed in v2
+273	3.4.5	89%	genes_in_bins_mallard_max		new or changed in v2
+274	3.4.5	24	genes_in_bins_bat_min		new or changed in v2
+275	3.4.5	79%	genes_in_bins_bat_max		
+276	3.4.6	508	bacterial_analysis_bins		new or changed in v3
+277	3.4.6	25.3%	binned_share_all		
+278	3.4.6	41.1%	binned_share_all_ge1500		
+279	3.4.6	1.5 kb	primary_min_kb		
+280	3.5.1	14	bins_blackbird		
+281	3.5.1	5	bins_woodpigeon		
+282	3.5.3	3	label_note_3		
+283	4.1.2	1.5 kb	primary_min_kb		
+284	4.2.1	13	mallards		
+285	4.2.1	69%	acquired_carriers_pct_mallard		
+286	4.2.1	5	acquired_carriers_nathusius_bat		
+287	4.2.1	18	bats		
+288	4.2.1	28%	acquired_carriers_pct_bat		
+289	4.2.1	1	acquired_carriers_blackbird		
+290	4.2.1	21	blackbirds		
+291	4.2.1	0	acquired_carriers_wood_pigeon		
+292	4.2.1	8	wood_pigeons		
+293	4.2.1	4	label_table_4		
+294	4.2.1	1.5 kb	primary_min_kb		
+295	4.2.2	5.9	acquired_carriers_or		
+296	4.2.2	95%	ci_level		
+297	4.2.2	1.2	acquired_carriers_or_ci_low		
+298	4.2.2	28.0	acquired_carriers_or_ci_high		
+299	4.2.2	0.033	acquired_carriers_p		
+300	4.2.2	0.065	acquired_carriers_holm		
+301	4.2.2	80	load_low		
+302	4.2.2	9	acquired80_carriers_mallard		
+303	4.2.2	11	acquired80_mallards		
+304	4.2.2	5	acquired80_carriers_bat		
+305	4.2.2	17	acquired80_bats		
+306	4.2.2	10.8	acquired80_or		
+307	4.2.2	1.7	acquired80_or_ci_low		
+308	4.2.2	68.9	acquired80_or_ci_high		
+309	4.2.2	0.018	acquired80_p		
+310	4.2.2	0.055	acquired80_holm		
+311	4.2.2	350,	load_high		
+312	4.2.2	9	acquired350_carriers_mallard		
+313	4.2.2	10	acquired350_mallards		
+314	4.2.2	4	acquired350_carriers_bat		
+315	4.2.2	10	acquired350_bats		
+316	4.2.2	13.5	acquired350_or		
+317	4.2.2	0.057	acquired350_p		
+318	4.2.2	0.065	acquired350_holm		
+319	4.2.3	2	acquired_genes_median_mallard		
+320	4.2.3	0	acquired_genes_min_mallard		
+321	4.2.3	9	acquired_genes_max_mallard		
+322	4.2.3	0	acquired_genes_median_bat		
+323	4.2.3	0	acquired_genes_min_bat		
+324	4.2.3	1	acquired_genes_max_bat		
+325	4.2.3	0.56	acquired_genes_delta		
+326	4.2.3	0.16	acquired_genes_delta_ci_low		
+327	4.2.3	0.81	acquired_genes_delta_ci_high		
+328	4.2.3	0.015	acquired_genes_holm		
+329	4.2.3	3	acquired80_genes_median_mallard		
+330	4.2.3	0	acquired80_genes_median_bat		
+331	4.2.3	80	load_low		
+332	4.2.3	0.71	acquired80_genes_delta		
+333	4.2.3	0.005	acquired80_genes_holm		
+334	4.3.1	12	acquired_genes_contig_mallard		
+335	4.3.1	85	id_blaOXA_85		
+336	4.3.1	20	id_in20_Saintes		
+337	4.3.2	14	id_14_denmark		
+338	4.3.2	1.5 kb	primary_min_kb		
+339	4.3.3	10	id_10_7		
+340	4.3.3	87.0%	fosa5_card_identity		
+341	4.3.3	13	id_13_1		
+342	4.3.3	17	id_17_19		
+343	4.3.3	96	id_sample_96		
+344	4.3.3	90%	oqxb_identity_about_90	0	
+345	4.3.3	5574	id_5574F		
+346	4.3.4	5574	id_and5574F		
+347	4.3.5	500	short_tier_min_bp		
+348	4.3.5	1,499 bp	short_tier_max_bp		
+349	4.3.5	91	id_bat91and		
+350	4.3.6	1	id_mcr_1to		
+351	4.3.6	10	id_mcr_10gene		
+352	4.3.6	4550	id_bat4550resembles		
+353	4.3.6	9	id_mcr_9to		
+354	4.3.6	11	id_mcr_11		
+355	4.3.6	85.7	mcr_homolog_identity_min		
+356	4.3.6	91.1%	mcr_homolog_identity_max		
+357	4.4.1	48	read_supported_calls		
+358	4.4.1	20	read_supported_genes		
+359	4.4.1	13	read_supported_animals		
+360	4.4.1	30,725	read_supported_reads		
+361	4.4.1	48.5%	read_supported_reads_bacterial_pct		
+362	4.4.1	51.3%	read_supported_reads_unclassified_pct		
+363	4.4.1	0.0001	read_supported_cpc_median_low		
+364	4.4.1	0.05	read_supported_cpc_median_high		new or changed in v2
+365	4.4.1	0.17	read_supported_cpc_max		
+366	4.4.2	20	acquired_genes_reads_all		
+367	4.4.2	15	acquired_genes_contig_all		
+368	4.4.3	88	intrinsic_in_bins_min		
+369	4.4.3	97%	intrinsic_in_bins_max		
+370	4.4.3	90	biocide_in_bins_min		
+371	4.4.3	100%	biocide_in_bins_max		
+372	4.5.1	34	intrinsic_genes_min		
+373	4.5.1	65	intrinsic_genes_max		
+374	4.5.1	20	species_intrinsic_bat		
+375	4.5.1	68	biocide_genes_min		
+376	4.5.1	85	biocide_genes_max		
+377	4.5.1	41	adef_identity_min		
+378	4.5.1	72%	adef_identity_max		
+379	4.5.1	4	label_table_4		new or changed in v3
+380	4.6.1	48	id_blaOXA_48		
+381	4.6.1	8	blaacc_bats		
+382	4.6.1	96	blaacc_identity_min		
+383	4.6.1	100%	blaacc_identity_max		
+384	4.6.1	10 kb	mobile_element_window_kb		
+385	4.6.1	48	id_blaOXA_48		
+386	4.6.1	24	id_bat24_1		
+387	4.6.1	54	id_OXA_54enzyme		
+388	4.6.1	95.1%	oxa48like_identity		
+389	4.6.1	17	id_bat17_19		
+390	4.6.1	13	id_13_1		
+391	4.6.1	96,	id_sample_96		
+392	4.6.1	4550	id_sample_4550		
+393	4.6.1	84.7	qnrb_identity_min		
+394	4.6.1	89.9%	qnrb_identity_max		
+395	5.1.1	1.5 kb	primary_min_kb		
+396	5.1.1	508	bacterial_analysis_bins		
+397	5.1.2	6	label_table_6		
+398	5.1.2	77	lens_human_hits_mallard		
+399	5.1.2	226	lens_animal_hits_mallard		
+400	5.1.2	4	lens_shared_hits_mallard		"the text calls these 4 mallard hits ""shared""; Table 6 has 0 shared hits for mallards and 4 plant-lens hits, which is the value registered"
+401	5.1.2	100	lens_human_hits_nathusius_bat		
+402	5.1.2	548	lens_animal_hits_nathusius_bat		
+403	5.1.2	27	lens_shared_hits_nathusius_bat		
+404	5.1.2	30	lens_human_hits_blackbird		
+405	5.1.2	56	lens_animal_hits_blackbird		
+406	5.1.2	5	lens_human_hits_wood_pigeon		
+407	5.1.2	12,	lens_animal_hits_wood_pigeon		
+408	5.1.2	25.4	lens_human_share_mallard		
+409	5.1.2	74.6%	lens_animal_share_mallard		
+410	5.1.2	15.4	lens_human_share_nathusius_bat		
+411	5.1.2	84.6%	lens_animal_share_nathusius_bat		
+412	5.1.2	34.9	lens_human_share_blackbird		
+413	5.1.2	65.1%	lens_animal_share_blackbird		
+414	5.1.2	29.4	lens_human_share_wood_pigeon		
+415	5.1.2	70.6%	lens_animal_share_wood_pigeon		
+416	5.1.3	119	vfdb_hits_mallard		
+417	5.1.3	107	vfdb_genes_mallard		
+418	5.1.3	531	vfdb_hits_nathusius_bat		
+419	5.1.3	248	vfdb_genes_nathusius_bat		
+420	5.1.3	233	vfdb_hits_blackbird		
+421	5.1.3	140	vfdb_genes_blackbird		
+422	5.1.3	85	vfdb_hits_wood_pigeon		
+423	5.1.3	64	vfdb_genes_wood_pigeon		
+424	5.1.3	107	vfdb_human_hits		
+425	5.1.3	16	vfdb_animal_hits		
+426	5.1.5	13	sample_13_denmark		
+427	5.2.1	508	bacterial_analysis_bins		
+428	5.2.1	17	bins_flagged_human		
+429	5.2.1	31	bins_flagged_animal		
+430	5.2.1	13	bins_flagged_plant		
+431	5.2.1	6	label_section_6		
+432	5.2.1	6	label_table_6		new or changed in v3
+433	5.2.3	18	bins_flagged_bat		
+434	5.2.3	11	bins_flagged_bat_animal		
+435	5.2.5	1,785	virulence_family_pairs_kept		
+436	5.2.5	22,994	virulence_family_pairs_candidates		
+437	5.2.5	568	virulence_families_primary		
+438	5.2.5	1.5 kb	primary_min_kb		
+439	5.2.6	138	pathogen_taxa_master		
+440	5.2.6	25	pathogen_taxa_with_bin		
+441	5.2.6	31	pathogen_taxa_read_only		
+442	5.2.6	0.1%	pathogen_read_threshold_pct		
+443	5.2.6	82	pathogen_taxa_absent		
+444	5.3.1	8	label_table_8		
+445	5.4.1	8.	label_table_8		
+446	5.4.2	4	label_note_4		
+447	5.5.1	82	ecoli_bins_completeness_min		
+448	5.5.1	100%	ecoli_bins_completeness_max		
+449	5.5.1	62	ecoli_reference_genomes		
+450	5.5.1	51	ecoli_virulence_genes_searched		
+451	5.5.2	5574	id_5574F		
+452	5.5.2	5572	id_5572F		
+453	5.5.2	99.97	bat_ecoli_pairwise_ani_min		
+454	5.5.2	100.00%	bat_ecoli_pairwise_ani_max		
+455	5.5.2	1917,	id_Nissle_1917		
+456	5.5.2	98.5	bat_ecoli_nearest_ref_ani_min		
+457	5.5.2	98.7%	bat_ecoli_nearest_ref_ani_max		
+458	5.5.2	37	bat_ecoli_lee_genes		
+459	5.5.2	39	lee_genes_tested		
+460	5.5.2	5574	id_in5574F		
+461	5.5.2	3	label_three_prime		new or changed in v2
+462	5.5.2	89.8%	bat_ecoli_intimin_identity		
+463	5.5.4	96.6	bat_ecoli_bird_ani_min		
+464	5.5.4	96.8%	bat_ecoli_bird_ani_max		
+465	5.5.5	99.2%	bird_ecoli_ehec_ani		
+466	5.6.1	14	date_ba05554f_day		
+467	5.6.1	100%	vibrio_bin_completeness		
+468	5.6.1	4.20 Mb	vibrio_bin_size_mb		
+469	5.6.1	72	vibrio_bin_contigs		
+470	5.6.1	98.2	vibrio_ani_min		
+471	5.6.1	98.3%	vibrio_ani_max		
+472	5.6.1	35	vibrio_panel_genomes		
+473	5.6.2	21	vibrio_marker_genes		
+474	5.6.2	1,	id_VPI_1VSP		
+475	5.6.2	125 kb	vibrio_size_excess_kb		
+476	5.7.1	43	campylobacter_reference_genomes		
+477	5.7.2	85%	c_jejuni_bin_completeness		
+478	5.7.2	97.8%	c_jejuni_bin_best_ani		
+479	5.7.2	1959,	id_ST_1959which		
+480	5.7.2	636,	id_blaOXA_636and		
+481	5.7.2	23	id_or23S		
+482	5.7.3	97.8%	mallard_campylobacter_rm5004_ani		
+483	5.7.3	96.5%	mallard_campylobacter_rm12651_ani		
+484	5.7.3	97.5%	c_novaezeelandiae_bin_best_ani		
+485	5.7.4	7	id_7A_Kuopio		
+486	5.7.4	99.9%	chlamydia_bin_completeness		
+487	5.7.4	1.13 Mb	chlamydia_bin_size_mb		
+488	5.7.4	100.00%	chlamydia_bin_panel_ani		
+489	5.7.4	8	label_table_8		new or changed in v3
+490	5.7.4	4	label_note_4		new or changed in v3
+491	5.7.5	8	label_table_8		
+492	5.7.5	4.	label_note_4		
+493	6.1.1	23	public_bat_samples		
+494	6.2.1	10	plant_bins_bats		
+495	6.2.1	10,	plant_bins_asaia		
+496	6.2.1	7,	plant_bins_erwinia		
+497	6.2.1	7,	plant_bins_serratia		
+498	6.2.1	5,	plant_bins_rahnella		
+499	6.2.1	2,	plant_bins_pseudomonas		
+500	6.2.1	2,	plant_bins_pantoea		
+501	6.2.1	1	plant_bins_lonsdalea		
+502	6.2.3	10	id_bat10_7		
+503	6.2.3	99.4%	lonsdalea_populi_ani_skani		new or changed in v2
+504	6.2.3	99.1%	lonsdalea_populi_ani		
+505	6.2.3	3551	id_bat3551		
+506	6.2.3	4	pananatis_depth_min		
+507	6.2.3	7×	pananatis_depth_max		
+508	6.2.3	13	id_bat13_1		
+509	6.2.4	72	erwinia_pantoea_ani_min		
+510	6.2.4	85%	erwinia_pantoea_ani_max		
+511	6.2.4	79%	erwinia_pantoea_ananatis_ani		
+512	6.3.1	34	plant_bins_compared		
+513	6.3.1	11	erwiniaceae_controls		
+514	6.3.1	14	public_bat_bins_compared		
+515	6.3.1	60%	ani_aligned_fraction_floor		
+516	6.3.1	99.9%	strain_sharing_ani		
+517	6.3.1	99.94%	public_bat_pair_ani		
+518	6.3.2	99%	lineage_sharing_ani		
+519	6.3.2	98.6	serratia_liquefaciens_ani_min		new or changed in v2
+520	6.3.2	99.3%	serratia_liquefaciens_ani_max		new or changed in v2
+521	6.4.1	34	plant_association_panel_markers		
+522	6.4.1	60	animals		new or changed in v3
+523	6.4.1	41	pa_genes_primary		
+524	6.4.1	7	pa_markers_primary		
+525	6.4.1	29	pa_bins_primary		
+526	6.4.1	13	pa_animals_primary		
+527	6.4.1	80%	marker_primary_identity		
+528	6.4.1	198	pa_genes_sens60		
+529	6.4.1	60%	marker_sens60_identity		
+530	6.4.1	461	pa_genes_sens40		
+531	6.4.1	40%	marker_sens40_identity		
+532	6.4.1	46,	public_bat_pa_genes_primary		
+533	6.4.1	190	public_bat_pa_genes_sens60		
+534	6.4.1	576	public_bat_pa_genes_sens40		
+535	6.4.2	88.1%	nifh_unrelated_genera_share		
+536	6.4.2	86.9%	pada_unrelated_genera_share		
+537	6.4.2	82.5%	pqqe_unrelated_genera_share		
+538	6.4.2	94%	acds_pqq_plant_genera_share		
+539	6.4.3	13	plant_eating_public_bats		
+540	6.4.3	28	insect_eating_bats		
+541	6.4.3	144	plant_marker_comparisons		
+542	6.5.1	111	plant_pathogen_panel_markers		
+543	6.5.1	125	plant_pathogen_reference_proteins		
+544	6.5.1	36	plant_pathogen_decoys		
+545	6.5.1	348	decoy_removed_genes		
+546	6.5.1	1,061	decoy_candidate_genes		
+547	6.5.1	138	decoy_flagellar_atpase_genes		new or changed in v3
+548	6.5.1	706	pp_genes_loose_cover		new or changed in v2
+549	6.5.1	52	pp_markers_sens40_loose		
+550	6.5.1	480	pp_contigs_sens40_loose		new or changed in v2
+551	6.5.1	37	pp_animals_sens40_loose		
+552	6.5.1	40%	marker_sens40_identity		
+553	6.5.1	50%	marker_sens40_cover		new or changed in v2
+554	6.5.2	80%	marker_primary_identity		
+555	6.5.2	401	pp_genes_sens40_loose		
+556	6.5.2	40%	marker_sens60_identity		
+557	6.5.2	254	pp_genes_sens60		
+558	6.5.2	60%	marker_sens60_identity		
+559	6.5.2	98	pp_genes_primary		
+560	6.5.2	80%	marker_primary_identity		
+561	6.5.2	29	pp_markers_primary		
+562	6.5.2	9	pp_bins_primary		
+563	6.5.2	8	pp_animals_primary		
+564	6.5.2	32	pp_genes_90pct		
+565	6.5.2	90%	marker_90_identity		
+566	6.5.2	69.2%	best_identity_unrelated_genera		
+567	6.5.2	96.9%	hrpt_identity		
+568	6.5.2	93.0%	hrcc_identity		
+569	6.5.2	91.1%	amsh_identity		
+570	6.5.3	3551	id_bat3551		
+571	6.5.3	16	bin_3551_markers		repointed in v3
+572	6.5.3	96.9%	bin_3551_hrpt		
+573	6.5.3	93.0%	bin_3551_hrcc		
+574	6.5.3	89.3%	bin_3551_hrpa		
+575	6.5.3	88.8%	bin_3551_hrcj		
+576	6.5.3	77.0%	bin_3551_dspef		
+577	6.5.3	10	id_bat10_7		
+578	6.5.3	21	bin_10_7_markers		new or changed in v3
+579	6.5.3	64	bin_10_7_hrc_min		
+580	6.5.3	78%	bin_10_7_hrc_max		
+581	6.5.3	44	bin_10_7_hrp_min		
+582	6.5.3	55%	bin_10_7_hrp_max		
+583	6.5.3	4550	id_bat4550		
+584	6.5.3	12	bin_4550_markers		new or changed in v3
+585	6.5.3	44	bin_4550_hrc_min		
+586	6.5.3	80%	bin_4550_hrc_max		
+587	6.5.3	50%	bin_4550_hrplrs	1	
+588	6.6.1	91%	ams_protein_identity_max		
+589	6.6.1	23	phosphatase_bins		
+590	6.6.1	11	amsi_animals		new or changed in v3
+591	6.6.2	336	tree_sequences		
+592	6.6.2	16	tree_markers		
+593	6.6.2	219	tree_hits_animals		
+594	6.6.2	117	tree_hits_public_bats		
+595	6.6.2	8	label_fig_8		new or changed in v3
+596	6.6.2	3551,	id_sample_3551		
+597	6.6.2	10	id_10_7		
+598	6.6.2	4550,	id_sample_4550		
+599	6.6.2	13	id_13_1		
+600	6.6.2	96	id_sample_96		
+601	6.6.2	98	ams_identity_min		
+602	6.6.2	100%	ams_identity_max		
+603	6.6.2	99%	lineage_sharing_ani		
+604	6.6.2	5	markers_reached_by_bats_min		
+605	6.6.2	8	markers_reached_by_bats_max		
+606	6.6.2	99%	lineage_sharing_ani		
+607	6.6.2	8	label_fig_8		new or changed in v3
+608	6.6.3	8	label_fig_8		new or changed in v3
+609	6.6.4	13	id_bat13_1		
+610	6.6.4	25	pananatis_contigs		
+611	6.6.4	4	pananatis_depth_min		
+612	6.6.4	7×	pananatis_depth_max		
+613	6.6.4	97.1	pananatis_identity_min		new or changed in v3
+614	6.6.4	99.8%	pananatis_identity_max		
+615	6.6.4	81%	pananatis_breadth		
+616	6.6.4	4.7×	pananatis_mean_depth		
+617	6.7.1	23	public_bat_samples		new or changed in v3
+618	6.7.1	245	public_bat_bins		
+619	6.7.1	67	public_bat_bins_species		
+620	6.7.1	232	public_bat_bins_hq_mq		
+621	6.7.2	11	public_bat_pp_genes_primary		
+622	6.7.2	6	public_bat_pp_markers_primary		
+623	6.7.2	118	public_bat_pp_genes_sens60		
+624	6.7.2	60%	marker_sens60_identity		
+625	6.7.2	905	public_bat_pp_genes_sens40		
+626	6.7.2	40%	marker_sens40_identity		
+627	6.7.2	46,	public_bat_pa_genes_primary		
+628	6.7.2	190	public_bat_pa_genes_sens60		
+629	6.7.2	576	public_bat_pa_genes_sens40		new or changed in v3
+630	6.7.3	15	rae6_markers		
+631	6.7.3	16	tree_markers		
+632	6.7.3	11	public_bats_other_with_marker		
+633	6.7.4	40	rae6_ams_contigs		
+634	6.7.4	97	rae6_ams_identity_min		
+635	6.7.4	99.8%	rae6_ams_identity_max		
+636	6.7.4	43	rae6_pseudomonas_identity_min		
+637	6.7.4	82%	rae6_pseudomonas_identity_max		
+638	6.7.5	95%	species_ani		
+639	6.8.1	28	insect_eating_bats		
+640	6.8.1	10	public_insectivores		
+641	6.8.1	18	bats		
+642	6.8.1	80%	marker_primary_identity		
+643	6.8.1	60%	marker_sens60_identity		
+644	6.8.1	40%	marker_sens40_identity		
+645	6.8.2	40%	marker_sens40_identity		
+646	6.8.2	0.023	diet_pp_p		
+647	6.8.2	0.45	diet_pp_delta		
+648	6.8.2	0.56	diet_pp_holm		
+649	6.8.2	0.039	diet_pa_p		
+650	6.8.2	0.41	diet_pa_delta		
+651	6.8.2	0.90	diet_pa_holm		
+652	6.8.3	0.80	diet_identity_holm_min		
+653	6.8.3	1.0	diet_identity_holm_max		
+654	6.8.3	95%	species_ani		
+655	6.8.3	152	marker_closeness_comparisons		
+656	6.8.3	0.05	alpha		
+657	6.8.3	0.073	marker_closeness_smallest_p		
+658	6.8.4	60%	marker_sens60_identity		
+659	6.8.4	0.157	pp_mallard_bat_bat_median		
+660	6.8.4	0,	pp_mallard_bat_mallard_median		
+661	6.8.4	0.70	pp_mallard_bat_delta		
+662	6.8.4	0.0004	pp_mallard_bat_p		
+663	6.8.4	0.052	pp_mallard_bat_holm		
+664	6.8.4	144	plant_marker_comparisons		
+665	Discussion.1.2	60	animals		
+666	Discussion.1.6	15	carriers_v5_all		new or changed in v3
+667	Discussion.1.6	60	animals		new or changed in v3
+668	Discussion.1.6	9	acquired_carriers_mallard		
+669	Discussion.1.6	13	mallards		
+670	Discussion.1.6	2	acquired_genes_median_mallard		
+671	Discussion.1.6	0	acquired_genes_median_bat		
+672	Discussion.1.9	48	id_OXA_48		
+673	Discussion.2.2	8	wood_pigeons		new or changed in v3
+674	Discussion.2.2	80	load_low		
+675	Discussion.2.2	5	blackbirds_at_load80		new or changed in v3
+676	Discussion.2.2	21	blackbirds		new or changed in v3
+677	Discussion.2.2	98%	host_share_median_blackbird_woodpigeon		new or changed in v3
+678	Discussion.2.2	83%	host_share_median_mallard		new or changed in v3
+679	Discussion.2.2	79%	host_share_median_bat		new or changed in v3
+680	Discussion.2.4	19.5	cells_median_blackbird		
+681	Discussion.2.4	16.0	cells_median_woodpigeon		
+682	Discussion.2.4	774	cells_median_mallard		new or changed in v3
+683	Discussion.2.4	641	cells_median_bat		new or changed in v3
+684	Discussion.2.5	4.1	mixed_bats_flagged_species_share_min		new or changed in v3
+685	Discussion.2.5	32.1%	mixed_bats_flagged_species_share_max		new or changed in v3
+686	Discussion.2.7	2.2%	blank2_matching_assemblies_pct		
+687	Discussion.2.7	7.9%	blank3_matching_assemblies_pct		
+688	Discussion.2.7	60	animals		
+689	Discussion.2.7	99%	blank_match_identity		
+690	Discussion.2.8	0.96	load_vs_depth_rho		new or changed in v3
+691	Discussion.2.8	0.04	blank3_raw_gbp		new or changed in v3
+692	Discussion.2.8	0.41 Gbp	blank2_raw_gbp		new or changed in v3
+693	Discussion.2.8	14.7 Gbp	raw_gbp_median		new or changed in v3
+694	Discussion.3.5	285	species_clusters		
+695	Discussion.3.5	284	single_host_clusters		
+696	Discussion.3.5	20%	permanova_host_r2		
+697	Discussion.3.5	15%	permanova_country_r2		new or changed in v2
+698	Discussion.3.5	10%	permanova_sample_type_r2		
+699	Discussion.3.7	60	animals		
+700	Discussion.4.4	0.9	strong_delta		
+701	Discussion.4.5	31	bins_bat_chitinase		
+702	Discussion.4.5	45	bins_chitinase_all		
+703	Discussion.4.5	0.17	median_bat_chitin_per_mb		
+704	Discussion.4.5	0.07	median_mallard_chitin_per_mb		
+705	Discussion.4.6	16	specialists_three_genes		
+706	Discussion.4.6	20	specialists_three_genes_total		
+707	Discussion.4.6	13	specialists_serratia		
+708	Discussion.4.6	7	specialists_four_genes		
+709	Discussion.4.6	9,	specialists_four_genes_total		
+710	Discussion.4.6	318	bins_mallard		
+711	Discussion.4.6	171	bins_bat		
+712	Discussion.4.10	23.3%	bin_genes_unknown_pct		
+713	Discussion.4.11	27	animals_below_load_low		
+714	Discussion.4.11	80	load_low		
+715	Discussion.4.11	80	load_low		new or changed in v3
+716	Discussion.4.11	350	load_high		new or changed in v3
+717	Discussion.5.2	15	carriers_v5_all		new or changed in v3
+718	Discussion.5.2	60	animals		
+719	Discussion.5.2	0.015	acquired_genes_holm		
+720	Discussion.5.2	0.065	acquired_carriers_holm		new or changed in v3
+721	Discussion.5.4	8	carrier_mallards_tetracycline		
+722	Discussion.5.4	9,	carrier_mallards		
+723	Discussion.5.4	6,	carrier_mallards_mls		
+724	Discussion.5.4	6,	carrier_mallards_betalactam		new or changed in v3
+725	Discussion.5.7	47%	lit_esbl_share		
+726	Discussion.5.7	4.2%	lit_esbl_may		
+727	Discussion.5.7	84%	lit_esbl_july		
+728	Discussion.5.7	4.3%	lit_esbl_sentinel		
+729	Discussion.5.7	13	mallards		
+730	Discussion.5.9	184	id_blaOXA_184family		
+731	Discussion.5.9	23	id_and23S		
+732	Discussion.5.9	1	lit_teto_isolates		
+733	Discussion.5.9	36	lit_mallard_isolates		
+734	Discussion.5.9	636	id_blaOXA_636		
+735	Discussion.5.9	23	id_or23S		
+736	Discussion.5.10	9	acquired_carriers_mallard		
+737	Discussion.5.10	13	mallards		
+738	Discussion.5.10	5	acquired_carriers_nathusius_bat		
+739	Discussion.5.10	18	bats		
+740	Discussion.5.10	0.065	acquired_carriers_holm		
+741	Discussion.5.10	0.015	acquired_genes_holm		new or changed in v3
+742	Discussion.5.11	5	load80_blackbird		
+743	Discussion.5.11	21	blackbirds		
+744	Discussion.5.11	8	wood_pigeons		
+745	Discussion.5.11	80	load_low		
+746	Discussion.6.2	33	load80_animals		
+747	Discussion.6.2	60	animals		
+748	Discussion.6.2	80	load_low		new or changed in v3
+749	Discussion.6.4	4	label_table_4		new or changed in v3
+750	Discussion.6.7	7	blank2_lnua_reads		
+751	Discussion.6.8	54	id_OXA_54is		
+752	Discussion.6.8	48	id_OXA_48and		
+753	Discussion.7.3	26	card_only_carriers		
+754	Discussion.7.3	60	animals		new or changed in v3
+755	Discussion.7.3	32	qac_identity_min		new or changed in v2
+756	Discussion.7.3	54%	qac_identity_max		new or changed in v2
+757	Discussion.7.3	21	qac_animals		
+758	Discussion.7.3	80%	marker_primary_identity		
+759	Discussion.7.3	16	carriers_with_identity_floor		
+760	Discussion.7.3	15	carriers_v5_all		
+761	Discussion.7.3	1.5 kb	primary_min_kb		
+762	Discussion.7.4	54	id_OXA_54of		
+763	Discussion.7.4	48,	id_OXA_48not		
+764	Discussion.7.4	1	id_CGB_1belongs		
+765	Discussion.7.6	718	lit_wild_bird_metagenomes		
+766	Discussion.7.6	5	lit_guangdong_positive		
+767	Discussion.7.6	36	lit_guangdong_samples		
+768	Discussion.8.3	32	bins_flagged_human_or_animal		
+769	Discussion.8.4	76	blank_phibase_genes_reads		
+770	Discussion.8.4	17	blank_phibase_genes_contigs		
+771	Discussion.8.4	4.7%	albertii_max_read_share		
+772	Discussion.8.4	138	pathogen_taxa_master		
+773	Discussion.8.4	25	pathogen_taxa_with_bin		new or changed in v3
+774	Discussion.8.4	31	pathogen_taxa_read_only		new or changed in v3
+775	Discussion.8.4	82	pathogen_taxa_absent		new or changed in v3
+776	Discussion.8.6	37	bat_ecoli_lee_genes		
+777	Discussion.8.6	39	lee_genes_tested		
+778	Discussion.8.6	96.6	bat_ecoli_bird_ani_min		
+779	Discussion.8.6	96.8%	bat_ecoli_bird_ani_max		
+780	Discussion.8.7	98.2%	vibrio_ani_min		
+781	Discussion.8.7	99.5%	vibrio_lineage_threshold		new or changed in v3
+782	Discussion.8.7	125 kb	vibrio_size_excess_kb		
+783	Discussion.8.7	1959,	id_ST_1959which		
+784	Discussion.8.7	99%	s_pasteurianus_ani	0	
+785	Discussion.8.8	100.00%	chlamydia_bin_panel_ani		
+786	Discussion.8.8	98.2%	chlamydia_species_reference_ani		
+787	Discussion.8.11	95.67%	e_cecorum_ani		
+788	Discussion.8.12	98.4%	bartonella_ani		
+789	Discussion.8.12	96	bartonella_pair_ani_min		
+790	Discussion.8.12	99%	lineage_sharing_ani		
+791	Discussion.9.4	44	bin_10_7_hrp_min_discussion		
+792	Discussion.9.4	55%	bin_10_7_hrp_max_discussion		
+793	Discussion.9.8	22	citation_22		
+794	Discussion.10.1	80%	marker_primary_identity		
+795	Discussion.10.2	98	ams_identity_min		new or changed in v2
+796	Discussion.10.2	100%	ams_identity_max		
+797	Discussion.11.1	99.9%	strain_sharing_ani		
+798	Discussion.11.2	45%	unassembled_marker_share	0	
+799	Discussion.11.2	1.5 kb	primary_min_kb		
+800	Discussion.11.2	40%	marker_sens40_identity		
+801	Discussion.11.2	50%	marker_sens40_cover		
+802	Discussion.11.2	401,	pp_genes_sens40_loose		
+803	Discussion.11.2	254,	pp_genes_sens60		
+804	Discussion.11.2	98	pp_genes_primary		
+805	Discussion.11.2	32	pp_genes_90pct		
+806	Conclusions.1.1	60	animals		

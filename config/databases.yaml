@@ -1,0 +1,894 @@
+# Reference databases and host genomes.
+# An entry with an empty sha256/checksum has not been downloaded yet. The
+# Stage 2a fetch scripts verify every filled sha256 and stop on a mismatch;
+# when a value is empty they record what they downloaded in
+# results/reference/downloads/<name>.tsv, to be copied here and committed.
+
+# Stage 3a (2026-11-17): every resistance database below was set up in the pipeline container under
+# databases_dir (outside the repository; database files are never committed or copied to S3).
+# fasta_sha256/size_bytes/sequences refer to the file the indexes are built from; source_sha256 to the
+# downloaded archive. licence_text is quoted verbatim from licence_source. Table copy:
+# results/databases/database_table.tsv.
+databases_dir: WORKDIR/birds-bat-s3a-1117/db
+
+resistance:
+  resfinder:
+    description: ResFinder acquired resistance gene database (CGE), used with KMA (reads) and BLAST (contigs).
+    version: resfinder-4.7.3 (database VERSION 2.7.0)
+    commit: eb6c21ae9876b672950ee084630e7b3dfb1790e7
+    release_date: 2026-11-11 (commit date; still the repository HEAD on 2026-11-17)
+    retrieved: '2026-11-17'
+    source: https://bitbucket.org/genomicepidemiology/resfinder_db.git
+    molecule: nucleotide
+    fasta: resfinder.fsa (all 18 top-level *.fsa joined in file-name order, the Stage 2a rule)
+    fasta_sha256: e07b6b28e1c908f8d4ef97c9d3fdece6dd60ff50f159322733bfa344303aeaeb
+    size_bytes: 6219324
+    sequences: 6424
+    builds:
+    - KMA index resfinder
+    - BLAST nucleotide db resfinder
+    licence_source: resfinder_db README.md, section License (pinned commit)
+    licence_text: |-
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License.
+    test: 'kma: PASS (2 templates: blaTEM-1B_1_AY458016,tet(W)_1_DQ060146); blastn: PASS (5 hits; top blaTEM-1B_1_AY458016
+      100.000 861)'
+  card:
+    description: Comprehensive Antibiotic Resistance Database. Copied from insilico-primer-validation (resources/db/card);
+      every copied file that is in the official archive was checked byte-identical.
+    version: 4.0.2
+    release_date: 2026-08-11 (card.json _timestamp)
+    retrieved: '2026-11-17'
+    source: https://card.mcmaster.ca/download/0/broadstreet-v4.0.2.tar.bz2
+    source_sha256: 94b89501fc26daafbe65e4151c17a8b007dc1272c4f8201737e44e44cdd4c065
+    source_size_bytes: 4366637
+    molecule: nucleotide and protein (protein homolog model); card.json for RGI
+    fasta: nucleotide_fasta_protein_homolog_model.fasta; protein_fasta_protein_homolog_model.fasta (archive)
+    fasta_sha256: 0958aceb7e0232a887d236811d60f9ab4fbcef1e194ca02cb53bf63712815dbf
+    protein_fasta_sha256: 86346a3e34a381a17101ba1dd8aba6e18161fc5369f61532952a292b25d3c788
+    card_json_sha256: d9a0576e6068762b224c9d3b0f6ec76083e3bfd7323e0f73d1584ef8e2ae7c0f
+    size_bytes: 6285453
+    sequences: 6059
+    builds:
+    - KMA index card_homolog (nucleotide homolog model)
+    - BLAST nucleotide db card_homolog
+    - DIAMOND + BLAST protein db card_homolog
+    - RGI 6.0.3 rgi load --local (card.json)
+    licence_source: CARD-Download-README.txt in the 4.0.2 archive (first paragraph)
+    licence_text: "Use or reproduction of these materials, in whole or in part, by any commercial \norganization whether or\
+      \ not for non-commercial (including research) or commercial purposes\nis prohibited, except with written permission\
+      \ of McMaster University. Commercial uses are\noffered only pursuant to a written license and user fee. To obtain permission\
+      \ and begin \nthe licensing process, see http://card.mcmaster.ca/about."
+    test: 'kma: PASS (39 templates: gb|AP009048.1|+|3974604-3975429|ARO:3000508|gadX[Escherichiacolistr.K-12substr.W3110],gb|U00096.1|+|3660413-3663527|ARO:3000796|mdtF[Escherichiaco);
+      rgi: PASS (TEM-1 100.0); blastn: PASS (5 hits; top gb|PQ284153.1|+|0-861|ARO:3009076|TEM-257 99.884 861); diamond_blastx:
+      PASS (25 hits; top gb|ADA79630.1|ARO:3001037|TEM-171 99.7); blastp: PASS (5 hits; top gb|CAD09800.1|ARO:3000873|TEM-1
+      100.000)'
+  amrfinderplus:
+    description: NCBI AMRFinderPlus reference gene database (Reference Gene Catalog, HMMs, point mutations), installed with
+      amrfinder_update.
+    version: 2026-10-29.1 (database format 4.2.0; needs AMRFinderPlus 4.2.x, so the env moves 4.0.3 -> 4.2.7)
+    release_date: '2026-10-29'
+    retrieved: '2026-11-17'
+    source: https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/4.2/2026-10-29.1/
+    molecule: protein (AMRProt.fa, used by amrfinder) and nucleotide (AMR_CDS.fa)
+    fasta: AMR_CDS.fa; AMRProt.fa
+    fasta_sha256: 12edc653f90c83bf4bb636c0b65a12f58d93eeb8413f44e1fb32eec164e448bb
+    protein_fasta_sha256: c60040cddf242e012601cc50beb295bcb4e721d290b8d9fe9e1992034902319f
+    size_bytes: 11229150
+    sequences: 9866
+    protein_sequences: 10160
+    builds:
+    - amrfinder database as downloaded (BLAST + HMMER indexes)
+    - KMA index amrfinderplus_cds
+    - BLAST nucleotide db amrfinderplus_cds
+    licence_source: LICENSE of the ncbi-amrfinderplus 4.2.7 package (covers 'software/database'); the database directory itself
+      has no licence file
+    licence_text: "\n                            PUBLIC DOMAIN NOTICE\n               National Center for Biotechnology Information\n\
+      \n  This software/database is a \"United States Government Work\" under the\n  terms of the United States Copyright\
+      \ Act.  It was written as part of\n  the author's official duties as a United States Government employee and\n  thus\
+      \ cannot be copyrighted.  This software/database is freely available\n  to the public for use. The National Library\
+      \ of Medicine and the U.S.\n  Government have not placed any restriction on its use or reproduction.\n\n  Although all\
+      \ reasonable efforts have been taken to ensure the accuracy\n  and reliability of the software and data, the NLM and\
+      \ the U.S.\n  Government do not and cannot warrant the performance or results that\n  may be obtained by using this\
+      \ software or data. The NLM and the U.S.\n  Government disclaim all warranties, express or implied, including\n  warranties\
+      \ of performance, merchantability or fitness for any particular\n  purpose.\n\n  Please cite Feldgarden, Michael, Vyacheslav\
+      \ Brover, Daniel H. Haft, Arjun B.\n  Prasad, Douglas J. Slotta, Igor Tolstoy, Gregory H. Tyson et al. \"Validating\n\
+      \  the AMRFinder tool and resistance gene database by using antimicrobial\n  resistance genotype-phenotype correlations\
+      \ in a collection of isolates.\"\n  Antimicrobial agents and chemotherapy 63, no. 11 (2019): e00483-19. \n  https://pubmed.gov/31427293\
+      \ in any work or product based on this material."
+    test: 'kma: PASS (12 templates: AAC76298.1|U00096.3|1|1|acrF|acrF|multidrug_efflux_RND_transporter_permease_subunit_AcrFU00096.3:3415033-3418137,AAC77110.1|U00096.3|1|1|blaEC|bla);
+      amrfinder: PASS (broad-spectrum class A beta-lactamase TEM-1); blastn: PASS (5 hits; top WP_000027057.1|NG_050145.1|1|1|blaTEM-1|blaTEM|broad-spectrum_class_A_beta-lactamase_TEM-1
+      100.000 861)'
+  megares:
+    description: MEGARes full database (drugs, biocides, metals, multi-compound).
+    version: '3.00'
+    release_date: 2022-09-15 (download page)
+    retrieved: '2026-11-17'
+    source: https://www.meglab.org/downloads/megares_v3.00.zip
+    source_sha256: bcc0db61c2817fa2368dfa2ec875dd246f02aa806ff1a015209ed396def8550c
+    source_size_bytes: 3241952
+    molecule: nucleotide
+    fasta: megares_database_v3.00.fasta
+    fasta_sha256: db21c6779379937aec8ecde35bf134c444d07eb77c80876e61e2353154c101e5
+    size_bytes: 9608076
+    sequences: 8733
+    builds:
+    - KMA index megares_v3.00
+    - BLAST nucleotide db megares_v3.00
+    licence_source: No licence or terms text on https://www.meglab.org/megares/download/ or in the archive; page footer quoted
+    licence_text: © Copyright Microbial Ecology Group.
+    test: 'kma: PASS (124 templates: MEG_2|Drugs|Aminoglycosides|Aminoglycoside-resistant_16S_ribosomal_subunit_protein|A16S|RequiresSNPConfirmation,MEG_399|Multi-compound|Drug_and_b);
+      blastn: PASS (5 hits; top MEG_6951|Drugs|betalactams|Class_A_betalactamases|TEM 100.000 861)'
+  sarg:
+    description: SARG as bundled with ARGs-OAP 3.2.4 (sarg.fasta + single/two/multi-component structure files), indexed with
+      args_oap make_db together with ko30 and gg85.
+    version: ARGs-OAP 3.2.4 bundle (bioconda args_oap-3.2.4-pyhdfd78af_0)
+    release_date: 2023-10-28 (package build)
+    retrieved: '2026-11-17'
+    source: https://conda.anaconda.org/bioconda/noarch/args_oap-3.2.4-pyhdfd78af_0.tar.bz2
+    source_sha256: 1f8cb9ca685ed80a7635c5e8ed36b9cd914b9cc7503a94030203aa013d47625b
+    source_size_bytes: 5243061
+    molecule: protein
+    fasta: sarg.fasta
+    fasta_sha256: 2c1aba5afa715f96be4c5913b94464eb7a231e87d3d8e61f1bda9129fedc74a7
+    size_bytes: 10628022
+    sequences: 12747
+    structure_sha256:
+      single-component_structure.txt: 737c30a13936cc670f5784c93326c72fbe6c9639e4c9a5e9545596201799a5da
+      two-component_structure.txt: a56bef31575f70e5a75fdd92f70d229e7d52994a7d43603c1f869c607d6046fe
+      multi-component_structure.txt: 265f365cc2e36fe120320467df9fe6e367bc10a3e6fc5c9bc612e2ac5ef0b150
+    builds:
+    - 'args_oap make_db: DIAMOND + BLAST protein (sarg, ko30), BLAST + BWA nucleotide (gg85)'
+    licence_source: LICENSE of the args_oap 3.2.4 package (info/licenses/LICENSE)
+    licence_text: |-
+      MIT License
+
+      Copyright (c) 2022 Xiaole Yin
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy
+      of this software and associated documentation files (the "Software"), to deal
+      in the Software without restriction, including without limitation the rights
+      to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+      copies of the Software, and to permit persons to whom the Software is
+      furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all
+      copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+      IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+      AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+      LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+      OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+      SOFTWARE.
+    test: 'args_oap: PASS (test 9652 1.7065163563198842 0.4607078588842526; subtypes: bacitracin__bacA,beta_lactam__Escherichia
+      coli ampC,beta_lactam__TEM-1,beta_lactam__TEM-117,beta_lact)'
+  bacmet:
+    description: BacMet 2.0 experimentally confirmed antibacterial biocide and metal resistance genes (753). The predicted
+      set (155,512) is not set up.
+    version: 2.0 (BacMet2_EXP, 753 records)
+    release_date: 2017-12-06 (HTTP Last-Modified)
+    retrieved: '2026-11-17'
+    source: http://bacmet.biomedicine.gu.se/download/BacMet2_EXP_database.fasta
+    molecule: protein
+    fasta: BacMet2_EXP_database.fasta
+    fasta_sha256: e62756aafc1c653cdd1408fdbf558fd396ce1ef7ad99f2af50b0a6b67d00dd45
+    size_bytes: 390211
+    sequences: 753
+    mapping_sha256: d7f18a9a2b9bb5ae12a906dd37bef43147158e8ec43ecbe300f2c6776f374f8e
+    builds:
+    - DIAMOND + BLAST protein db bacmet2_exp
+    licence_source: No licence or terms text found; footer of http://bacmet.biomedicine.gu.se/download_temporary.html quoted.
+      The site is HTTP only (no HTTPS)
+    licence_text: BacMet database/website was developed and designed by Chandan Pal and currently maintained by Joakim Larsson's
+      team Copyright © 2013-2016 All rights reserved
+    test: 'diamond_blastp: PASS (136 proteins >=90% id; e.g. BAC0644|corD|sp|Q56017|APAG_SALTY BAC0296|ostA/lptD|sp|P31554|LPTD_ECOLI
+      BAC0103|cueO|sp|P36649|CUEO_ECOLI); blastp: RUNS (5 hits; top BAC0224|merA|sp|P16171|MERA_BACCE 37.778)'
+  resfinderfg:
+    description: ResFinderFG functional-metagenomics resistance determinants (CGE). Uses the 13 per-class .fsa files (3,913
+      entries incl. glycopeptide); all.fsa is these plus the same sequences under redundant names.
+    version: commit 51d65e12c35f34a181933cff3a3e2d0b3d68dd2f (ResFinderFG v2 database; no version tag)
+    release_date: 2025-04-18 (commit date; repository HEAD on 2026-11-17)
+    retrieved: '2026-11-17'
+    source: https://bitbucket.org/genomicepidemiology/resfinderfg_db.git
+    molecule: nucleotide
+    fasta: resfinderfg.fsa (per-class *.fsa joined in file-name order)
+    fasta_sha256: b80688b4c312706195e72887bf47a637ef18a3d0f7c732c8a3d9ca8c7ee9a71e
+    size_bytes: 3552626
+    sequences: 3913
+    builds:
+    - KMA index resfinderfg
+    - BLAST nucleotide db resfinderfg
+    licence_source: resfinderfg_db README.md, section License
+    licence_text: |-
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License.
+    test: 'kma: PASS (7 templates: beta-lactamase_57_MK935884.1,non-enz-beta-lactam-resistance_3_KU605919.1,beta-lactamase_637_KU543700.1,van-ligase_295_KX127209.1,van-ligase_631_KF6);
+      blastn: PASS (5 hits; top beta-lactamase_332_KU605819.1 100.000 861)'
+  deeparg:
+    description: DeepARG data bundle (database v2 + models v2), the file `deeparg download_data` fetches.
+    version: Zenodo record 8280582 version 1.0; database/model v2
+    release_date: 2023-08-24 (Zenodo record created)
+    retrieved: '2026-11-17'
+    source: https://zenodo.org/records/8280582/files/deeparg.zip
+    source_sha256: fd638dd6222c80c91625df9c5fa24c8bff015f37c13cd10c87e479af1b68db24
+    source_size_bytes: 1883983799
+    source_md5_check: matches Zenodo md5 md5:52198e9d89d5e953ca498f6af1f1b374
+    molecule: protein
+    fasta: database/v2/features.fasta
+    fasta_sha256: 2ec935c15d4b6e08f857317ebab9e975a1332b1e28d608642ddff7871b0b7b97
+    size_bytes: 5835992
+    sequences: 12279
+    builds:
+    - prebuilt DIAMOND db features.dmnd (in the bundle) + models; used as is by deeparg 1.0.4
+    licence_source: LICENSE file in deeparg.zip; Zenodo record licence field
+    licence_text: |-
+      DeepARG is open sourced under MIT license. DeepARG database is built from CARD, ARDB and UNIPROT databases. Visit each database download disclaimer for details on comercial uses.
+      [Zenodo record 8280582 licence: cc-by-4.0]
+    test: 'deeparg: PASS (TEM 57,TETW 128 of 185 reads; LS on TEM-1 protein: TEM p=0.22 TEM p=0.22 (potential only))'
+  abricate_ncbi:
+    description: NCBI AMRFinderPlus nucleotide set as bundled with abricate 1.4.0 (db/ncbi/sequences); abricate --list date
+      2026-Apr-3 = package build, not the source release.
+    version: abricate 1.4.0 bundle (bioconda abricate-1.4.0-h05cac1d_0)
+    release_date: 2026-04-03 (package build)
+    retrieved: '2026-11-17'
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    source_sha256: 757c2b5c9a3ae432da29cb8987691da67082a5482a3ddbe6ca49cfd957217302 (bioconda repodata)
+    molecule: nucleotide
+    fasta: db/ncbi/sequences
+    fasta_sha256: 8ad5aa5610a6eb8a405aa900f1e4fce570ac0a6668674e20a79dbc35d91c0892
+    size_bytes: 8655999
+    sequences: 8232
+    builds:
+    - abricate --setupdb --datadir (BLAST nucleotide)
+    - KMA index kma_ncbi
+    licence_source: 'abricate README.md badge (software licence, GPL-2.0-only in the package metadata). The package carries
+      no licence for the bundled data. Source data terms: NCBI public domain notice, see amrfinderplus.'
+    licence_text: '[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)'
+    test: 'kma: PASS (4 templates: ncbi~~~blaEC-15~~~NG_049081.1~~~CEPHALOSPORINextended-spectrumclassCbeta-lactamaseEC-15,ncbi~~~blaEC-19~~~NG_049084.1~~~CEPHALOSPORINextended-spect);
+      abricate: PASS (blaTEM-1 100.00%)'
+  abricate_argannot:
+    description: ARG-ANNOT as bundled with abricate 1.4.0 (db/argannot/sequences); abricate --list date 2026-Apr-3 = package
+      build, not the source release.
+    version: abricate 1.4.0 bundle (bioconda abricate-1.4.0-h05cac1d_0)
+    release_date: 2026-04-03 (package build)
+    retrieved: '2026-11-17'
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    source_sha256: 757c2b5c9a3ae432da29cb8987691da67082a5482a3ddbe6ca49cfd957217302 (bioconda repodata)
+    molecule: nucleotide
+    fasta: db/argannot/sequences
+    fasta_sha256: 8269a6c3d8224677032447dc1223e4a570ffef4c81da1ebef4336fe2915f6b6c
+    size_bytes: 2196714
+    sequences: 2224
+    builds:
+    - abricate --setupdb --datadir (BLAST nucleotide)
+    - KMA index kma_argannot
+    licence_source: abricate README.md badge (software licence, GPL-2.0-only in the package metadata). The package carries
+      no licence for the bundled data. No licence or terms text for ARG-ANNOT found in abricate or its README.
+    licence_text: '[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)'
+    test: 'kma: PASS (6 templates: argannot~~~(Bla)AmpC2_Ecoli~~~CP002970:332756-333889~~~(Bla)AmpC2_Ecoli,argannot~~~(Bla)Penicillin_Binding_Protein_Ecoli~~~CP002291:664439-666340~~);
+      abricate: PASS ((Bla)blaTEM-105 99.88%)'
+
+cell_count_markers:
+  description: >-
+    The 30 essential single-copy marker genes (KEGG orthologues, protein
+    sequences) that ARGs-OAP v3 uses to estimate cell numbers. Taken from the
+    args_oap 3.2.4 bioconda package, file args_oap/db/ko30.fasta.
+  version: args_oap 3.2.4 (bioconda build pyhdfd78af_0, ko30.fasta)
+  source: https://conda.anaconda.org/bioconda/noarch/args_oap-3.2.4-pyhdfd78af_0.tar.bz2
+  member: site-packages/args_oap/db/ko30.fasta
+  # sha256 of the package archive as downloaded.
+  archive_sha256: 1f8cb9ca685ed80a7635c5e8ed36b9cd914b9cc7503a94030203aa013d47625b
+  retrieved: "2026-11-16"
+  # sha256 and size of the extracted ko30.fasta.
+  checksum: ca850df8aa4c37b19e0701c5e893058e6568b1ddaa3c0cda7ae71bd5440831db
+  size_bytes: 6303314
+  sequences: 19951
+  # Stage 2b: protein -> KEGG orthologue table from the same archive.
+  structure_member: site-packages/args_oap/db/ko30_structure.txt
+  structure_checksum: f2143093ee5b435e35fcdda9d066d2215b5a151a52c5c1772d7d6e68f7a6820f
+  structure_size_bytes: 531033
+  structure_proteins: 19950
+  # Stage 3a: licence of the package the 30 marker genes come from.
+  licence_source: LICENSE of the args_oap 3.2.4 package (same archive as ko30.fasta). The sequences are grouped by KEGG orthologue;
+    the package states no separate terms for them.
+  licence_text: |-
+    MIT License
+
+    Copyright (c) 2022 Xiaole Yin
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+taxonomy:
+  kraken2_index:
+    description: Kraken2 Standard-16 prebuilt index (RefSeq archaea, bacteria, viral, plasmid, human, UniVec_Core; capped
+      at 16 GB) with Bracken k-mer distributions, for contig species labels.
+    version: standard_16_GB_20261022
+    release_date: 2026-10-22 (build date; uploaded 2026-10-29)
+    retrieved: '2026-11-17'
+    source: https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16_GB_20261022.tar.gz
+    source_sha256: c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657
+    source_md5_check: matches published md5 98dfe7527064392b05b17999c9c084bc
+    source_size_bytes: 11989783342
+    molecule: nucleotide (k-mer index)
+    hash_k2d_md5: 0fa147839ea88aa0d77b352a3e63b70d
+    builds:
+    - prebuilt; used as is with kraken2 2.1.3 (--memory-mapping)
+    licence_source: https://benlangmead.github.io/aws-indexes/licensing
+    licence_text: Our contribution We place no restrictions of our own on the index files hosted in the genome-idx bucket.
+      You may use them, and results produced with them, for any purpose, including commercial purposes. The MIT license at
+      the top of the GitHub repository covers the code and documentation in that repository. It does not describe the terms
+      of the data the indexes are built from. Terms of the underlying data Each index is built from sequences, and often a
+      taxonomy, published by a third party. Those inputs keep their original terms, and the terms of an index follow from
+      them. The per-index pages name the sources, and many indexes ship a library_report.tsv file listing the origin of every
+      sequence. Source Used by Terms NCBI (RefSeq, GenBank, UniVec, NCBI Taxonomy) Kraken 2 Refseq collections (Viral, MinusB,
+      Standard, PlusPF, PlusPFP and their capped versions), core_nt, and most other indexes NCBI places no restrictions on
+      the use or distribution of its data, but notes that some submitters may claim patent, copyright or other intellectual
+      property rights in the sequences they submitted. See NCBI’s policies and disclaimers .
+    test: 'kraken2: PASS (4,825/4,826 read pairs classified: 92.2% Enterobacteriaceae (clade), 6.1% Escherichia, 2.2% E. coli
+      (capped 16 GB index keeps most reads at family level); test )'
+
+# One entry per host. `prefix` starts every sequence name in the combined
+# reference (<prefix>__<original id>). `source` is the NCBI genomes FTP
+# directory; the file is <accession>_<assembly_name>_genomic.fna.gz there and
+# is also checked against that directory's md5checksums.txt. `size_bytes` and
+# `sha256` refer to that .fna.gz file. `mitochondrion` is added from nuccore
+# only when the assembly does not contain it (in_assembly: false).
+host_genomes:
+  blackbird:
+    host_label: Black bird
+    species: Turdus merula
+    prefix: blackbird
+    accession: GCA_965287015.2
+    assembly_name: bTurMer3.2
+    database: GenBank (no RefSeq assembly exists; NCBI reference genome)
+    assembly_level: Chromosome
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/965/287/015/GCA_965287015.2_bTurMer3.2/GCA_965287015.2_bTurMer3.2_genomic.fna.gz
+    retrieved: "2026-11-16"
+    size_bytes: 342635510
+    sha256: 0c535450123c20e40a75455fa16945ff10b3c092af3c823256adbdb290c968b8
+    total_length_bp: 1105484060
+    sequences: 137
+    mitochondrion:
+      accession: OZ261232.2
+      in_assembly: true
+      length_bp: 18526
+  mallard:
+    host_label: Mallard
+    species: Anas platyrhynchos
+    prefix: mallard
+    accession: GCF_047663525.1
+    assembly_name: IASCAAS_PekinDuck_T2T
+    database: RefSeq (NCBI reference genome; Pekin duck, domestic mallard)
+    assembly_level: Complete Genome
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/047/663/525/GCF_047663525.1_IASCAAS_PekinDuck_T2T/GCF_047663525.1_IASCAAS_PekinDuck_T2T_genomic.fna.gz
+    retrieved: "2026-11-16"
+    size_bytes: 374257372
+    sha256: d2b8b49ebc3748ec3ac338fa55d0c046a5066996fc0f006aff8a34ebdb06a90b
+    total_length_bp: 1261986430
+    sequences: 42
+    mitochondrion:
+      accession: NC_009684.1
+      in_assembly: true
+      length_bp: 16604
+  wood_pigeon:
+    host_label: Wood pigeon
+    species: Columba palumbus
+    prefix: wood_pigeon
+    accession: GCA_990024090.1
+    assembly_name: bColPal1.ont.hap1.1
+    database: GenBank (no RefSeq assembly exists; NCBI reference genome)
+    assembly_level: Chromosome
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/990/024/090/GCA_990024090.1_bColPal1.ont.hap1.1/GCA_990024090.1_bColPal1.ont.hap1.1_genomic.fna.gz
+    retrieved: "2026-11-16"
+    size_bytes: 407802917
+    sha256: 98b48ef5fb39f8ebd7ee45cb706bdac1a3e0fd4e431f59ee6803607f920e26a5
+    total_length_bp: 1485251919
+    sequences: 1106
+    mitochondrion:
+      accession: OZ574315.1
+      in_assembly: true
+      length_bp: 17197
+  nathusius_bat:
+    host_label: Nathusius bat
+    species: Pipistrellus nathusii
+    prefix: nathusius_bat
+    accession: GCA_963693515.1
+    assembly_name: mPipNat.pri
+    database: GenBank (no RefSeq assembly exists; NCBI reference genome)
+    assembly_level: Chromosome
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/693/515/GCA_963693515.1_mPipNat.pri/GCA_963693515.1_mPipNat.pri_genomic.fna.gz
+    retrieved: "2026-11-16"
+    size_bytes: 568203598
+    sha256: 25dd69d6fcd6d3d53b4a3ec5e6a3da182f084eb3603e17f53ef5d547d6117f29
+    total_length_bp: 1804495376
+    sequences: 154
+    mitochondrion:
+      # Deposited by the same project as the assembly, which lacks it.
+      accession: OY979138.1
+      in_assembly: false
+      source: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=OY979138.1&rettype=fasta&retmode=text
+      retrieved: "2026-11-16"
+      size_bytes: 17359
+      sha256: cd703063d3c930a764857879a0f3bfbacc17c463bbdbd20ede7474e64a815439
+      length_bp: 17038
+  human:
+    host_label: Human (contamination from handling)
+    species: Homo sapiens
+    prefix: human
+    accession: GCF_009914755.1
+    assembly_name: T2T-CHM13v2.0
+    database: RefSeq
+    assembly_level: Complete Genome
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/914/755/GCF_009914755.1_T2T-CHM13v2.0/GCF_009914755.1_T2T-CHM13v2.0_genomic.fna.gz
+    retrieved: "2026-11-16"
+    size_bytes: 932691275
+    sha256: 4bd19ff56f5e3d60c800386d43ad0ed94e3e67429f07b89e5015a5742ecbf362
+    total_length_bp: 3117292070
+    sequences: 25
+    mitochondrion:
+      # The RefSeq copy of T2T-CHM13v2.0 has no chrM; use the RefSeq rCRS.
+      accession: NC_012920.1
+      in_assembly: false
+      source: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_012920.1&rettype=fasta&retmode=text
+      retrieved: "2026-11-16"
+      size_bytes: 16864
+      sha256: fc392cde8e63b4d2e3a870bb97cc0626dea33d46dfb8abdebffada040f42ec92
+      length_bp: 16569
+
+# Gut-relative reference proteomes (2026-11-19). Used only to decide which
+# PHI-base plant-pathogen proteins are "pathogen-diagnostic": a protein counts
+# as diagnostic when it has no DIAMOND blastp homolog at or above
+# plant_pathogen.thresholds.diagnostic_min_identity in any proteome below.
+# E. coli K-12 is the Prodigal call already present in the Stage 3a container
+# (tests/k12_proteins.faa); the other five are RefSeq _protein.faa.gz files.
+gut_relative_proteomes:
+  ecoli_E2348_69:
+    organism: Escherichia coli O127:H6 str. E2348/69 (EPEC)
+    assembly: GCF_000026545.1_ASM2654v1
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/026/545/GCF_000026545.1_ASM2654v1/GCF_000026545.1_ASM2654v1_protein.faa.gz
+    sha256: 1c86079a43d649bcebb6b4b3b5f62faea376d244b7caec9b179845265cc5afc5
+    sequences: 4657
+    retrieved: '2026-11-19'
+  salmonella_LT2:
+    organism: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+    assembly: GCF_000006945.2_ASM694v2
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/006/945/GCF_000006945.2_ASM694v2/GCF_000006945.2_ASM694v2_protein.faa.gz
+    sha256: b798c14a2a74ae817c38075ada53c63298d5f69eb43370e88d462aca975e7e27
+    sequences: 4554
+    retrieved: '2026-11-19'
+  klebsiella_HS11286:
+    organism: Klebsiella pneumoniae subsp. pneumoniae HS11286
+    assembly: GCF_000240185.1_ASM24018v2
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/240/185/GCF_000240185.1_ASM24018v2/GCF_000240185.1_ASM24018v2_protein.faa.gz
+    sha256: 3436b5bc8de90c6bb01895320ed91137f3f78e847ff330f962ef606f3b70ac22
+    sequences: 5779
+    retrieved: '2026-11-19'
+  enterobacter_ATCC13047:
+    organism: Enterobacter cloacae subsp. cloacae ATCC 13047
+    assembly: GCF_000025565.1_ASM2556v1
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/025/565/GCF_000025565.1_ASM2556v1/GCF_000025565.1_ASM2556v1_protein.faa.gz
+    sha256: 2a8a8c919696ec137a17157499f884485c3caaf601db8f90474039343d2eea4b
+    sequences: 5175
+    retrieved: '2026-11-19'
+  citrobacter_ICC168:
+    organism: Citrobacter rodentium ICC168
+    assembly: GCF_000027085.1_ASM2708v1
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/027/085/GCF_000027085.1_ASM2708v1/GCF_000027085.1_ASM2708v1_protein.faa.gz
+    sha256: 143bbb1f73dbc60e8fccc6a1389d7cb2ca700a25a2c95aede576d274a1c37fa8
+    sequences: 4735
+    retrieved: '2026-11-19'
+
+# Erwiniaceae reference genomes for the Stage 3n contig comparison.
+# NCBI RefSeq, fetched 2026-11-19. Each entry is the RefSeq-designated
+# reference or representative genome of its species, except the two
+# Erwinia amylovora strains, which are named in the analysis request.
+erwiniaceae_references:
+  erwinia_amylovora_CFBP1430:
+    accession: GCF_000091565.1
+    organism: "Erwinia amylovora CFBP1430"
+    strain: "CFPB1430"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM9156v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/091/565/GCF_000091565.1_ASM9156v1/GCF_000091565.1_ASM9156v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 2a5b4a3424a1bc4989ed163898a50b8c3dcafbdba7eb0bc7983b751284d23ddc
+      bytes: 1134114
+      sequences: 2
+    protein:
+      suffix: protein.faa.gz
+      sha256: 8bfef5da0ce8fb3b1cf301a6c1fc042e0f4eccab7bdd45a328ec7ade63437653
+      bytes: 710757
+      sequences: 3293
+    gff:
+      suffix: genomic.gff.gz
+      sha256: 6e965b909b46b9b1e109572e26d72bc44200225c20d215db844d3322024cbf86
+      bytes: 321689
+  erwinia_amylovora_ATCC49946:
+    accession: GCF_000027205.1
+    organism: "Erwinia amylovora ATCC 49946"
+    strain: "ATCC 49946"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM2720v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/027/205/GCF_000027205.1_ASM2720v1/GCF_000027205.1_ASM2720v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 6b57b322a33256a0c7a0ed984892982786ede49bbd32262b4fd009576e724244
+      bytes: 1155391
+      sequences: 3
+    protein:
+      suffix: protein.faa.gz
+      sha256: ab37021335703492d4967a846608421f03629ac855bfbce194867b6499ce0d9e
+      bytes: 726429
+      sequences: 3373
+    gff:
+      suffix: genomic.gff.gz
+      sha256: 2502c2ab9ddc2e27892755274b640f637436e1f8b295e6c4a585654d1f061555
+      bytes: 327622
+  erwinia_aphidicola_JCM21238:
+    accession: GCF_054780415.1
+    organism: "Erwinia aphidicola"
+    strain: "JCM 21238"
+    assembly_level: "Contig"
+    assembly_name: ASM5478041v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/054/780/415/GCF_054780415.1_ASM5478041v1/GCF_054780415.1_ASM5478041v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 92fdab9cd933d3c55f925ecbc43c55264f5af32c2b28816964c56015c3b9f241
+      bytes: 1400767
+      sequences: 20
+    protein:
+      suffix: protein.faa.gz
+      sha256: af328932dffc10c14206f342723937119fbb36c1de0e01f8b3f244e7ea0768f0
+      bytes: 925750
+      sequences: 4275
+    gff:
+      suffix: genomic.gff.gz
+      sha256: 0c4364ade2cab98caea1a32f482a1a758aebad9150bd2e0ed34a89d4ec1786c1
+      bytes: 439076
+  erwinia_tasmaniensis_Et1_99:
+    accession: GCF_000026185.1
+    organism: "Erwinia tasmaniensis Et1/99"
+    strain: "Et1/99"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM2618v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/026/185/GCF_000026185.1_ASM2618v1/GCF_000026185.1_ASM2618v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: f87533a1a94d35af7d09f3ed8d3f2c9ed5227bb8982dc4b33e8d87ed4b516741
+      bytes: 1208207
+      sequences: 6
+    protein:
+      suffix: protein.faa.gz
+      sha256: 0642d15fa8700bf81ea3da6905a93df0755ef1d71c24c6de73704c39850f9982
+      bytes: 763532
+      sequences: 3591
+    gff:
+      suffix: genomic.gff.gz
+      sha256: dcd6804a41de07522d33e1ecf781200f81140302a222d36fe77984ff08601450
+      bytes: 341535
+  erwinia_billingiae_Eb661:
+    accession: GCF_000196615.1
+    organism: "Erwinia billingiae Eb661"
+    strain: "Eb661"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM19661v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/196/615/GCF_000196615.1_ASM19661v1/GCF_000196615.1_ASM19661v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 0aedc7e26eb874ad09e16b48100e7e6a7d9c04cbd329f89f4add884b76b13cea
+      bytes: 1590221
+      sequences: 3
+    protein:
+      suffix: protein.faa.gz
+      sha256: 5965df42e4d7563eba90460ff00a1ba6e8a73b09614e823cb7b65ea4a7b3991e
+      bytes: 1039939
+      sequences: 4836
+    gff:
+      suffix: genomic.gff.gz
+      sha256: f8823aa2829bc705cdedde7831546f6f673c79467d4ace3a79e367fc7e004b81
+      bytes: 467874
+  erwinia_persicina_Cp2:
+    accession: GCF_019844095.1
+    organism: "Erwinia persicina"
+    strain: "Cp2"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM1984409v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/019/844/095/GCF_019844095.1_ASM1984409v1/GCF_019844095.1_ASM1984409v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: ed1a1e2cc447e27bdd65c1cf868355f51ab9411221659d9edcc8680d80e19eb8
+      bytes: 1421223
+      sequences: 2
+    protein:
+      suffix: protein.faa.gz
+      sha256: a252e5adb3458ace4e55fd3c5f1040bc2a923bd1ec97efe1ebc26aa336a381bd
+      bytes: 923771
+      sequences: 4280
+    gff:
+      suffix: genomic.gff.gz
+      sha256: 6aabf56bbb3c56544631bc1ccaee13713aca3f13bfa98273c14bc4966b072836
+      bytes: 438936
+  erwinia_rhapontici_BY21311:
+    accession: GCF_020683125.1
+    organism: "Erwinia rhapontici"
+    strain: "BY21311"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM2068312v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/020/683/125/GCF_020683125.1_ASM2068312v1/GCF_020683125.1_ASM2068312v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: b1d4a7ca9548f681e3faedc5219833630a80fa695d50843ad9563d0a28adb286
+      bytes: 1529920
+      sequences: 2
+    protein:
+      suffix: protein.faa.gz
+      sha256: 67473e6260d984b2211353eb5880a78affff88640bf598abcd1202fe07cd421b
+      bytes: 996701
+      sequences: 4618
+    gff:
+      suffix: genomic.gff.gz
+      sha256: 1a3c26432771249f945edae6340c79ff85a58ea0b5f079ae204f8331ce81747d
+      bytes: 463612
+  pantoea_agglomerans_FDAARGOS1447:
+    accession: GCF_019048385.1
+    organism: "Pantoea agglomerans"
+    strain: "FDAARGOS 1447"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM1904838v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/019/048/385/GCF_019048385.1_ASM1904838v1/GCF_019048385.1_ASM1904838v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: d50e7252ee6b7839cbc320867a6eb2377a7a00cb37983fc9b5f2df944a8101e9
+      bytes: 1387805
+      sequences: 3
+    protein:
+      suffix: protein.faa.gz
+      sha256: 2643cd3bd5daadda80f19458cae0bdd99948b4a54364bbfcb7161bf97b97ea54
+      bytes: 899998
+      sequences: 4211
+    gff:
+      suffix: genomic.gff.gz
+      sha256: f1646b08f0049fb4257ae8033c1fa5abfd7720def91fd9bc1c03b226f09485d0
+      bytes: 428464
+  pantoea_ananatis_PA13:
+    accession: GCF_000233595.1
+    organism: "Pantoea ananatis PA13"
+    strain: "PA13"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM23359v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/233/595/GCF_000233595.1_ASM23359v1/GCF_000233595.1_ASM23359v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 8df7b7f64eb3410868b69a549afc1208f6dfa29c3ed41a2c29ed320d085c544f
+      bytes: 1446318
+      sequences: 2
+    protein:
+      suffix: protein.faa.gz
+      sha256: 4c8a2ba69ffe047380c833bd1b3ff087a0cf3d366b45a252f0913abfeecacbe1
+      bytes: 933615
+      sequences: 4434
+    gff:
+      suffix: genomic.gff.gz
+      sha256: b9129d2e3d4f749f214a256c04d675b2a8852ff6b047c395346230004f851bfb
+      bytes: 442811
+  # ANI panel only (frugivore_bins.ani_references), not part of the Stage 3n
+  # erwiniaceae comparison, so only the genomic file is pinned. Same assembly
+  # the plant taxa screen uses (config/plant_pathogen_taxa.tsv), and the
+  # sha256 and byte count below are the ones recorded there.
+  pantoea_stewartii_ZJ_FGZX1:
+    accession: GCF_011044475.1
+    organism: "Pantoea stewartii"
+    strain: "ZJ-FGZX1"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM1104447v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/011/044/475/GCF_011044475.1_ASM1104447v1/GCF_011044475.1_ASM1104447v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: b14d28447a7a65429bab0973600e54bba599323f633c892a80f036d65c7a4217
+      bytes: 1479676
+      sequences: 3
+  lonsdalea_populi_L6_4B:
+    accession: GCF_003730085.1
+    organism: "Lonsdalea populi"
+    strain: "L6_4B"
+    assembly_level: "Contig"
+    assembly_name: ASM373008v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/003/730/085/GCF_003730085.1_ASM373008v1/GCF_003730085.1_ASM373008v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: 1df81b180e00f4d414cb49731cb113932263037476af5e1d9ffbdb06b7ffabc9
+      bytes: 1101553
+      sequences: 48
+    protein:
+      suffix: protein.faa.gz
+      sha256: be1f618389c8b0294deab1a9957a29ac8981e33377641d779d48137447dff7ac
+      bytes: 690043
+      sequences: 3139
+    gff:
+      suffix: genomic.gff.gz
+      sha256: f836bbdb9a17250ea02fdb5698d17162cdc0e828cdf324ee5bc2d6c2197568ca
+      bytes: 326160
+  lonsdalea_populi_N_5_1:
+    accession: GCF_015999465.1
+    organism: "Lonsdalea populi"
+    strain: "N-5-1"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM1599946v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/015/999/465/GCF_015999465.1_ASM1599946v1/GCF_015999465.1_ASM1599946v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: c5aa61f3f77539b320d4d6e377b17483834d90f8d1071b256b8a16a7b1e633e1
+      bytes: 1141698
+      sequences: 1
+    protein:
+      suffix: protein.faa.gz
+      sha256: 8fea70e5e20af8e62ff691a1ad210fe25dafebe8d4c2bb1cbc9293e0672cda68
+      bytes: 712847
+      sequences: 3242
+    gff:
+      suffix: genomic.gff.gz
+      sha256: ca727ec69140bb8279dc5821987cb649e988712b068712848cfb6b7f7f20f553
+      bytes: 343862
+  duffyella_gerundensis_AR:
+    accession: GCF_020342335.1
+    organism: "Duffyella gerundensis"
+    strain: "AR"
+    assembly_level: "Complete Genome"
+    assembly_name: ASM2034233v1
+    base_url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/020/342/335/GCF_020342335.1_ASM2034233v1/GCF_020342335.1_ASM2034233v1
+    genomic:
+      suffix: genomic.fna.gz
+      sha256: c8044824334ad82c21d517a1d9638f0d53a0c9dab82e4ed3e251aad6177cae6c
+      bytes: 1306047
+      sequences: 3
+    protein:
+      suffix: protein.faa.gz
+      sha256: 8a91dff81df0249805bc3c2c6dafca9f859f358f9cd1289c96e45d4f0915c454
+      bytes: 855459
+      sequences: 3969
+    gff:
+      suffix: genomic.gff.gz
+      sha256: def1428f67bd18e90f588f48a1a090aa12f8f06c2b90c634d6d7fe79861b2b23
+      bytes: 402328
+  vfdb:
+    description: VFDB virulence factors, nucleotide, as bundled with abricate 1.4.0 (db/vfdb/sequences); abricate --list
+      date 2026-Apr-3 = package build, not the source release.
+    version: abricate 1.4.0 bundle (bioconda abricate-1.4.0-h05cac1d_0)
+    release_date: 2026-04-03 (package build)
+    retrieved: '2026-11-19'
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    molecule: nucleotide
+    fasta: abricate/vfdb/sequences
+    fasta_sha256: e827dddb1841f7d31cd1bcf03dbfd45a0959648786ee70ae21a647475de15dce
+    size_bytes: 6572149
+    sequences: 4592
+    builds:
+    - abricate --setupdb --datadir (BLAST nucleotide, copied with the FASTA)
+    - KMA index, by rule virulence_kma_index (results/stage3f_virulence/db)
+    licence_source: 'abricate README.md badge (software licence, GPL-2.0-only in the package metadata). The package carries
+      no licence for the bundled data. Source data terms: VFDB is free for academic use, see http://www.mgc.ac.cn/VFs/.'
+    licence_text: '[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)'
+  victors:
+    description: Victors virulence factors, nucleotide, as bundled with abricate 1.4.0 (db/victors/sequences).
+    version: abricate 1.4.0 bundle (bioconda abricate-1.4.0-h05cac1d_0)
+    release_date: 2026-04-03 (package build)
+    retrieved: '2026-11-19'
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    molecule: nucleotide
+    fasta: abricate/victors/sequences
+    fasta_sha256: a3a94ca4d26f0db460d7794d87142996c6a2e024a6b44159db12ec51bb927342
+    size_bytes: 7295143
+    sequences: 4545
+    builds:
+    - abricate --setupdb --datadir (BLAST nucleotide, copied with the FASTA)
+    - KMA index, by rule virulence_kma_index
+    licence_source: abricate README.md badge. The package carries no licence for the bundled data; Victors (PHIDIAS) states
+      free access for research use.
+    licence_text: '[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)'
+  ecoli_vf:
+    description: E. coli virulence factor set, nucleotide, as bundled with abricate 1.4.0 (db/ecoli_vf/sequences); carries
+      the pathotype markers (eae, tir, esp*, stx*, elt*, est*, aggR, ipaH, astA).
+    version: abricate 1.4.0 bundle (bioconda abricate-1.4.0-h05cac1d_0)
+    release_date: 2026-04-03 (package build)
+    retrieved: '2026-11-19'
+    source: https://conda.anaconda.org/bioconda/noarch/abricate-1.4.0-h05cac1d_0.conda
+    molecule: nucleotide
+    fasta: abricate/ecoli_vf/sequences
+    fasta_sha256: dfb39a5b0e3c86ae66aa387098cb868128275aaa6c5c2c18f4f792ceef29dcd0
+    size_bytes: 3993076
+    sequences: 2701
+    builds:
+    - abricate --setupdb --datadir (BLAST nucleotide, copied with the FASTA)
+    - KMA index, by rule virulence_kma_index
+    licence_source: abricate README.md badge. The package carries no licence for the bundled data.
+    licence_text: '[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)'
+  phibase:
+    description: PHI-base pathogen-host interactions, protein. Stage 3f screens the virulence subset built by rule
+      virulence_phibase_subset (phenotype reduced virulence, loss of pathogenicity, effector / plant avirulence
+      determinant or increased virulence; 7,636 of 10,023 proteins, 3,776 plant and 3,692 animal hosts).
+    version: PHI-base 4.19
+    release_date: '2026-03-01'
+    retrieved: '2026-11-19'
+    source: https://github.com/PHI-base/data (releases/phi-base_v4-19_2026-03-01.fas, phi-base_v4-19_2026-03-25.csv)
+    molecule: protein
+    fasta: phibase/phi-base_v4-19_2026-03-01.fas
+    fasta_sha256: a4f9585b0e82ad13ae26d8f86dc1767c31b4ee98da0a344c963fca39dc1e4bde
+    table: phibase/phi-base_v4-19_2026-03-25.csv
+    table_sha256: ddef5db169a91a432831f51a88b1042209ee46717e39546a6258399496d32ffc
+    size_bytes: 6132631
+    sequences: 10023
+    builds:
+    - virulence subset + protein metadata + DIAMOND database, by rule virulence_phibase_subset
+    licence_source: LICENSE file in the PHI-base/data repository
+    licence_text: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+# Functional genomics of the Stage 3m bins (target `funcgen`, 2026-11-21). Set up under
+# WORKDIR/birds-bat-funcgen-1121/db (config `funcgen:`), outside the repository and not copied
+# to S3. Archives were streamed into gunzip / tar (gzip CRC checked); sha256 is of the downloaded archive stream.
+functional:
+  eggnog:
+    description: eggNOG 5.0.2 eggNOG-mapper database (orthology annotation, COG, KEGG, CAZy, Pfam, GO) and its DIAMOND
+      protein database, read by eggNOG-mapper 2.1.13.
+    version: emapperdb-5.0.2
+    release_date: '2021-03-02 (server Last-Modified)'
+    retrieved: '2026-11-21'
+    source: http://eggnog5.embl.de/download/emapperdb-5.0.2/ (eggnog.db.gz, eggnog_proteins.dmnd.gz, eggnog.taxa.tar.gz)
+    source_sha256:
+      eggnog.db.gz: 20fd3e57d96ab19f2094131e859cb0f2e634e10f594c01ef34335076317a8e0a
+      eggnog_proteins.dmnd.gz: c74fe142c6d0f1c749a086f754f1658874c0a52d0927626b9d263098c136b320
+      eggnog.taxa.tar.gz: ead5f9f1cb42a51a990c3980fcb272a2f6c07b41c75654739e799d96a190a7f3
+    source_size_bytes:
+      eggnog.db.gz: 6776977123
+      eggnog_proteins.dmnd.gz: 5208806170
+      eggnog.taxa.tar.gz: 72797584
+    licence_source: eggNOG 5.0 website / Huerta-Cepas et al. 2019, Nucleic Acids Res 47:D309
+    licence_text: not recorded (no licence file is distributed with the emapperdb download)
+  gtdbtk:
+    description: GTDB-Tk reference package for GTDB release 220 (markers, MSA, pplacer reference trees, skani
+      representative genomes, taxonomy), read by GTDB-Tk 2.4.1.
+    version: release 220 (gtdbtk_r220_data)
+    retrieved: '2026-11-21'
+    source: https://data.gtdb.ecogenomic.org/releases/release220/220.0/auxillary_files/gtdbtk_package/full_package/gtdbtk_r220_data.tar.gz
+    source_sha256: c72b74e1aa954967415765f451efafd8655af88ca01a23cac9c2fe4c23dbc642
+    source_size_bytes: 108491169765
+    note: Release 226 (141 GB) was not used because, with eggNOG, it would have left under 30 GB free on the shared
+      disk. Downloaded with 10 parallel ranged requests (the server limits each connection to ~5 MB/s).
+    licence_source: GTDB website (gtdb.ecogenomic.org, About)
+    licence_text: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)

@@ -1,0 +1,11 @@
+# Snakemake profile of the CSC route (used with --workflow-profile config/csc/profile instead of profiles/default).
+# No software deployment: the rules' conda: lines are ignored and every tool is found on PATH (CSC modules +
+# the Tykky environments of envs/csc/), set up by scripts/csc/run_*.sh.
+printshellcmds: true
+keep-going: true
+rerun-incomplete: true
+show-failed-logs: true
+rerun-triggers: mtime
+# No job metadata in .snakemake/metadata: storing it makes Snakemake run `conda info` for every rule with a conda:
+# line, and there is no conda on CSC (found in the simulated run, 2026-12-03). The route reruns on mtime only.
+drop-metadata: true

@@ -1,0 +1,6 @@
+# NCBI (Kraken2) names of contigs converted to GTDB names before the contigs are matched to the plant-pathogen list of
+# patch 16 (config/csc/post/plant_list_patch16.tsv; scripts/csc/post/plant_contigs_16.py). The list is written in NCBI
+# names, so a contig matches on its own Kraken2 name and no conversion is needed; patch 12's file is not used because
+# its rows point at labels of the human and animal list. No row is written from memory: a pair in the output
+# name_pairs_in_bins.tsv with agree = no is a candidate row, to be added after review.
+ncbi_name	ncbi_rank	gtdb_name	target_label	basis	note

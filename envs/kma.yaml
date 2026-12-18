@@ -1,0 +1,7 @@
+name: kma
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - kma==1.4.15

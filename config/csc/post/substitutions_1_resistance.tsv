@@ -1,0 +1,31 @@
+# Patch 1 (resistance categories): the only lines of the base pipeline's scripts that change when they run on a
+# CSC set (scripts/csc/post/firstms.py). Columns: script, old (exact text, must occur `count` times), new, count, note.
+script	old	new	count	note
+megares_curation_draft.py	HOSTS = ["mallard", "blackbird", "nathusius_bat", "wood_pigeon", "blank"]	HOSTS = {hosts}	1	host groups of the set (+ blank)
+megares_curation_draft.py	SETS = [("mallard", ""), ("blackbird", "_blackbird"), ("nathusius_bat", "_nathusius_bat"), ("wood_pigeon", "_wood_pigeon")]	SETS = {sets_pairs}	1	host sets of the set: per-group tables stage3b_reads_<group>/, stage3c_assembly_<group>/
+resistome_curated.py	HOSTS = ["mallard", "blackbird", "nathusius_bat", "wood_pigeon", "blank"]	HOSTS = {hosts}	1	host groups of the set (+ blank)
+resistome_curated.py	SETS = [("mallard", ""), ("blackbird", "_blackbird"), ("nathusius_bat", "_nathusius_bat"), ("wood_pigeon", "_wood_pigeon")]	SETS = {sets_pairs}	1	host sets of the set: per-group tables stage3b_reads_<group>/, stage3c_assembly_<group>/
+level_comparison.py	HOSTS = ["mallard", "blackbird", "nathusius_bat", "wood_pigeon", "blank"]	HOSTS = {hosts}	1	host groups of the set (+ blank)
+level_comparison.py	SETS_3B = [("mallard", ""), ("blackbird", "_blackbird"), ("nathusius_bat", "_nathusius_bat"), ("wood_pigeon", "_wood_pigeon")]	SETS_3B = {sets_pairs}	1	host sets of the set
+read_supported_acquired.py	SETS = [("mallard", ""), ("blackbird", "_blackbird"), ("nathusius_bat", "_nathusius_bat"), ("wood_pigeon", "_wood_pigeon")]	SETS = {sets_pairs}	1	host sets of the set
+card_acquired.py	SETS = ["", "_blackbird", "_nathusius_bat", "_wood_pigeon"]  # megares_curation.smk MC_SETS (mallard = "")	SETS = {sets_suffixes}	1	table-folder suffixes of the set's host groups
+card_acquired.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+card_acquired.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+acquired_genes_v3.py	SETS = ["", "_blackbird", "_nathusius_bat", "_wood_pigeon"]  # megares_curation.smk MC_SETS (mallard = "")	SETS = {sets_suffixes}	1	table-folder suffixes of the set's host groups
+acquired_genes_v3.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+acquired_genes_v3.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+acquired_v3_calls.py	SETS = ["", "_blackbird", "_nathusius_bat", "_wood_pigeon"]  # megares_curation.smk MC_SETS (mallard = "")	SETS = {sets_suffixes}	1	table-folder suffixes of the set's host groups
+acquired_v3_calls.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+acquired_v3_calls.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+make_table4_v2.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+make_table4_v2.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+card_acquired.py	N_BINS, N_ANIMALS = 509, 60	N_BINS, N_ANIMALS = {n_bins}, {n_animals}	1	counts of the set, read from the same tables
+acquired_genes_v3.py	N_BINS, N_ANIMALS = 509, 60	N_BINS, N_ANIMALS = {n_bins}, {n_animals}	1	counts of the set, read from the same tables
+acquired_v3_calls.py	N_BINS = 509	N_BINS = {n_bins}	1	bacterial analysis bins of the set, read from the same table
+make_table4_v2.py	N_BINS = 509	N_BINS = {n_bins}	1	bacterial analysis bins of the set, read from the same table
+intrinsic_genes_card.py	order = {"mallard": 0, "blackbird": 1, "nathusius_bat": 2, "wood_pigeon": 3}	order = {host_order}	1	sort order of the set's host groups
+bin_omes.py	HOSTS = ("mallard", "blackbird", "nathusius_bat", "wood_pigeon")	HOSTS = {hosts_tuple}	1	host groups of the set
+bin_roles.py	GROUP_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	GROUP_ORDER = list({hosts_tuple})	1	host groups of the set
+bin_function_table.py	HOST_GROUP_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	HOST_GROUP_ORDER = list({hosts_tuple})	1	host groups of the set
+megares_curation_apply.py	    base = dict(by_group[g])	    if g not in by_group:  # CSC: group not hit in this set; scripts/csc/post/curation_review.py adds its base-pipeline rows\n        continue\n    base = dict(by_group[g])	1	accession overrides of a group the set did not hit are skipped here and added back from config/megares_curation.tsv
+make_table4_v2.py	if sum(n_animals.values()) != 60:	if sum(n_animals.values()) != {n_animals}:	1	analysed animals of the set, from level_comparison/genes.tsv (firstms.py)

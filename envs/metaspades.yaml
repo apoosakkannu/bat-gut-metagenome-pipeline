@@ -1,0 +1,7 @@
+name: metaspades
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - spades==4.0.0

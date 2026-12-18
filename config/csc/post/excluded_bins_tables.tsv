@@ -1,0 +1,73 @@
+# Tables patch 10 writes a filtered copy of (scripts/csc/post/rules/p10_excluded_bins.smk, scripts/csc/post/excluded_bins.py).
+#
+# One row per table that lists bins, contigs or patch 9 target rows. The filtered copy is written to
+# results/public_bats_csc/post/<set>/excluded_bins/filtered/<table> with the rows of a left-out bin, of a contig of a
+# left-out bin, or of a left-out target removed; every other row and column is as in the source, which is not touched.
+#
+#   table        path under results/public_bats_csc/post/<set>/, or tables/<file> for the tables job's contig tier
+#                tables under results/public_bats_csc/tables/<set>/ (scripts/csc/contig_tables.py)
+#   kind         bin | contig | target | kraken_profile (recounted, not row-filtered; see excluded_bins.py)
+#   columns      the key columns: bin_id=<col>, or run=<col>;bin=<col>, or run=<col>;contig=<col>, or label=<col>
+#   produced_by  the rule writing the source; a row whose rule is not in the workflow (a later patch) is skipped
+#                and listed in excluded_bins/filtered/coverage.tsv. `tables_job`: filtered when the file exists.
+#
+# Aggregates (per host group, per diet, per sample counts, gene or family lists with bins in a cell) are not on
+# this list: a row filter cannot correct them. The bin-level ones are rerun on the filtered tables by the rules of
+# patch 10 (Table 3, Tables 4-5, S5a-d, patch 8); the others are listed in docs/csc/post/p10_excluded_bins.md.
+table	kind	columns	produced_by	note
+paper/work/S4_bins.tsv	bin	bin_id=bin_id	post_paper_s4	S4, every refined bin
+paper/work/S3c_bin_gtdb.tsv	bin	bin_id=bin_id	post_paper_s3c	S3c, GTDB-Tk lineage per bin
+paper/work/S11b_public_bat_bins.tsv	bin	bin_id=bin_id	post_paper_s11	S11b, bins of the public bats
+stage3m_binning/all/bins.tsv	bin	run=run_accession;bin=bin	post_binning_tables	every refined bin
+stage3m_binning/analysis/all/bins.tsv	bin	run=run_accession;bin=bin	post_binning_analysis_tables	analysis bins
+bin_domain_check/bin_domain_check.tsv	bin	bin_id=bin_id	post_bin_domain_check	
+bin_function_table/bin_function_table.tsv	bin	bin_id=bin_id	post_bins_na	input of Tables 4-5 and S5
+bin_function_table/bin_function_table_shortlist.tsv	bin	bin_id=bin_id	post_bin_function_table	
+bin_function_table/bin_function_table_shortlist_bacteria_only.tsv	bin	bin_id=bin_id	post_bin_function_table	
+bin_function_table/bin_function_table_excluded.tsv	bin	bin_id=bin_id	post_bin_function_table	bins the function table itself leaves out
+bin_function_table/bin_function_table_excluded_bacteria_only.tsv	bin	bin_id=bin_id	post_bin_function_table	
+bin_omes/bin_omes.tsv	bin	run=run_accession;bin=bin	post_bin_omes	
+bin_omes/bin_omes_for_tables.tsv	bin	run=run_accession;bin=bin	post_bins_na	
+bin_roles/bin_roles.tsv	bin	bin_id=bin_id	post_bin_roles	
+funcgen/funcgen_bins.tsv	bin	bin_id=bin_id	post_funcgen_tables	
+funcgen/ko_counts.tsv	bin	bin_id=bin_id	post_funcgen_tables	input of S5c
+funcgen/kegg_modules.tsv	bin	bin_id=bin_id	post_funcgen_tables	
+funcgen/kegg_modules_matrix.tsv	bin	bin_id=bin_id	post_funcgen_tables	
+funcgen/cog_categories.tsv	bin	bin_id=bin_id	post_funcgen_tables	
+funcgen/cazy_families.tsv	bin	bin_id=bin_id	post_funcgen_tables	input of S5d
+bin_phylogeny/selected_bins.tsv	bin	bin_id=bin_id	post_bin_phylogeny_select	the tree is not rebuilt (docs)
+bin_phylogeny/excluded_bins.tsv	bin	bin_id=bin_id	post_bin_phylogeny_select	bins the tree selection leaves out
+bin_phylogeny/bin_tips.tsv	bin	bin_id=bin_id	post_bin_phylogeny_cluster	
+bin_phylogeny/clusters.tsv	bin	bin_id=bin_id	post_bin_phylogeny_cluster	
+bin_phylogeny/tip_sources.tsv	bin	bin_id=tip	post_bin_phylogeny_msa	reference tips are kept
+bin_phylogeny/bin_phylogeny_annotation.tsv	bin	bin_id=tip	post_bin_phylogeny_annotation	reference tips are kept
+plant_taxa_screen/bins_selected.tsv	bin	run=run_accession;bin=bin	post_plant_taxa_screen_bins	
+plant_taxa_screen/plant_taxa_bin_screen.tsv	bin	run=run_accession;bin=bin	post_plant_taxa_screen_table	
+plant_interaction_profile/plant_interaction_bins.tsv	bin	bin_id=bin_id	post_plant_interaction_profile	
+plant_interaction_profile/plant_interaction_flagged_bins.tsv	bin	bin_id=bin_id	post_plant_interaction_profile	
+stage3f_virulence_lens/virulence_lens_by_bin.tsv	bin	run=run_accession;bin=bin	post_virulence_lens_tables	per-bin virulence
+stage3f_virulence_lens/virulencefinder_lens_by_bin.tsv	bin	run=run_accession;bin=bin	post_virulencefinder_lens	
+virulence_families/virulence_families_bin_flags.tsv	bin	bin_id=bin_id	post_virulence_families_na	
+virulence_merged/virulence_merged_bins.tsv	bin	run=run_accession;bin=bin	post_virulence_merged_calls	per-bin virulence, five sources
+pathogens_extended/pathogen_bins_extended.tsv	bin	bin_id=bin_id	post_pathogen_extended	S12f
+pathogens_extended/pathogen_taxa_extended.tsv	target	label=label	post_pathogen_extended	S12a: left-out target rows removed
+pathogens_extended/plant_taxa_table.tsv	target	label=label	post_pathogen_extended	S12c
+pathogens_extended/taxa_by_diet.tsv	target	label=label	post_pathogen_extended	S12d
+contig_domain/contig_domain.tsv	contig	run=run_accession;contig=contig	post_contig_domain	every contig with its Kraken2 domain and bin
+contig_domain/contig_domain_labels.tsv.gz	contig	run=run_accession;contig=contig	post_contig_domain	
+stage3c_assembly/hits_card_internal.tsv	contig	run=run_accession;contig=contig	post_stage3c_tables	contig resistance hits
+resistome_curated/hits.tsv	contig	run=run_accession;contig=contig	post_resistome_curated	contig hits only; read hits have no contig and stay
+resistome_curated/single_database.tsv	contig	run=run_accession;contig=contig	post_resistome_curated	
+acquired_tables/acquired_v3_selected_calls.tsv	contig	run=run_accession;contig=contig	post_acquired_v3_calls	
+acquired_tables/card_acquired_v2_selected_genes.tsv	contig	run=run_accession;contig=contig	post_card_acquired_v2	
+stage3f_virulence_lens/virulence_lens_contigs.tsv	contig	run=run_accession;contig=contig	post_virulence_lens_tables	
+stage3f_virulence_lens/virulencefinder_lens_contigs.tsv	contig	run=run_accession;contig=contig	post_virulencefinder_lens	
+virulence_families/no_plant_taxa_contigs.tsv	contig	run=run_accession;contig=contig	post_no_plant_taxa_contigs	
+virulence_merged/virulence_merged_contigs.tsv	contig	run=run_accession;contig=contig	post_virulence_merged_calls	input of the patch 8 rerun
+virulence_merged/virulence_lens_contigs_merged.tsv	contig	run=run_accession;contig=contig	post_virulence_merged_lens	
+plant_taxa_contigs/plant_taxa_contig_hits.tsv	contig	run=run_accession;contig=contig	post_plant_taxa_contigs_table	
+tables/contig_screens_ge500.tsv	contig	run=sample;contig=contig	tables_job	contig tier table, set B >= 500 bp
+tables/supporting_info/contig_screens_ge500_other_domains.tsv	contig	run=sample;contig=contig	tables_job	
+tables/supporting_info/contig_screens_200_499.tsv	contig	run=sample;contig=contig	tables_job	
+tables/kraken2_contig_profile_all.tsv	kraken_profile		tables_job	recounted without the left-out contigs
+tables/kraken2_contig_profile_ge500.tsv	kraken_profile		tables_job	

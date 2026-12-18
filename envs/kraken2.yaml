@@ -1,0 +1,10 @@
+name: kraken2
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - kraken2==2.1.3
+  # Transitive packages pinned to their locked versions so every package passes the 7-day package-age gate (2026-11-16).
+  - lz4-c==1.10.0
+  - rsync==3.5.1

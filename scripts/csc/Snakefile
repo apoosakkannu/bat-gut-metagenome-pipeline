@@ -1,0 +1,83 @@
+"""CSC Roihu route of the second paper (81 public bats, latest versions): download, fastp, MEGAHIT, mapping, Kraken2
+host labels, MetaBAT2 + MaxBin2 + CONCOCT, metaWRAP refinement, CheckM2 and GTDB-Tk, with the rules of the
+workflow unchanged.
+
+Why a separate entry file: workflow/Snakefile includes ~120 modules, and several of them read workstation files
+when the workflow is parsed (for example frugivore_bins.smk reads results/stage3m_binning/all/bins.tsv and
+blank_read_origin.smk needs the blanks' host-free reads). On a fresh CSC checkout those files do not exist, so
+workflow/Snakefile cannot even start there. This file includes only the modules of this route.
+
+`scripts/csc/scripts` is a link to workflow/scripts, because rules that name a script through workflow.basedir
+expect it next to the main Snakefile.
+Run (scripts/csc/run_*.sh do this):
+  snakemake -s scripts/csc/Snakefile <target> --workflow-profile config/csc/profile \
+    --configfile config/config.yaml config/csc/csc.yaml <runtime.yaml>
+"""
+import json
+import os
+import platform
+
+from snakemake.utils import min_version, validate
+
+min_version("8.30.0")
+
+# Rule shells: scripts/csc/bin before the Snakemake container's own bin/ (python of the genes step, test job 3712347).
+include: "rules/shell_path.smk"
+
+
+configfile: "config/config.yaml"
+
+
+# csc_host (config/csc/csc.yaml) is not a key of the workflow's schema: take it out before validation.
+CSC_HOST = config.pop("csc_host", {"enabled": False})
+# csc_set (runtime file of run_gtdbtk.sh --set): one GTDB-Tk run over all bins of a job set.
+CSC_SET = config.pop("csc_set", None)
+# csc_function (csc.yaml) and csc_function_set (runtime file of run_function.sh --set): function steps.
+CSC_FUNCTION = config.pop("csc_function")
+# csc_contig_screens (csc.yaml): the 500 bp floor of every contig screen and the plant tiers on it (Anbu 2026-12-04).
+CSC_CONTIG_SCREENS = config.pop("csc_contig_screens")
+CSC_FUNCTION_SET = config.pop("csc_function_set", None)
+validate(config, "../../config/config.schema.yaml")
+
+
+include: "../../workflow/rules/common.smk"
+include: "../../workflow/rules/reference.smk"
+include: "../../workflow/rules/sample_path_common.smk"
+include: "../../workflow/rules/sample_path.smk"
+include: "../../workflow/rules/reads_profile.smk"
+include: "../../workflow/rules/reads_resistance.smk"
+include: "../../workflow/rules/assembly.smk"
+include: "../../workflow/rules/virulence.smk"
+include: "../../workflow/rules/binning.smk"
+include: "../../workflow/rules/public_bats.smk"
+
+# supplement_s11.smk (the per-sample GTDB-Tk rule) reads FG, which funcgen.smk would define; funcgen.smk itself is
+# not part of this route.
+FG = config["funcgen"]
+
+
+include: "../../workflow/rules/supplement_s11.smk"
+include: "../../workflow/rules/public_bat_screens.smk"
+# CSC additions (only files under scripts/csc/): host read removal before MEGAHIT when csc_host.enabled, and the
+# per-sample summary with the host columns, the two depth-floor flags and the `host (eukaryote)` contig label.
+include: "rules/csc_summary.smk"
+# Plant marker screens (the base pipeline's two plant panels of its public bats, per sample; target
+# public_bat_plant_screens, and part of public_bat_screens once the screens patch is applied).
+include: "rules/plant_screens.smk"
+# Function annotation (the base pipeline's eggNOG / KEGG / CAZy steps on set B contigs >= 500 bp and on the bins;
+# targets csc_function_screens per sample and csc_function_set per job set; scripts/csc/run_function.sh).
+include: "rules/function_screens.smk"
+# Cells per sample from ARGs-OAP stage one (copies per cell in the per-set read tables; scripts/csc/read_tables.sh).
+include: "rules/cells.smk"
+# CGE VirulenceFinder, the fifth virulence database (contigs >= 500 bp in the screens job; Anbu 2026-12-04).
+include: "rules/virulencefinder.smk"
+
+
+if CSC_HOST["enabled"]:
+
+    include: "rules/host_removal.smk"
+
+
+if CSC_SET:
+
+    include: "rules/gtdbtk_set.smk"

@@ -1,0 +1,873 @@
+# config/manuscript.yaml - settings of the manuscript workflow (workflow/Snakefile_manuscript).
+#
+# Read only by workflow/rules/manuscript_*.smk; config/config.yaml stays the configuration of every analysis rule.
+# Repository-relative paths throughout. `{assembly_dir}` is replaced by paths.assembly_dir.
+#
+# Sections
+#   paths          where the manuscript outputs go, and the Stage 3c assembly folder the final-rule scripts read
+#   cleaning       the two states every table can have and what makes a table "cleaned"
+#   params         every threshold of the final-rule steps (one place; each step's settings refer to it with `@name`)
+#   steps          the scripts that were run by hand before (no rule existed), now one rule each
+#   deliverables   every main table, main figure, supplementary table and supplementary-note table, with its
+#                  cleaned file and its unfiltered twin
+#   numbers        the numbers quoted from supplementary tables (main-table cells are registered automatically)
+#   heavy          the heavy outputs (assembly, binning, Kraken2) that are covered by a dry run and checksums
+
+paths:
+  # The release folder (stable names, checksum manifest). It sits inside results/manuscript/ as its own folder so the
+  # release never mixes with, or overwrites, the 170-odd working files the analysis rules keep in results/manuscript/.
+  release_dir: results/manuscript/release
+  work_dir: results/manuscript_pipeline
+  # Stage 3c MEGAHIT assemblies, contig genes, coverage and Kraken2 contig labels, one folder per run. They live
+  # outside the repository (copied from the analysis box); every final-rule step reads them.
+  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  # Supplied by the author; the template is used (and every output is marked provisional) until it exists.
+  table_numbers: config/table_numbers.yaml
+  table_numbers_template: config/table_numbers.template.yaml
+
+cleaning:
+  cleaned: >-
+    final rules: contig set B (Kraken2 bacterial + unclassified contigs), primary tier only (contigs >= 1.5 kb),
+    blank cleaning B_clean_density of contig rules v5 (contigs at >= 1.0 blank reads per kb dropped, plus every contig
+    of a bin the bin rule drops) and the 508 bacterial analysis bins
+  unfiltered: >-
+    the same table before the last cleaning step that applies to it: all contigs >= 500 bp without blank cleaning
+    and/or the 509 bacterial (517 analysis-set) bins; read-level tables have no contig or bin filter and therefore no
+    unfiltered twin
+
+params:
+  # Contig rules (the full block, with its input tables, is config/config.yaml `contig_rules`; these are the values
+  # the final-rule steps are checked against before they run).
+  contig_set: B
+  primary_min_bp: 1500
+  short_tier_min_bp: 500
+  clean_version: B_clean_density
+  blank_density_min_reads_per_kb: 1.0
+  bin_drop_min_blank_reads_per_mb: 500
+  bin_drop_min_flagged_bp_share: 0.10
+  dropped_bins: [SRR31861027__bin.2]
+  analysis_bins_expected: 508
+  # Load subsets of every mallard-versus-bat comparison (S10 family).
+  load_low: 80
+  load_high: 350
+  # Acquired genes v5.
+  acquired_exclude_units: [mphb]
+  card_min_identity: 80
+  min_other_databases: 2
+  # VFDB / Victors / E. coli set.
+  vfdb_min_identity: 80
+  vfdb_min_coverage: 80
+  min_reference_length: {vfdb: 450, victors: 450, ecoli_vf: 450}
+  # Host lens.
+  commensal_gut_relatives: [ecoli_K12_MG1655, klebsiella_HS11286, enterobacter_ATCC13047]
+  lens_filter: {plant: all, human: commensal, animal: commensal, shared: all, generic: all}
+  lens_bin_flag_min_diagnostic_hits: 3
+  lens_bin_flag_genera:
+    plant: [Erwinia, Erwiniaceae, Pantoea, Mixta, Tatumella, Lonsdalea, Brenneria, Dickeya, Pectobacterium, Pseudomonas,
+      Xanthomonas, Ralstonia, Agrobacterium, Rhizobium, Clavibacter, Curtobacterium, Rathayibacter, Streptomyces, Xylella]
+    human: [Escherichia, Shigella, Salmonella, Klebsiella, Enterobacter, Citrobacter, Yersinia, Campylobacter, Helicobacter,
+      Vibrio, Listeria, Staphylococcus, Streptococcus, Enterococcus, Clostridium, Clostridioides, Proteus, Serratia, Aeromonas,
+      Acinetobacter]
+    animal: [Escherichia, Shigella, Salmonella, Klebsiella, Enterobacter, Citrobacter, Yersinia, Campylobacter, Helicobacter,
+      Vibrio, Listeria, Staphylococcus, Streptococcus, Enterococcus, Clostridium, Clostridioides, Proteus, Serratia, Aeromonas,
+      Acinetobacter, Pasteurella, Mannheimia, Riemerella, Gallibacterium, Erysipelothrix, Brachyspira]
+  # Contig marker families.
+  expected_marker_families: 13
+  expected_comparison_animals: {Mallard: 13, Nathusius bat: 18}
+  # Table 2 final: the length tier whose B_clean_density columns form the cleaned table (Table 2 describes whole
+  # assemblies, so every tier).
+  table2_length_tier: all_tiers
+  # Length tier of the unfiltered Table 4 twin (rule manuscript_table4_unfiltered): the cleaned table's tier.
+  table4_length_tier: primary
+  # Lineage grouping of the twelve Campylobacter bins (rule manuscript_table6c_lineages, S7l part `lineages`):
+  # two bins share a lineage at or above the species line by skani, or as each other's only core-tree sister
+  # at or above this branch support.
+  campylobacter_lineage_min_ani: 95
+  campylobacter_lineage_min_support: 0.95
+  # Taxonomy composition tables: taxa below this share of a group's bases in both versions are pooled into one row
+  # (the committed docs/taxonomy_b_clean_density tables were written with `--floor 0.001`, typed on the command line).
+  taxonomy_composition_floor: 0.001
+  # Assembly-bins-per-sample summary: contigs counted from this length (column contigs_ge_<n>bp of
+  # docs/assembly_bins_per_sample.tsv, read by S1). 1500 is the floor the committed table (c5e0018) was built with
+  # and reproduces it byte for byte; 500 (the MEGAHIT floor) renamed the column and broke supplement_tables.
+  min_contig_bp: 1500
+
+# One rule per script that was run by hand. `settings` becomes the script's settings json: the contig_rules block of
+# config/config.yaml (paths made absolute) plus these keys; a string `@name` is params.<name>. `args` are passed in
+# order; `{settings}`, `{repo}`, `{assembly_dir}` and `{out:<name>}` are filled in. `outputs` lists every file the
+# script writes (the scripts refuse to overwrite, so nothing may be left undeclared). `external` lists inputs that
+# live outside the repository and are not built by any rule; the inventory reports them as manual steps.
+steps:
+  contig_rules_density_grade:
+    script: workflow/scripts/contig_rules_density_grade.py
+    args: [--config, config/config.yaml, --out-dir, docs/contig_rules]
+    settings: null
+    inputs: [config/config.yaml, results/blank_similar_contigs/contig_table.tsv.gz,
+      results/contig_domain/contig_domain_labels.tsv.gz, docs/blank_similar_bins_check/drop_rules_all_bins.tsv,
+      docs/blank_similar_bins_check/ani.tsv, docs/blank_similar_bins_check/per_bin.tsv,
+      docs/blank_similar_bins_check/depth_and_drop_rules_all_bins.tsv]
+    outputs: [docs/contig_rules/density_grade_contigs.tsv, docs/contig_rules/density_grade_thresholds.tsv,
+      docs/contig_rules/density_grade_by_animal.tsv, docs/contig_rules/density_grade_cases.tsv,
+      docs/contig_rules/density_grade_case_summary.tsv]
+    external: []
+    manual_inputs: [docs/blank_similar_bins_check/drop_rules_all_bins.tsv, docs/blank_similar_bins_check/ani.tsv,
+      docs/blank_similar_bins_check/per_bin.tsv, docs/blank_similar_bins_check/depth_and_drop_rules_all_bins.tsv]
+    # The script needs PyYAML (it reads config/config.yaml itself): the refpy environment.
+    env: refpy
+  resistome_b_clean_density:
+    script: workflow/scripts/resistome_b_clean_density.py
+    args: ['@{settings}', workflow/scripts/supplement_s10.py, '{out:dir}', supplement, docs/resistome_b_clean_density,
+      --check]
+    settings:
+      results: results
+      assembly_dir: '{assembly_dir}'
+      stage3c_sets: ['', _blackbird, _nathusius_bat, _wood_pigeon]
+      curation: config/megares_curation.tsv
+      aliases: config/card_aliases.tsv
+      read_supported: results/read_supported_acquired/genes.tsv
+      original_by_animal: results/manuscript/acquired_v5_by_animal.tsv
+      original_table4_v2: results/manuscript/table4_v2.tsv
+      original_s10d: supplement/S10d_acquired_v5_comparisons.tsv
+      samples: supplement/S1_samples.tsv
+      exclude_units: '@acquired_exclude_units'
+      load_low: '@load_low'
+      load_high: '@load_high'
+      previous_rebuild_dir: docs/resistome_contig_rules
+    inputs: [docs/contig_rules/density_grade_contigs.tsv, results/read_supported_acquired/genes.tsv,
+      results/manuscript/acquired_v5_by_animal.tsv, results/manuscript/table4_v2.tsv,
+      supplement/S10d_acquired_v5_comparisons.tsv, supplement/S1_samples.tsv, config/megares_curation.tsv,
+      config/card_aliases.tsv]
+    outputs: [docs/resistome_b_clean_density/S10d_b_clean_density.tsv,
+      docs/resistome_b_clean_density/S10d_b_clean_density_columns.tsv, docs/resistome_b_clean_density/animal_genes.tsv,
+      docs/resistome_b_clean_density/by_animal.tsv, docs/resistome_b_clean_density/change_summary.tsv,
+      docs/resistome_b_clean_density/comparison.tsv, docs/resistome_b_clean_density/flagged_acquired_contigs.tsv,
+      docs/resistome_b_clean_density/level_comparison_b_clean_density.tsv,
+      docs/resistome_b_clean_density/short_tier_only_genes.tsv, docs/resistome_b_clean_density/table4_b_clean_density.tsv,
+      docs/resistome_b_clean_density/versions.tsv, supplement/S10d_b_clean_density.tsv,
+      supplement/S10d_b_clean_density_columns.tsv]
+    out_dir: results/resistome_b_clean_density
+    external: ['{assembly_dir}']
+    env: treeplot
+  virulence_b_clean_density:
+    script: workflow/scripts/virulence_b_clean_density.py
+    args: ['@{settings}', '{out:dir}', docs/virulence_b_clean_density, --check]
+    settings: &virulence_settings
+      results: results
+      assembly_dir: '{assembly_dir}'
+      sample_sheet: resources/samples.tsv
+      lens_runs: results/stage3f_virulence_lens/lens.runs
+      bin_function: results/bin_function_table/bin_function_table.tsv
+      phibase_meta: results/stage3f_virulence/phibase/phibase_protein_meta.tsv
+      phibase_faa: results/stage3f_virulence/phibase/phibase_virulence.faa
+      gutrel: results/stage3f_virulence_lens/phibase_vs_gut_relatives.tsv
+      clusters: results/virulence_families/clusters.tsv
+      reference_members: results/virulence_families/reference_members.tsv
+      plant_hits: results/plant_taxa_contigs/plant_taxa_contig_hits.tsv
+      species_lens: config/virulence_species_lens.tsv
+      # NCBI taxonomy dump from the host's EMBOSS package: not pinned by the repository (see the proposals).
+      taxonomy_nodes: /usr/share/EMBOSS/data/TAXONOMY/nodes.dmp
+      taxonomy_names: /usr/share/EMBOSS/data/TAXONOMY/names.dmp
+      commensal_gut_relatives: '@commensal_gut_relatives'
+      lens_filter: '@lens_filter'
+      bin_flag: {min_diagnostic_hits: '@lens_bin_flag_min_diagnostic_hits', genera: '@lens_bin_flag_genera'}
+      min_reference_length: '@min_reference_length'
+      original_families_by_host_group: results/manuscript/virulence_families_by_host_group.tsv
+      original_families: results/manuscript/virulence_families.tsv
+      original_families_bin_flags: results/manuscript/virulence_families_bin_flags.tsv
+      original_lens_by_host_group: results/stage3f_virulence_lens/virulence_lens_by_host_group.tsv
+      original_lens_by_sample: results/stage3f_virulence_lens/virulence_lens_by_sample.tsv
+      original_table6_v4: results/manuscript/table6_v4.tsv
+      vfdb_min_identity: '@vfdb_min_identity'
+      vfdb_min_coverage: '@vfdb_min_coverage'
+      min_other_databases: '@min_other_databases'
+    inputs: [docs/contig_rules/density_grade_contigs.tsv, results/bin_function_table/bin_function_table.tsv,
+      results/stage3f_virulence/phibase/phibase_protein_meta.tsv, results/virulence_families/clusters.tsv,
+      results/plant_taxa_contigs/plant_taxa_contig_hits.tsv, results/manuscript/virulence_families.tsv,
+      results/manuscript/table6_v4.tsv, config/virulence_species_lens.tsv]
+    outputs: [docs/virulence_b_clean_density/change_summary.tsv, docs/virulence_b_clean_density/comparison.tsv,
+      docs/virulence_b_clean_density/contig_bin_counts.tsv, docs/virulence_b_clean_density/families_bin_flags.tsv,
+      docs/virulence_b_clean_density/families_by_animal.tsv, docs/virulence_b_clean_density/families_by_host_group.tsv,
+      docs/virulence_b_clean_density/lens_bin_flags.tsv, docs/virulence_b_clean_density/lens_by_animal.tsv,
+      docs/virulence_b_clean_density/lens_by_host_group.tsv, docs/virulence_b_clean_density/plant_lens_genes.tsv,
+      docs/virulence_b_clean_density/table6_b_clean_density.tsv, docs/virulence_b_clean_density/versions.tsv]
+    out_dir: results/virulence_b_clean_density
+    external: ['{assembly_dir}', /usr/share/EMBOSS/data/TAXONOMY/nodes.dmp, /usr/share/EMBOSS/data/TAXONOMY/names.dmp]
+    env: treeplot
+  function_b_clean_density:
+    script: workflow/scripts/function_b_clean_density.py
+    args: ['@{settings}', workflow/scripts/supplement_s10.py, '{out:dir}', docs/function_b_clean_density, --check]
+    settings:
+      results: results
+      assembly_dir: '{assembly_dir}'
+      sample_sheet: resources/samples.tsv
+      samples: supplement/S1_samples.tsv
+      bin_function: results/bin_function_table/bin_function_table.tsv
+      genes: results/contig_function/contig_genes.tsv.gz
+      summary: results/contig_function/summary_by_sample.tsv
+      blank_genes: results/contig_function_blanks/contig_genes.tsv.gz
+      blank_summary: results/contig_function_blanks/summary_by_sample.tsv
+      original_counts: results/contig_function_counts/counts_by_sample.tsv
+      original_s10c: supplement/S10c_contig_marker_comparisons.tsv
+      plant_definitions: results/plant_association/plant_association_definitions.tsv
+      original_plant_per_animal: results/plant_association/plant_association_per_animal.tsv
+      original_plant_unclassified_per_animal: results/plant_association/plant_association_unclassified_per_animal.tsv
+      expected_families: '@expected_marker_families'
+      load_low: '@load_low'
+      load_high: '@load_high'
+      expected_animals: '@expected_comparison_animals'
+    inputs: [docs/contig_rules/density_grade_contigs.tsv, supplement/S1_samples.tsv,
+      results/bin_function_table/bin_function_table.tsv, results/contig_function/contig_genes.tsv.gz,
+      results/contig_function_blanks/contig_genes.tsv.gz, results/contig_function_counts/counts_by_sample.tsv,
+      supplement/S10c_contig_marker_comparisons.tsv, results/plant_association/plant_association_per_animal.tsv]
+    outputs: [docs/function_b_clean_density/bin_function_dropped_bins.tsv,
+      docs/function_b_clean_density/blank2_marker_counts.tsv, docs/function_b_clean_density/change_summary.tsv,
+      docs/function_b_clean_density/comparison.tsv, docs/function_b_clean_density/plant_functions_by_animal.tsv,
+      docs/function_b_clean_density/plant_functions_by_host_group.tsv, docs/function_b_clean_density/s10c_set_b.tsv,
+      docs/function_b_clean_density/s10c_set_b_columns.tsv, docs/function_b_clean_density/s5e_marker_counts_by_animal.tsv,
+      docs/function_b_clean_density/s5e_marker_counts_by_host_group.tsv,
+      docs/function_b_clean_density/set_b_vs_bacteria_only_s10c.tsv, docs/function_b_clean_density/short_tier.tsv,
+      docs/function_b_clean_density/totals_by_animal.tsv, docs/function_b_clean_density/versions.tsv]
+    out_dir: results/function_b_clean_density
+    external: ['{assembly_dir}']
+    env: treeplot
+  taxonomy_b_clean_density:
+    script: workflow/scripts/taxonomy_b_clean_density.py
+    # The settings json of this script is the contig_rules block itself (settings_mode: block).
+    settings_mode: block
+    settings: {}
+    args: ['@{settings}', '{assembly_dir}', results/stage3m_binning/runs, resources/samples.tsv,
+      supplement/S3b_contig_domain.tsv, results/bin_function_table/bin_function_table.tsv,
+      '{taxon_work}/B/host_structure', '{taxon_work}/B_clean_density/host_structure', '{taxon_work}/B/clusters.tsv',
+      '{taxon_work}/B_clean_density/clusters.tsv', '{out:dir}', docs/taxonomy_b_clean_density, --check,
+      --floor, '@taxonomy_composition_floor']
+    inputs: [docs/contig_rules/density_grade_contigs.tsv, supplement/S3b_contig_domain.tsv,
+      results/bin_function_table/bin_function_table.tsv, resources/samples.tsv]
+    outputs: [docs/taxonomy_b_clean_density/bin_composition.tsv, docs/taxonomy_b_clean_density/bin_composition_summary.tsv,
+      docs/taxonomy_b_clean_density/blank_like_by_animal.tsv, docs/taxonomy_b_clean_density/change_summary.tsv,
+      docs/taxonomy_b_clean_density/comparison.tsv, docs/taxonomy_b_clean_density/composition_by_animal_genus.tsv,
+      docs/taxonomy_b_clean_density/composition_by_animal_species.tsv,
+      docs/taxonomy_b_clean_density/composition_by_host_group_genus.tsv,
+      docs/taxonomy_b_clean_density/composition_by_host_group_species.tsv, docs/taxonomy_b_clean_density/depth_quality.tsv,
+      docs/taxonomy_b_clean_density/domain_shares.tsv, docs/taxonomy_b_clean_density/domain_shares_by_animal.tsv,
+      docs/taxonomy_b_clean_density/figure2_numbers.tsv, docs/taxonomy_b_clean_density/host_structure_comparison.tsv,
+      docs/taxonomy_b_clean_density/table2_numbers.tsv, docs/taxonomy_b_clean_density/versions.tsv]
+    out_dir: results/taxonomy_b_clean_density
+    # 95 % ANI clusters and host-structure statistics of each version, rebuilt with the bin_phylogeny scripts in a
+    # working folder outside the repository (no rule writes them).
+    taxon_work: WORKDIR/taxon-bcd-1125/out
+    external: ['{assembly_dir}', WORKDIR/taxon-bcd-1125/out]
+    env: treeplot
+  audit_followup_final_tables:
+    script: workflow/scripts/audit_followup_final_tables.py
+    args: ['@{settings}', '{repo}']
+    settings: {results: results, assembly_dir: '{assembly_dir}', curation: config/megares_curation.tsv,
+      aliases: config/card_aliases.tsv}
+    inputs: [docs/resistome_b_clean_density/table4_b_clean_density.tsv,
+      docs/resistome_b_clean_density/S10d_b_clean_density.tsv, docs/resistome_b_clean_density/animal_genes.tsv,
+      docs/resistome_b_clean_density/level_comparison_b_clean_density.tsv,
+      docs/virulence_b_clean_density/table6_b_clean_density.tsv, docs/virulence_b_clean_density/lens_bin_flags.tsv,
+      docs/virulence_b_clean_density/lens_by_animal.tsv, docs/virulence_b_clean_density/lens_by_host_group.tsv,
+      docs/virulence_b_clean_density/families_by_host_group.tsv, docs/function_b_clean_density/s10c_set_b.tsv,
+      docs/function_b_clean_density/s5e_marker_counts_by_animal.tsv,
+      docs/function_b_clean_density/s5e_marker_counts_by_host_group.tsv, docs/function_b_clean_density/totals_by_animal.tsv,
+      supplement/S6a_gene_calls_by_sample_508.tsv, supplement/S6b_read_supported_acquired.tsv,
+      results/read_supported_taxonomy/genes.tsv,
+      supplement/S6e_bat_panel_origin.tsv, supplement/S7d_host_disease_bins.tsv, supplement/S7f_plant_taxa_contigs.tsv,
+      supplement/S7g_pananatis_contigs.tsv, supplement/S14_pathogen_species_bins_508.tsv,
+      results/manuscript/function_summary_by_host_group_508.tsv, supplement/Table6_vfdb_row_final.tsv]
+    # docs/audit_followup/manifest_final_proposal.yaml was written by hand beside this run (the script does not write
+    # it), so it is not an output here.
+    outputs: [docs/audit_followup/final_rule_sources.tsv,
+      supplement/S10c_contig_marker_comparisons_final.tsv, supplement/S10d_acquired_comparisons_final.tsv,
+      supplement/S14_pathogen_species_bins_final.tsv, supplement/S5e_contig_marker_counts_by_host_group_final.tsv,
+      supplement/S5e_contig_marker_counts_final.tsv, supplement/S5f_contig_totals_final.tsv,
+      supplement/S6a_gene_calls_by_sample_final.tsv, supplement/S6b_read_supported_acquired_final.tsv,
+      supplement/S6c_intrinsic_genes_card_final.tsv, supplement/S6e_bat_panel_origin_final.tsv,
+      supplement/S7a_lens_by_sample_final.tsv, supplement/S7b_lens_by_bin_final.tsv,
+      supplement/S7c_lens_by_host_group_final.tsv, supplement/S7d_host_disease_bins_final.tsv,
+      supplement/S7f_plant_taxa_contigs_final.tsv, supplement/S7g_pananatis_contigs_final.tsv,
+      supplement/S8a_acquired_three_levels_final.tsv, supplement/S8b_acquired_by_host_group_final.tsv,
+      supplement/Table10_three_levels_final.tsv, supplement/Table4_resistance_genes_final.tsv,
+      supplement/Table6_virulence_lens_final.tsv, supplement/Table6b_escherichia_bins_final.tsv,
+      supplement/Table6c_campylobacter_bins_final.tsv, supplement/Table6d_vibrio_bin_final.tsv,
+      supplement/Table9_function_groups_final.tsv]
+    external: ['{assembly_dir}']
+    manual_inputs: [supplement/S6a_gene_calls_by_sample_508.tsv, supplement/S14_pathogen_species_bins_508.tsv,
+      results/manuscript/function_summary_by_host_group_508.tsv]
+    env: treeplot
+  audit_followup_table6_vfdb:
+    script: workflow/scripts/audit_followup_table6_vfdb.py
+    args: ['@{settings}', '{repo}']
+    # The same settings as the virulence rebuild (that run reused its settings json verbatim).
+    settings: *virulence_settings
+    inputs: [docs/virulence_b_clean_density/lens_by_host_group.tsv, docs/contig_rules/density_grade_contigs.tsv]
+    outputs: [docs/audit_followup/table6_vfdb_all_versions.tsv, supplement/Table6_vfdb_row_final.tsv]
+    external: ['{assembly_dir}']
+    env: treeplot
+  audit_followup_contig_coverage:
+    script: workflow/scripts/audit_followup_contig_coverage.py
+    args: ['{repo}', '{repo}/results', '{assembly_dir}']
+    settings: null
+    inputs: [supplement/S6a_gene_calls_by_sample_final.tsv, supplement/S8a_acquired_three_levels_final.tsv]
+    outputs: [docs/audit_followup/contig_coverage_negative_depth.tsv, supplement/S6a_contig_coverage_per_cell_final.tsv,
+      supplement/S8a_contig_coverage_per_cell_final.tsv]
+    external: ['{assembly_dir}']
+    env: treeplot
+  audit_followup_final_columns:
+    script: workflow/scripts/audit_followup_final_columns.py
+    args: ['{repo}']
+    settings: null
+    inputs: [supplement/S6a_gene_calls_by_sample_final.tsv, supplement/S7a_lens_by_sample_final.tsv,
+      supplement/S8a_acquired_three_levels_final.tsv, supplement/S6a_contig_coverage_per_cell_final.tsv,
+      supplement/S7_columns_508.tsv, supplement/S8_columns_508.tsv,
+      supplement/S7b_lens_by_bin_final.tsv, supplement/S7c_lens_by_host_group_final.tsv,
+      docs/text_number_followups/virulence_family_pair_counts.tsv,
+      docs/audit_followup/S6_columns_508_rebuild.tsv, docs/audit_followup/S6_columns_section9.tsv,
+      docs/audit_followup/S7_columns_section12.tsv]
+    # S6_columns_508.tsv is written here: its 2723ceb rebuild output plus the 81 rows of the S6 parts (7be51e0, 29 Nov)
+    outputs: [supplement/S6_columns_final.tsv, supplement/S7_columns_final.tsv, supplement/S8_columns_final.tsv,
+      supplement/S6_columns_508.tsv]
+    external: []
+    env: treeplot
+  raw_data_summary:
+    script: docs/raw_data_summary/build.py
+    # Stage 2b per-run folders (fastp.json, host removal counts) of every run: results/sample_path/runs/<run>, the
+    # outputs of rule sample_path. Heavy: they are rebuilt from the raw reads, so the step is dry-run only here.
+    args: [results/sample_path, resources/ena_file_report.tsv, resources/samples.tsv, docs/raw_data_summary.tsv]
+    settings: null
+    heavy: true
+    inputs: [resources/samples.tsv, resources/ena_file_report.tsv, '{sample_path_runs}']
+    outputs: [docs/raw_data_summary.tsv]
+    external: []
+    env: treeplot
+  assembly_bins_per_sample:
+    script: docs/assembly_bins_per_sample/build.py
+    args: ['{assembly_dir}', docs/raw_data_summary.tsv, results/stage3m_binning/all/summary.tsv,
+      results/funcgen/funcgen_bins.tsv, docs/assembly_bins_per_sample.tsv, '@min_contig_bp']
+    settings: null
+    heavy: true
+    inputs: [docs/raw_data_summary.tsv, results/stage3m_binning/all/summary.tsv, results/funcgen/funcgen_bins.tsv]
+    outputs: [docs/assembly_bins_per_sample.tsv]
+    external: ['{assembly_dir}']
+    env: treeplot
+  plant_marker_gene_trees_figure:
+    script: docs/plant_marker_gene_trees/scripts/figure.py
+    # figure.py reads the tree build folder (tree_sequences.tsv, trees, alignments), which is outside the repository.
+    args: ['{settings_file}', WORKDIR/plantmarkertrees-1125/out, '{out:png}',
+      docs/plant_marker_gene_trees/plant_marker_gene_trees.pdf]
+    # The tree build (collect.py: DIAMOND; trees.py: MAFFT, trimming, IQ-TREE) is a heavy step; its settings json was
+    # written by docs/plant_marker_gene_trees/scripts/make_settings.py from a working folder outside the repository.
+    settings_file: WORKDIR/plantmarkertrees-1125/settings.json
+    settings: null
+    inputs: [docs/plant_marker_gene_trees/marker_summary.tsv, docs/plant_marker_gene_trees/tree_members.tsv]
+    outputs: [docs/plant_marker_gene_trees/plant_marker_gene_trees.pdf]
+    out_png: results/manuscript_pipeline/plant_marker_gene_trees.png
+    external: [WORKDIR/plantmarkertrees-1125/settings.json,
+      WORKDIR/plantmarkertrees-1125/out]
+    env: treeplot
+  s1_insert_size:
+    script: workflow/scripts/s1_insert_size.py
+    # Stage 2b fastp reports (results/sample_path/runs/<run>/fastp.json), as raw_data_summary: heavy, dry-run only.
+    args: [results/sample_path/runs, docs/insert_size/insert_size_per_library.tsv,
+      supplement/S1_samples_508.tsv, supplement/S1_samples_508.columns.tsv,
+      supplement/S1_samples_508_insert_size.tsv, supplement/S1_samples_508_insert_size.columns.tsv,
+      supplement/S1_samples.tsv, supplement/S1_samples.columns.tsv,
+      supplement/S1_samples_insert_size.tsv, supplement/S1_samples_insert_size.columns.tsv]
+    settings: null
+    heavy: true
+    inputs: [supplement/S1_samples_508.tsv, supplement/S1_samples_508.columns.tsv, supplement/S1_samples.tsv,
+      supplement/S1_samples.columns.tsv, '{sample_path_runs}']
+    outputs: [docs/insert_size/insert_size_per_library.tsv, supplement/S1_samples_508_insert_size.tsv,
+      supplement/S1_samples_508_insert_size.columns.tsv, supplement/S1_samples_insert_size.tsv,
+      supplement/S1_samples_insert_size.columns.tsv]
+    external: []
+    env: refpy
+  s11a_fastp:
+    script: workflow/scripts/supplement_s11_fastp.py
+    # results/public_bats/<sample>/fastp.json of the 23 S11a samples (public bat run: read only, never rerun here).
+    args: [results/public_bats, supplement/S11a_public_bat_samples.tsv, supplement/S11_columns.tsv,
+      docs/fastp_public_bats/fastp_public_bats_per_sample.tsv, supplement/S11a_public_bat_samples_fastp.tsv,
+      supplement/S11_columns_fastp.tsv]
+    settings: null
+    inputs: [supplement/S11a_public_bat_samples.tsv, supplement/S11_columns.tsv,
+      docs/fastp_public_bats/fastp_public_bats_per_sample.tsv]
+    outputs: [supplement/S11a_public_bat_samples_fastp.tsv, supplement/S11_columns_fastp.tsv]
+    external: [results/public_bats]
+    env: refpy
+  s3d_note1_numbers:
+    script: workflow/scripts/s3d_note1_numbers.py
+    # Supplementary Note 1 numbers that no released table prints, from the released S1, S2, S3b, S3d and S4 sources.
+    args: [supplement/S1_samples_508_insert_size.tsv, supplement/S2_raw_qc.tsv, supplement/S3b_contig_domain.tsv,
+      supplement/S3d_read_blank_removal.tsv, supplement/S4_bins_508.tsv,
+      results/blank_read_removal/blank_reference_safe_excluded_species.tsv, supplement/S3d_note1_numbers.tsv]
+    settings: null
+    inputs: [supplement/S1_samples_508_insert_size.tsv, supplement/S2_raw_qc.tsv, supplement/S3b_contig_domain.tsv,
+      supplement/S3d_read_blank_removal.tsv, supplement/S4_bins_508.tsv,
+      results/blank_read_removal/blank_reference_safe_excluded_species.tsv]
+    outputs: [supplement/S3d_note1_numbers.tsv]
+    external: []
+    env: refpy
+  s1_extract_dna:
+    script: workflow/scripts/s1_extract_dna.py
+    # Extract DNA concentration (laboratory sample sheet, resources/extract_dna_concentration.tsv) as the last S1 column.
+    args: [resources/extract_dna_concentration.tsv,
+      supplement/S1_samples_508_insert_size.tsv, supplement/S1_samples_508_insert_size.columns.tsv,
+      supplement/S1_samples_insert_size.tsv, supplement/S1_samples_insert_size.columns.tsv,
+      supplement/S1_samples_508_dna.tsv, supplement/S1_samples_508_dna.columns.tsv,
+      supplement/S1_samples_dna.tsv, supplement/S1_samples_dna.columns.tsv]
+    settings: null
+    inputs: [resources/extract_dna_concentration.tsv, supplement/S1_samples_508_insert_size.tsv,
+      supplement/S1_samples_508_insert_size.columns.tsv, supplement/S1_samples_insert_size.tsv,
+      supplement/S1_samples_insert_size.columns.tsv]
+    outputs: [supplement/S1_samples_508_dna.tsv, supplement/S1_samples_508_dna.columns.tsv,
+      supplement/S1_samples_dna.tsv, supplement/S1_samples_dna.columns.tsv]
+    external: []
+    env: refpy
+
+# Every deliverable. kind: main_table | main_figure | supplementary_table | supplementary_note_table | numbers.
+# files: one entry per released file; `cleaned` is the main-text version, `unfiltered` its supplement twin (null when
+# the table has no contig or bin filter, or no unfiltered version exists); `part` names a second file of the same
+# deliverable; `state` (optional, default `cleaned`) is the state the manifest and the numbers register give the
+# `cleaned` file of an entry, for a part that is itself an unfiltered version. `built_by` records how the file was
+# produced before this workflow (rule name, or `manual: ...` with the exact step); the inventory checks it against the
+# workflow.
+deliverables:
+  # ---- main tables ----
+  - {id: Table1, kind: main_table, title: "Samples, sequencing and bins by host group", files: [
+      {cleaned: results/manuscript/table1_display_508.tsv, unfiltered: results/manuscript/table1_display.tsv},
+      {part: blanks, cleaned: results/manuscript/table1_blanks.tsv, unfiltered: null},
+      {part: host_reads, cleaned: results/manuscript/host_reads_by_genome.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S1b_columns.tsv, unfiltered: null},
+      {part: host_reads_columns, cleaned: results/manuscript/host_reads_by_genome.columns.tsv, unfiltered: null}]}
+  - {id: Table2, kind: main_table, title: "Domain composition of the assemblies by host group", files: [
+      {cleaned: results/manuscript/table2_domain_composition_final.tsv, unfiltered: results/manuscript/table2_domain_composition.tsv},
+      {part: blanks, cleaned: results/manuscript/table2_blanks.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S3g_columns.tsv, unfiltered: null}]}
+  - {id: Table3, kind: main_table, title: "Taxonomy of the bacterial analysis bins by host group", files: [
+      {cleaned: results/manuscript/table3_bin_taxonomy_508.tsv, unfiltered: results/manuscript/table3_bin_taxonomy.tsv},
+      {part: columns, cleaned: supplement/S4b_columns.tsv, unfiltered: null}]}
+  - {id: Table4, kind: main_table, title: "Resistance genes by host group", files: [
+      {cleaned: supplement/Table4_resistance_genes_final.tsv, unfiltered: null}]}
+  - {id: Table5, kind: main_table, title: "Origin of the Nathusius bat culture-panel calls", files: [
+      {cleaned: supplement/S6e_bat_panel_origin_final.tsv, unfiltered: results/manuscript/table5_bat_panel_origin.tsv}]}
+  - {id: Table6, kind: main_table, title: "Virulence genes by host lens and host group", files: [
+      {cleaned: supplement/Table6_virulence_lens_final.tsv, unfiltered: null},
+      {part: vfdb, cleaned: supplement/Table6_vfdb_row_final.tsv, unfiltered: null}]}
+  - {id: Table6b, kind: main_table, title: "Escherichia bins", files: [
+      {cleaned: supplement/Table6b_escherichia_bins_final.tsv, unfiltered: null},
+      {part: lee_insertion, cleaned: results/escherichia_pathotype/lee_insertion_site.tsv, unfiltered: null},
+      {part: intimin, cleaned: results/escherichia_pathotype/intimin.tsv, unfiltered: null},
+      {part: bin_ani, cleaned: docs/bat_ecoli_trio_ani/bin_vs_bin_ani.tsv, unfiltered: null},
+      {part: reference_ani, cleaned: results/escherichia_pathotype/ani.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7k_columns.tsv, unfiltered: null}]}
+  - {id: Table6c, kind: main_table, title: "Campylobacter bins", files: [
+      {cleaned: supplement/Table6c_campylobacter_bins_final.tsv, unfiltered: null},
+      {part: lineages, cleaned: results/manuscript/table6c_campylobacter_lineages.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7l_columns.tsv, unfiltered: null}]}
+  - {id: Table6d, kind: main_table, title: "Vibrio cholerae bin", files: [
+      {cleaned: supplement/Table6d_vibrio_bin_final.tsv, unfiltered: null},
+      {part: typing, cleaned: results/vibrio_typing/typing_summary.tsv, unfiltered: null},
+      {part: markers, cleaned: results/vibrio_markers/marker_summary.tsv, unfiltered: null},
+      {part: read_screen, cleaned: results/stage3n_vibrio_aeromonas_all_samples/table_vibrio_aeromonas_62_samples.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7m_columns.tsv, unfiltered: null}]}
+  - {id: Table7, kind: main_table, title: "Erwiniaceae bins", files: [
+      {cleaned: results/manuscript/table7_v2.tsv, unfiltered: null},
+      {part: anib, cleaned: docs/remaining_text_numbers_2/erwinia_pantoea_anib.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7n_columns.tsv, unfiltered: null}]}
+  - {id: Table7b, kind: main_table, title: "Pantoea ananatis in bat 13_1", files: [
+      {cleaned: results/manuscript/table7b_pananatis_13_1.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7o_columns.tsv, unfiltered: null}]}
+  - {id: Table8, kind: main_table, title: "Selected bins", files: [
+      {cleaned: results/manuscript/table8_selected_bins_508.tsv, unfiltered: results/manuscript/table8_selected_bins.tsv}]}
+  - {id: Table9, kind: main_table, title: "Host-related function groups of the bins", files: [
+      {cleaned: supplement/Table9_function_groups_final.tsv, unfiltered: results/manuscript/function_summary_by_host_group.tsv},
+      {part: columns, cleaned: supplement/S5g_columns.tsv, unfiltered: null}]}
+  - {id: Table10, kind: main_table, title: "Resistance genes at three levels", files: [
+      {cleaned: supplement/Table10_three_levels_final.tsv, unfiltered: docs/resistome_contig_rules/level_comparison_contig_rules.tsv},
+      {part: columns, cleaned: supplement/S8c_columns.tsv, unfiltered: null}]}
+  - {id: PathogenBins, kind: main_table, title: "Pathogen-species bins grouped as in the Results (Table 3)", files: [
+      {cleaned: results/manuscript/table3_pathogen_groups.tsv, unfiltered: null},
+      {part: check, cleaned: results/manuscript/table3_pathogen_groups_check.tsv, unfiltered: null},
+      {part: bins, cleaned: supplement/S14_pathogen_species_bins_ani.tsv, unfiltered: null}]}
+  # ---- main figures ----
+  - {id: Fig1, kind: main_figure, title: "Sequencing, bacterial load and bins per sample", files: [
+      {cleaned: results/manuscript/fig1_sequencing_load_bins_508.pdf, unfiltered: results/manuscript/fig1_sequencing_load_bins.pdf},
+      {cleaned: results/manuscript/fig1_sequencing_load_bins_508.png, unfiltered: results/manuscript/fig1_sequencing_load_bins.png},
+      {part: caption, cleaned: results/manuscript/fig1_sequencing_load_bins_508_caption.txt, unfiltered: results/manuscript/fig1_sequencing_load_bins_caption.txt}]}
+  - {id: Fig2, kind: main_figure, title: "Bacterial composition per sample (reads)", files: [
+      {cleaned: results/manuscript/taxonomy_figure.pdf, unfiltered: null},
+      {cleaned: results/manuscript/taxonomy_figure.png, unfiltered: null},
+      {part: data, cleaned: results/manuscript/taxonomy_figure.tsv, unfiltered: null}]}
+  - {id: Fig3, kind: main_figure, title: "Bin phylogeny, circular", files: [
+      {cleaned: results/bin_phylogeny/bin_phylogeny_circular_508b.pdf, unfiltered: results/bin_phylogeny/bin_phylogeny_circular.pdf},
+      {cleaned: results/bin_phylogeny/bin_phylogeny_circular_508b.png, unfiltered: results/bin_phylogeny/bin_phylogeny_circular.png},
+      {part: callouts, cleaned: results/bin_phylogeny/bin_phylogeny_callouts_508b.tsv, unfiltered: null}]}
+  - {id: Fig4, kind: main_figure, title: "Contig-level marker families", files: [
+      {cleaned: results/manuscript/contig_marker_figure_set_b.pdf, unfiltered: results/manuscript/contig_marker_figure.pdf},
+      {cleaned: results/manuscript/contig_marker_figure_set_b.png, unfiltered: results/manuscript/contig_marker_figure.png},
+      {part: data, cleaned: results/manuscript/contig_marker_figure_set_b.tsv, unfiltered: results/manuscript/contig_marker_figure.tsv},
+      {part: caption, cleaned: results/manuscript/contig_marker_figure_set_b_caption.txt, unfiltered: results/manuscript/contig_marker_figure_caption.txt}]}
+  - {id: Fig5, kind: main_figure, title: "Resistome", files: [
+      {cleaned: results/manuscript/resistome_figure_set_b.pdf, unfiltered: results/manuscript/resistome_figure.pdf},
+      {cleaned: results/manuscript/resistome_figure_set_b.png, unfiltered: results/manuscript/resistome_figure.png},
+      {part: caption, cleaned: results/manuscript/resistome_figure_set_b_caption.txt, unfiltered: null}]}
+  - {id: Fig6, kind: main_figure, title: "Pathogen overview", files: [
+      {cleaned: results/manuscript/pathogen_overview_figure.pdf, unfiltered: null},
+      {cleaned: results/manuscript/pathogen_overview_figure.png, unfiltered: null},
+      {part: data, cleaned: results/manuscript/pathogen_overview_figure.tsv, unfiltered: null}]}
+  - {id: Fig7, kind: main_figure, title: "Genome checks of the binned pathogen groups", files: [
+      {cleaned: results/manuscript/genome_checks_figure.pdf, unfiltered: null},
+      {cleaned: results/manuscript/genome_checks_figure.png, unfiltered: null},
+      {part: caption, cleaned: results/manuscript/genome_checks_figure_caption.txt, unfiltered: null}]}
+  - {id: Fig8, kind: main_figure, title: "Plant marker gene trees", files: [
+      {cleaned: docs/plant_marker_gene_trees/plant_marker_gene_trees.pdf, unfiltered: null},
+      {cleaned: results/manuscript_pipeline/plant_marker_gene_trees.png, unfiltered: null},
+      {part: summary, cleaned: docs/plant_marker_gene_trees/marker_summary.tsv, unfiltered: null}]}
+  - {id: FigPlant, kind: main_figure, title: "Plant-associated bacteria in bats", files: [
+      {cleaned: results/manuscript/plant_bacteria_figure.pdf, unfiltered: null},
+      {cleaned: results/manuscript/plant_bacteria_figure.png, unfiltered: null},
+      {part: data, cleaned: results/manuscript/plant_bacteria_figure.tsv, unfiltered: null}]}
+  # ---- supplementary tables ----
+  - {id: S1, kind: supplementary_table, title: "Samples", files: [
+      {cleaned: supplement/S1_samples_508_dna.tsv, unfiltered: supplement/S1_samples_dna.tsv},
+      {part: columns, cleaned: supplement/S1_samples_508_dna.columns.tsv, unfiltered: supplement/S1_samples_dna.columns.tsv}]}
+  - {id: S2, kind: supplementary_table, title: "Raw read QC", files: [{cleaned: supplement/S2_raw_qc.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S2_raw_qc.columns.tsv, unfiltered: null}]}
+  - {id: S3a, kind: supplementary_table, title: "Read profiles", files: [{cleaned: supplement/S3a_read_profiles.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S3a_read_profiles.columns.tsv, unfiltered: null}]}
+  - {id: S3b, kind: supplementary_table, title: "Contig domains", files: [{cleaned: supplement/S3b_contig_domain.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S3b_contig_domain.columns.tsv, unfiltered: null}]}
+  - {id: S3c, kind: supplementary_table, title: "Bin GTDB", files: [
+      {cleaned: supplement/S3c_bin_gtdb_508.tsv, unfiltered: supplement/S3c_bin_gtdb.tsv},
+      {part: columns, cleaned: supplement/S3c_bin_gtdb_508.columns.tsv, unfiltered: null}]}
+  - {id: S3d, kind: supplementary_table, title: "Read-level blank removal", files: [{cleaned: supplement/S3d_read_blank_removal_v2.tsv, unfiltered: null},
+      {part: note1_numbers, cleaned: supplement/S3d_note1_numbers.tsv, unfiltered: null},
+      {part: excluded_species, cleaned: results/blank_read_removal/blank_reference_safe_excluded_species.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S3d_read_blank_removal_v2.columns.tsv, unfiltered: null},
+      {part: parts_columns, cleaned: supplement/S3d_parts_columns.tsv, unfiltered: null}]}
+  - {id: S3e, kind: supplementary_table, title: "Read profiles after read-level blank removal (Kraken2/Bracken)", files: [
+      {cleaned: supplement/S3e_read_profiles_cleaned.tsv, unfiltered: supplement/S3a_read_profiles.tsv},
+      {part: columns, cleaned: supplement/S3e_read_profiles_cleaned.columns.tsv, unfiltered: null}]}
+  - {id: S3f, kind: supplementary_table, title: "Cleaned against unfiltered, per table", files: [
+      {cleaned: supplement/S3f_cleaned_vs_unfiltered.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S3f_cleaned_vs_unfiltered.columns.tsv, unfiltered: null}]}
+  - {id: S4, kind: supplementary_table, title: "Bins", files: [
+      {cleaned: supplement/S4_bins_508.tsv, unfiltered: supplement/S4_bins.tsv},
+      {part: binned_share, cleaned: results/manuscript/binned_share_by_host_group_508.tsv, unfiltered: results/manuscript/binned_share_by_host_group.tsv},
+      {part: domain_check, cleaned: results/bin_domain_check/bin_domain_check.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S4_bins_508.columns.tsv, unfiltered: null},
+      {part: binned_share_columns, cleaned: supplement/S4_binned_share_columns.tsv, unfiltered: null},
+      {part: domain_check_columns, cleaned: supplement/S4_domain_check_columns.tsv, unfiltered: null}]}
+  - {id: S5a, kind: supplementary_table, title: "Bin function", files: [
+      {cleaned: supplement/S5a_bin_function_508.tsv, unfiltered: supplement/S5a_bin_function.tsv},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S5b, kind: supplementary_table, title: "Function catalogue", files: [{cleaned: supplement/S5b_function_catalogue.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S5c, kind: supplementary_table, title: "KO matrix", files: [
+      {cleaned: supplement/S5c_ko_matrix_508.tsv.gz, unfiltered: supplement/S5c_ko_matrix.tsv.gz},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S5d, kind: supplementary_table, title: "CAZy matrix", files: [
+      {cleaned: supplement/S5d_cazy_matrix_508.tsv, unfiltered: supplement/S5d_cazy_matrix.tsv},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S5e, kind: supplementary_table, title: "Contig marker counts", files: [
+      {cleaned: supplement/S5e_contig_marker_counts_final.tsv, unfiltered: null},
+      {part: by_host_group, cleaned: supplement/S5e_contig_marker_counts_by_host_group_final.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S5f, kind: supplementary_table, title: "Contig totals", files: [{cleaned: supplement/S5f_contig_totals_final.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S5_columns_508.tsv, unfiltered: null}]}
+  - {id: S6a, kind: supplementary_table, title: "Resistance gene calls by sample", files: [
+      {cleaned: supplement/S6a_gene_calls_by_sample_final.tsv, unfiltered: supplement/S6a_gene_calls_by_sample_508.tsv},
+      {part: coverage, cleaned: supplement/S6a_contig_coverage_per_cell_final.tsv, unfiltered: null},
+      {part: levels, cleaned: results/manuscript/resistome_figure_set_b_a_levels.tsv, unfiltered: null}]}
+  - {id: S6b, kind: supplementary_table, title: "Read-supported acquired genes", files: [
+      {cleaned: supplement/S6b_read_supported_acquired_final.tsv, unfiltered: supplement/S6b_read_supported_acquired.tsv},
+      {part: identity_details, cleaned: results/text_numbers_rerun_3/acquired_identity_details.tsv, unfiltered: null},
+      {part: read_taxonomy_summary, cleaned: results/read_supported_taxonomy/summary.tsv, unfiltered: null}]}
+  - {id: S6c, kind: supplementary_table, title: "CARD intrinsic genes", files: [
+      {cleaned: supplement/S6c_intrinsic_genes_card_final.tsv, unfiltered: supplement/S6c_intrinsic_genes_card.tsv}]}
+  - {id: S6d, kind: supplementary_table, title: "CARD aliases", files: [{cleaned: supplement/S6d_card_aliases.tsv, unfiltered: null},
+      {part: plain_gene_evidence, cleaned: docs/card_plain_genes.tsv, unfiltered: null}]}
+  - {id: S6e, kind: supplementary_table, title: "Bat culture-panel origin", files: [
+      {cleaned: supplement/S6e_bat_panel_origin_final.tsv, unfiltered: supplement/S6e_bat_panel_origin.tsv}]}
+  - {id: S6f, kind: supplementary_table, title: "Database comparison", files: [{cleaned: supplement/S6f_database_comparison.tsv, unfiltered: null},
+      {part: carriers, cleaned: results/text_numbers_rerun_3/database_carriers.tsv, unfiltered: null},
+      {part: calls, cleaned: results/text_numbers_rerun_3/database_calls.tsv, unfiltered: null}]}
+  - {id: S6g, kind: supplementary_table, title: "MEGARes curation", files: [
+      {cleaned: supplement/S6g_megares_curation_508.tsv, unfiltered: supplement/S6g_megares_curation.tsv}]}
+  - {id: S6h, kind: supplementary_table, title: "Thresholds", files: [{cleaned: supplement/S6h_thresholds.tsv, unfiltered: null}]}
+  - {id: S6columns, kind: supplementary_table, title: "S6 column dictionary", files: [
+      {cleaned: supplement/S6_columns_final.tsv, unfiltered: supplement/S6_columns_508.tsv}]}
+  - {id: S7a, kind: supplementary_table, title: "Lens by sample", files: [
+      {cleaned: supplement/S7a_lens_by_sample_final.tsv, unfiltered: supplement/S7a_lens_by_sample.tsv}]}
+  - {id: S7b, kind: supplementary_table, title: "Lens by bin", files: [
+      {cleaned: supplement/S7b_lens_by_bin_final.tsv, unfiltered: supplement/S7b_lens_by_bin_508.tsv}]}
+  - {id: S7c, kind: supplementary_table, title: "Lens by host group", files: [
+      {cleaned: supplement/S7c_lens_by_host_group_final.tsv, unfiltered: supplement/S7c_lens_by_host_group.tsv},
+      {part: family_pairs, cleaned: docs/text_number_followups/virulence_family_pair_counts.tsv, unfiltered: null}]}
+  - {id: S7d, kind: supplementary_table, title: "Host-disease bins", files: [
+      {cleaned: supplement/S7d_host_disease_bins_final.tsv, unfiltered: supplement/S7d_host_disease_bins.tsv}]}
+  - {id: S7e, kind: supplementary_table, title: "Plant-taxa bin screen", files: [
+      {cleaned: supplement/S7e_plant_taxa_bin_screen_508.tsv, unfiltered: supplement/S7e_plant_taxa_bin_screen.tsv}]}
+  - {id: S7f, kind: supplementary_table, title: "Plant-taxa contigs", files: [
+      {cleaned: supplement/S7f_plant_taxa_contigs_final.tsv, unfiltered: supplement/S7f_plant_taxa_contigs.tsv}]}
+  - {id: S7g, kind: supplementary_table, title: "P. ananatis contigs", files: [
+      {cleaned: supplement/S7g_pananatis_contigs_final.tsv, unfiltered: supplement/S7g_pananatis_contigs.tsv}]}
+  - {id: S7h, kind: supplementary_table, title: "P. ananatis 13_1 mapping", files: [{cleaned: supplement/S7h_pananatis_13_1_mapping.tsv, unfiltered: null}]}
+  - {id: S7i, kind: supplementary_table, title: "P. ananatis 13_1 clusters", files: [{cleaned: supplement/S7i_pananatis_13_1_clusters.tsv, unfiltered: null}]}
+  - {id: S7j, kind: supplementary_table, title: "Vertebrate-disease bacteria, all rows", files: [
+      {cleaned: supplement/S7j_host_disease_all_508.tsv, unfiltered: supplement/S7j_host_disease_all.tsv},
+      {part: columns, cleaned: supplement/S7j_columns.tsv, unfiltered: null}]}
+  - {id: S7p, kind: supplementary_table, title: "Plant-pathogen markers per bin, all hits and after final blank cleaning", files: [
+      {cleaned: supplement/S7p_plant_pathogen_markers_by_bin.tsv, unfiltered: null},
+      {part: tiers, cleaned: docs/plant_markers_loose_tier/loose_tier_summary.tsv, unfiltered: null},
+      {part: panel, cleaned: docs/plant_markers_loose_tier/loose_tier_panel.tsv, unfiltered: null},
+      {part: decoy_losses, cleaned: docs/plant_markers_loose_tier/loose_tier_decoy_losses.tsv, unfiltered: null},
+      {part: by_marker, cleaned: docs/plant_markers_loose_tier/loose_tier_by_marker.tsv, unfiltered: null},
+      {part: by_bin_marker, cleaned: docs/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv, unfiltered: null},
+      {part: genus_identity, cleaned: docs/remaining_text_numbers_2/marker_identity_by_genus_group.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7p_columns.tsv, unfiltered: null}]}
+  - {id: S7q, kind: supplementary_table, title: "Plant-association markers in the 60 animals, per identity tier and by genus group", files: [
+      {cleaned: docs/plant_markers_b_clean_density/tier_summary.tsv, unfiltered: null},
+      {part: genus_identity, cleaned: results/text_numbers_rerun_3/plant_marker_genus_identity.tsv, unfiltered: null},
+      {part: tiers_90, cleaned: results/text_numbers_rerun_3/plant_markers_90pct/tier_summary.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S7q_columns.tsv, unfiltered: null}]}
+  - {id: S7columns, kind: supplementary_table, title: "S7 column dictionary", files: [
+      {cleaned: supplement/S7_columns_final.tsv, unfiltered: supplement/S7_columns_508.tsv}]}
+  - {id: S8a, kind: supplementary_table, title: "Acquired genes at three levels", files: [
+      {cleaned: supplement/S8a_acquired_three_levels_final.tsv, unfiltered: supplement/S8a_acquired_three_levels.tsv},
+      {part: coverage, cleaned: supplement/S8a_contig_coverage_per_cell_final.tsv, unfiltered: null}]}
+  - {id: S8b, kind: supplementary_table, title: "Acquired genes by host group", files: [
+      {cleaned: supplement/S8b_acquired_by_host_group_final.tsv, unfiltered: supplement/S8b_acquired_by_host_group.tsv}]}
+  - {id: S8d, kind: supplementary_table, title: "Resistance genes by host group, category and level, unfiltered set B", files: [
+      {state: unfiltered, cleaned: results/manuscript/table4_resistance_genes_unfiltered.tsv, unfiltered: null},
+      {part: 500bp_v2, state: unfiltered, cleaned: results/manuscript/table4_v2_508.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S8d_columns.tsv, unfiltered: null}]}
+  - {id: S8columns, kind: supplementary_table, title: "S8 column dictionary", files: [
+      {cleaned: supplement/S8_columns_final.tsv, unfiltered: supplement/S8_columns_508.tsv}]}
+  - {id: S9, kind: supplementary_table, title: "Bin phylogeny files", files: [{cleaned: supplement/S9_phylogeny, unfiltered: null},
+      {part: columns, cleaned: supplement/S9_phylogeny/README_508.md, unfiltered: null}]}
+  - {id: S10, kind: supplementary_table, title: "Group comparisons", files: [{cleaned: supplement/S10_group_comparisons.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S10_columns.tsv, unfiltered: null}]}
+  - {id: S10b, kind: supplementary_table, title: "Animal-level comparisons", files: [{cleaned: supplement/S10b_animal_level_comparisons.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S10b_columns.tsv, unfiltered: null}]}
+  - {id: S10c, kind: supplementary_table, title: "Contig marker comparisons", files: [
+      {cleaned: supplement/S10c_contig_marker_comparisons_final.tsv, unfiltered: supplement/S10c_contig_marker_comparisons_508.tsv},
+      {part: columns, cleaned: supplement/S10c_columns.tsv, unfiltered: null}]}
+  - {id: S10d, kind: supplementary_table, title: "Acquired gene comparisons", files: [
+      {cleaned: supplement/S10d_acquired_comparisons_final.tsv, unfiltered: supplement/S10d_acquired_v5_comparisons.tsv},
+      {part: columns, cleaned: supplement/S10d_columns.tsv, unfiltered: null}]}
+  - {id: S10e, kind: supplementary_table, title: "Nitrogen recycling comparisons", files: [
+      {cleaned: supplement/S10e_nitrogen_recycling_comparisons.tsv, unfiltered: null},
+      {part: per_animal, cleaned: supplement/S10e_per_animal.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S10e_columns.tsv, unfiltered: null}]}
+  - {id: S10f, kind: supplementary_table, title: "Marker comparisons on all kept contigs", files: [
+      {cleaned: supplement/S10f_contig_marker_comparisons_all_kept_508.tsv, unfiltered: supplement/S10f_contig_marker_comparisons_all_kept.tsv},
+      {part: blanks, cleaned: supplement/S10f_blank_marker_density.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S10f_columns.tsv, unfiltered: null}]}
+  - {id: S10g, kind: supplementary_table, title: "Uric acid cluster comparisons", files: [
+      {cleaned: supplement/S10g_nitrogen_recycling_cluster_comparisons.tsv, unfiltered: null},
+      {part: per_animal, cleaned: supplement/S10g_per_animal.tsv, unfiltered: null},
+      {part: cluster_by_bin, cleaned: results/uric_acid_cluster/cluster_by_bin.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S10g_columns.tsv, unfiltered: null},
+      {part: cluster_by_bin_columns, cleaned: supplement/S10g_cluster_by_bin_columns.tsv, unfiltered: null}]}
+  - {id: S11a, kind: supplementary_table, title: "Public bat samples (public bat run: read only, never rerun here)", files: [
+      {cleaned: supplement/S11a_public_bat_samples_fastp.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11_columns_fastp.tsv, unfiltered: null}]}
+  - {id: S11b, kind: supplementary_table, title: "Public bat bins (public bat run: read only, never rerun here)", files: [
+      {cleaned: supplement/S11b_public_bat_bins.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11_columns_fastp.tsv, unfiltered: null}]}
+  - {id: S11c, kind: supplementary_table, title: "Plant-marker genes in the public bats, per panel and identity tier (public bat run: read only)", files: [
+      {cleaned: results/public_bat_plant_markers_23/tier_summary.tsv, unfiltered: null},
+      {part: per_sample, cleaned: results/public_bat_plant_markers_23/markers_by_sample.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11c_columns.tsv, unfiltered: null}]}
+  - {id: S11d, kind: supplementary_table, title: "Gene-tree markers per public bat, and the RAE_6 ams contigs", files: [
+      {cleaned: supplement/S11d_tree_markers_per_public_bat.tsv, unfiltered: null},
+      {part: marker_summary, cleaned: docs/plant_marker_gene_trees/marker_summary.tsv, unfiltered: null},
+      {part: rae6_ams_contigs, cleaned: docs/remaining_text_numbers_2/rae6_ams_contig_values.tsv, unfiltered: null},
+      {part: nearest_reference, cleaned: docs/plant_marker_gene_trees/nearest_reference.tsv, unfiltered: null},
+      {part: copy_closeness, cleaned: docs/marker_copy_closeness/per_marker_host_group_summary.tsv, unfiltered: null},
+      {part: trees, cleaned: docs/plant_marker_gene_trees/trees, unfiltered: null},
+      {part: columns, cleaned: supplement/S11d_columns.tsv, unfiltered: null}]}
+  - {id: S11e, kind: supplementary_table, title: "Diet and cohort comparisons of the plant markers", files: [
+      {cleaned: docs/plant_markers_b_clean_density/comparisons.tsv, unfiltered: null},
+      {part: public_bats_23, cleaned: results/public_bat_plant_markers_23/comparisons.tsv, unfiltered: null},
+      {part: closeness_tests, cleaned: docs/marker_copy_closeness/diet_contrast_by_reference.tsv, unfiltered: null},
+      {part: closeness_values, cleaned: docs/remaining_text_numbers_2/marker_closeness_values.tsv, unfiltered: null},
+      {part: tree_identity, cleaned: docs/plant_marker_gene_trees/bat_diet_comparison.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11e_columns.tsv, unfiltered: null}]}
+  - {id: S11f, kind: supplementary_table, title: "Cross-cohort function tests (public bats and the 60 animals)", files: [
+      {cleaned: docs/cross_cohort_function/tests.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11f_columns.tsv, unfiltered: null}]}
+  - {id: S11g, kind: supplementary_table, title: "Strain sharing between the bat bins, the public-bat bins and the Erwiniaceae controls (skani)", files: [
+      {cleaned: docs/strain_sharing_public_bats_23/ani_pairs.tsv, unfiltered: null},
+      {part: clusters, cleaned: docs/strain_sharing_public_bats_23/ani_clusters.tsv, unfiltered: null},
+      {part: lineages, cleaned: docs/strain_sharing_public_bats_23/lineage_sharing_99.tsv, unfiltered: null},
+      {part: genomes, cleaned: docs/strain_sharing_public_bats_23/bins_selected.tsv, unfiltered: null},
+      {part: chlamydia_rickettsia, cleaned: docs/public_bat_chlamydia_rickettsia_check/public_bat_chlamydia_rickettsia_ani.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S11g_columns.tsv, unfiltered: null}]}
+  - {id: S12, kind: supplementary_table, title: "Tools and databases", files: [{cleaned: supplement/S12_tools_databases.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S12_tools_databases.columns.tsv, unfiltered: null}]}
+  - {id: S13, kind: supplementary_table, title: "Genome checks workbook and core-gene trees", files: [
+      {cleaned: supplement/S13_genome_checks_0c79984.xlsx, unfiltered: null},
+      {part: trees, cleaned: supplement/S13_trees_0c79984, unfiltered: null}]}
+  - {id: S14, kind: supplementary_table, title: "Pathogen species bins", files: [
+      {cleaned: supplement/S14_pathogen_species_bins_ani.tsv, unfiltered: supplement/S14_pathogen_species_bins_draft.tsv},
+      {part: columns, cleaned: supplement/S14_columns.tsv, unfiltered: null}]}
+  - {id: S15, kind: supplementary_table, title: "Pathogen taxa master list", files: [
+      {cleaned: supplement/S15_pathogen_taxa_master.tsv, unfiltered: supplement/S15_pathogen_taxa_master_unfiltered.tsv},
+      {part: blank_contamination, cleaned: results/text_numbers_rerun_3/blank_contamination.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S15_columns.tsv, unfiltered: null}]}
+  - {id: S16, kind: supplementary_table, title: "Host-share correlations", files: [
+      {cleaned: supplement/S16_host_share_correlations.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S16_host_share_correlations.columns.tsv, unfiltered: null}]}
+  - {id: S17, kind: supplementary_table, title: "Bracken and Kraken2 genus agreement", files: [
+      {cleaned: supplement/S17_bracken_kraken2_genus_agreement.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S17_bracken_kraken2_genus_agreement.columns.tsv, unfiltered: null}]}
+  - {id: S17a, kind: supplementary_table, title: "Bracken and Kraken2 genus agreement by animal", files: [
+      {cleaned: supplement/S17a_bracken_kraken2_genus_agreement_by_animal.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S17a_bracken_kraken2_genus_agreement_by_animal.columns.tsv, unfiltered: null}]}
+  - {id: S18, kind: supplementary_table, title: "European shotgun studies of wild birds and bats", files: [
+      {cleaned: supplement/S18_european_shotgun_wild_birds_bats.tsv, unfiltered: null},
+      {part: search_log, cleaned: supplement/S18_search_log.tsv, unfiltered: null},
+      {part: columns, cleaned: supplement/S18_columns.tsv, unfiltered: null}]}
+  - {id: S19a, kind: supplementary_table, title: "Erwiniaceae-related bins: GTDB, quality and ANI to six references", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T1a_T2_bins_gtdb_silva_ani.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19b, kind: supplementary_table, title: "Erwiniaceae reads per animal (Kraken2, Bracken)", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T1b_reads_erwiniaceae_by_animal.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19c, kind: supplementary_table, title: "Erwiniaceae contigs of at least 1.5 kb per animal", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T1c_contigs_erwiniaceae_per_animal.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19d, kind: supplementary_table, title: "Erwiniaceae contigs of at least 1.5 kb, one row each", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T1c_contigs_erwiniaceae_per_contig.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19e, kind: supplementary_table, title: "Top five SILVA 138.1 hits of every 16S gene found", files: [
+      {cleaned: docs/erwiniaceae_cross_check/silva_blast_top5.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19f, kind: supplementary_table, title: "Shotgun samples linked to the 16S survey PRJNA977964", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T3_link_to_16S_survey_PRJNA977964.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19g, kind: supplementary_table, title: "Plant-marker and lens evidence of the 12 bat Erwiniaceae bins", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T4_bat_erwiniaceae_bins_committed_evidence.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S19h, kind: supplementary_table, title: "GTDB against SILVA names, decided by ANI", files: [
+      {cleaned: docs/erwiniaceae_cross_check/T5_gtdb_vs_silva_names_decided_by_ani.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns_item2_names.tsv, unfiltered: null}]}
+  - {id: S19i, kind: supplementary_table, title: "Reference genomes of the SILVA-named species", files: [
+      {cleaned: docs/erwiniaceae_cross_check/silva_named_species_refs.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns_item2_names.tsv, unfiltered: null}]}
+  - {id: S19j, kind: supplementary_table, title: "skani ANI of the 16S carriers to the SILVA-named references", files: [
+      {cleaned: docs/erwiniaceae_cross_check/skani_16s_vs_silva_named.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_cross_check/columns_item2_names.tsv, unfiltered: null}]}
+  - {id: S19k, kind: supplementary_table, title: "Column dictionary of S19a-S19g", files: [
+      {cleaned: docs/erwiniaceae_cross_check/columns.tsv, unfiltered: null}]}
+  - {id: S20a, kind: supplementary_table, title: "Resistance calls on the Erwiniaceae-related and other Enterobacterales bat bins", files: [
+      {cleaned: docs/erwiniaceae_followup/T6a_resistance_calls_on_erwiniaceae_bins.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20b, kind: supplementary_table, title: "Resistance per bin", files: [
+      {cleaned: docs/erwiniaceae_followup/T6b_resistance_per_bin.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20c, kind: supplementary_table, title: "Resistance per genus", files: [
+      {cleaned: docs/erwiniaceae_followup/T6c_resistance_per_genus.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20d, kind: supplementary_table, title: "Acquired gene units on these bins, with hosts", files: [
+      {cleaned: docs/erwiniaceae_followup/T6d_acquired_units_with_hosts.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20e, kind: supplementary_table, title: "The other Enterobacterales bat bins (comparison set)", files: [
+      {cleaned: docs/erwiniaceae_followup/T6e_other_enterobacterales_bat_bins.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20f, kind: supplementary_table, title: "Bins with and without an acquired gene", files: [
+      {cleaned: docs/erwiniaceae_followup/T6f_bins_with_and_without_acquired.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20g, kind: supplementary_table, title: "Acquired gene units of the bats, binned and unbinned", files: [
+      {cleaned: docs/erwiniaceae_followup/T6g_bat_acquired_units_binned_and_unbinned.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20h, kind: supplementary_table, title: "The 351 runs of PRJNA977964", files: [
+      {cleaned: docs/erwiniaceae_followup/T7a_prjna977964_runs.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20i, kind: supplementary_table, title: "Oittila wood pigeon candidates", files: [
+      {cleaned: docs/erwiniaceae_followup/T7b_oittila_wood_pigeon_candidates.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20j, kind: supplementary_table, title: "Sample census of the 16S paper against the deposit", files: [
+      {cleaned: docs/erwiniaceae_followup/T7c_sample_bookkeeping.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  - {id: S20k, kind: supplementary_table, title: "Blank2 and Blank3 against their BioSamples", files: [
+      {cleaned: docs/erwiniaceae_followup/T7d_blank_identity_check.tsv, unfiltered: null},
+      {part: columns, cleaned: docs/erwiniaceae_followup/columns.tsv, unfiltered: null}]}
+  # ---- supplementary-note tables ----
+  - {id: NoteBlankAudit, kind: supplementary_note_table, title: "Blank audit", files: [
+      {cleaned: results/manuscript/blank_audit.tsv, unfiltered: null},
+      {part: flags, cleaned: results/manuscript/blank_audit_flags.tsv, unfiltered: null}]}
+  - {id: NoteBlankAuditParts, kind: supplementary_note_table, title: "Blank audit parts 1 and 2", files: [
+      {part: genes, cleaned: results/manuscript/blank_audit_part1_genes.tsv, unfiltered: null},
+      {part: bins, cleaned: results/manuscript/blank_audit_part2_bins_508.tsv, unfiltered: results/manuscript/blank_audit_part2_bins.tsv},
+      {part: blank_like_animals, cleaned: results/manuscript/blank_audit_part2_blank_like_animals.tsv, unfiltered: null}]}
+  - {id: NoteBlankReadOrigin, kind: supplementary_note_table, title: "Blank read origin", files: [
+      {cleaned: results/manuscript/blank_read_origin.tsv, unfiltered: null},
+      {part: genera, cleaned: results/manuscript/blank_read_origin_genera.tsv, unfiltered: null}]}
+  - {id: NoteHostReads, kind: supplementary_note_table, title: "Host reads by genome", files: [
+      {cleaned: results/manuscript/host_reads_by_genome.tsv, unfiltered: null}]}
+  - {id: NoteBinnedShare, kind: supplementary_note_table, title: "Binned share", files: [
+      {cleaned: results/manuscript/binned_share_by_host_group_508.tsv, unfiltered: results/manuscript/binned_share_by_host_group.tsv},
+      {part: by_sample, cleaned: results/manuscript/binned_share_by_sample_508.tsv, unfiltered: results/manuscript/binned_share_by_sample.tsv}]}
+  - {id: NoteFunctionGenera, kind: supplementary_note_table, title: "Function genera by host group", files: [
+      {cleaned: results/manuscript/function_genera_by_host_group_508.tsv, unfiltered: results/manuscript/function_genera_by_host_group.tsv}]}
+  - {id: NoteLensTables, kind: supplementary_note_table, title: "Lens tables (virulence families)", files: [
+      {cleaned: docs/virulence_b_clean_density/families_by_host_group.tsv, unfiltered: results/manuscript/virulence_families_by_host_group_508.tsv},
+      {part: bin_flags, cleaned: docs/virulence_b_clean_density/families_bin_flags.tsv, unfiltered: results/manuscript/virulence_families_bin_flags_508.tsv},
+      {part: lens_bin_flags, cleaned: docs/virulence_b_clean_density/lens_bin_flags.tsv, unfiltered: null}]}
+  - {id: NoteAcquiredV5, kind: supplementary_note_table, title: "Acquired genes v5 per animal", files: [
+      {cleaned: docs/resistome_b_clean_density/by_animal.tsv, unfiltered: results/manuscript/acquired_v5_by_animal.tsv}]}
+  - {id: NoteTaxonomyCleaning, kind: supplementary_note_table, title: "Taxonomy under the contig rules", files: [
+      {cleaned: docs/taxonomy_b_clean_density/table2_numbers.tsv, unfiltered: null},
+      {part: host_structure, cleaned: docs/taxonomy_b_clean_density/host_structure_comparison.tsv, unfiltered: null}]}
+  - {id: NoteRawData, kind: supplementary_note_table, title: "Raw data summary", files: [
+      {cleaned: docs/raw_data_summary.tsv, unfiltered: null}]}
+  - {id: NoteAssemblyBins, kind: supplementary_note_table, title: "Assembly and bins per sample", files: [
+      {cleaned: docs/assembly_bins_per_sample.tsv, unfiltered: null}]}
+  - {id: NoteBinCounts, kind: supplementary_note_table, title: "Bin counts", files: [
+      {cleaned: docs/bin_set_508/bin_counts_508.tsv, unfiltered: docs/bin_counts.tsv}]}
+  - {id: NoteHostSignal, kind: supplementary_note_table, title: "Host signal and PERMANOVA", files: [
+      {cleaned: supplement/S9_phylogeny/permanova_508.tsv, unfiltered: supplement/S9_phylogeny/permanova.tsv},
+      {part: host_signal, cleaned: supplement/S9_phylogeny/host_signal_508.tsv, unfiltered: supplement/S9_phylogeny/host_signal.tsv}]}
+  # ---- numbers ----
+  - {id: Numbers, kind: numbers, title: "Every quoted number", files: [
+      {cleaned: results/manuscript/manuscript_numbers.tsv, unfiltered: null}]}
+
+# Numbers quoted from tables that are not main tables (main-table cells are registered automatically, one row per
+# numeric cell). type: cell (one value), count (rows matching `where`), distinct (distinct values of `column` among
+# rows matching `where`). `where` values match exactly; a list matches any of its values.
+numbers:
+  - {id: animals, type: count, table: S1, file: supplement/S1_samples_508.tsv, where: {group: sample}, unit: animals, state: cleaned}
+  - {id: blanks, type: count, table: S1, file: supplement/S1_samples_508.tsv, where: {group: control}, unit: runs, state: cleaned}
+  - {id: bacterial_analysis_bins, type: count, table: S4, file: supplement/S4_bins_508.tsv, where: {analysis_set: "yes", bacterial: "yes"}, unit: bins, state: cleaned}
+  - {id: bacterial_analysis_bins, type: count, table: S4, file: supplement/S4_bins.tsv, where: {analysis_set: "yes", bacterial: "yes"}, unit: bins, state: unfiltered}
+  - {id: analysis_set_bins, type: count, table: S4, file: supplement/S4_bins.tsv, where: {analysis_set: "yes"}, unit: bins, state: unfiltered}
+  - {id: species_clusters_95ani, type: distinct, table: S9, file: results/bin_phylogeny/clusters_508.tsv, column: cluster, unit: clusters, state: cleaned}
+  - {id: acquired_carriers_or, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: effect, unit: odds ratio, state: cleaned}
+  - {id: acquired_carriers_or_ci_low, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: ci_low, unit: odds ratio, state: cleaned}
+  - {id: acquired_carriers_or_ci_high, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: ci_high, unit: odds ratio, state: cleaned}
+  - {id: acquired_carriers_p, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: p_value, unit: p, state: cleaned}
+  - {id: acquired_carriers_p_holm, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: p_holm_within_version, unit: p (Holm), state: cleaned}
+  - {id: acquired_genes_delta, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 2_acquired_v5_genes_per_animal, subset: all animals}, column: effect, unit: Cliff's delta, state: cleaned}
+  - {id: acquired_genes_p_holm, type: cell, table: S10d, file: supplement/S10d_acquired_comparisons_final.tsv, where: {comparison_id: 2_acquired_v5_genes_per_animal, subset: all animals}, column: p_holm_within_version, unit: p (Holm), state: cleaned}
+  - {id: acquired_carriers_or, type: cell, table: S10d, file: supplement/S10d_acquired_v5_comparisons.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: effect, unit: odds ratio, state: unfiltered}
+  - {id: acquired_carriers_p_holm, type: cell, table: S10d, file: supplement/S10d_acquired_v5_comparisons.tsv, where: {comparison_id: 1_acquired_v5_carriers, subset: all animals}, column: p_holm, unit: p (Holm), state: unfiltered}
+  - {id: wood_pigeon_biocide_metal_genes_contig, type: cell, table: S8d, file: results/manuscript/table4_resistance_genes_unfiltered.tsv, where: {host_group: Wood pigeon}, column: biocide_metal_genes_contig, unit: genes, state: unfiltered}
+  - {id: wood_pigeon_biocide_metal_genes_bin_508, type: cell, table: S8d, file: results/manuscript/table4_resistance_genes_unfiltered.tsv, where: {host_group: Wood pigeon}, column: biocide_metal_genes_bin_508, unit: genes, state: unfiltered}
+  - {id: contig_marker_tests, type: count, table: S10c, file: supplement/S10c_contig_marker_comparisons_final.tsv, where: {}, unit: tests, state: cleaned}
+
+# Heavy steps: covered by the dry run (target `all`) and by checksums of their existing outputs (rule
+# manuscript_heavy_checksums). Globs are relative to the repository, or absolute.
+heavy:
+  - {step: assembly, glob: "{assembly_dir}/*/megahit/asm/*.contigs.fa"}
+  - {step: assembly_kraken2, glob: "{assembly_dir}/*/kraken2/contigs.tsv.gz"}
+  - {step: assembly_kraken2, glob: "{assembly_dir}/*/kraken2/report.txt"}
+  - {step: binning, glob: "results/stage3m_binning/runs/*/refined_bins/*.fa"}
+  - {step: binning, glob: "results/stage3m_binning/runs/*/bins.tsv"}
+  - {step: binning, glob: results/stage3m_binning/all/bins.tsv}
+  - {step: binning, glob: results/stage3m_binning/analysis/all/bins.tsv}
+  - {step: kraken2_reads, glob: "results/stage3d_reads_profile/runs/*/kraken2_main.report"}
+  - {step: kraken2_reads, glob: "results/stage3d_reads_profile/runs/*/bracken_main_*.tsv"}
+  - {step: contig_domain, glob: results/contig_domain/contig_domain_labels.tsv.gz}

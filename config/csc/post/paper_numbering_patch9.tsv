@@ -1,0 +1,48 @@
+# Supplementary numbering of the patch 9 tables (scripts/csc/post/rules/p9_pathogen_extension.smk).
+#
+# Same layout and the same columns as config/csc/post/paper_numbering.tsv, in a file of its own because patch 9
+# adds new files only and does not change patch 6. `source` is the TSV under
+# results/public_bats_csc/post/<set>/pathogens/, and each row is copied to pathogens/paper/<file name> with a
+# caption line in pathogens/paper/captions.tsv, exactly as patch 6 does for its own tables.
+#
+# The numbers are layout only. Additional file 12 is the first free number after patch 6's S11; change the number,
+# the file labels and the titles freely. When these tables are accepted, the rows can be moved into
+# paper_numbering.tsv as they stand and this file deleted; nothing else reads them.
+# Patch 16 (14 Dec): S12u and S12v are now patch 16's contig-level tables (config/csc/post/paper_numbering_patch16.tsv);
+# their old rows here (two_groups/plant_list_levels.tsv, plant_list_summary.tsv) are removed and those two files are no
+# longer numbered. S12o gets the GTDB-Tk and NCBI family columns when it is copied (P9_PAPER_FAMILIES).
+item	kind	additional_file	number	title	source
+S12a	additional	12	S12a	Pathogen, opportunist, plant-pathogen and plant-associated taxa of the second paper: bins, animals, studies, sequencing depth and the leaving-out rules	pathogen_taxa_extended.tsv
+S12b	additional	12	S12b	Taxa left out, with the rule and the reason	pathogen_taxa_excluded.tsv
+S12c	additional	12	S12c	Plant pathogens and plant-associated bacteria	plant_taxa_table.tsv
+S12d	additional	12	S12d	New taxa and the plant-associated group per diet group	taxa_by_diet.tsv
+S12e	additional	12	S12e	Bins and animals per group and diet group	group_by_diet.tsv
+S12f	additional	12	S12f	Every bin of a target taxon	pathogen_bins_extended.tsv
+S12g	additional	12	S12g	Reagent-contaminant genera present in the set (audit, nothing is excluded through this table)	reagent_contaminant_genera.tsv
+S12h	additional	12	S12h	Taxa, bins and animals of the human and animal pathogen groups	two_groups/group_summary.tsv
+S12i	additional	12	S12i	Animals carrying each pathogen group per diet group, with Fisher tests and q-values	two_groups/group_by_diet_test.tsv
+S12j	additional	12	S12j	Every taxon of the pathogen groups found as bins, found only as contigs or not found, with bins, contigs and animals	two_groups/taxa_status.tsv
+S12k	additional	12	S12k	Rickettsia bins by species and study	two_groups/rickettsia_species.tsv
+S12l	additional	12	S12l	Bins with virulence genes per pathogen group and database	two_groups/virulence_by_group.tsv
+S15k	additional	15	S15k	Version 3 acquired resistance genes per animal and gene: drug classes, contigs, bins and bin species	two_groups/resistance_v3_by_animal_gene.tsv
+S15l	additional	15	S15l	Version 3 acquired resistance genes: animals, genes, contigs, bins and bin species	two_groups/resistance_v3_summary.tsv
+S15m	additional	15	S15m	Drug classes of the version 3 acquired resistance genes	two_groups/resistance_v3_drug_classes.tsv
+S15n	additional	15	S15n	Version 3 acquired resistance genes per animal by diet group	two_groups/resistance_v3_by_diet.tsv
+S15o	additional	15	S15o	Kruskal-Wallis tests of acquired resistance genes per animal between diet groups	two_groups/resistance_v3_diet_test.tsv
+S5e	additional	5	S5e	Marker genes per megabase of contigs for 13 substrate families per animal	two_groups/substrate_by_animal.tsv
+S5f	additional	5	S5f	Marker genes per megabase for 13 substrate families by diet group (median, quartiles, range)	two_groups/substrate_by_diet.tsv
+S5g	additional	5	S5g	Kruskal-Wallis tests of substrate marker genes per megabase between diet groups	two_groups/substrate_diet_test.tsv
+S12m	additional	12	S12m	Animals with bins of plant-pathogen taxa by diet group	two_groups/plant_bins_by_diet.tsv
+S12n	additional	12	S12n	Permutation tests of bins of plant-pathogen taxa between diet groups	two_groups/plant_bins_diet_test.tsv
+S12o	additional	12	S12o	Plant-pathogen taxa found as bins, with the GTDB-Tk family of the taxon (gtdb_family; gtdb_family_source = kept bins, any bin row or the S4 bins of the genus) and the NCBI family of the Kraken2 taxonomy beside it (ncbi_family, ncbi_family_source), bins, animals, studies and diets	two_groups/plant_bins_by_taxon.tsv
+S12p	additional	12	S12p	Animals, bins, taxa, studies, bat species and countries of the plant-pathogen bins	two_groups/plant_bins_summary.tsv
+S2	additional	2	S2	Bin tree: counts of selected bins, species clusters, bin tips and reference genomes	../excluded_bins/bin_tree_pruned/tip_counts.tsv
+S12q	additional	12	S12q	Pathogen taxa found as bins in at least five animals: share of each diet group and permutation tests between diets, in three animal sets	two_groups/taxa_diet_test.tsv
+S12r	additional	12	S12r	Strain clusters of bins of the same taxon from different animals (ANI of at least 99.9% and 99%), with studies, countries and bat species	two_groups/strain_clusters.tsv
+S12s	additional	12	S12s	Closest pairs of bins of the same taxon between two studies (ANI of at least 99%)	two_groups/strain_pairs.tsv
+S12t	additional	12	S12t	Summary of the strain clusters and between-study pairs	two_groups/strain_summary.tsv
+S2b	additional	2	S2b	Bin tree (Figure 1): the genus clades named on the rim of the tree (the clades with at least the number of bins given in the legend): genus; bins, the tree's bins that the clade stands for (bacterial high- and medium-quality bins with CheckM2 completeness of at least 70 %, each counted once, at its own tip or at the tip of its 95 % ANI cluster); call-out, the Figure 1 call-out number on the clade; GTDB phylum; clade	../excluded_bins/figure1_18/genus_key.tsv
+S2c	additional	2	S2c	Bin tree (Figure 1): the call-outs: number, tip (the clade of the call-out), label, note, bin tips (the bins of the call-out taxon that are tips of the tree) and n_bins (the tree's bins that the call-out stands for, counted as in Table S2b)	../excluded_bins/figure1_18/bin_phylogeny_callouts.tsv
+S15p	additional	15	S15p	MEGARes gene groups: the class of every group in this set and the rule that assigned it	../megares_curation/megares_curation.tsv
+S15q	additional	15	S15q	MEGARes gene groups that are new in this set (710 groups): proposed class, evidence and decision	../megares_curation/new_groups_for_review.tsv
+S15r	additional	15	S15r	MEGARes gene groups whose class or headline in the draft for this set differs from the base pipeline (23 groups, 16 of them in class): the base pipeline class was kept	../megares_curation/changed_groups.tsv

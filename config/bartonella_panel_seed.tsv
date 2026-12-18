@@ -1,0 +1,31 @@
+assembly_accession	assembly_name	group	source	note
+GCF_036576145.1	ASM3657614v1	bat_associated	Eidolon helvum (straw-coloured fruit bat), Senegal 2022	Bartonella eidoli type strain, RefSeq reference genome for the species
+GCF_036576165.1	ASM3657616v1	bat_associated	Rhinolophus fumigatus (horseshoe bat), Senegal 2022	Bartonella rhinolophi type strain, RefSeq reference genome for the species
+GCF_047263965.1	ASM4726396v1	bat_associated	Rhinolophus fumigatus (horseshoe bat), Senegal 2022	Bartonella propinqua type strain, RefSeq reference genome for the species
+GCF_014117425.1	ASM1411742v1	bat_associated	bat, Guangxi China 2011	Bartonella sp. HY038, complete genome from a Chinese bat
+GCF_026743145.1	ASM2674314v1	bat_associated	bat, China 2018	Bartonella sp. HY761, complete genome from the Chinese bat HY series
+GCF_053795145.1	ASM5379514v1	bat_associated	Myotis adversus (large-footed myotis), China 2023	Bartonella sp. B39, complete genome from a Myotis bat
+GCF_026930145.1	ASM2693014v1	bat_associated	Desmodus rotundus (common vampire bat), Hidalgo Mexico 2017	Bartonella sp. A05, Neotropical vampire bat isolate
+GCF_054871565.1	ASM5487156v1	bat_associated	Rhinolophus pusillus (least horseshoe bat), Hainan China 2023	Bartonella sp. LJL80, horseshoe bat isolate
+GCF_000046705.1	ASM4670v1	other_host	Homo sapiens, cat-scratch disease; cat/cat flea reservoir	Bartonella henselae Houston-1, canonical species reference genome
+GCF_000046685.1	ASM4668v1	other_host	Homo sapiens, trench fever; human body louse vector	Bartonella quintana Toulouse, canonical species reference genome
+GCF_000015445.1	ASM1544v1	other_host	Homo sapiens, Carrion's disease, Peru; sandfly vector	Bartonella bacilliformis KC583, deep-branching human-restricted lineage
+GCF_000341355.1	ASM34135v1	other_host	Macropus giganteus (eastern grey kangaroo), Australia	Bartonella australis AUST/NH1, basal marsupial-associated lineage
+GCF_000022725.1	ASM2272v1	other_host	Clethrionomys glareolus (bank vole), rodent reservoir	Bartonella grahamii as4aup, rodent lineage 4 reference genome
+GCF_000196435.1	ASM19643v1	other_host	Rattus norvegicus (brown rat), rodent reservoir	Bartonella tribocorum CIP 105476 type strain, rat-associated lineage 4
+GCF_000341385.1	ASM34138v1	other_host	Canis lupus familiaris (dog), canid reservoir	Bartonella vinsonii subsp. berkhoffii Winnie, canid lineage 4
+GCF_000253015.1	ASM25301v1	other_host	Felis catus (cat), cat flea vector	Bartonella clarridgeiae 73, lineage 3 flagellated cat-associated species
+GCF_000384965.1	BBbMcIrM01	other_host	Bos taurus (cattle), France	Bartonella bovis 91-4, ruminant lineage 3
+GCF_039555305.1	BS-L2	other_host	Lipoptena fortisetosa (deer ked) from deer, Czech Republic	Bartonella schoenbuchensis L2, deer ked and ruminant lineage 3
+GCF_013388295.1	ASM1338829v1	other_host	Oryctolagus cuniculus (European rabbit), Strasbourg France	Bartonella alsatica CIP 105477 type strain, lagomorph lineage 4
+GCF_016102465.1	ASM1610246v1	outgroup	Apis mellifera (western honey bee) gut, Jilin China	Ditibartonella apihabitans W8097, Bartonellaceae outgroup outside Bartonella
+GCF_001952075.1	ASM195207v1	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_A apis; Apis mellifera gut, West Haven CT USA 2011	Ditibartonella (Bartonella_A) apis PEB0122 type strain, honey bee gut symbiont sister genus
+GCF_016100835.1	ASM1610083v1	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_A choladocola; Apis mellifera, Jilin China 2018	Ditibartonella (Bartonella_A) choladocola W8125 type strain
+GCF_016100455.1	ASM1610045v1	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_A sp016100455; Apis mellifera, Yunnan China 2018	Bartonella sp. M0283, unnamed Bartonella_A species cluster
+GCF_030758755.1	ASM3075875v1	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_A sp016102285; Apis mellifera iberiensis, Lisbon Portugal 2022	Ditibartonella apihabitans K-FP28; GTDB separates this cluster from s__Bartonella_A apihabitans (GCF_016102465.1)
+GCF_946479275.1	SRR17188281_bin.4_metawrap_v1.3.0_MAG	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_A sp946479275; honey bee gut metagenome MAG, China 2017	Uncultured Bartonella_A sp. MAG, only representative of its GTDB species cluster
+GCF_000278275.1	Bart_tami_Th239_V1	outgroup_bartonellaceae	GTDB r220 representative of s__Bartonella_B tamiae; human febrile illness isolate, Thailand	Bartonella tamiae Th239 type strain, sole species of GTDB genus Bartonella_B, deepest Bartonellaceae split
+GCF_000007125.1	ASM712v1	outgroup_rhizobiaceae	GTDB r220 representative of s__Brucella melitensis; canonical reference genome	Brucella melitensis 16M, Brucella outgroup within family Rhizobiaceae
+GCF_000017405.1	ASM1740v1	outgroup_rhizobiaceae	GTDB r220 representative of s__Ochrobactrum anthropi; ATCC 49188 type strain	Ochrobactrum anthropi ATCC 49188, listed by NCBI as Brucella anthropi; Ochrobactrum outgroup
+GCF_000092025.1	ASM9202v1	outgroup_rhizobiaceae	GTDB r220 representative of s__Agrobacterium fabrum; canonical C58 reference genome	Agrobacterium fabrum C58 (A. tumefaciens biovar 1), Agrobacterium outgroup
+GCF_002008365.1	ASM200836v1	outgroup_rhizobiaceae	GTDB r220 representative of s__Rhizobium leguminosarum; bv. viciae USDA 2370 type strain	Rhizobium leguminosarum USDA 2370, free-living Rhizobiaceae outgroup

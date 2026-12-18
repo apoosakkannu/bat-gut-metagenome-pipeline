@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 10e)
+post_contigs_only_10e	4	32	4

@@ -1,0 +1,44 @@
+refseq_accession	species	strain	assembly_name	assembly_level	refseq_category	group	origin	note
+GCF_000009085.1	Campylobacter jejuni	NCTC 11168	ASM908v1	Complete Genome	reference genome	C. jejuni	human	species reference genome, NCTC 11168; Stage 3h/3k reference
+GCF_000015525.1	Campylobacter jejuni	81-176	ASM1552v1	Complete Genome		C. jejuni	human	81-176, clinical isolate carrying pVir and pTet
+GCF_000148705.1	Campylobacter jejuni	M1	ASM14870v1	Complete Genome		C. jejuni	human	M1, human isolate of a chicken-associated lineage
+GCF_000184205.1	Campylobacter jejuni	S3	ASM18420v1	Complete Genome		C. jejuni	human	S3, human isolate
+GCF_000017905.1	Campylobacter jejuni	81116; NCTC 11828	ASM1790v1	Complete Genome		C. jejuni	human	81116 = NCTC 11828, human waterborne-outbreak isolate
+GCF_001563565.1	Campylobacter jejuni	RM3194	ASM156356v1	Complete Genome		C. jejuni	human	RM3194, human enteritis, South Africa [host=Homo sapiens; source=enteritis]
+GCF_017356745.1	Campylobacter jejuni	RM1510	ASM1735674v1	Complete Genome		C. jejuni	human	RM1510, human isolate, Japan [host=Homo sapiens; source=not collected]
+GCF_000011865.1	Campylobacter jejuni	RM1221	ASM1186v1	Complete Genome		C. jejuni	poultry	RM1221, chicken reference strain carrying CJIE elements
+GCF_003060725.1	Campylobacter jejuni	12567	ASM306072v1	Complete Genome		C. jejuni	poultry	12567, chicken, United Kingdom [source=chicken]
+GCF_008386335.1	Campylobacter jejuni	BfR-CA-14430	ASM838633v1	Complete Genome		C. jejuni	poultry	BfR-CA-14430, chicken, Germany [source=chicken]
+GCF_013389575.1	Campylobacter jejuni	A9a	ASM1338957v1	Complete Genome		C. jejuni	poultry	A9a, broiler caecal contents, USA [host=Gallus gallus; source=cecal contents of broiler chicken]
+GCF_003999645.1	Campylobacter jejuni	ATCC 33560	ASM399964v1	Complete Genome		C. jejuni	cattle	ATCC 33560, bovine faeces, type strain of the species [host=bovine; source=feces]
+GCF_002209005.1	Campylobacter jejuni	FDAARGOS_262	ASM220900v1	Complete Genome		C. jejuni	cattle	FDAARGOS_262, bovine faeces, USA [host=Bovine; source=bovine feces]
+GCF_949282065.1	Campylobacter jejuni	ST-19	PT33-5	Complete Genome		C. jejuni	cattle	Bos taurus milk filter, Sweden [host=Bos taurus; source=Milk filter]
+GCF_000025425.1	Campylobacter jejuni	na	ASM2542v1	Complete Genome		C. jejuni	sheep	IA3902, ovine abortion clone [host=sheep; source=aborted placenta]
+GCF_003961615.1	Campylobacter jejuni	SO-89	ASM396161v1	Contig		C. jejuni	wild_bird	SO-89, mallard, Finland (University of Helsinki)
+GCF_003961795.1	Campylobacter jejuni	SO-26	ASM396179v1	Contig		C. jejuni	wild_bird	SO-26, mallard, Finland (University of Helsinki)
+GCF_003959835.1	Campylobacter jejuni	SO-92	ASM395983v1	Contig		C. jejuni	wild_bird	SO-92, mallard, Finland (University of Helsinki)
+GCF_003959845.1	Campylobacter jejuni	SO-85	ASM395984v1	Contig		C. jejuni	wild_bird	SO-85, mallard, Finland (University of Helsinki)
+GCF_002914705.1	Campylobacter jejuni	PE#128774	ASM291470v1	Contig		C. jejuni	wild_bird	PE#128774, Turdus sp., United Kingdom (University of Bath)
+GCF_002914745.1	Campylobacter jejuni	PE#128507	ASM291474v1	Contig		C. jejuni	wild_bird	PE#128507, Turdus sp., United Kingdom (University of Bath)
+GCF_049222085.1	Campylobacter jejuni	GB112	ASM4922208v1	Contig		C. jejuni	wild_bird	GB112, wild bird, Switzerland (University of Zurich)
+GCF_043421835.1	Campylobacter jejuni	1c362	ASM4342183v1	Contig		C. jejuni	wild_bird	1c362, Larus sp., Croatia
+GCF_002028305.1	Campylobacter jejuni	ATCC 35925	ASM202830v1	Complete Genome		C. jejuni	wild_bird	ATCC 35925, pigeon, Sweden [source=Pigeon]
+GCF_009730395.1	Campylobacter coli	FDAARGOS_735	ASM973039v1	Complete Genome	reference genome	C. coli	human	FDAARGOS_735, human gastrointestinal tract, USA [host=Homo sapiens; source=gastrointestinal tract]
+GCF_001483845.1	Campylobacter coli	OR12	ASM148384v1	Complete Genome		C. coli	poultry	OR12, organic chicken farm, United Kingdom [source=organic chicken farm]
+GCF_029542545.1	Campylobacter coli	JZ_1_95	ASM2954254v1	Complete Genome		C. coli	swine	JZ_1_95, pig, China [source=pig]
+GCF_000019205.1	Campylobacter lari	ATCC:BAA-1060D	ASM1920v1	Complete Genome		C. lari group	reference	C. lari subsp. lari RM2100; Stage 3h extra reference
+GCF_008245025.1	Campylobacter lari	LMG 21009	ASM824502v1	Complete Genome	reference genome	C. lari group	reference	C. lari subsp. concheus LMG 21009, NCBI reference genome
+GCF_000816785.1	Campylobacter peloridis	LMG 23910	ASM81678v1	Complete Genome	reference genome	C. lari group	reference	C. peloridis LMG 23910
+GCF_000816305.1	Campylobacter subantarcticus	LMG 24377	ASM81630v1	Complete Genome	reference genome	C. lari group	reference	C. subantarcticus LMG 24377
+GCF_000816185.1	Campylobacter insulaenigrae	NCTC 12927	ASM81618v1	Complete Genome	reference genome	C. lari group	reference	C. insulaenigrae NCTC 12927
+GCF_008245045.1	Campylobacter volucris	LMG 24380	ASM824504v1	Complete Genome	reference genome	C. lari group	reference	C. volucris LMG 24380
+GCF_013372105.1	Campylobacter armoricus	CCUG 73571	ASM1337210v1	Complete Genome	reference genome	C. lari group	reference	C. armoricus CCUG 73571
+GCF_018968685.1	Campylobacter novaezeelandiae	W441b	ASM1896868v1	Complete Genome	reference genome	C. novaezeelandiae	reference	W441b, species reference; Stage 3k mapping reference
+GCF_013177655.1	Campylobacter canadensis	LMG:24001	ASM1317765v1	Complete Genome	reference genome	C. canadensis	reference	LMG 24001, species reference
+GCF_001687475.2	Campylobacter hepaticus	HV10	ASM168747v2	Complete Genome	reference genome	C. hepaticus	reference	HV10, species reference (spotty liver disease)
+GCF_033843725.1	Campylobacter hepaticus	H9S3	ASM3384372v1	Contig		C. hepaticus	reference	H9S3, second C. hepaticus genome
+GCF_013372245.1	Campylobacter upsaliensis	RM3940	ASM1337224v1	Complete Genome	reference genome	C. upsaliensis	reference	RM3940, nearest named outgroup to the jejuni/coli clade
+GCF_002080395.1	Campylobacter helveticus	ATCC:51209	ASM208039v1	Complete Genome	reference genome	C. helveticus	reference	ATCC 51209, outgroup beside C. upsaliensis
+GCF_022369455.1	Campylobacter sp. RM5004	RM5004	ASM2236945v1	Complete Genome		unclassified	reference	Campylobacter sp. RM5004, the mallard bins' nearest named relative in Stage 3h
+GCF_022369475.1	Campylobacter sp. RM12651	RM12651	ASM2236947v1	Complete Genome		unclassified	reference	Campylobacter sp. RM12651, Stage 3h ANIb strain
+GCF_000816245.1	Campylobacter sp. RM16704	RM16704	ASM81624v1	Complete Genome		unclassified	reference	Campylobacter sp. RM16704, Stage 3h ANIb strain

@@ -1,0 +1,22 @@
+cited_v3	cited_new	basis
+Fig. 1A	Figure 1A	Fig1 -> Figure 1 (config/table_numbers.yaml)
+Fig. 1B	Figure 1B	Fig1 -> Figure 1
+Fig. 1C	Figure 1C	Fig1 -> Figure 1
+Fig. 1D	Figure 1D	Fig1 -> Figure 1
+Fig. 2	Figure 2	Fig2 -> Figure 2
+Fig. 3	Figure 3	Fig3 -> Figure 3
+Fig. 4	Figure 9	Fig4 (functional marker genes) -> Figure 9
+Fig. 8	Figure 8	Fig8 (amsH and hrc gene trees) -> Figure 8
+Table 3	S4b	Table3 (bin taxonomy) -> S4b
+Table 4	Table 1	Table4 (resistance genes by host group) -> Table 1
+Table 6	Table 2	Table6 (virulence genes by lens) -> Table 2
+Table 8	Table 3	the text's Table 8 (closest panel genome of the pathogen-species bins) is deliverable PathogenBins -> Table 3
+S3b	S3g	the text's S3b is old Table 2 (domain composition); S3b was taken by the contig-domain table, so S3g (author, 27 Nov)
+S8	S8c	the 4.4 values (20 / 15 acquired genes, 88-97% intrinsic and 90-100% biocide/metal genes in bins) are cells of old Table 10 -> S8c (author, 27 Nov)
+S1b	S1b	old Table 1 -> S1b (the text already used the new name)
+S5g	S5g	old Table 9 -> S5g (the text already used the new name)
+S7k	S7k	old Table 6b -> S7k (the text already used the new name)
+S7l	S7l	old Table 6c -> S7l (the text already used the new name)
+S7m	S7m	old Table 6d -> S7m (the text already used the new name)
+S7n	S7n	old Table 7 -> S7n (the text already used the new name)
+S7o	S7o	old Table 7b -> S7o (the text already used the new name)

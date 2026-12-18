@@ -1,0 +1,41 @@
+assembly_accession	assembly_name	group	source	note
+GCF_034424155.1	ASM3442415v1	hafnia	HAMBI_1279 type strain of the species	Hafnia alvei HAMBI_1279 type strain
+GCF_011617105.1	ASM1161710v1	hafnia	plant rhizosphere, Scotland United Kingdom 2017	Hafnia alvei A23BA, RefSeq reference genome for the species
+GCF_001636255.1	ASM163625v1	hafnia	Homo sapiens urine, Santander Spain 2007	Hafnia alvei HUMV-5920, clinical isolate
+GCF_052662745.1	ASM5266274v1	hafnia	retail chicken, Lebanon 2018	Hafnia alvei A64, poultry meat isolate
+GCF_003253795.1	ASM325379v1	hafnia	Homo sapiens adult faeces, Bundang South Korea 2016	Hafnia alvei CBA7135, gut isolate
+GCF_020150375.1	ASM2015037v1	hafnia	lake water, Lake Zug Switzerland 2020	Hafnia paralvei AVS0177, RefSeq reference genome for the species
+GCF_001559255.2	ASM155925v2	hafnia	Homo sapiens stool, Washington DC USA 2014	Hafnia paralvei FDAARGOS_158
+GCF_049544905.1	ASM4954490v1	hafnia	Homo sapiens bile, Seongnam South Korea 2024	Hafnia paralvei CRS2402, clinical isolate
+GCF_061141865.1	ASM6114186v1	hafnia	bitter cottage cheese, Minsk Belarus 2025	Hafnia paralvei BIM B-2213, food spoilage isolate
+GCF_002355555.1	ASM235555v1	hafnia	Homo sapiens	Hafnia sp. CBA7124, unassigned Hafnia species cluster
+GCF_030291735.1	ASM3029173v1	serratia	soil, Telegraph Bay Hong Kong 2022	Serratia marcescens ELP1.10, RefSeq reference genome for the species
+GCF_017309605.1	ASM1730960v1	serratia	soil, Jian'ou China 2018	Serratia ureilytica T6, RefSeq reference genome, S. marcescens complex
+GCF_037948395.1	ASM3794839v1	serratia	cucumber, Germany 2015	Serratia nevei LMG 31536 type strain, S. marcescens complex
+GCF_016026735.1	ASM1602673v1	serratia	FDAARGOS_926 type strain of the species	Serratia rubidaea FDAARGOS_926 type strain
+GCF_000422085.1	ASM42208v1	serratia	ATCC 27592 type strain of the species	Serratia liquefaciens ATCC 27592 type strain, RefSeq reference genome
+GCF_059818145.1	ASM5981814v1	serratia	Alexandria Egypt 2019	Serratia grimesii FACU, S. liquefaciens complex
+GCF_949794035.1	EBP3064_genome	serratia	France 2012	Serratia proteamaculans EBP3064, RefSeq reference genome, S. liquefaciens complex
+GCF_000214235.1	ASM21423v1	serratia	Brassica napus (oilseed rape) rhizosphere	Serratia plymuthica AS9, RefSeq reference genome, plant-associated lineage
+GCF_001006005.1	ASM100600v1	serratia	water, DSM 4576 type strain of the species	Serratia fonticola DSM 4576 type strain, RefSeq reference genome, basal Serratia lineage
+GCF_027474885.1	ASM2747488v1	serratia	Antarctic fish abdominal contents, Zhongshan Station 2020	Serratia myotis L7-1, species originally described from Myotis bats
+GCF_000196395.1	ASM19639v1	aeromonas	Salmo salar (Atlantic salmon) furunculosis, Canada	Aeromonas salmonicida subsp. salmonicida A449, canonical psychrophilic reference genome
+GCF_028355655.1	ASM2835565v1	aeromonas	China 2012	Aeromonas salmonicida AS3, RefSeq reference genome for the species
+GCF_028751155.1	ASM2875115v1	aeromonas	sediment, Anshan China 2018	Aeromonas bestiarum YK48, RefSeq reference genome, sister species of A. salmonicida
+GCF_053714435.1	Api_1806_v1	aeromonas	ulcer on a fish, Brest region Belarus 2019	Aeromonas piscicola BIM B-1806, RefSeq reference genome, A. salmonicida clade
+GCF_037818705.1	ASM3781870v1	aeromonas	South Korea 2019	Aeromonas popoffii BE5, RefSeq reference genome, freshwater species
+GCF_900637545.1	51438_G01	aeromonas	Anguilla anguilla (European eel), Valencia Spain, NCTC12917 type strain	Aeromonas encheleia NCTC12917 type strain, RefSeq reference genome
+GCF_000014805.1	ASM1480v1	aeromonas	ATCC 7966 type strain of the species	Aeromonas hydrophila subsp. hydrophila ATCC 7966 type strain, RefSeq reference genome
+GCF_900476005.1	51438_H01	aeromonas	NCTC12244 type strain of the species	Aeromonas caviae NCTC12244 type strain, RefSeq reference genome
+GCF_008693705.1	ASM869370v1	aeromonas	Homo sapiens clinical isolate, Kentucky USA	Aeromonas veronii FDAARGOS_632, RefSeq reference genome
+GCF_020423125.1	ASM2042312v1	aeromonas	aeration tank sludge, China 2020	Aeromonas media TR3_1, RefSeq reference genome, environmental species
+GCF_019048105.1	ASM1904810v1	providencia	FDAARGOS 1450 type strain of the species	Providencia rettgeri FDAARGOS 1450 type strain, RefSeq reference genome
+GCF_035747985.1	ASM3574798v1	providencia	Homo sapiens rectal swab, Rome Italy 2022	Providencia stuartii 41, RefSeq reference genome for the species
+GCF_002393505.1	ASM239350v1	providencia	Homo sapiens	Providencia alcalifaciens FDAARGOS_408, RefSeq reference genome for the species
+GCF_900637755.1	52579_F01	providencia	NCTC8113, Epsom United Kingdom	Providencia rustigianii NCTC8113, RefSeq reference genome for the species
+GCF_900475855.1	46338_B02	providencia	penguin faeces, NCTC12003 type strain of the species	Providencia heimbachae NCTC12003 type strain, RefSeq reference genome, avian-associated species
+GCF_055389585.1	ASM5538958v1	providencia	Homo sapiens, Nepal 2015	Providencia vermicola N3
+GCF_036898185.1	ASM3689818v1	providencia	Homo sapiens urine, Hangzhou China 2022	Providencia huaxiensis Z29CR2279, RefSeq reference genome for the species
+GCF_029193595.2	ASM2919359v2	providencia	Homo sapiens clinical isolate, Zhejiang China 2021	Providencia hangzhouensis PR-310 type strain, RefSeq reference genome
+GCF_016618195.1	ASM1661819v1	providencia	soil, Hunan China 2018	Providencia manganoxydans LLDRA6 type strain, RefSeq reference genome, environmental species
+GCF_041953405.1	ASM4195340v1	providencia	Homo sapiens blood, Hangzhou China 2018	Providencia xihuensis SKLX074055 type strain, RefSeq reference genome

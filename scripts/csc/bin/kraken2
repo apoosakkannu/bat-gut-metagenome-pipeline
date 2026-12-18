@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# kraken2 through modtool (CSC module, like the other links in this folder), with one addition for PlusPF
+# (Anbu 2026-12-04): with --memory-mapping, hash.k2d of --db (103.4 GiB, on /dataset) is first read once in sequence,
+# so that it sits in the job's page cache before Kraken2 maps it. Without this, Kraken2's random lookups would each
+# fault a page in from Lustre. The job needs >= 128 GiB (SAMPLE_MEM); the read takes ~2-7 min (K2_LOAD_HOURS).
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+db="" mm=0 prev=""
+for a in "$@"; do
+  [ "$prev" = --db ] && db=$a
+  case $a in --db=*) db=${a#--db=} ;; --memory-mapping) mm=1 ;; esac
+  prev=$a
+done
+if [ $mm -eq 1 ] && [ -n "$db" ] && [ -f "$db/hash.k2d" ]; then
+  t=$(date +%s)
+  cat "$db/hash.k2d" "$db/taxo.k2d" "$db/opts.k2d" > /dev/null
+  echo "kraken2 wrapper: read $db/hash.k2d into the page cache in $(( $(date +%s) - t )) s" >&2
+fi
+exec "$here/modtool" kraken2 "$@"

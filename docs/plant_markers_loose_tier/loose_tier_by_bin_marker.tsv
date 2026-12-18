@@ -1,0 +1,353 @@
+cohort	unit	sample_id	bin_id	bin	marker	family_id	family	specific	genes	contigs	identity_min	identity_max	identity_values	reference_accessions	in_analysis_bins	genes_in_B	genes_in_B_clean_density
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.10	bin.10	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37931	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.12	bin.12	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.3	40.3	40.3	P37930	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.15	bin.15	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	53.1	53.1	53.1	WP_004158326.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.15	bin.15	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	57.0	57.0	57.0	WP_004158327.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.17	bin.17	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	43.6	46.0	43.6;46.0	P37931	no	2	2
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.20	bin.20	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37931	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.21	bin.21	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.6	50.6	50.6	WP_004158326.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.23	bin.23	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	47.6	47.6	47.6	WP_014606804.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.25	bin.25	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	56.3	56.3	56.3	WP_004158333.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.25	bin.25	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.1	68.1	68.1	WP_169799810.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.25	bin.25	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	56.9	56.9	56.9	WP_004158327.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.25	bin.25	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	45.0	45.0	45.0	WP_004158313.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.6	bin.6	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	49.3	49.3	49.3	WP_014606804.1	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.7	bin.7	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.9	41.9	41.9	P37930	yes	1	1
+animals	SRR31860986	24_1_shotgun	SRR31860986__bin.8	bin.8	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	55.6	55.6	55.6	WP_004158327.1	yes	1	1
+animals	SRR31860988	18_30_shotgun	SRR31860988__bin.1	bin.1	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	46.8	46.8	46.8	A5YJ93	yes	1	1
+animals	SRR31860988	18_30_shotgun	SRR31860988__bin.1	bin.1	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	49.3	49.3	49.3	C8BNU8	yes	1	1
+animals	SRR31860988	18_30_shotgun	SRR31860988__bin.2	bin.2	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	56.1	56.1	56.1	WP_004158333.1	yes	1	1
+animals	SRR31860988	18_30_shotgun	SRR31860988__bin.2	bin.2	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	67.8	67.8	67.8	WP_169799810.1	yes	1	1
+animals	SRR31860988	18_30_shotgun	SRR31860988__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	46.6	46.6	46.6	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.11	bin.11	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	41.6	41.6	41.6	WP_014606804.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.13	bin.13	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.9	43.9	43.9	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.14	bin.14	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	51.5	51.5	51.5	WP_004158326.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.14	bin.14	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	57.0	57.0	57.0	WP_004158327.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.14	bin.14	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.0	81.0	81.0	WP_004158326.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.4	78.4	78.4	WP_004158325.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	63.4	63.4	63.4	WP_004162445.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	63.3	88.1	63.3;88.1	WP_004158333.1	yes	2	2
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.0	91.0	91.0	WP_169799810.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	86.1	86.1	86.1	WP_004158327.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.15	bin.15	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.8	80.8	80.8	WP_004158314.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.0	73.0	73.0	WP_004158326.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	74.8	74.8	74.8	WP_004158325.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	60.7	60.7	60.7	WP_004162445.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	64.8	78.8	64.8;78.8	WP_004158333.1	yes	2	2
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	82.5	82.5	82.5	WP_169799810.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	70.1	70.1	70.1	WP_004158327.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.0	69.0	69.0	WP_004158314.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	74.4	74.4	74.4	WP_004158313.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	76.7	76.7	76.7	WP_004158311.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.17	bin.17	hivirE	hivir	HiVir phosphonate cluster around pepM	no	1	1	45.1	45.1	45.1	WP_014606802.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.18	bin.18	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.3	40.3	40.3	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.20	bin.20	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	48.3	48.3	48.3	WP_014606804.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.20	bin.20	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.6	42.6	42.6	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.22	bin.22	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.0	40.0	40.0	WP_014606804.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.24	bin.24	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	45.0	45.0	45.0	P37931	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.25	bin.25	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.2	40.2	40.2	P37930	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.25	bin.25	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	43.1	45.9	43.1;45.9	P37931	yes	2	2
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.25	bin.25	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	54.7	54.7	54.7	P26509	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.27	bin.27	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37930	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.5	bin.5	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	43.8	43.8	43.8	A5YJ93	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.5	bin.5	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	56.3	56.3	56.3	WP_004155341.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.5	bin.5	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37930	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.9	bin.9	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	55.9	55.9	55.9	WP_004158333.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.9	bin.9	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.1	68.1	68.1	WP_169799810.1	yes	1	1
+animals	SRR31860991	17_19_shotgun	SRR31860991__bin.9	bin.9	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	45.9	45.9	45.9	WP_004158313.1	yes	1	1
+animals	SRR31860993	8A_kronoby_wood_shotgun	SRR31860993__bin.1	bin.1	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	55.4	55.4	55.4	WP_004158314.1	yes	1	1
+animals	SRR31860993	8A_kronoby_wood_shotgun	SRR31860993__bin.1	bin.1	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	3	3	41.0	42.9	41.0;41.7;42.9	P37931	yes	3	3
+animals	SRR31861000	41_Saintes_Mallard_shotgun	SRR31861000__bin.1	bin.1	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	46.1	46.1	46.1	A0ACE3JF17	yes	1	1
+animals	SRR31861000	41_Saintes_Mallard_shotgun	SRR31861000__bin.26	bin.26	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	41.9	41.9	41.9	WP_004155341.1	no	1	1
+animals	SRR31861000	41_Saintes_Mallard_shotgun	SRR31861000__bin.3	bin.3	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	46.1	46.1	46.1	A0ACE3JF17	yes	1	1
+animals	SRR31861000	41_Saintes_Mallard_shotgun	SRR31861000__bin.5	bin.5	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.0	40.0	40.0	WP_014606804.1	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.10	bin.10	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.5	42.5	42.5	P37930	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.18	bin.18	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37930	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.2	40.2	40.2	P37931	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.25	bin.25	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	45.1	45.1	45.1	WP_004155342.1	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.4	bin.4	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37930	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.43	bin.43	amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.2	50.2	50.2	WP_004158319.1	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.47	bin.47	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.4	40.4	40.4	WP_014606804.1	yes	1	1
+animals	SRR31861001	21_Saintes_Mallard_shotgun	SRR31861001__bin.63	bin.63	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.3	41.3	41.3	P37931	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.1	bin.1	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.6	42.6	42.6	P37931	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.2	bin.2	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.9	41.9	41.9	P37930	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.3	bin.3	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	59.6	59.6	59.6	WP_004158326.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.3	bin.3	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	72.8	72.8	72.8	WP_169799810.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.3	bin.3	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	67.4	67.4	67.4	WP_004158327.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.3	bin.3	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	44.9	44.9	44.9	P20041	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.4	bin.4	amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	44.0	44.0	44.0	WP_004158319.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.4	bin.4	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.0	41.0	41.0	P37931	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.5	bin.5	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	58.9	58.9	58.9	WP_004158326.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.5	bin.5	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	66.1	66.1	66.1	WP_004158333.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.5	bin.5	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	69.9	77.9	69.9;77.9	WP_169799810.1	yes	2	2
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.5	bin.5	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	67.4	67.4	67.4	WP_004158327.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.5	bin.5	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37931	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.0	81.0	81.0	WP_004158326.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.7	78.7	78.7	WP_004158325.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	63.4	63.4	63.4	WP_004162445.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	63.3	87.8	63.3;87.8	WP_004158333.1	yes	2	2
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.0	91.0	91.0	WP_169799810.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	86.1	86.1	86.1	WP_004158327.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.5	80.5	80.5	WP_004158314.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	84.8	84.8	84.8	WP_004158313.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.6	bin.6	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	89.2	89.2	89.2	WP_004158311.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	64.6	64.6	64.6	WP_004162445.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	68.8	78.6	68.8;78.6	WP_004158333.1	yes	2	2
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.8	68.8	68.8	WP_004158314.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	74.4	74.4	74.4	WP_004158313.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	76.7	76.7	76.7	WP_004158311.1	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	47.3	47.3	47.3	P37930	yes	1	1
+animals	SRR31861002	13_1_shotgun	SRR31861002__bin.7	bin.7	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	46.0	47.8	46.0;47.8	P37931	yes	2	2
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.13	bin.13	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.2	40.2	40.2	P37931	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.18	bin.18	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37931	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.21	bin.21	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.3	40.3	40.3	WP_014606804.1	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.31	bin.31	amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.2	50.2	50.2	WP_004158319.1	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.34	bin.34	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.4	41.4	41.4	P37931	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.39	bin.39	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	45.9	45.9	45.9	WP_004158333.1	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.40	bin.40	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	46.1	46.1	46.1	A0ACE3JF17	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.5	bin.5	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37930	yes	1	1
+animals	SRR31861003	20_Saintes_Mallard_shotgun	SRR31861003__bin.7	bin.7	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.4	40.4	40.4	P37931	yes	1	1
+animals	SRR31861004	7_Outines_Mallard_shotgun	SRR31861004__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.2	42.2	42.2	P37931	yes	1	1
+animals	SRR31861005	11A_Sauvo_Mallard_shotgun	SRR31861005__bin.5	bin.5	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.0	43.0	43.0	P37930	yes	1	1
+animals	SRR31861006	3A_Sauvo_Mallard_shotgun	SRR31861006__bin.2	bin.2	amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	42.0	42.0	42.0	WP_004158319.1	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.13	bin.13	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37930	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.19	bin.19	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.8	41.8	41.8	P37931	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.3	bin.3	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.6	43.6	43.6	P37930	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.37	bin.37	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	42.3	42.3	42.3	WP_004155342.1	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.40	bin.40	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.6	40.6	40.6	P37931	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.41	bin.41	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	46.9	46.9	46.9	WP_004155347.1	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.41	bin.41	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	40.4	40.4	40.4	A5YJ93	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.41	bin.41	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	44.3	44.3	44.3	WP_004155341.1	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.41	bin.41	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.0	43.0	43.0	P37930	yes	1	1
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.43	bin.43	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.0	40.3	40.0;40.3	P37930	no	2	2
+animals	SRR31861007	7A_Kuopio_Mallard_shotgun	SRR31861007__bin.44	bin.44	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	41.8	41.8	41.8	WP_004158333.1	yes	1	1
+animals	SRR31861008	3A_Kuopio_Mallard_shotgun	SRR31861008__bin.12	bin.12	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	46.1	46.1	46.1	WP_004158333.1	yes	1	1
+animals	SRR31861008	3A_Kuopio_Mallard_shotgun	SRR31861008__bin.4	bin.4	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.7	40.7	40.7	P37931	yes	1	1
+animals	SRR31861008	3A_Kuopio_Mallard_shotgun	SRR31861008__bin.9	bin.9	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.7	40.7	40.7	P37930	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.11	bin.11	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	52.1	52.1	52.1	A0ACE3JF17	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.16	bin.16	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.2	69.2	69.2	WP_169799810.1	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.16	bin.16	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	61.3	61.3	61.3	WP_004158327.1	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.16	bin.16	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	53.9	53.9	53.9	WP_004158314.1	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.16	bin.16	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	41.0	41.2	41.0;41.2	P37931	yes	2	2
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.18	bin.18	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	49.2	49.2	49.2	WP_004158333.1	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.32	bin.32	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.0	40.0	40.0	P37931	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.33	bin.33	ppd	hivir	HiVir phosphonate cluster around pepM	no	1	1	41.2	41.2	41.2	WP_014606799.1	yes	1	1
+animals	SRR31861009	F2_Luhanka_Mallard_shotgun	SRR31861009__bin.43	bin.43	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.2	40.2	40.2	P37930	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.13	bin.13	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.3	42.3	42.3	P37931	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.20	bin.20	hivirE	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.1	40.1	40.1	WP_014606802.1	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.6	40.6	40.6	P37931	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.30	bin.30	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	45.0	45.0	45.0	WP_004155347.1	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.4	bin.4	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.3	41.3	41.3	P37930	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.43	bin.43	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.6	41.6	41.6	P37931	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.6	bin.6	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	49.0	49.0	49.0	WP_004158333.1	yes	1	1
+animals	SRR31861010	E5_Luhanka_Mallard_shotgun	SRR31861010__bin.9	bin.9	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.9	44.9	44.9	P37931	yes	1	1
+animals	SRR31861011	66_Oye_Mallard_shotgun	SRR31861011__bin.4	bin.4	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.9	43.9	43.9	P37930	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.14	bin.14	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.3	40.3	40.3	P37931	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.15	bin.15	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	53.1	53.1	53.1	WP_004158326.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.15	bin.15	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	57.0	57.0	57.0	WP_004158327.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.17	bin.17	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.6	50.6	50.6	WP_004158326.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.18	bin.18	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	59.8	59.8	59.8	WP_004158333.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.18	bin.18	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.0	41.0	41.0	P37931	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.2	bin.2	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37930	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	70.6	70.6	70.6	WP_169799810.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	65.3	65.3	65.3	WP_004158327.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	dspF	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	1	1	51.9	51.9	51.9	WP_004155376.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcC	t3ss_hrc	hrc type III secretion system core	no	1	1	65.8	65.8	65.8	WP_004155366.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcJ	t3ss_hrc	hrc type III secretion system core	no	1	1	64.5	64.5	64.5	WP_004155361.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	77.5	77.5	77.5	WP_004155347.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	78.3	78.3	78.3	WP_004155342.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	76.7	76.7	76.7	WP_004155341.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcT	t3ss_hrc	hrc type III secretion system core	no	1	1	63.7	63.7	63.7	WP_004155340.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcU	t3ss_hrc	hrc type III secretion system core	no	1	1	65.2	65.2	65.2	WP_004155339.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrcV	t3ss_hrc	hrc type III secretion system core	no	1	1	75.9	75.9	75.9	WP_004155349.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpB	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.7	44.7	44.7	WP_004155360.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpE	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	45.2	45.2	45.2	WP_004155363.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpJ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	50.1	50.1	50.1	WP_004155350.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpL	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.6	43.6	43.6	P37929	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpN	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	52.6	52.6	52.6	WP_004155369.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpQ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.7	44.7	44.7	WP_004155348.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	54.9	54.9	54.9	P37931	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	hrpW	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.0	44.0	44.0	WP_004155373.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	lsc	levansucrase	levansucrase	no	1	1	70.1	70.1	70.1	Q46654	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.3	bin.3	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	50.4	50.4	50.4	A0ACE3JF17	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.4	bin.4	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	42.0	42.0	42.0	A5YJ93	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.4	bin.4	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	47.1	47.1	47.1	C8BNU8	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.7	bin.7	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	49.2	49.2	49.2	WP_004158326.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.7	bin.7	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	51.7	51.7	51.7	WP_004158333.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.7	bin.7	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	67.7	67.7	67.7	WP_169799810.1	yes	1	1
+animals	SRR31861013	10_7_shotgun	SRR31861013__bin.7	bin.7	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.9	43.9	43.9	P37931	yes	1	1
+animals	SRR31861017	D13_shotgun	SRR31861017__bin.1	bin.1	syrB2	syringomycin	syringomycin biosynthesis	yes	1	1	40.3	40.3	40.3	Q9RBY6	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.1	81.1	81.1	WP_004158326.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.7	78.7	78.7	WP_004158325.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	40.7	63.4	40.7;63.4	WP_004162445.1	yes	2	2
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	63.3	88.1	63.3;88.1	WP_004158333.1	yes	2	2
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.0	91.0	91.0	WP_169799810.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	86.1	86.1	86.1	WP_004158327.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.8	80.8	80.8	WP_004158314.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	84.5	84.5	84.5	WP_004158313.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	89.4	89.4	89.4	WP_004158311.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.16	bin.16	hivirE	hivir	HiVir phosphonate cluster around pepM	no	1	1	44.2	44.2	44.2	WP_014606802.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.17	bin.17	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	46.8	46.8	46.8	A0ACE3JF17	no	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.17	bin.17	ppd	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.2	40.2	40.2	WP_014606799.1	no	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.2	bin.2	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37930	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.20	bin.20	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.9	42.9	42.9	P37931	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.21	bin.21	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37930	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.23	bin.23	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37930	no	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.26	bin.26	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.4	69.4	69.4	WP_169799810.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.26	bin.26	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37931	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.3	bin.3	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	46.3	46.3	46.3	P37930	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	42.4	43.0	42.4;43.0	P37931	yes	2	2
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.30	bin.30	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	47.0	47.0	47.0	WP_004155342.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	cmaU	coronatine	coronatine biosynthesis	yes	1	1	68.3	68.3	68.3	Q87W51	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hivirF	hivir	HiVir phosphonate cluster around pepM	no	1	1	42.9	42.9	42.9	WP_014606803.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcC	t3ss_hrc	hrc type III secretion system core	no	1	1	43.6	43.6	43.6	O87441	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcJ	t3ss_hrc	hrc type III secretion system core	no	1	1	48.9	48.9	48.9	Q60241	yes	1	0
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	65.2	65.2	65.2	Q52371	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	72.0	72.0	72.0	A5YJ93	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	80.0	80.0	80.0	C8BNU8	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcT	t3ss_hrc	hrc type III secretion system core	no	1	1	53.0	53.0	53.0	WP_004155340.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrcV	t3ss_hrc	hrc type III secretion system core	no	1	1	60.9	60.9	60.9	WP_004155349.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrpL	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	50.0	50.0	50.0	P37929	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	47.8	47.8	47.8	P37930	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	6	6	40.0	49.0	40.0;40.6;40.6;41.3;44.6;49.0	P37931	yes	6	6
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.31	bin.31	salA	syringomycin	syringomycin biosynthesis	yes	1	1	46.1	46.1	46.1	Q93NJ9	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.32	bin.32	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.8	44.8	44.8	P37930	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.36	bin.36	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.1	69.1	69.1	WP_169799810.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.36	bin.36	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	65.3	65.3	65.3	WP_004158327.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.7	bin.7	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	43.4	43.4	43.4	WP_004155342.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.7	bin.7	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	41.3	41.3	41.3	WP_004155341.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.9	bin.9	amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	44.5	49.6	44.5;49.6	WP_004158319.1	yes	2	2
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.9	bin.9	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	61.4	61.4	61.4	WP_169799810.1	yes	1	1
+animals	SRR31861024	4550_shotgun	SRR31861024__bin.9	bin.9	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	45.5	45.5	45.5	WP_004158327.1	yes	1	1
+animals	SRR31861026	14_denmark_shotgun	SRR31861026__bin.1	bin.1	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	45.2	45.2	45.2	A5YJ93	yes	1	1
+animals	SRR31861026	14_denmark_shotgun	SRR31861026__bin.1	bin.1	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	47.9	47.9	47.9	C8BNU8	yes	1	1
+animals	SRR31861026	14_denmark_shotgun	SRR31861026__bin.2	bin.2	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	48.1	48.1	48.1	A0ACE3JF17	yes	1	1
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	65.8	65.8	65.8	Q52371	yes	1	1
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	71.0	71.0	71.0	A5YJ93	yes	1	0
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	hrcV	t3ss_hrc	hrc type III secretion system core	no	1	1	60.5	60.5	60.5	WP_004155349.1	yes	1	0
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.0	42.0	42.0	P37930	yes	1	0
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	4	4	43.0	50.6	43.0;44.9;47.5;50.6	P37931	yes	4	3
+animals	SRR31861027	13_denmark_shotgun	SRR31861027__bin.2	bin.2	syrD	syringomycin	syringomycin biosynthesis	yes	1	1	40.2	40.2	40.2	P33951	yes	1	1
+animals	SRR31861030	A810982_shotgun	SRR31861030__bin.1	bin.1	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	53.7	53.7	53.7	WP_004158314.1	yes	1	1
+animals	SRR31861030	A810982_shotgun	SRR31861030__bin.1	bin.1	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	43.7	43.7	43.7	P37930	yes	1	1
+animals	SRR31861030	A810982_shotgun	SRR31861030__bin.1	bin.1	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.6	42.7	40.6;42.7	P37931	yes	2	2
+animals	SRR31861031	A809585_shotgun	SRR31861031__bin.1	bin.1	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	52.7	52.7	52.7	A0ACE3JF17	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	61.8	61.8	61.8	WP_004158333.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	dspE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	1	1	77.0	77.0	77.0	WP_004155375.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	dspF	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	1	1	77.0	77.0	77.0	WP_004155376.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrcC	t3ss_hrc	hrc type III secretion system core	no	1	1	93.0	93.0	93.0	WP_004155366.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrcJ	t3ss_hrc	hrc type III secretion system core	no	1	1	88.8	88.8	88.8	WP_004155361.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpA	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	89.3	89.3	89.3	WP_004155359.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpB	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	83.3	83.3	83.3	WP_004155360.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpE	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	63.0	63.0	63.0	WP_004155363.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpG	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	81.8	81.8	81.8	WP_004155365.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpN	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	74.8	74.8	74.8	WP_004155369.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	53.4	53.4	53.4	P37931	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpT	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	96.9	96.9	96.9	WP_004155367.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpV	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	83.6	83.6	83.6	WP_004155368.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	hrpW	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	73.2	73.2	73.2	WP_004155373.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	lsc	levansucrase	levansucrase	no	1	1	89.9	89.9	89.9	Q46654	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.2	bin.2	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	63.1	63.1	63.1	P26509	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.3	bin.3	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.3	42.3	42.3	P37930	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.4	bin.4	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.2	47.7	40.2;47.7	P37931	yes	2	2
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.0	81.0	81.0	WP_004158326.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.7	78.7	78.7	WP_004158325.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	40.3	63.5	40.3;63.5	WP_004162445.1	yes	2	2
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	88.1	88.1	88.1	WP_004158333.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.0	91.0	91.0	WP_169799810.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	86.1	86.1	86.1	WP_004158327.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.8	80.8	80.8	WP_004158314.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	85.0	85.0	85.0	WP_004158313.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	89.4	89.4	89.4	WP_004158311.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.5	bin.5	hivirE	hivir	HiVir phosphonate cluster around pepM	no	1	1	45.0	45.0	45.0	WP_014606802.1	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.6	bin.6	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	47.8	47.8	47.8	P37931	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.7	bin.7	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	48.3	48.3	48.3	A0ACE3JF17	yes	1	1
+animals	SRR31861034	3551_shotgun	SRR31861034__bin.8	bin.8	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.1	43.8	40.1;43.8	P37931	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.0	81.0	81.0	WP_004158326.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.7	78.7	78.7	WP_004158325.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	40.3	63.4	40.3;63.4	WP_004162445.1	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	63.1	88.1	63.1;88.1	WP_004158333.1	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.0	91.0	91.0	WP_169799810.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	86.1	86.1	86.1	WP_004158327.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.8	80.8	80.8	WP_004158314.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	84.8	84.8	84.8	WP_004158313.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.10	bin.10	amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	89.4	89.4	89.4	WP_004158311.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.11	bin.11	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.1	42.1	42.1	P37931	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.13	bin.13	hivirG	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.3	40.3	40.3	WP_014606804.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.15	bin.15	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	41.6	43.3	41.6;43.3	P37931	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.16	bin.16	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.7	40.7	40.7	P37931	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.16	bin.16	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	49.1	49.1	49.1	A0ACE3JF17	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.18	bin.18	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	3	3	40.2	42.3	40.2;41.3;42.3	P37930	yes	3	3
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.18	bin.18	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.0	43.1	40.0;43.1	P37931	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.18	bin.18	pepM	hivir	HiVir phosphonate cluster around pepM	no	1	1	50.0	50.0	50.0	A0ACE3JF17	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.18	bin.18	ppd	hivir	HiVir phosphonate cluster around pepM	no	1	1	40.8	40.8	40.8	WP_014606799.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.19	bin.19	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.4	69.4	69.4	WP_169799810.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.19	bin.19	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.2	41.2	41.2	P37931	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.21	bin.21	cmaB	coronatine	coronatine biosynthesis	yes	1	1	41.3	41.3	41.3	Q87W55	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.21	bin.21	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	40.8	47.1	40.8;47.1	P37930	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.21	bin.21	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	42.1	43.2	42.1;43.2	P37931	yes	2	2
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.4	bin.4	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	66.1	66.1	66.1	WP_004158333.1	yes	1	1
+animals	SRR31861038	BA05554F_shotgun	SRR31861038__bin.8	bin.8	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.4	44.4	44.4	P37930	yes	1	1
+animals	SRR31861039	BA05381_shotgun	SRR31861039__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.2	42.2	42.2	P37931	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.6	50.6	50.6	WP_004158326.1	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.9	68.9	68.9	WP_169799810.1	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	60.6	60.6	60.6	WP_004158327.1	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	43.6	43.6	43.6	A5YJ93	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	45.1	45.1	45.1	C8BNU8	yes	1	1
+animals	SRR31861040	5574F_shotgun	SRR31861040__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	3	3	41.6	42.7	41.6;41.7;42.7	P37931	yes	3	3
+animals	SRR31861042	5572F_shotgun	SRR31861042__bin.1	bin.1	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	43.6	43.6	43.6	A5YJ93	yes	1	1
+animals	SRR31861042	5572F_shotgun	SRR31861042__bin.1	bin.1	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	45.1	45.1	45.1	C8BNU8	yes	1	1
+animals	SRR31861042	5572F_shotgun	SRR31861042__bin.1	bin.1	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	4	4	41.6	42.7	41.6;41.7;42.5;42.7	P37931	yes	4	4
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.6	50.6	50.6	WP_004158326.1	yes	1	1
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.9	68.9	68.9	WP_169799810.1	yes	1	1
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	60.6	60.6	60.6	WP_004158327.1	yes	1	1
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	43.6	43.6	43.6	A5YJ93	yes	1	1
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	hrcS	t3ss_hrc	hrc type III secretion system core	no	1	1	45.1	45.1	45.1	C8BNU8	yes	1	1
+animals	SRR31861043	BA05380_shotgun	SRR31861043__bin.2	bin.2	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	3	3	41.6	44.5	41.6;42.7;44.5	P37931	yes	3	3
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.3	bin.3	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	67.3	67.3	67.3	WP_004158333.1	yes	1	1
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.3	bin.3	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.0	69.0	69.0	WP_169799810.1	yes	1	1
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	44.8	44.8	44.8	P37931	yes	1	1
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.3	bin.3	lsc	levansucrase	levansucrase	no	1	1	70.8	70.8	70.8	Q46654	yes	1	1
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.3	bin.3	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	45.5	45.5	45.5	P26509	yes	1	1
+animals	SRR31861044	25_9_shotgun	SRR31861044__bin.6	bin.6	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.2	42.2	42.2	P37931	yes	1	1
+animals	SRR31861045	25_10_shotgun	SRR31861045__bin.4	bin.4	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	42.6	42.6	42.6	P37931	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.17	bin.17	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	54.8	54.8	54.8	WP_004158333.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.17	bin.17	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	62.9	62.9	62.9	WP_004158327.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.18	bin.18	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	58.7	58.7	58.7	WP_169799810.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.18	bin.18	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	50.7	50.7	50.7	WP_004158327.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.18	bin.18	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	53.5	53.5	53.5	WP_004158314.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.18	bin.18	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.7	41.7	41.7	P37931	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.19	bin.19	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	2	2	56.5	61.5	56.5;61.5	WP_004158333.1	yes	2	2
+animals	SRR31861046	96_shotgun	SRR31861046__bin.19	bin.19	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.1	68.1	68.1	WP_169799810.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.20	bin.20	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.0	68.0	68.0	WP_004158333.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.20	bin.20	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	69.4	69.4	69.4	WP_169799810.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.20	bin.20	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	45.9	45.9	45.9	P37931	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.20	bin.20	lsc	levansucrase	levansucrase	no	1	1	70.8	70.8	70.8	Q46654	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.20	bin.20	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	54.5	54.5	54.5	P26509	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	83.6	83.6	83.6	WP_004158326.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	78.7	78.7	78.7	WP_004158325.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	73.5	73.5	73.5	WP_004158324.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	63.6	63.6	63.6	WP_004162445.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	88.1	88.1	88.1	WP_004158333.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	91.1	91.1	91.1	WP_169799810.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	85.4	85.4	85.4	WP_004158327.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	80.8	80.8	80.8	WP_004158314.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	81.1	81.1	81.1	WP_004158313.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	hivirE	hivir	HiVir phosphonate cluster around pepM	no	1	1	44.6	44.6	44.6	WP_014606802.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	hrcN	t3ss_hrc	hrc type III secretion system core	no	1	1	74.1	74.1	74.1	WP_004155347.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.21	bin.21	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	2	2	42.0	46.0	42.0;46.0	P37931	yes	2	2
+animals	SRR31861046	96_shotgun	SRR31861046__bin.3	bin.3	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.2	40.2	40.2	P37931	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.6	bin.6	hrcR	t3ss_hrc	hrc type III secretion system core	no	1	1	42.4	42.4	42.4	A5YJ93	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.7	bin.7	hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	41.4	41.4	41.4	P37930	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	56.9	56.9	56.9	WP_004158326.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	74.4	74.4	74.4	WP_169799810.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	1	1	68.1	68.1	68.1	WP_004158327.1	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	1	1	40.8	40.8	40.8	P37931	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	pehA	pectinase	pectate lyase and polygalacturonase	no	1	1	44.9	44.9	44.9	P20041	yes	1	1
+animals	SRR31861046	96_shotgun	SRR31861046__bin.8	bin.8	syrB2	syringomycin	syringomycin biosynthesis	yes	1	1	61.9	61.9	61.9	Q9RBY6	yes	1	1

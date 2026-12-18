@@ -1,0 +1,28 @@
+# Published 16S pathogen lists cross-checked beside the calls of patch 27. A COMPARISON ONLY: no row here changes a
+# call in config/csc/post/pathogen_calls_animal_plant.tsv, and both lists hold species nobody calls a pathogen
+# (Bacillus subtilis, Lactococcus lactis, Enterococcus hirae), which is exactly why they are a comparison.
+#
+# THE LIST FILES ARE NOT IN THIS REPOSITORY, on purpose. This file names them, cites them and says which column each
+# one fills; the files themselves are expected in the folder passed to scripts/csc/post/pubmed_tables_27.py as
+# LISTS_DIR (resources/csc/post/external_pathogen_lists/ by default, which is git-ignored). Pass `-`, or leave a file
+# out of the folder, and that column stays empty and external_lists_status.tsv says so - the step does not stop.
+#
+#   in_MBPD       MBPD, the Microbe-Based Pathogen Database of 16S pathogens. pathogen.tax of
+#                 github.com/LorMeBioAI/MBPD, reduced to species -> host type (Animal, Zoonotic, Plant).
+#                 The repository carries NO licence file, so it is cited and compared by name only; the list is not
+#                 copied into this repository or into any table. Read the licence off the repository before anything
+#                 derived from it is redistributed outside the manuscript.
+#   in_NEMESISdb  NEMESISdb, Tran et al. 2025, Data in Brief 63:112135; data Zenodo doi:10.5281/zenodo.16992968.
+#                 The three species lists, one name per line. Same rule: cited, compared by name only, not copied in.
+#
+# Matching is NOT by exact name: a list name is resolved to a species taxon number with patch 26's rule (names.dmp
+# scientific names, synonyms and equivalent names, lifted to the species through nodes.dmp), so Mycoplasma synoviae
+# reaches Mycoplasmopsis synoviae and Haemophilus parasuis reaches Glaesserella parasuis.
+#
+# format `tsv`   : a table; `name_column` holds the species name, `value_column` the value written into the column.
+# format `lines` : one species name per line (blank lines, `#` and `>` lines skipped); `value` is written for a hit.
+column	list	file	format	name_column	value_column	value	citation
+in_MBPD	MBPD	mbpd_species_types.tsv	tsv	species	mbpd_type		MBPD, github.com/LorMeBioAI/MBPD, pathogen.tax (no licence file in the repository)
+in_NEMESISdb	NEMESISdb human	Human_sp_pathogens_list.txt	lines			Human	Tran et al. 2025 Data in Brief 63:112135; Zenodo doi:10.5281/zenodo.16992968
+in_NEMESISdb	NEMESISdb fish	Fish_sp_pathogens_list.txt	lines			Fish	Tran et al. 2025 Data in Brief 63:112135; Zenodo doi:10.5281/zenodo.16992968
+in_NEMESISdb	NEMESISdb crustacean	Crustacean_sp_pathogens_list.txt	lines			Crustacean	Tran et al. 2025 Data in Brief 63:112135; Zenodo doi:10.5281/zenodo.16992968

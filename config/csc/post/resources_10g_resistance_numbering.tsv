@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 10g; as patch 10e, whose tables it needs)
+post_contigs_only_paper_10g	4	32	4

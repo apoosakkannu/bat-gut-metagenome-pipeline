@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 9)
+post_pathogen_extension	1	8	1
+post_pathogen_paper	1	8	1

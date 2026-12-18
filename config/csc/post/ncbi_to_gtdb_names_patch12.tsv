@@ -1,0 +1,25 @@
+# NCBI (Kraken2) names of contigs converted to GTDB names before the contigs are matched to the 71-taxon human and
+# animal list (patch 12, scripts/csc/post/pathogen_contigs_12.py). Anbu, 2026-12-14: contigs and bins are both
+# reported under GTDB-Tk names.
+#
+# Only conversions that an existing, already reviewed list file asserts are rows here; `basis` names that file. No row
+# is written from memory. The data-driven check is the output name_pairs_in_bins.tsv: for every contig inside an
+# analysed bin, its Kraken2 species against the GTDB-Tk species of its bin. A pair there that names a list taxon on
+# one side only is a candidate row for this file, to be added after review (Raoultella, Chlamydia/Chlamydophila,
+# Bacillus cereus group and Clostridium botulinum are the expected cases).
+#
+# ncbi_name     the Kraken2 name, matched exactly against the contig's own taxon and every ancestor up to its genus
+#               (lowest first, so a subspecies row wins over its species)
+# ncbi_rank     species, subspecies or genus (documentation; the match is by name)
+# gtdb_name     the GTDB name reported for the contig and matched against the list (list names, gtdb_aliases and
+#               the GTDB suffix rule, exactly as for bins)
+# target_label  optional: count the contig for this list label directly. Used only where GTDB has no name of the
+#               same rank (a contig Kraken2 places only in the genus Shigella: GTDB has no genus Shigella)
+ncbi_name	ncbi_rank	gtdb_name	target_label	basis	note
+Clostridium perfringens	species	Sarcina perfringens		config/csc/post/pathogen_taxa_second_paper_extension.tsv (alias row)	GTDB r220 moved C. perfringens into Sarcina
+Shigella boydii	species	Escherichia boydii		config/csc/post/pathogen_taxa_second_paper.tsv (Shigella gtdb_aliases) and the extension's rename row	GTDB places Shigella inside Escherichia
+Shigella flexneri	species	Escherichia flexneri		config/csc/post/pathogen_taxa_second_paper.tsv (Shigella gtdb_aliases)	GTDB places Shigella inside Escherichia
+Shigella sonnei	species	Escherichia sonnei		config/csc/post/pathogen_taxa_second_paper.tsv (Shigella gtdb_aliases)	GTDB places Shigella inside Escherichia
+Shigella dysenteriae	species	Escherichia dysenteriae		config/csc/post/pathogen_taxa_second_paper.tsv (Shigella gtdb_aliases)	GTDB places Shigella inside Escherichia
+Shigella	genus	Escherichia (Shigella clade, no GTDB species)	Shigella	config/csc/post/pathogen_taxa_second_paper.tsv (Shigella row note)	genus-level Kraken2 call only; GTDB has no genus Shigella, so the contig stays under the list's Shigella row
+Streptococcus gallolyticus subsp. pasteurianus	subspecies	Streptococcus pasteurianus		config/csc/post/pathogen_taxa_second_paper.tsv (Streptococcus pasteurianus note)	NCBI ranks it as a subspecies of S. gallolyticus; GTDB keeps the species

@@ -1,0 +1,22 @@
+# CSC set-level steps, patch 3 (bin phylogeny, docs/csc/post/p3_phylogeny.md): the first manuscript's environment
+# envs/treeplot.yaml, installed from its lock as it is (envs/treeplot.linux-64.pin.txt, copied to envs/csc/). Not a new solve.
+#   bash scripts/csc/build_software.sh skani fasttree iqtree treeplot ggtree
+name: csc_treeplot
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.8
+  - biopython==1.84
+  - matplotlib-base==3.9.2
+  - numpy==1.26.4
+  - pandas==2.2.3
+  # Upper bounds only, to keep transitive packages inside the one-week package-age gate.
+  - ca-certificates<2026.11.20
+  - certifi<2026.11.20
+  - brotli<1.2.1
+  - fonttools<4.68.0
+  - kiwisolver<1.5.1
+  - pillow<13.0.0
+  - unicodedata2<18.0.0

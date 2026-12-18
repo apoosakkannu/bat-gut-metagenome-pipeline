@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 3; cores = config.yaml bin_phylogeny.threads)
+post_bin_phylogeny	2	16	6
+post_bin_phylogeny_iqtree	2	16	72

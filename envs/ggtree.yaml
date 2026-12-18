@@ -1,0 +1,28 @@
+name: ggtree
+# Bin phylogeny v2: the compact circular tree figure (ggtree + ggtreeExtra rings).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base==4.4.3
+  - bioconductor-ggtree==3.14.0
+  - bioconductor-ggtreeextra==1.16.0
+  - bioconductor-treeio==1.30.0
+  - r-ggplot2==3.5.2
+  - r-ggnewscale==0.5.2
+  - r-dplyr==1.1.4
+  - r-tidyr==1.3.1
+  - r-readr==2.1.5
+  - r-ape==5.8
+  - r-ragg==1.3.2
+  - r-jsonlite==1.8.9
+  # Upper bounds only, to keep transitive packages inside the one-week package-age gate.
+  - ca-certificates<2026.11.20
+  - gcc_linux-64<16.2.0
+  - gxx_linux-64<16.2.0
+  - r-yulab.utils<0.2.6
+  - r-systemfonts<1.3.3
+  - sed<4.10
+  - fontconfig<2.18.3
+  - libpsl<0.23.1

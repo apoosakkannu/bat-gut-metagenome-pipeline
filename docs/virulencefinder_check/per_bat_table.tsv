@@ -1,0 +1,24 @@
+sample	diet	host_species	genes	genes_new_vs_four_databases	bins_total	bins_with_hits	gene_list
+DL2202	frugivory	Rousettus leschenaultii	0	0	1	0	
+DL2203	frugivory	Rousettus leschenaultii	24	15	6	0	AslA; anr; astA; chuA; colE2; colE2-like; colE4; colE5; colE6; colE7; colE8; colE9; fimH; gad; lys; mcbA; ompT; papC; shiB; traJ; traT; yehA; yehC; yehD
+DL2205	frugivory	Rousettus leschenaultii	34	11	5	0	AslA; anr; astA; chuA; cia; cib; csgA; dhaK; fimH; fyuA; gad; hlgA; iroN; irp2; iss; mchB; mchC; mchF; nlpI; ompT; papA_F7-2; papC; shiA; shiB; sitA; terC; traT; usp; vat; yehB; yehC; yehD; yfcV; yghJ
+DL2206	frugivory	Rousettus leschenaultii	3	2	5	1	cCF10; cOB1; nlpI
+DL2207	frugivory	Rousettus leschenaultii	13	10	7	0	colE2; colE2-like; colE4; colE5; colE6; colE7; colE8; colE9; fimH; lpfA; lys; nlpI; terC
+F_1	insectivory	Hipposideros armiger	56	16	24	1	AslA; ElrA; SrtA; aalC; ace; astA; cCF10; cOB1; cad; camE; cdt-Ea; cdt-IB; cdt-IIB; cdt-IIIB; cdt-Sb; cdt-VB; cdt-VIB; chuA; csgA; cshC; dhaK; ebpC; efaAfs; faeE; fdeC; fimH; fsrB; fyuA; gad; gelE; hylA; hylB; ibeA; iroN; irp2; kpsE; kpsMII; kpsMII_K1; kpsMII_K23; kpsMII_K24; kpsMII_K4; kpsMII_K5; kpsMII_K52; nlpI; ompT; shiB; terC; tpx; traT; usp; vat; yehA; yehB; yehC; yehD; yfcV
+F_1378	insectivory	Murina aurata/feae	1	0	3	0	astA
+F_200659	nectarivory	Eonycteris spelaea	122	19	6	2	AslA; anr; astA; bfpA; cba; cdt-Ea; cdt-IB; cdt-IIB; cdt-IIIB; cdt-Sb; cdt-VB; cdt-VIB; chuA; cia; cif; cma; colE2; colE2-like; colE4; colE5; colE6; colE7; colE8; colE9; csgA; dhaK; eae-a01-alpha_1; eae-a02-alpha_2; eae-a03-zeta; eae-a04-zeta; eae-a05a-nu; eae-a05b-nu; eae-a06-omicron; eae-a07-tau; eae-a08-alpha_8; eae-a09-alpha_9; eae-a10-alpha_10; eae-a11-alpha_11; eae-a12-alpha_12; eae-a13a-alpha_13; eae-a13b-alpha_13; eae-a14-alpha_14; eae-a15-alpha_15; eae-a16-alpha_16; eae-a17-alpha_17; eae-a18-alpha_18; eae-b01a-beta_1a; eae-b01b-beta_1b; eae-b02a-beta_2a; eae-b02b-beta_2b; eae-b03-beta_3; eae-b04-delta; eae-b06-beta_4; eae-b07-beta_7; eae-b08-kappa; eae-e01-epsilon_1; eae-e02-epsilon_2; eae-e05-eta_1; eae-e06-eta_2; eae-e07-xi; eae-e08-pi; eae-e09-epsilon_9; eae-e10-epsilon_10; eae-e11-epsilon_11; eae-e12-eta_2; eae-g01-gamma_1; eae-g02-theta; eae-g03-mu; eae-g04-sigma; eae-g05-gamma_5; eae-g06-gamma_6; eae-g07-gamma_7; eae-g08-gamma_8; eae-g09-gamma_9; eae-i01-iota_1; eae-i02b-iota_2; eae-i03-upsilon; eae-l01-lambda_1; eae-l02-lambda_2; eae-l03-lambda_3; eae-l04a-lambda_4; eae-l04b-lambda_4; eae-l05-lambda_5; eae-r01-rho_1; eae-r02-rho_2; eae-r03-rho_3; eae-r04-rho_4; espA; espB; espC; espF; espJ; fimH; fyuA; gad; hlyF; ibeA; iroN; irp2; iss; lys; mrkA; nleB; nlpI; ompT; papA_F19; papA_F20; papA_F43; papA_fteA_F10; papC; perA; senB; tccP; terC; tir; traJ; traT; yehA; yehB; yehC; yehD; yfcV
+F_202789	insectivory	Miniopterus pusillus	26	7	13	2	ElrA; SrtA; astA; cCF10; cOB1; cad; camE; ccI; cylA; cylB; cylL; ebpA; ebpB; ebpC; efaAfs; fimH; fsrB; fyuA; hylA; hylB; iroN; irp2; iutA; mrkA; nlpI; tpx
+F_203146	frugivory	Rousettus leschenaultii	57	20	10	0	AslA; SrtA; aalC; astA; cCF10; cad; cdt-Ea; cdt-IB; cdt-IIB; cdt-IIIB; cdt-Sb; cdt-VB; cdt-VIB; chuA; cif; colE2; colE2-like; colE4; colE5; colE6; colE7; colE8; colE9; csgA; cshC; dhaK; espA; espB; espF; faeE; fimH; fyuA; gad; hylB; ibeA; irp2; kpsE; kpsMII; kpsMII_K1; kpsMII_K23; kpsMII_K24; kpsMII_K4; kpsMII_K5; kpsMII_K52; lys; nlpI; ompT; papC; shiB; terC; tir; tpx; traT; usp; yehA; yehC; yfcV
+F_2914	insectivory	Myotis davidii	36	8	6	1	AslA; aalA; aalB; aalC; aalG; aalH; anr; astA; csgA; cshB; cshC; faeC; faeD; faeE; faeH2; faeI; faeI1; faeI2; faeJ; fdeC; fimH; fyuA; gad; ibeA; mrkA; nlpI; ompT; pic; sitA; terC; traJ; traT; yehA; yehC; yehD; yfcV
+F_2918	insectivory	Rhinolophus pearsonii	1	0	6	1	nlpI
+F_2936	insectivory	Eptesicus serotinus	21	6	6	3	ElrA; SrtA; ace; cCF10; cOB1; cad; camE; cylA; cylB; cylL; cylM; ebpA; ebpB; ebpC; efaAfs; fsrB; gelE; hylA; hylB; nlpI; tpx
+KM1902	insectivory	Rhinolophus affinis	0	0	35	0	
+KM1915	insectivory	Rhinolophus affinis	1	0	1	0	nlpI
+KM1927	insectivory	Rhinolophus affinis	1	0	31	1	nlpI
+KM1929	insectivory	Rhinolophus affinis	1	0	31	0	nlpI
+RAE_10	frugivory	Rousettus aegyptiacus	1	0	18	0	nlpI
+RAE_6	frugivory	Rousettus aegyptiacus	4	2	7	2	clpK1; clpK2; nlpI; senB
+RAE_8	frugivory	Rousettus aegyptiacus	1	0	5	0	nlpI
+SZ2201	frugivory	Cynopterus sphinx	0	0	6	0	
+SZ2202	frugivory	Cynopterus sphinx	0	0	7	0	
+SZ2203	frugivory	Cynopterus sphinx	0	0	6	0	

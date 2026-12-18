@@ -1,0 +1,26 @@
+# Supplementary numbering of patch 12 (scripts/csc/post/rules/p12_pathogen_contigs.smk): the 71-taxon human and animal
+# list on contigs and by diet, and acquired genes in bins by diet (Anbu, 2026-12-14). S12h-S12v are numbered in a
+# numbering file that exists only on CSC, so these take the next free letters; the target stops if a number is taken.
+#
+# Patch 14 (relative rule): a taxon is present in an animal when its contigs are at least 0.05 % of the animal's set B
+# contigs >= 500 bp (Kraken2 bacteria + unclassified, the contig set the numerator is counted on); 0.1 % is the check.
+# Tables with a relative column or rows: S12x, S12y, S12z, S12aa, S12ae, S12af, S12ag (column or row presence_rule =
+# 0.05pct / 0.1pct; the threshold is P12_SETTINGS presence_pct). S12w, S12ab, S12ac, S12ad carry none. The tests (S12z,
+# S12af) give the asymptotic p (chi-square, df = diets - 1) with its BH q (q_bh_asymptotic) beside the permutation p
+# and its q (q_bh); the text cites the asymptotic p and q.
+#
+# Patch 15 (14 Dec): no caption says "set B" (the paper does not use the term): "bacterial and unclassified contigs
+# >= 500 bp"; column names keep set_b_ and the captions define them. S12ac / S12ad read version 3.
+#
+item	kind	additional_file	number	title	source
+S12w	additional	12	S12w	Kraken2 (NCBI) names of contigs converted to GTDB names before matching to the human and animal list, with the contigs, base pairs and animals each conversion moved	name_conversion.tsv
+S12x	additional	12	S12x	List taxa on bacterial and unclassified contigs >= 500 bp per taxon: animals in which the taxon is present (its contigs >= 0.05 % of the animal's bacterial and unclassified contigs >= 500 bp; columns ending _0.1pct: the 0.1 % check; animals_with_any_contig: one contig), contigs, studies, diets, and the animals in which the taxon is also an analysed bin (bin_animals: kept bins; bin_animals_any_bin_row: every bin row of the taxon, as pathogen_two_groups.py), and the taxon's list (human or animal, pathogen_categories)	taxa_contigs.tsv
+S12y	additional	12	S12y	Share of animals per diet (fruit and nectar as plant) in which each list taxon, category, list and the whole list is present (contigs >= 0.05 % of the animal's bacterial and unclassified contigs >= 500 bp; rows presence_rule 0.1pct: the check), with medians per animal and per carrier, for all animals, animals with >= 20 Mb of bacterial and unclassified contigs >= 500 bp (animal_set set_b_20mb) and the two studies with more than two diets	by_diet.tsv
+S12z	additional	12	S12z	Presence (contigs >= 0.05 % of the animal's bacterial and unclassified contigs >= 500 bp; rows 0.1pct: the check) compared between the diets: Pearson chi-square test, asymptotic p and permutation p (10,000 permutations, taxa with at least five carrier animals, as the bin test), each with its Benjamini-Hochberg q, per taxon, category, list and the whole list, in the three animal sets	tests.tsv
+S12aa	additional	12	S12aa	List taxa per animal: diet, study, Mb and number of bacterial and unclassified contigs >= 500 bp (set_b_mb, set_b_contigs) (the denominator of the presence rule), contigs needed per threshold, animal-set membership, taxa present per category and list at 0.05 % and 0.1 %, taxa on any contig and taxa as bins	by_animal.tsv
+S12ab	additional	12	S12ab	Kraken2 species of contigs inside analysed bins against the GTDB-Tk name of the bin, for every pair that names a list taxon on either side	name_pairs_in_bins.tsv
+S12ac	additional	12	S12ac	Animals per diet with at least one acquired resistance gene (version 3, as S15g and S15n) in an analysed bin, with the medians per animal and per carrier, in the three animal sets	acquired_bins_by_diet.tsv
+S12ad	additional	12	S12ad	Animals with an acquired resistance gene (version 3, as S15g and S15n) in a bin compared between the diets: permutation chi-square test with Benjamini-Hochberg q	acquired_bins_tests.tsv
+S12ae	additional	12	S12ae	Number of list taxa present per animal (contigs >= 0.05 % of the animal's bacterial and unclassified contigs >= 500 bp; rows 0.1pct: the check) per diet: median, quartiles, range and mean per category, the human list, the animal list and the whole list, in the three animal sets	taxa_per_animal_by_diet.tsv
+S12af	additional	12	S12af	Number of list taxa present per animal compared between the diets: Kruskal-Wallis H (tie-corrected), asymptotic p (chi-square, df = diets - 1) and permutation p, each with its Benjamini-Hochberg q over the category and list rows of each animal set and threshold	taxa_per_animal_tests.tsv
+S12ag	additional	12	S12ag	List taxa found on contigs (S12x) per list and in total: found on contigs, of these also found as analysed bins and only on contigs, found only as bins and not found, and the taxa with any bin row (as pathogen_two_groups.py), for the presence rules 0.05 % (main) and 0.1 % (check) and for one contig	taxa_found_by_list.tsv

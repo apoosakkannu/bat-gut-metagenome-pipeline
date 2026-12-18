@@ -1,0 +1,12 @@
+name: mlst
+# Seven-gene MLST (escherichia_check); the ecoli_achtman_4 scheme bundled with the package.
+# ca-certificates, libidn2 and libpsl pinned below their newest builds for the 7-day package-age gate.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - mlst==2.35.0
+  - ca-certificates<2026.11.20
+  - libidn2<2.3.8
+  - libpsl<0.23.1

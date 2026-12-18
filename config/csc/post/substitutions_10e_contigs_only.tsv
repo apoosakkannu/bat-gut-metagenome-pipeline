@@ -1,0 +1,16 @@
+# Patch 10e (contigs and bins only): the constant lines of patch 10e's copies of base-pipeline scripts that change on
+# a CSC set (scripts/csc/post/firstms.py), the same replacements as patch 1 makes in the originals. The copies have
+# their own names, so these rows never touch the originals. Columns: script, old, new, count, note.
+script	old	new	count	note
+card_acquired_10e.py	SETS = ["", "_blackbird", "_nathusius_bat", "_wood_pigeon"]  # megares_curation.smk MC_SETS (mallard = "")	SETS = {sets_suffixes}	1	table-folder suffixes of the set's host groups
+card_acquired_10e.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+card_acquired_10e.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+card_acquired_10e.py	N_BINS, N_ANIMALS = 509, 60	N_BINS, N_ANIMALS = {n_bins}, {n_animals}	1	counts of the set: bins from the bin function table, animals from the view's animals.tsv (the sheet)
+acquired_genes_v3_10e.py	SETS = ["", "_blackbird", "_nathusius_bat", "_wood_pigeon"]  # megares_curation.smk MC_SETS (mallard = "")	SETS = {sets_suffixes}	1	table-folder suffixes of the set's host groups
+acquired_genes_v3_10e.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+acquired_genes_v3_10e.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+acquired_genes_v3_10e.py	N_BINS, N_ANIMALS = 509, 60	N_BINS, N_ANIMALS = {n_bins}, {n_animals}	1	counts of the set: bins from the bin function table, animals from the view's animals.tsv (the sheet)
+make_table4_v2_10e.py	HOSTS = [("mallard", "Mallard"), ("nathusius_bat", "Nathusius' bat"), ("blackbird", "Blackbird"),	HOSTS = {host_labels}	1	host groups and labels of the set
+make_table4_v2_10e.py	         ("wood_pigeon", "Wood pigeon")]		1	(second line of the replaced HOSTS list)
+make_table4_v2_10e.py	N_BINS = 509	N_BINS = {n_bins}	1	bacterial analysis bins of the set, read from the same table
+make_table4_v2_10e.py	N_ANIMALS = 60  # 10e: firstms.py {n_animals}	N_ANIMALS = {n_animals}	1	analysed animals of the set, from the view's animals.tsv (the sheet)

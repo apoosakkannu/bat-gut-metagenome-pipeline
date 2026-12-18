@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Start ONE CSC module tool in a clean module environment: `module purge`, then `module load <BIOAPPS> <module>` with
+# only the module of that command (config/csc/tool_modules.tsv), then exec the command. Called through the links of
+# the same name in this folder (e.g. scripts/csc/bin/checkm2 -> modtool), or as `modtool <command> [args]`.
+# Why: CheckM2 1.1.0 and GTDB-Tk 2.7.2 have different Python builds; loaded together CheckM2 fails with a numpy error
+# (Anbu, Roihu, 2026-12-03). With this wrapper no job shell loads tool modules, and every tool process has its own.
+# Database variables already set by the caller (GTDBTK_DATA_PATH, CHECKM2DB, EGGNOG_DATA_DIR) win over the module's.
+set -euo pipefail
+self_dir=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$self_dir/../../.." && pwd)
+cmd=$(basename "$0")
+if [ "$cmd" = modtool ]; then
+  [ $# -ge 1 ] || { echo "usage: modtool <command> [args]" >&2; exit 2; }
+  cmd=$1; shift
+fi
+# shellcheck source=/dev/null
+source "$top/config/csc/route.env"
+mod=$(awk -F'\t' -v c="$cmd" '!/^#/ && $1==c {print $2; exit}' "$top/config/csc/tool_modules.tsv")
+[ -n "$mod" ] || { echo "modtool: $cmd is not in config/csc/tool_modules.tsv" >&2; exit 127; }
+
+if ! type module > /dev/null 2>&1; then
+  if [ -n "${LMOD_CMD:-}" ]; then module() { eval "$("$LMOD_CMD" bash "$@")"; }
+  elif [ -f /usr/share/lmod/lmod/init/bash ]; then source /usr/share/lmod/lmod/init/bash
+  else echo "modtool: no Lmod (module command) found" >&2; exit 127; fi
+fi
+
+keep=()
+for v in GTDBTK_DATA_PATH CHECKM2DB EGGNOG_DATA_DIR; do [ -n "${!v:-}" ] && keep+=("$v=${!v}"); done
+# The tool must not see this folder (it would find itself) or the Tykky environments (their Python).
+clean=""
+IFS=: read -ra parts <<< "$PATH"
+for p in "${parts[@]}"; do
+  [ -z "$p" ] && continue
+  case $p in "$self_dir"|"$ENV_ROOT"/*) continue ;; esac
+  clean=${clean:+$clean:}$p
+done
+export PATH=$clean
+unset PYTHONPATH PYTHONHOME
+module purge > /dev/null 2>&1
+module load "$BIOAPPS" "$mod" || { echo "modtool: module load $BIOAPPS $mod failed (for $cmd)" >&2; exit 127; }
+for kv in ${keep[@]+"${keep[@]}"}; do export "${kv?}"; done
+real=$(type -P "$cmd") || { echo "modtool: $cmd not found after module load $BIOAPPS $mod" >&2; exit 127; }
+[ -n "${MODTOOL_SHOW:-}" ] && echo "$mod $real" >&2
+exec "$real" "$@"

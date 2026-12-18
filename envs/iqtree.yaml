@@ -1,0 +1,9 @@
+name: iqtree
+# Stage 3n: maximum-likelihood tree of the concatenated shared genes,
+# with ModelFinder, ultrafast bootstrap and SH-aLRT.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - iqtree==2.3.6

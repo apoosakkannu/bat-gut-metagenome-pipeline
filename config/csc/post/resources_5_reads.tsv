@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 5 set-level jobs; the per-sample jobs: scripts/csc/submit_post_reads.sh)
+post_reads_prepare	1	16	2
+post_reads_tables	8	128	4

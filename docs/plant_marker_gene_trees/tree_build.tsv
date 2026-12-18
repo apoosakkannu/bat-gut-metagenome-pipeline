@@ -1,0 +1,17 @@
+marker	sequences	aligned_columns	trimmed_columns	model
+amsA	33	728	727	Q.yeast+R3
+amsB	33	332	302	LG+I+R2
+amsC	25	377	375	mtZOA+G4
+amsF	32	744	740	Q.pfam+I+G4
+amsG	80	515	479	Q.yeast+I+R3
+amsH	135	443	379	Q.insect+I+G4
+amsI	84	151	145	Q.plant+R4
+amsJ	32	442	417	Q.plant+G4
+amsK	31	409	408	LG+R3
+amsL	32	449	447	Q.yeast+F+G4
+lsc	26	443	423	WAG+I+G4
+hrcJ	41	600	261	Q.pfam+G4
+hrcN	48	480	455	Q.pfam+R4
+hrcR	45	268	218	LG+G4
+hrcS	46	92	87	mtZOA+G4
+hrcV	44	750	704	Q.pfam+R4

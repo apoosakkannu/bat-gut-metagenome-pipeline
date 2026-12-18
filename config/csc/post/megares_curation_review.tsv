@@ -1,0 +1,727 @@
+megares_group	megares_accession	category	headline	decision	category_reason	native_on_mobile_element	gene_key	other_database_name
+AAC2-PRIME		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Providencia 11, Burkholderia 1, Pseudomonas 1; plasmid 0 / chromosome 11	0	aac2prime	
+AAC3		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 1608, Escherichia 1597, Salmonella 433; plasmid 3690 / chromosome 777	0	aac3	
+AAC3-PRIME		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterobacter 7, Klebsiella 5, Escherichia 3; plasmid 17 / chromosome 0	0	aac3prime	
+AADT		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Acinetobacter 43; plasmid 43 / chromosome 0	0	aadt	
+ACI		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Acidaminococcus 4, Megasphaera 1; plasmid 0 / chromosome 3	0	aci	
+AER		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Aeromonas 1; plasmid 0 / chromosome 0	0	aer	
+AFM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 35, Comamonas 4, Alcaligenes 3; plasmid 27 / chromosome 12	0	afm	
+ANT2-DPRIME		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 101, Enterobacter 98, Klebsiella 64; plasmid 312 / chromosome 106	0	ant2dprime	
+APH2-DPRIME		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 868, Staphylococcus 711, Campylobacter 135; plasmid 1167 / chromosome 619	0	aph2dprime	
+APH4		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Salmonella 359, Escherichia 248, Klebsiella 195; plasmid 756 / chromosome 147	0	aph4	
+APH7-DPRIME		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	aph7dprime	
+APMA		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Staphylococcus 4, Enterococcus 3, Streptococcus 1; plasmid 3 / chromosome 2	0	apma	
+ARMA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Acinetobacter 498, Klebsiella 416, Escherichia 64; plasmid 623 / chromosome 506	0	arma	
+AST		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Nocardia 1; plasmid 0 / chromosome 0	0	ast	
+BCRA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Listeria 3, Enterococcus 2; plasmid 0 / chromosome 4	0	bcra	
+BCRCM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Listeria 77, Enterococcus 6; plasmid 74 / chromosome 2	0	bcrcm	
+BEL		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 1; plasmid 0 / chromosome 0	0	bel	
+BES		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Serratia 2; plasmid 2 / chromosome 0	0	bes	
+BIM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 1; plasmid 1 / chromosome 0	0	bim	
+BLAPAM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 2, Aquipseudomonas 1; plasmid 0 / chromosome 0	0	pam	
+BLAPLA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 2; plasmid 0 / chromosome 0	0	pla	
+BLASGM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Sphingobium 5; plasmid 0 / chromosome 5	0	sgm	
+BLASME		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Serratia 1; plasmid 0 / chromosome 0	0	sme	
+CAE		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 6, Comamonas 4; plasmid 1 / chromosome 8	0	cae	
+CARA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	cara	
+CATT		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Moraxella 2, Actinobacillus 1; plasmid 0 / chromosome 2	0	catt	
+CEPA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Bacteroides 19; plasmid 0 / chromosome 9	0	cepa	
+CFRB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	cfrb	
+CKO		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Citrobacter 2; plasmid 0 / chromosome 0	0	cko	
+CLBD		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Clostridioides 5; plasmid 0 / chromosome 2	0	clbd	
+CMH		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterobacter 6, Klebsiella 1; plasmid 0 / chromosome 3	0	cmh	
+CMLA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 605, Klebsiella 349, Salmonella 269; plasmid 1247 / chromosome 121	0	cmla	
+CMLB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 3, Klebsiella 2, Bordetella 1; plasmid 3 / chromosome 3	0	cmlb	
+CMRA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Rhodococcus 1, Rhodococcoides 1; plasmid 0 / chromosome 0	0	cmra	
+CRPP		acquired	0	accepted: draft proposal; 3 single database: not in headline counts	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 47; plasmid 2 / chromosome 43	0	crpp	
+DES		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Desulfovibrio 1; plasmid 0 / chromosome 0	0	des	
+DFRD		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 5, Listeria 3; plasmid 5 / chromosome 2	0	dfrd	
+DFRF		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 53, Bifidobacterium 13, Mediterraneibacter 10; plasmid 4 / chromosome 77	0	dfrf	
+DFRG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 590, Staphylococcus 523, Listeria 40; plasmid 157 / chromosome 914	0	dfrg	
+DFRI		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Yersinia 1; plasmid 1 / chromosome 0	0	dfri	
+DFRK		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Staphylococcus 66, Enterococcus 3, Mammaliicoccus 2; plasmid 19 / chromosome 19	0	dfrk	
+DIM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 7, Stutzerimonas 1, Enterobacter 1; plasmid 1 / chromosome 3	0	dim	
+EBR		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Empedobacter 2; plasmid 0 / chromosome 1	0	ebr	
+EREA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Proteus 61, Klebsiella 5, Escherichia 5; plasmid 6 / chromosome 52	0	erea	
+EREB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 2, Morganella 2, Acinetobacter 2; plasmid 2 / chromosome 4	0	ereb	
+ERED		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Riemerella 7; plasmid 1 / chromosome 5	0	ered	
+ERM32		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	erm32	
+ERM42		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pasteurella 5, Mannheimia 5, Salmonella 4; plasmid 8 / chromosome 10	0	erm42	
+ERM50		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Cutibacterium 4; plasmid 4 / chromosome 0	0	erm50	
+ERME		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Saccharopolyspora 3; plasmid 0 / chromosome 1	0	erme	
+ERMH		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 0	0	ermh	
+ERMO		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 15; plasmid 0 / chromosome 12	0	ermo	
+ERMS		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	erms	
+ERMT		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 37, Staphylococcus 26, Streptococcus 16; plasmid 33 / chromosome 35	0	ermt	
+ERMU		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 5; plasmid 0 / chromosome 3	0	ermu	
+ERMV		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	ermv	
+ERMX		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Corynebacterium 37, Trueperella 11, Gardnerella 6; plasmid 16 / chromosome 33	0	ermx	
+ERP		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Erwinia 2; plasmid 0 / chromosome 1	0	erp	
+ESTD		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Novosphingobium 1; plasmid 1 / chromosome 0	0	estd	
+ESTX		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 262, Salmonella 162, Klebsiella 135; plasmid 519 / chromosome 37	0	estx	
+FAR1		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Nocardia 1; plasmid 0 / chromosome 0	0	far1	
+FEXA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 12, Mammaliicoccus 5, Enterococcus 1; plasmid 12 / chromosome 4	0	fexa	
+FEXB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 105, Staphylococcus 2, Pediococcus 1; plasmid 100 / chromosome 5	0	fexb	
+FMRO		acquired	0	accepted: draft proposal; 3 single database: not in headline counts	in ResFinder (acquired-gene database); NCBI identical records: Micromonospora 1; plasmid 0 / chromosome 0	0	fmro	
+FOMA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	foma	
+FOMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	fomb	
+FOSE		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 8, Klebsiella 2, Aquipseudomonas 2; plasmid 10 / chromosome 0	0	fose	
+FOSK		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Acinetobacter 1; plasmid 0 / chromosome 0	0	fosk	
+FOSL		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 3, Salmonella 1; plasmid 4 / chromosome 0	0	fosl	
+FOSY		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 5; plasmid 0 / chromosome 2	0	fosy	
+FUSC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 84; plasmid 0 / chromosome 52	0	fusc	
+GIM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 19, Enterobacter 6, Citrobacter 2; plasmid 5 / chromosome 0	0	gim	
+GRM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Micromonospora 10; plasmid 0 / chromosome 0	0	grm	
+HERA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Atlantibacter 6; plasmid 0 / chromosome 2	0	hera	
+IBCR		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 1541, Escherichia 903, Salmonella 179; plasmid 2491 / chromosome 447	0	ibcr	
+JOHN		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Flavobacterium 3; plasmid 0 / chromosome 2	0	john	
+KGMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptoalloteichus 1; plasmid 0 / chromosome 0	0	kgmb	
+KHM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Citrobacter 4, Klebsiella 1, Enterobacter 1; plasmid 7 / chromosome 0	0	khm	
+KLUC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 1, Providencia 1, Citrobacter 1; plasmid 2 / chromosome 1	0	kluc	
+KMR		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Sorangium 2; plasmid 0 / chromosome 1	0	kmr	
+KPC		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 1485, Escherichia 167, Citrobacter 145; plasmid 1952 / chromosome 80	0	kpc	
+LAP		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 403, Salmonella 99, Escherichia 52; plasmid 553 / chromosome 70	0	lap	
+LCR		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 4; plasmid 2 / chromosome 1	0	lcr	
+LMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterobacter 2, Citrobacter 1; plasmid 2 / chromosome 0	0	lmb	
+LNUE		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	lnue	
+LNUG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 32, Escherichia 30, Providencia 25; plasmid 81 / chromosome 34	0	lnug	
+LUT		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 1; plasmid 0 / chromosome 0	0	lut	
+MAL		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Citrobacter 6; plasmid 0 / chromosome 4	0	mal	
+MCA		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Acinetobacter 2; plasmid 2 / chromosome 0	0	mca	
+MECB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Macrococcoides 6, Staphylococcus 1; plasmid 2 / chromosome 1	0	mecb	
+MECC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Mammaliicoccus 7, Staphylococcus 3; plasmid 0 / chromosome 5	0	mecc	
+MECD		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Macrococcoides 10, Macrococcus 7; plasmid 0 / chromosome 13	0	mecd	
+MEFB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 93, Klebsiella 22, Salmonella 10; plasmid 119 / chromosome 13	0	mefb	
+MPHD		acquired	0	accepted: draft proposal; 3 single database: not in headline counts	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	mphd	
+MPHE		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Acinetobacter 672, Klebsiella 416, Escherichia 99; plasmid 1034 / chromosome 589	0	mphe	
+MPHG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pasteurella 69, Vibrio 3, Mannheimia 3; plasmid 10 / chromosome 72	0	mphg	
+MPHJ		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Brevibacillus 1; plasmid 0 / chromosome 0	0	mphj	
+MPHM		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Bacillus 2; plasmid 2 / chromosome 0	0	mphm	
+MUN		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Bacteroides 11, Parabacteroides 6, Phocaeicola 4; plasmid 2 / chromosome 18	0	mun	
+MUPA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 94, Bacillus 1; plasmid 73 / chromosome 21	0	mupa	
+MUPB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 1; plasmid 0 / chromosome 0	0	mupb	
+MUS		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Myroides 17; plasmid 0 / chromosome 3	0	mus	
+MYO		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: Myroides 2; plasmid 2 / chromosome 0	0	myo	
+NARB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 44, Lactococcus 2, Staphylococcus 2; plasmid 37 / chromosome 10	0	narb	
+NDM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 3, Klebsiella 2; plasmid 3 / chromosome 0	0	ndm	
+NIMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Clostridioides 28; plasmid 0 / chromosome 27	0	nimb	
+NIMC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Bacteroides 1; plasmid 0 / chromosome 0	0	nimc	
+NIME		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Bacteroides 8; plasmid 8 / chromosome 0	0	nime	
+NIMI		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	nimi	
+NIMJ		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Bacteroides 1; plasmid 0 / chromosome 0	0	nimj	
+NPS		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 3; plasmid 2 / chromosome 0	0	nps	
+OCH		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Brucella 4; plasmid 0 / chromosome 0	0	och	
+OHIO		acquired	1	accepted: draft proposal	identical copies in several genera or mostly plasmid; NCBI identical records: none; plasmid 1 / chromosome 0	0	ohio	
+OPTRA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 20; plasmid 18 / chromosome 0	0	optra	
+OTRA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 4; plasmid 0 / chromosome 0	0	otra	
+OTRB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	otrb	
+PER		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 7, Citrobacter 4, Escherichia 3; plasmid 17 / chromosome 0	0	per	
+PLA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 4; plasmid 0 / chromosome 2	0	pla	
+PME		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 20, Stenotrophomonas 3, Alcaligenes 1; plasmid 0 / chromosome 18	0	pme	
+POM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Metapseudomonas 3, Culex 1; plasmid 0 / chromosome 0	0	pom	
+QACAB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Staphylococcus 223; plasmid 170 / chromosome 39	0	qacab	
+QACE		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 7, Providencia 4, Escherichia 2; plasmid 13 / chromosome 1	0	qace	
+QACEDELTA1		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 3555, Klebsiella 3461, Salmonella 959; plasmid 8447 / chromosome 2539	0	qacedelta1	
+QACF		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Serratia 2, Cytobacillus 1, Escherichia 1; plasmid 3 / chromosome 0	0	qacf	
+QACG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 31, Escherichia 17, Pseudomonas 14; plasmid 105 / chromosome 12	0	qacg	
+QEPA		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 21, Salmonella 8, Edwardsiella 2; plasmid 23 / chromosome 8	0	qepa	
+QNRA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 2, Shewanella 2, Kluyvera 1; plasmid 2 / chromosome 0	0	qnra	
+QNRC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Aliivibrio 2, Proteus 1; plasmid 2 / chromosome 1	0	qnrc	
+QNRD		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Proteus 60, Providencia 35, Morganella 12; plasmid 123 / chromosome 1	0	qnrd	
+QNRS		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 1374, Escherichia 1177, Salmonella 362; plasmid 3185 / chromosome 228	0	qnrs	
+QNRVC		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Aeromonas 29, Vibrio 8, Klebsiella 6; plasmid 28 / chromosome 17	0	qnrvc	
+RDMCL		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 34, Klebsiella 5, Streptococcus 1; plasmid 35 / chromosome 2	0	rdmcl	
+RMTA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 2; plasmid 0 / chromosome 0	0	rmta	
+RMTB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 757, Escherichia 416, Pseudomonas 30; plasmid 1180 / chromosome 108	0	rmtb	
+RMTC		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 80, Escherichia 33, Enterobacter 17; plasmid 163 / chromosome 7	0	rmtc	
+RMTD		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 6, Klebsiella 4, Aeromonas 1; plasmid 4 / chromosome 5	0	rmtd	
+RMTE		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 5, Enterobacter 3, Salmonella 2; plasmid 8 / chromosome 1	0	rmte	
+RMTF		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 141, Pseudomonas 21, Escherichia 2; plasmid 131 / chromosome 26	0	rmtf	
+RMTG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 7, Enterobacter 3; plasmid 8 / chromosome 0	0	rmtg	
+RMTH		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Klebsiella 4; plasmid 3 / chromosome 0	0	rmth	
+ROB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pasteurella 3, Bibersteinia 2, Glaesserella 2; plasmid 3 / chromosome 3	0	rob	
+RTG		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Acinetobacter 2; plasmid 1 / chromosome 0	0	rtg	
+SED		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Citrobacter 1; plasmid 0 / chromosome 0	0	sed	
+SFC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	sfc	
+SGM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Micromonospora 1; plasmid 0 / chromosome 0	0	sgm	
+SHV		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 369; plasmid 5 / chromosome 330	0	shv	
+SIM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 4; plasmid 2 / chromosome 0	0	sim	
+SMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Serratia 1; plasmid 0 / chromosome 0	0	smb	
+SMR		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterobacter 29, Pseudomonas 18, Klebsiella 12; plasmid 46 / chromosome 5	0	smr	
+SPM		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Pseudomonas 11; plasmid 0 / chromosome 6	0	spm	
+SRMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptomyces 3; plasmid 0 / chromosome 1	0	srmb	
+SULII		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 2427, Klebsiella 1933, Salmonella 698; plasmid 5584 / chromosome 1720	0	sulii	
+SULIII		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Escherichia 728, Salmonella 372, Klebsiella 204; plasmid 1184 / chromosome 158	0	suliii	
+TCR3		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Kitasatospora 2; plasmid 0 / chromosome 1	0	tcr3	
+TER		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Klebsiella 1; plasmid 0 / chromosome 0	0	ter	
+TET31		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Aeromonas 3, Gallibacterium 1, Thiopseudomonas 1; plasmid 1 / chromosome 5	0	tet31	
+TET33		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Trueperella 10, Corynebacterium 3, Rhodococcus 3; plasmid 7 / chromosome 10	0	tet33	
+TET39		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Acinetobacter 72, Klebsiella 1; plasmid 72 / chromosome 1	0	tet39	
+TET43		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet43	
+TET45		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Bhargavaea 3; plasmid 0 / chromosome 0	0	tet45	
+TET48		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet48	
+TET49		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet49	
+TET50		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet50	
+TET51		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet51	
+TET53		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet53	
+TET54		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet54	
+TET55		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tet55	
+TET57		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Providencia 1; plasmid 0 / chromosome 0	0	tet57	
+TETA46		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptococcus 1; plasmid 0 / chromosome 0	0	teta46	
+TETA60		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	teta60	
+TETB46		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Streptococcus 1; plasmid 0 / chromosome 0	0	tetb46	
+TETB60		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: none; plasmid 0 / chromosome 0	0	tetb60	
+TETE		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Aeromonas 23, Escherichia 1, Vibrio 1; plasmid 7 / chromosome 13	0	tete	
+TETG		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pseudomonas 361, Klebsiella 226, Salmonella 106; plasmid 282 / chromosome 484	0	tetg	
+TETH		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pasteurella 90, Mannheimia 46, Histophilus 12; plasmid 25 / chromosome 151	0	teth	
+TETJ		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Proteus 5; plasmid 0 / chromosome 3	0	tetj	
+TETY		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Pasteurella 72, Acinetobacter 18, Pseudomonas 5; plasmid 15 / chromosome 90	0	tety	
+TETZ		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Corynebacterium 2, Cellulosimicrobium 1; plasmid 2 / chromosome 1	0	tetz	
+TLA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Serratia 1; plasmid 2 / chromosome 0	0	tla	
+TMB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Acinetobacter 3, Achromobacter 1, Enterobacter 1; plasmid 1 / chromosome 0	0	tmb	
+TRU		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Aeromonas 2; plasmid 0 / chromosome 1	0	tru	
+TUS		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Myroides 3; plasmid 0 / chromosome 2	0	tus	
+VAM		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Vibrio 5; plasmid 3 / chromosome 0	0	vam	
+VANE		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 2; plasmid 0 / chromosome 0	0	vane	
+VANHB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vanhb	
+VANL		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vanl	
+VANN		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 2; plasmid 0 / chromosome 0	0	vann	
+VANRG		acquired	1	accepted: draft proposal	regulator of an acquired resistance operon (counts with its operon, not on its own)	0	vanrg	
+VANSB		acquired	1	accepted: draft proposal	regulator of an acquired resistance operon (counts with its operon, not on its own)	0	vansb	
+VANSG		acquired	1	accepted: draft proposal	regulator of an acquired resistance operon (counts with its operon, not on its own)	0	vansg	
+VANSM		acquired	1	accepted: draft proposal	regulator of an acquired resistance operon (counts with its operon, not on its own)	0	vansm	
+VANXB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Enterococcus 4; plasmid 3 / chromosome 0	0	vanxb	
+VANYB		acquired	1	accepted: draft proposal	regulator of an acquired resistance operon (counts with its operon, not on its own)	0	vanyb	
+VATA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 2, Enterococcus 1; plasmid 1 / chromosome 0	0	vata	
+VATB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 1; plasmid 0 / chromosome 0	0	vatb	
+VATD		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 3; plasmid 1 / chromosome 0	0	vatd	
+VATE		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 4; plasmid 1 / chromosome 0	0	vate	
+VCC		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Vibrio 1; plasmid 0 / chromosome 0	0	vcc	
+VGAD		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vgad	
+VGAE		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 12; plasmid 0 / chromosome 1	0	vgae	
+VGBA		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 2; plasmid 2 / chromosome 0	0	vgba	
+VGBB		acquired	1	accepted: draft proposal	in ResFinder (acquired-gene database); NCBI identical records: Staphylococcus 1; plasmid 1 / chromosome 0	0	vgbb	
+VMB		acquired	1	accepted: draft proposal	mobile allele: NCBI identical records: Vibrio 5; plasmid 3 / chromosome 0	0	vmb	
+ACTA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	acta	
+ACTS		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	acts	
+AIOE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Arsenic resistance); no antibiotic class	0	aioe	
+AIOR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Arsenic resistance); no antibiotic class	0	aior	
+AIOS		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Arsenic resistance); no antibiotic class	0	aios	
+AIOX		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Arsenic resistance); no antibiotic class	0	aiox	
+ALU1P		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Aluminum resistance); no antibiotic class	0	alu1p	
+ARRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Arsenic resistance); no antibiotic class	0	arrb	
+ARSDM		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	arsdm	
+ARSN1		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Organoarsenicals); no antibiotic class	0	arsn1	
+BLTD		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Polyamine resistance); no antibiotic class	0	bltd	
+BLTR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	bltr	
+CADA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cada	
+CEUE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Chromium resistance); no antibiotic class	0	ceue	
+CHRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	chrb	
+CHRC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Chromium resistance); no antibiotic class	0	chrc	
+CHRE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Chromium resistance); no antibiotic class	0	chre	
+CHRI		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Chromium resistance); no antibiotic class	0	chri	
+CHRR		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Chromium resistance); no antibiotic class	0	chrr	
+CINA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	cina	
+CMTR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cmtr	
+CNRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cnrb	
+CNRC		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cnrc	
+CNRH		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cnrh	
+CNRT		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cnrt	
+COPG		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copg	
+COPJ		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copj	
+COPL		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Copper resistance); no antibiotic class	0	copl	
+COPM		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copm	
+COPV		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copv	
+COPY		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copy	
+COPZ		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	copz	
+CORR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	corr	
+CORS		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	cors	
+CORT		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Cobalt resistance); no antibiotic class	0	cort	
+CRDB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	crdb	
+CRDR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	crdr	
+CRDS		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	crds	
+CSOR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	csor	
+CTPD		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	ctpd	
+CUEP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	cuep	
+CUTO		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	cuto	
+CUTR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	cutr	
+CZCC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	czcc	
+CZNA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	czna	
+CZNB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	cznb	
+CZRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	czrb	
+EBRA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	ebra	
+EBRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	ebrb	
+FABK		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	fabk	
+FABL		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	fabl	
+FBPA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	fbpa	
+FBPB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	fbpb	
+FPTA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	fpta	
+FPVA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	fpva	
+FRNE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	frne	
+FURA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Iron resistance); no antibiotic class	0	fura	
+G2ALT		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Aluminum resistance); no antibiotic class	0	g2alt	
+HEFC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Acid resistance); no antibiotic class	0	hefc	
+HMRR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	hmrr	
+HOXN		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	hoxn	
+HPCOPA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	hpcopa	
+HPCOPP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	hpcopp	
+HSMR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	hsmr	
+HUPE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	hupe	
+KATP		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Peroxide resistance); no antibiotic class	0	katp	
+KLAB		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Tellurium resistance); no antibiotic class	0	klab	
+KMTR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	kmtr	
+LDE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	lde	
+MERG		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Mercury resistance); no antibiotic class	0	merg	
+MERH		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Mercury resistance); no antibiotic class	0	merh	
+MERR1		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Mercury resistance); no antibiotic class	0	merr1	
+MEXV		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	mexv	
+MMCO		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	mmco	
+MNTA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	mnta	
+MREA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	mrea	
+NCCC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nccc	
+NCCN		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nccn	
+NCCY		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nccy	
+NCRA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	ncra	
+NCRAN		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	ncran	
+NCRB		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	ncrb	
+NCRBN		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	ncrbn	
+NCRCN		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	ncrcn	
+NCRY		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	ncry	
+NCRYN		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	ncryn	
+NHLF		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Cobalt resistance); no antibiotic class	0	nhlf	
+NIA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nia	
+NIRA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nira	
+NIRB		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nirb	
+NIRC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nirc	
+NIRD		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nird	
+NIXA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nixa	
+NMTR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nmtr	
+NRSA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nrsa	
+NRSD		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	nrsd	
+NRSR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nrsr	
+NRSS		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Nickel resistance); no antibiotic class	0	nrss	
+OPRJ		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	oprj	
+PBRB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Lead resistance); no antibiotic class	0	pbrb	
+PBRD		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Lead resistance); no antibiotic class	0	pbrd	
+PBRR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Lead resistance); no antibiotic class	0	pbrr	
+PCOE		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	pcoe	
+PCOR		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Copper resistance); no antibiotic class	0	pcor	
+PCOS		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Copper resistance); no antibiotic class	0	pcos	
+PERR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Peroxide resistance); no antibiotic class	0	perr	
+PFR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	pfr	
+RICR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	ricr	
+SILE		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	sile	
+SILF		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	silf	
+SILR		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	silr	
+SILS		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	sils	
+SITA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Multi-compound (Biocide and metal resistance); no antibiotic class	0	sita	
+SODC		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Peroxide resistance); no antibiotic class	0	sodc	
+SRPA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	srpa	
+SRPC		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	srpc	
+SRPS		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	srps	
+TBTA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	tbta	
+TBTM		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	tbtm	
+TCRA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	tcra	
+TERZ		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Tellurium resistance); no antibiotic class	0	terz	
+TRGA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Tellurium resistance); no antibiotic class	0	trga	
+TRGB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	trgb	
+TRIA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	tria	
+TRIAP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	triap	
+TRIB		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	trib	
+TRIBP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Phenolic compound resistance); no antibiotic class	0	tribp	
+TROA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	troa	
+TROB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	trob	
+TROR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	tror	
+TTGV		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	ttgv	
+TUNR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	tunr	
+TUPA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Tungsten Resistance); no antibiotic class	0	tupa	
+TUPB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Tungsten Resistance); no antibiotic class	0	tupb	
+VMEB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmeb	
+VMEC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmec	
+VMED		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmed	
+VMEE		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmee	
+VMEF		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmef	
+VMEH		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmeh	
+VMEI		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmei	
+VMEJ		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmej	
+VMEP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmep	
+VMEQ		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmeq	
+VMEU		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmeu	
+VMEY		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vmey	
+VPOC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Multi-biocide resistance); no antibiotic class	0	vpoc	
+WTPB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	wtpb	
+YCNJ		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	ycnj	
+YCNK		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	ycnk	
+YDDG		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Biocides (Paraquat resistance); no antibiotic class	0	yddg	
+YFEA		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	yfea	
+YFEB		biocide_metal	0	accepted: 2 biocide/metal own category	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	yfeb	
+YFEC		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	yfec	
+YFMO		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	yfmo	
+YFMP		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Copper resistance); no antibiotic class	0	yfmp	
+ZEVA		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Zinc resistance); no antibiotic class	0	zeva	
+ZEVB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Zinc resistance); no antibiotic class	0	zevb	
+ZIAR		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Zinc resistance); no antibiotic class	0	ziar	
+ZIPB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Multi-metal resistance); no antibiotic class	0	zipb	
+ZNEB		biocide_metal	0	accepted: 2 biocide/metal own category; 3 single database: not in headline counts	MEGARes type Metals (Zinc resistance); no antibiotic class	0	zneb	
+ABAF		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 29; plasmid 0 / chromosome 29	0	abaf	
+ABAQ		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 56; plasmid 0 / chromosome 50	0	abaq	
+ABCA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	abca	
+ABEM		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 63; plasmid 0 / chromosome 59	0	abem	
+ABES		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 98; plasmid 1 / chromosome 96	0	abes	
+ADEA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 592; plasmid 1 / chromosome 573	0	adea	
+ADEB		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Acinetobacter 1; plasmid 0 / chromosome 0	0	adeb	
+ADEC		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 586; plasmid 1 / chromosome 567	0	adec	
+ADED		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Acinetobacter 2; plasmid 0 / chromosome 1	0	aded	
+ADEE		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Acinetobacter 1; plasmid 0 / chromosome 0	0	adee	
+ADEF		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 698; plasmid 4 / chromosome 671	0	adef	
+ADEG		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 61; plasmid 0 / chromosome 55	0	adeg	
+ADEI		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 717; plasmid 2 / chromosome 688	0	adei	
+ADEL		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	adel	
+ADER		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	ader	
+ADES		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	ades	
+ADET1		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 22; plasmid 0 / chromosome 21	0	adet1	
+ADET2		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 26; plasmid 0 / chromosome 25	0	adet2	
+AMPR		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	ampr	
+AMRA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Burkholderia 13; plasmid 0 / chromosome 11	0	amra	
+AMVA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 61; plasmid 0 / chromosome 55	0	amva	
+ARLR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	arlr	
+ARMR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	armr	
+BAHA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	baha	
+BASRS		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	basrs	
+BCR1		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 347; plasmid 1 / chromosome 325	0	bcr1	
+BCRB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 15; plasmid 0 / chromosome 11	0	bcrb	
+BCRC		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 14; plasmid 0 / chromosome 10	0	bcrc	
+BEPD		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Brucella 16; plasmid 0 / chromosome 15	0	bepd	
+BLM		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	blm	
+BLT		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 158; plasmid 0 / chromosome 133	0	blt	
+BMR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	bmr	
+CFRC		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Clostridium 6; plasmid 0 / chromosome 5	0	cfrc	
+CFRF		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Riemerella 1; plasmid 0 / chromosome 1	0	cfrf	
+CIPA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 1	0	cipa	
+CMLR		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Streptomyces 7; plasmid 0 / chromosome 5	0	cmlr	
+CMR		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Corynebacterium 12; plasmid 0 / chromosome 8	0	cmr	
+CPRS		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	cprs	
+CRCB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Klebsiella 129; plasmid 0 / chromosome 105	0	crcb	
+CXPE		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Acinetobacter 66; plasmid 0 / chromosome 61	0	cxpe	
+DRCA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mammaliicoccus 1; plasmid 0 / chromosome 0	0	drca	
+DRCB		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mammaliicoccus 1; plasmid 0 / chromosome 0	0	drcb	
+DRCR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	drcr	
+DRCS		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mammaliicoccus 1; plasmid 0 / chromosome 0	0	drcs	
+DRRA		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mycobacterium 811, Streptomyces 2; plasmid 0 / chromosome 561	0	drra	
+EMTA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	emta	
+ERM37		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Mycobacterium 1018; plasmid 0 / chromosome 727	0	erm37	
+ERM41		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mycobacteroides 3; plasmid 0 / chromosome 0	0	erm41	
+ERM44		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Staphylococcus 5; plasmid 0 / chromosome 4	0	erm44	
+ERM51		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Rhodococcus 1; plasmid 0 / chromosome 0	0	erm51	
+ERM52		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Clostridioides 5, Lachnoclostridium 1, Mediterraneibacter 1; plasmid 0 / chromosome 5	0	erm52	
+ERM55		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mycolicibacterium 27, Mycobacteroides 10; plasmid 34 / chromosome 0	0	erm55	
+ERMD		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 10; plasmid 0 / chromosome 9	0	ermd	
+FACT		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	fact	
+FARA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Neisseria 25; plasmid 0 / chromosome 17	0	fara	
+FARR		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	farr	
+FUSD		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Staphylococcus 4; plasmid 0 / chromosome 3	0	fusd	
+GESA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Salmonella 544; plasmid 0 / chromosome 502	0	gesa	
+GESB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Salmonella 525; plasmid 0 / chromosome 481	0	gesb	
+GESC		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Salmonella 555; plasmid 0 / chromosome 510	0	gesc	
+HLYD		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	hlyd	
+HP		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Helicobacter 19; plasmid 0 / chromosome 10	0	hp	
+KDPD		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	kdpd	
+LLMA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	llma	
+LMRB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 128; plasmid 0 / chromosome 106	0	lmrb	
+LMRP		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptococcus 40; plasmid 0 / chromosome 30	0	lmrp	
+LMRS		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Staphylococcus 402; plasmid 0 / chromosome 354	0	lmrs	
+LPEA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Legionella 25; plasmid 0 / chromosome 24	0	lpea	
+MACA		intrinsic	0	accepted: draft proposal	E. coli / Enterobacteriaceae chromosomal gene (efflux, envelope or regulator)	0	maca	
+MDE		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptococcus 2; plasmid 0 / chromosome 2	0	mde	
+MDRL		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Listeria 138; plasmid 0 / chromosome 132	0	mdrl	
+MEFD		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Macrococcoides 2; plasmid 0 / chromosome 1	0	mefd	
+MEFF		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Macrococcoides 3; plasmid 1 / chromosome 1	0	meff	
+MEFH		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Mediterraneibacter 3, Blautia 1; plasmid 0 / chromosome 4	0	mefh	
+MEFJ		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptococcus 1; plasmid 0 / chromosome 1	0	mefj	
+MEPB		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Staphylococcus 822; plasmid 0 / chromosome 740	0	mepb	
+MEPR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	mepr	
+MEXA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 256; plasmid 0 / chromosome 249	0	mexa	
+MEXG		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 965; plasmid 0 / chromosome 914	0	mexg	
+MEXH		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 157; plasmid 0 / chromosome 153	0	mexh	
+MEXJ		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 484; plasmid 0 / chromosome 449	0	mexj	
+MEXL		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	mexl	
+MEXR		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	mexr	
+MEXX		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 70; plasmid 0 / chromosome 68	0	mexx	
+MMR		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Mycobacterium 1082; plasmid 0 / chromosome 768	0	mmr	
+MSRC		intrinsic	0	accepted: 1 lsa/msr intrinsic	chromosomal ABC-F (lsa/msr)	0	msrc	
+MSRE		intrinsic	0	accepted: 1 lsa/msr intrinsic	chromosomal ABC-F (lsa/msr)	0	msre	
+MSRF		intrinsic	0	accepted: 1 lsa/msr intrinsic	chromosomal ABC-F (lsa/msr)	0	msrf	
+MSRG		intrinsic	0	accepted: 1 lsa/msr intrinsic	chromosomal ABC-F (lsa/msr)	0	msrg	
+MSRL		intrinsic	0	accepted: 1 lsa/msr intrinsic	chromosomal ABC-F (lsa/msr)	0	msrl	
+MTRA		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	mtra	
+MTRE		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Neisseria 19; plasmid 1 / chromosome 11	0	mtre	
+MTRF		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Neisseria 19; plasmid 0 / chromosome 11	0	mtrf	
+MUXA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 78; plasmid 0 / chromosome 77	0	muxa	
+MYRA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Corynebacterium 3, Rothia 1, Cellulosimicrobium 1; plasmid 2 / chromosome 5	0	myra	
+NMCA		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	nmca	
+NMS		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Staphylococcus 7; plasmid 2 / chromosome 5	0	nms	
+NORB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Staphylococcus 46; plasmid 0 / chromosome 40	0	norb	
+NORC		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Staphylococcus 376; plasmid 1 / chromosome 232	0	norc	
+NORMD		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Neisseria 32; plasmid 0 / chromosome 23	0	normd	
+NSHR		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 1	0	nshr	
+OPMB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 77; plasmid 0 / chromosome 75	0	opmb	
+OPMD		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Pseudomonas 207; plasmid 0 / chromosome 193	0	opmd	
+OPRA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Pseudomonas 1; plasmid 0 / chromosome 0	0	opra	
+PARR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	parr	
+PARS		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	pars	
+PATA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptococcus 12; plasmid 0 / chromosome 10	0	pata	
+PBP2M		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Corynebacterium 9; plasmid 0 / chromosome 9	0	pbp2m	
+PMRAM		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	pmram	
+PMRBM		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	pmrbm	
+PMRCM		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Pectobacterium 1; plasmid 0 / chromosome 0	0	pmrcm	
+PMRG		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Salmonella 1323; plasmid 4 / chromosome 1191	0	pmrg	
+QACK		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	qack	
+QACPB		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 1 / chromosome 0	0	qacpb	
+RANA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Riemerella 27; plasmid 0 / chromosome 27	0	rana	
+RANB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Riemerella 32; plasmid 0 / chromosome 32	0	ranb	
+RLMA		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Streptococcus 29; plasmid 0 / chromosome 21	0	rlma	
+SALC		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	salc	
+SEPA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Pseudomonas 10, Staphylococcus 1; plasmid 0 / chromosome 9	0	sepa	
+SULIV		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Sphingobium 2; plasmid 2 / chromosome 0	0	suliv	
+TAEA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	taea	
+TET30		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Agrobacterium 13; plasmid 0 / chromosome 12	0	tet30	
+TET56		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Legionella 19; plasmid 0 / chromosome 17	0	tet56	
+TET58		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	tet58	
+TET59		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Vibrio 319, Providencia 11, Photobacterium 2; plasmid 2 / chromosome 325	0	tet59	
+TET62		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	tet62	
+TET63		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Staphylococcus 1; plasmid 1 / chromosome 0	0	tet63	
+TET64		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Burkholderia 1; plasmid 0 / chromosome 0	0	tet64	
+TET65		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Corynebacterium 2; plasmid 1 / chromosome 0	0	tet65	
+TETU		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	tetu	
+THFT		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptococcus 2; plasmid 0 / chromosome 2	0	thft	
+TLMB		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptoalloteichus 1; plasmid 0 / chromosome 0	0	tlmb	
+TMRB		intrinsic	0	accepted: draft proposal	chromosomal core gene (efflux/envelope/housekeeping); NCBI identical records: Bacillus 187; plasmid 0 / chromosome 164	0	tmrb	
+TSNR		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	tsnr	
+TTGG		intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Pseudomonas 10; plasmid 3 / chromosome 5	0	ttgg	
+TXR		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	txr	
+VANI		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Desulfitobacterium 1; plasmid 0 / chromosome 1	0	vani	
+VANP		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: none; plasmid 0 / chromosome 0	0	vanp	
+VANRB		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanrb	
+VANRD		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanrd	
+VANRE		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanre	
+VANRL		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanrl	
+VANRP		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanrp	
+VANSD		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vansd	
+VANSE		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanse	
+VANSN		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vansn	
+VANSP		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vansp	
+VANTE		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vante	
+VANTML		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vantml	
+VANTRL		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Enterococcus 1; plasmid 0 / chromosome 0	0	vantrl	
+VANWA		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanwa	
+VANWB		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanwb	
+VANXA		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Streptomyces 17, Amycolatopsis 4; plasmid 0 / chromosome 14	0	vanxa	
+VANXD		intrinsic	0	accepted: draft proposal	efflux/envelope/housekeeping mechanism, not in ResFinder; NCBI identical records: Enterococcus 2; plasmid 0 / chromosome 0	0	vanxd	
+VANYA		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanya	
+VANYD		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanyd	
+VANYG		intrinsic	0	accepted: draft proposal	chromosomal regulator of intrinsic resistance (efflux/envelope); no resistance on its own	0	vanyg	
+AGRA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	agra	
+ALR		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	alr	
+AXYZ		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	axyz	
+BBK16S		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	bbk16s	
+CDSA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	cdsa	
+CFRE		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	cfre	
+DDN		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	ddn	
+DFRC		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	dfrc	
+DHFR		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	dhfr	
+DHFRIII		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	dhfriii	
+DHPS		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	dhps	
+EIS		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	eis	
+FXRA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	fxra	
+GIDB		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	gidb	
+GRLA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	grla	
+GRLB		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	grlb	
+IDSA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	idsa	
+INBR		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	inbr	
+INIC		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	inic	
+LMRA		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	lmra	
+LPXA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	lpxa	
+LPXC		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	lpxc	
+MACAB		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	macab	
+MENA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mena	
+MEXS		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mexs	
+MEXZ		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mexz	
+MPRFD		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mprfd	
+MTRC		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mtrc	
+MTRR		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	mtrr	
+MURG		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	murg	
+NALC		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	nalc	
+NAT		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	nat	
+NFXB		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	nfxb	
+OPRD		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	oprd	
+PBP1		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	pbp1	
+PBP1A		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	pbp1a	
+PBP2B		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	pbp2b	
+PBP2X		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	pbp2x	
+POR		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	por	
+PPSD		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	ppsd	
+RIBD		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	ribd	
+RV0191		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	rv0191	
+RV0678		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	rv0678	
+RV1258C		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	rv1258c	
+RV1667		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	rv1667	
+RV2731		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	rv2731	
+SIGI		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	sigi	
+TLYA		requires_mutation	0	accepted: 4 requires mutation; 3 single database: not in headline counts	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	tlya	
+YKKCL		requires_mutation	0	accepted: 4 requires mutation	every hit accession needs a resistance mutation (RequiresSNPConfirmation); no mutation confirmed	0	ykkcl	
+AAK		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Klebsiella; NCBI identical records: Klebsiella 1; plasmid 0 / chromosome 0	0	aak	
+AHM		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Clostridioides; NCBI identical records: Clostridioides 13; plasmid 0 / chromosome 10	0	ahm	
+AIM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 1; plasmid 0 / chromosome 0	0	aim	
+AKO		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	ako	
+ALG		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	alg	
+ALI		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Aliivibrio; NCBI identical records: Aliivibrio 2; plasmid 0 / chromosome 1	0	ali	
+AMZ		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Achromobacter; NCBI identical records: Achromobacter 2; plasmid 0 / chromosome 1	0	amz	
+AQU		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Aeromonas; NCBI identical records: Aeromonas 3; plasmid 0 / chromosome 0	0	aqu	
+ARL		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Staphylococcus; NCBI identical records: Staphylococcus 12; plasmid 0 / chromosome 4	0	arl	
+ASDC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Acinetobacter; NCBI identical records: Acinetobacter 2; plasmid 0 / chromosome 1	0	asdc	
+AVDC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Acinetobacter; NCBI identical records: Acinetobacter 1; plasmid 0 / chromosome 0	0	avdc	
+AXC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Achromobacter; NCBI identical records: Achromobacter 5; plasmid 0 / chromosome 0	0	axc	
+AZECL		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Enterobacter; NCBI identical records: Enterobacter 2; plasmid 0 / chromosome 1	0	azecl	
+B3SU1		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	b3su1	
+B3SU2		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	b3su2	
+BC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bacillus; NCBI identical records: Bacillus 1; plasmid 0 / chromosome 0	0	bc	
+BCB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bacillus (contigs here); NCBI identical records: none; plasmid 0 / chromosome 0	0	bcb	
+BCL		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Shouchella; NCBI identical records: Shouchella 8; plasmid 0 / chromosome 7	0	bcl	
+BLA1		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal gene native to Bacillus; NCBI identical records: Bacillus 148; plasmid 0 / chromosome 142	0	1	
+BLA2		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bacillus; NCBI identical records: Bacillus 1; plasmid 0 / chromosome 0	0	2	
+BLAB		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Elizabethkingia; NCBI identical records: Elizabethkingia 4; plasmid 0 / chromosome 3	0	b	
+BLAE		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal gene native to Mycolicibacterium; NCBI identical records: Mycolicibacterium 13; plasmid 0 / chromosome 12	0	e	
+BLAEAM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Qipengyuania; NCBI identical records: Qipengyuania 1; plasmid 0 / chromosome 0	0	eam	
+BLAECM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Qipengyuania; NCBI identical records: Qipengyuania 1; plasmid 0 / chromosome 0	0	ecm	
+BLAF		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in Mycolicibacterium; NCBI identical records: Mycolicibacterium 1; plasmid 0 / chromosome 0	0	f	
+BLAP		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal gene native to Bacillus; NCBI identical records: Bacillus 98; plasmid 0 / chromosome 90	0	p	
+BLAS		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal gene native to Mycolicibacterium; NCBI identical records: Mycolicibacterium 15; plasmid 0 / chromosome 13	0	s	
+BMHC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Elizabethkingia; NCBI identical records: Elizabethkingia 5, Riemerella 1; plasmid 0 / chromosome 2	0	bmhc	
+BOR		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bordetella; NCBI identical records: Bordetella 4; plasmid 0 / chromosome 3	0	bor	
+BPU		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Bacillus; NCBI identical records: Bacillus 10; plasmid 0 / chromosome 10	0	bpu	
+BSU		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bacillus; NCBI identical records: Bacillus 1; plasmid 0 / chromosome 1	0	bsu	
+CATC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	catc	
+CAU		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Caulobacter; NCBI identical records: Caulobacter 5; plasmid 0 / chromosome 3	0	cau	
+CBF		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	cbf	
+CBP		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Clostridium; NCBI identical records: Clostridium 6; plasmid 0 / chromosome 5	0	cbp	
+CDD		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Clostridioides; NCBI identical records: Clostridioides 19; plasmid 0 / chromosome 17	0	cdd	
+CDIA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Citrobacter; NCBI identical records: Citrobacter 1; plasmid 0 / chromosome 0	0	cdia	
+CEMC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	cemc	
+CEPS		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Aeromonas; NCBI identical records: Aeromonas 2; plasmid 0 / chromosome 1	0	ceps	
+CGA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chryseobacterium; NCBI identical records: Chryseobacterium 3; plasmid 0 / chromosome 1	0	cga	
+CHA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chromobacterium; NCBI identical records: Chromobacterium 1; plasmid 0 / chromosome 0	0	cha	
+CHC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chromobacterium; NCBI identical records: Chromobacterium 1; plasmid 0 / chromosome 0	0	chc	
+CHM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chryseobacterium; NCBI identical records: Chryseobacterium 1; plasmid 0 / chromosome 0	0	chm	
+CIA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chryseobacterium; NCBI identical records: Chryseobacterium 9; plasmid 0 / chromosome 5	0	cia	
+CIM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chryseobacterium; NCBI identical records: Chryseobacterium 14; plasmid 0 / chromosome 14	0	cim	
+CMA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Cronobacter; NCBI identical records: Cronobacter 3; plasmid 0 / chromosome 1	0	cma	
+CPH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Saccharothrix; NCBI identical records: Saccharothrix 3; plasmid 0 / chromosome 0	0	cph	
+CPT		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 6; plasmid 0 / chromosome 2	0	cpt	
+CRD		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	crd	
+CRH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chromobacterium; NCBI identical records: Chromobacterium 2; plasmid 0 / chromosome 0	0	crh	
+CRXA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	crxa	
+CSA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Cronobacter; NCBI identical records: Cronobacter 10; plasmid 0 / chromosome 9	0	csa	
+CVI		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Chromobacterium; NCBI identical records: Chromobacterium 1; plasmid 0 / chromosome 0	0	cvi	
+DFRB		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Staphylococcus; NCBI identical records: Staphylococcus 165, Klebsiella 18, Escherichia 8; plasmid 44 / chromosome 128	0	dfrb	
+DFRL		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	dfrl	
+DHT		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	dht	
+ECV		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Echinicola; NCBI identical records: Echinicola 1; plasmid 0 / chromosome 1	0	ecv	
+EDEQ		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Brevibacillus; NCBI identical records: Brevibacillus 1; plasmid 0 / chromosome 0	0	edeq	
+EFM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Qipengyuania; NCBI identical records: Qipengyuania 1; plasmid 0 / chromosome 0	0	efm	
+ELC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Achromobacter; NCBI identical records: Achromobacter 2; plasmid 0 / chromosome 0	0	elc	
+ELM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Erythrobacter; NCBI identical records: Erythrobacter 1; plasmid 0 / chromosome 0	0	elm	
+EXO		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	exo	
+FIA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Fibrella; NCBI identical records: Fibrella 1; plasmid 0 / chromosome 0	0	fia	
+FIM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 5; plasmid 0 / chromosome 4	0	fim	
+FOSX		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Listeria; NCBI identical records: Listeria 380, Enterococcus 6, Campylobacter 2; plasmid 12 / chromosome 364	0	fosx	
+FPH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Francisella; NCBI identical records: Francisella 1; plasmid 0 / chromosome 1	0	fph	
+FUSF		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Staphylococcus; NCBI identical records: Staphylococcus 4; plasmid 0 / chromosome 2	0	fusf	
+GIMA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 1	0	gima	
+GMA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	gma	
+GPC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 2; plasmid 0 / chromosome 0	0	gpc	
+GRD		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	grd	
+HMB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 3; plasmid 0 / chromosome 0	0	hmb	
+IDC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	idc	
+KBL		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Stenotrophomonas; NCBI identical records: Stenotrophomonas 3; plasmid 0 / chromosome 1	0	kbl	
+LAQ		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Lelliottia; NCBI identical records: Lelliottia 2; plasmid 0 / chromosome 1	0	laq	
+LHK		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Laribacter; NCBI identical records: Laribacter 2; plasmid 0 / chromosome 0	0	lhk	
+LIN		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Listeria; NCBI identical records: Listeria 82; plasmid 0 / chromosome 78	0	lin	
+LNUH		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Riemerella; NCBI identical records: Riemerella 9, Empedobacter 1, Sphingobacterium 1; plasmid 1 / chromosome 10	0	lnuh	
+LPXD		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	chromosomal gene native to Acinetobacter; NCBI identical records: Acinetobacter 74; plasmid 0 / chromosome 70	0	lpxd	
+LRA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	lra	
+LUS		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pedobacter; NCBI identical records: Pedobacter 1; plasmid 0 / chromosome 1	0	lus	
+M1		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	m1	
+MGT		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Streptomyces; NCBI identical records: Streptomyces 21; plasmid 0 / chromosome 17	0	mgt	
+MIM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Novosphingobium; NCBI identical records: Novosphingobium 1; plasmid 0 / chromosome 1	0	mim	
+MPH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Bacillus; NCBI identical records: Bacillus 3; plasmid 0 / chromosome 3	0	mph	
+MPHH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Brachybacterium; NCBI identical records: Brachybacterium 1; plasmid 0 / chromosome 1	0	mphh	
+MPHK		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Bacillus; NCBI identical records: Bacillus 130; plasmid 0 / chromosome 108	0	mphk	
+MPHO		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	mpho	
+MYX		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Myxococcus; NCBI identical records: Myxococcus 7; plasmid 0 / chromosome 7	0	myx	
+NIMK		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Prevotella; NCBI identical records: Prevotella 3; plasmid 0 / chromosome 0	0	nimk	
+NWM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 1; plasmid 0 / chromosome 0	0	nwm	
+OKP		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Klebsiella; NCBI identical records: Klebsiella 1; plasmid 0 / chromosome 1	0	okp	
+OLED		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 1; plasmid 0 / chromosome 0	0	oled	
+OLEI		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 1	0	olei	
+ORN		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Klebsiella; NCBI identical records: Klebsiella 27; plasmid 0 / chromosome 20	0	orn	
+PAC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 8, Klebsiella 1; plasmid 0 / chromosome 2	0	pac	
+PAD		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	pad	
+PAN		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	pan	
+PBA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Paenibacillus; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	pba	
+PENH		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to one genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	penh	
+PENI		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Burkholderia; NCBI identical records: Burkholderia 19; plasmid 0 / chromosome 18	0	peni	
+PENN		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	penn	
+PFM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 7; plasmid 0 / chromosome 2	0	pfm	
+PJM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	pjm	
+PLN		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pedobacter; NCBI identical records: Pedobacter 1; plasmid 0 / chromosome 1	0	pln	
+PNC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pandoraea; NCBI identical records: Pandoraea 2; plasmid 0 / chromosome 0	0	pnc	
+PNGM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	pngm	
+PRC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudomonas; NCBI identical records: Pseudomonas 2; plasmid 0 / chromosome 1	0	prc	
+PST		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Stutzerimonas; NCBI identical records: Stutzerimonas 1; plasmid 0 / chromosome 0	0	pst	
+PSV		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Pseudovibrio; NCBI identical records: Pseudovibrio 1; plasmid 0 / chromosome 0	0	psv	
+R39		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Actinomadura; NCBI identical records: Actinomadura 1, Nocardiopsis 1; plasmid 0 / chromosome 0	0	r39	
+RATA		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Riemerella; NCBI identical records: Riemerella 4; plasmid 0 / chromosome 4	0	rata	
+RCP		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Rhodobacter; NCBI identical records: Rhodobacter 1; plasmid 0 / chromosome 0	0	rcp	
+RDXA		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in Helicobacter; NCBI identical records: Helicobacter 20; plasmid 0 / chromosome 8	0	rdxa	
+RGT		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 1	0	rgt	
+RM3		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	rm3	
+RSA		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	rsa	
+RSC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	rsc	
+RSD1		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	rsd1	
+RUB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Serratia; NCBI identical records: Serratia 3; plasmid 0 / chromosome 1	0	rub	
+SAM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Simiduia; NCBI identical records: Simiduia 1; plasmid 0 / chromosome 1	0	sam	
+SAT		species_intrinsic	0	accepted: draft proposal	chromosomal gene native to Enterococcus; NCBI identical records: Enterococcus 539, Staphylococcus 264, Bacillus 152; plasmid 466 / chromosome 520	0	sat	
+SFB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Shewanella; NCBI identical records: Shewanella 1; plasmid 0 / chromosome 0	0	sfb	
+SHD		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Shewanella; NCBI identical records: Shewanella 1; plasmid 0 / chromosome 1	0	shd	
+SHN		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Shewanella; NCBI identical records: Shewanella 1; plasmid 0 / chromosome 1	0	shn	
+SIE		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Sphingobium; NCBI identical records: Sphingobium 1; plasmid 0 / chromosome 1	0	sie	
+SIQ		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Allosphingosinicella; NCBI identical records: Allosphingosinicella 1; plasmid 0 / chromosome 0	0	siq	
+SLB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Shewanella; NCBI identical records: Shewanella 2; plasmid 0 / chromosome 1	0	slb	
+SPI		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Sphingobacterium; NCBI identical records: Sphingobacterium 3; plasmid 0 / chromosome 0	0	spi	
+SPN		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	spn	
+SPS		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Sediminispirochaeta; NCBI identical records: Sediminispirochaeta 1; plasmid 0 / chromosome 1	0	sps	
+SULX		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Microbacterium; NCBI identical records: Microbacterium 1; plasmid 0 / chromosome 0	0	sulx	
+TEL		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Citrobacter; NCBI identical records: Citrobacter 2; plasmid 0 / chromosome 1	0	tel	
+THINB		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Janthinobacterium; NCBI identical records: Janthinobacterium 1; plasmid 0 / chromosome 0	0	thinb	
+TTU		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Teredinibacter; NCBI identical records: Teredinibacter 1; plasmid 0 / chromosome 1	0	ttu	
+VATI		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Paenibacillus; NCBI identical records: Paenibacillus 1; plasmid 0 / chromosome 0	0	vati	
+VPH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Streptomyces; NCBI identical records: Streptomyces 2; plasmid 0 / chromosome 0	0	vph	
+VRAF		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	vraf	
+YEM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Yersinia; NCBI identical records: Yersinia 1; plasmid 0 / chromosome 1	0	yem	
+YOC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Yokenella; NCBI identical records: Yokenella 2; plasmid 0 / chromosome 1	0	yoc	
+AAC6-PRIME		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+APH9		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+BLAR		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+FOSA		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+FOSM		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+TET35		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+VANG		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
+FUSB		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+MECA		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+OQXA		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+ILES		species_intrinsic		kept the base pipeline category (the draft for this set proposed requires_mutation)	same category as in the base pipeline, so that both papers classify the gene alike			
+MEXT		intrinsic		kept the base pipeline category (the draft for this set proposed requires_mutation)	same category as in the base pipeline, so that both papers classify the gene alike			
+APH3-DPRIME		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+CAT		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+CME		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+FOSB		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			

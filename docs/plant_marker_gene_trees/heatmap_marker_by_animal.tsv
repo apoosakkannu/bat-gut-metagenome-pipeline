@@ -1,0 +1,241 @@
+marker	run_accession	sample_id	host	hits	nearest_reference_species	identity	genus	bin
+amsA	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31860991	17_19_shotgun	Nathusius bat	2	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsA	SRR31861002	13_1_shotgun	Nathusius bat	3	Erwinia aphidicola	100.0	Erwinia	SRR31861002__bin.6
+amsA	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsA	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	NA
+amsA	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia aphidicola	99.9	Erwinia	SRR31861024__bin.16
+amsA	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861034__bin.5
+amsA	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsA	SRR31861038	BA05554F_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsA	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsA	SRR31861046	96_shotgun	Nathusius bat	1	Pantoea ananatis PA13	98.1	Pantoea	NA
+amsB	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31860991	17_19_shotgun	Nathusius bat	2	Pantoea agglomerans	99.7	Pantoea	SRR31860991__bin.17
+amsB	SRR31861002	13_1_shotgun	Nathusius bat	3	Erwinia aphidicola	99.7	Erwinia	SRR31861002__bin.6
+amsB	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsB	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	NA
+amsB	SRR31861024	4550_shotgun	Nathusius bat	2	Erwinia aphidicola	99.7	Erwinia	SRR31861024__bin.16
+amsB	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	99.7	Erwinia	SRR31861034__bin.5
+amsB	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsB	SRR31861038	BA05554F_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsB	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsB	SRR31861046	96_shotgun	Nathusius bat	2	Erwinia aphidicola	99.3	Erwinia	SRR31861046__bin.21
+amsC	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31860991	17_19_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31860991__bin.15
+amsC	SRR31861002	13_1_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861002__bin.6
+amsC	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsC	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	NA
+amsC	SRR31861024	4550_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsC	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861034__bin.5
+amsC	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsC	SRR31861038	BA05554F_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsC	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsC	SRR31861046	96_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861046__bin.21
+amsF	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsF	SRR31860987	18_33_shotgun	Nathusius bat	1	Erwinia aphidicola	99.1	Erwinia	NA
+amsF	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsF	SRR31860991	17_19_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31860991__bin.15
+amsF	SRR31861002	13_1_shotgun	Nathusius bat	3	Erwinia aphidicola	99.7	Erwinia	SRR31861002__bin.6
+amsF	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsF	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	99.6	Erwinia	NA
+amsF	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia aphidicola	99.7	Erwinia	SRR31861024__bin.16
+amsF	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	99.5	Erwinia	SRR31861034__bin.5
+amsF	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsF	SRR31861038	BA05554F_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsF	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsF	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsF	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsF	SRR31861046	96_shotgun	Nathusius bat	2	Erwinia aphidicola	98.4	Erwinia	SRR31861046__bin.21
+amsG	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31860991	17_19_shotgun	Nathusius bat	5	Erwinia aphidicola	100.0	Erwinia	SRR31860991__bin.15
+amsG	SRR31861002	13_1_shotgun	Nathusius bat	7	Erwinia aphidicola	100.0	Erwinia	SRR31861002__bin.6
+amsG	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsG	SRR31861013	10_7_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	NA
+amsG	SRR31861024	4550_shotgun	Nathusius bat	4	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsG	SRR31861034	3551_shotgun	Nathusius bat	4	Erwinia aphidicola	100.0	Erwinia	NA
+amsG	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsG	SRR31861038	BA05554F_shotgun	Nathusius bat	5	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsG	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsG	SRR31861046	96_shotgun	Nathusius bat	6	Erwinia aphidicola	100.0	Erwinia	SRR31861046__bin.21
+amsH	SRR31860986	24_1_shotgun	Nathusius bat	1	Pectobacterium brasiliense	71.3	Rahnella	SRR31860986__bin.25
+amsH	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsH	SRR31860988	18_30_shotgun	Nathusius bat	1	Pectobacterium brasiliense	71.3	Rahnella	SRR31860988__bin.2
+amsH	SRR31860991	17_19_shotgun	Nathusius bat	5	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsH	SRR31861002	13_1_shotgun	Nathusius bat	6	Erwinia aphidicola	100.0	Erwinia	SRR31861002__bin.6
+amsH	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	1	Pantoea stewartii	71.9	Escherichia	SRR31861009__bin.16
+amsH	SRR31861013	10_7_shotgun	Nathusius bat	3	Erwinia aphidicola	100.0	Erwinia	NA
+amsH	SRR31861024	4550_shotgun	Nathusius bat	5	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsH	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861034__bin.5
+amsH	SRR31861036	9_vantaa_shotgun	Black bird	1	Pantoea stewartii	71.9	Escherichia	NA
+amsH	SRR31861038	BA05554F_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsH	SRR31861040	5574F_shotgun	Nathusius bat	1	Pantoea stewartii	71.6	Escherichia	SRR31861040__bin.3
+amsH	SRR31861043	BA05380_shotgun	Nathusius bat	1	Pantoea stewartii	71.6	Escherichia	SRR31861043__bin.2
+amsH	SRR31861044	25_9_shotgun	Nathusius bat	1	Pectobacterium brasiliense	73.0	Rahnella	SRR31861044__bin.3
+amsH	SRR31861046	96_shotgun	Nathusius bat	9	Erwinia aphidicola	100.0	Erwinia	SRR31861046__bin.21
+amsI	SRR31860986	24_1_shotgun	Nathusius bat	1	Pectobacterium polaris	76.6	NA	NA
+amsI	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsI	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsI	SRR31860991	17_19_shotgun	Nathusius bat	3	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsI	SRR31861002	13_1_shotgun	Nathusius bat	6	Pantoea agglomerans	100.0	Pantoea	NA
+amsI	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	1	Erwinia psidii	64.3	Escherichia	SRR31861009__bin.16
+amsI	SRR31861013	10_7_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	NA
+amsI	SRR31861024	4550_shotgun	Nathusius bat	4	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsI	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	99.3	Erwinia	SRR31861034__bin.5
+amsI	SRR31861036	9_vantaa_shotgun	Black bird	1	Erwinia psidii	65.7	Escherichia	NA
+amsI	SRR31861038	BA05554F_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsI	SRR31861040	5574F_shotgun	Nathusius bat	1	Erwinia psidii	64.3	Escherichia	SRR31861040__bin.3
+amsI	SRR31861043	BA05380_shotgun	Nathusius bat	1	Erwinia psidii	64.3	Escherichia	SRR31861043__bin.2
+amsI	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsI	SRR31861046	96_shotgun	Nathusius bat	7	Pantoea ananatis PA13	99.3	Pantoea	NA
+amsJ	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsJ	SRR31860987	18_33_shotgun	Nathusius bat	1	Erwinia aphidicola	99.8	Erwinia	NA
+amsJ	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsJ	SRR31860991	17_19_shotgun	Nathusius bat	2	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsJ	SRR31861002	13_1_shotgun	Nathusius bat	3	Erwinia aphidicola	99.8	Erwinia	SRR31861002__bin.6
+amsJ	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsJ	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	99.8	Erwinia	NA
+amsJ	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsJ	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861034__bin.5
+amsJ	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsJ	SRR31861038	BA05554F_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsJ	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsJ	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsJ	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsJ	SRR31861046	96_shotgun	Nathusius bat	2	Erwinia aphidicola	99.8	Erwinia	SRR31861046__bin.21
+amsK	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31860987	18_33_shotgun	Nathusius bat	1	Erwinia aphidicola	99.3	Erwinia	NA
+amsK	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31860991	17_19_shotgun	Nathusius bat	1	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsK	SRR31861002	13_1_shotgun	Nathusius bat	4	Pantoea agglomerans	100.0	Pantoea	SRR31861002__bin.7
+amsK	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsK	SRR31861013	10_7_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia aphidicola	99.3	Erwinia	SRR31861024__bin.16
+amsK	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	99.3	Erwinia	SRR31861034__bin.5
+amsK	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsK	SRR31861038	BA05554F_shotgun	Nathusius bat	1	Erwinia aphidicola	99.3	Erwinia	SRR31861038__bin.10
+amsK	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsK	SRR31861046	96_shotgun	Nathusius bat	1	Pantoea ananatis PA13	97.3	Pantoea	NA
+amsL	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31860991	17_19_shotgun	Nathusius bat	2	Pantoea agglomerans	100.0	Pantoea	SRR31860991__bin.17
+amsL	SRR31861002	13_1_shotgun	Nathusius bat	4	Pantoea agglomerans	100.0	Pantoea	SRR31861002__bin.7
+amsL	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+amsL	SRR31861013	10_7_shotgun	Nathusius bat	1	Erwinia aphidicola	99.8	Erwinia	NA
+amsL	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861024__bin.16
+amsL	SRR31861034	3551_shotgun	Nathusius bat	2	Erwinia aphidicola	100.0	Erwinia	SRR31861034__bin.5
+amsL	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+amsL	SRR31861038	BA05554F_shotgun	Nathusius bat	1	Erwinia aphidicola	100.0	Erwinia	SRR31861038__bin.10
+amsL	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+amsL	SRR31861046	96_shotgun	Nathusius bat	2	Pantoea ananatis PA13	98.4	Pantoea	NA
+lsc	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31861002	13_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+lsc	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	100.0	Lonsdalea	SRR31861013__bin.3
+lsc	SRR31861024	4550_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	98.1	Erwinia	NA
+lsc	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	97.8	Erwinia	SRR31861034__bin.2
+lsc	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+lsc	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+lsc	SRR31861044	25_9_shotgun	Nathusius bat	1	Pectobacterium betavasculorum	78.9	NA	SRR31861044__bin.3
+lsc	SRR31861046	96_shotgun	Nathusius bat	2	Pectobacterium betavasculorum	79.8	Gibbsiella	SRR31861046__bin.20
+hrcJ	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861002	13_1_shotgun	Nathusius bat	1	Dickeya chrysanthemi	70.2	Pantoea	NA
+hrcJ	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+hrcJ	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	99.6	Lonsdalea	SRR31861013__bin.3
+hrcJ	SRR31861024	4550_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	95.0	Erwinia	SRR31861034__bin.2
+hrcJ	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+hrcJ	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcJ	SRR31861046	96_shotgun	Nathusius bat	1	Dickeya fangzhongdai	65.5	Serratia	NA
+hrcN	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31861002	13_1_shotgun	Nathusius bat	2	Erwinia piriflorinigrans	74.1	Pantoea	NA
+hrcN	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+hrcN	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	100.0	Lonsdalea	SRR31861013__bin.3
+hrcN	SRR31861024	4550_shotgun	Nathusius bat	2	Erwinia tasmaniensis Et1/99	98.2	Erwinia	NA
+hrcN	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	98.2	Erwinia	NA
+hrcN	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+hrcN	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcN	SRR31861046	96_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31861002	13_1_shotgun	Nathusius bat	1	Erwinia pyrifoliae	72.2	Pantoea	NA
+hrcR	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+hrcR	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	100.0	Lonsdalea	SRR31861013__bin.3
+hrcR	SRR31861024	4550_shotgun	Nathusius bat	1	Pseudomonas syringae pv. syringae	70.6	Pseudomonas	SRR31861024__bin.31
+hrcR	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	100.0	Erwinia	NA
+hrcR	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+hrcR	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcR	SRR31861046	96_shotgun	Nathusius bat	1	Erwinia pyrifoliae	75.2	Serratia	NA
+hrcS	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31861002	13_1_shotgun	Nathusius bat	2	Erwinia amylovora	75.3	Pantoea	NA
+hrcS	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+hrcS	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	100.0	Lonsdalea	SRR31861013__bin.3
+hrcS	SRR31861024	4550_shotgun	Nathusius bat	2	Erwinia piriflorinigrans	98.9	Erwinia	NA
+hrcS	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia piriflorinigrans	100.0	Erwinia	NA
+hrcS	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+hrcS	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcS	SRR31861046	96_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31860986	24_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31860987	18_33_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31860988	18_30_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31860991	17_19_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861002	13_1_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861009	F2_Luhanka_Mallard_shotgun	Mallard	0	NA	NA	NA	NA
+hrcV	SRR31861013	10_7_shotgun	Nathusius bat	1	Lonsdalea populi	100.0	Lonsdalea	SRR31861013__bin.3
+hrcV	SRR31861024	4550_shotgun	Nathusius bat	1	Dickeya aquatica	62.4	Pseudomonas	SRR31861024__bin.31
+hrcV	SRR31861034	3551_shotgun	Nathusius bat	1	Erwinia tasmaniensis Et1/99	99.2	Erwinia	NA
+hrcV	SRR31861036	9_vantaa_shotgun	Black bird	0	NA	NA	NA	NA
+hrcV	SRR31861038	BA05554F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861040	5574F_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861043	BA05380_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861044	25_9_shotgun	Nathusius bat	0	NA	NA	NA	NA
+hrcV	SRR31861046	96_shotgun	Nathusius bat	1	Erwinia psidii	66.9	Serratia	NA

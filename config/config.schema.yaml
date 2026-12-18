@@ -1,0 +1,3081 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+description: Configuration for the birds-bat AMR metagenomics workflow
+type: object
+additionalProperties: false
+required: [project, pins, sample_set, samples, paths, download, host_reference, sample_path, reads_profile, reads_resistance, assembly, virulence, virulence_lens, binning, funcgen, seeds]
+properties:
+  databases_file: {type: string, minLength: 1}
+  public_bat_screens:
+    type: object
+    additionalProperties: false
+    properties:
+      keep_dir: {type: string, minLength: 1}
+      contigs_dir: {type: string, minLength: 1}
+      min_contig_length: {type: integer, minimum: 1}
+      max_contig_length: {type: integer, minimum: 1}
+      kraken2_from_sample: {type: boolean}
+  project:
+    type: object
+    additionalProperties: false
+    required: [bioproject, title]
+    properties:
+      bioproject: {type: string, pattern: "^PRJ[EDN][A-Z]?[0-9]+$"}
+      title: {type: string}
+  pins:
+    type: object
+    additionalProperties: false
+    required: [snakemake, python]
+    properties:
+      snakemake: {type: string, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      python: {type: string, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+  sample_set:
+    type: string
+    enum: [full, test]
+  samples:
+    type: object
+    additionalProperties: false
+    required: [full, test, ena_file_report]
+    properties:
+      full: {type: string, minLength: 1}
+      test: {type: string, minLength: 1}
+      ena_file_report: {type: string, minLength: 1}
+  paths:
+    type: object
+    additionalProperties: false
+    required: [raw_reads_dir, results_dir, logs_dir, benchmarks_dir, provenance_dir, tmp_dir, data_dir]
+    properties:
+      raw_reads_dir: {type: string, minLength: 1}
+      results_dir: {type: string, minLength: 1}
+      logs_dir: {type: string, minLength: 1}
+      benchmarks_dir: {type: string, minLength: 1}
+      provenance_dir: {type: string, minLength: 1}
+      tmp_dir: {type: string, minLength: 1}
+      data_dir: {type: string, minLength: 1}
+  download:
+    type: object
+    additionalProperties: false
+    required: [disk_guard, max_parallel, ena_attempts, ena_url_scheme, curl_connect_timeout_s,
+               curl_retry, sra_fallback, sra_threads, compress_threads]
+    properties:
+      disk_guard:
+        type: object
+        additionalProperties: false
+        required: [enabled, min_free_tb]
+        properties:
+          enabled: {type: boolean}
+          min_free_tb: {type: number, minimum: 0}
+          measure_path: {type: [string, "null"]}
+          machine: {type: [string, "null"]}
+          machines:
+            type: object
+            additionalProperties:
+              type: object
+              additionalProperties: false
+              properties:
+                enabled: {type: boolean}
+                min_free_tb: {type: number, minimum: 0}
+                measure_path: {type: [string, "null"]}
+      max_parallel: {type: integer, minimum: 1, maximum: 20}
+      ena_attempts: {type: integer, minimum: 1}
+      ena_url_scheme: {type: string, enum: [https, ftp]}
+      curl_connect_timeout_s: {type: integer, minimum: 1}
+      curl_retry: {type: integer, minimum: 0}
+      sra_fallback: {type: boolean}
+      sra_threads: {type: integer, minimum: 1}
+      compress_threads: {type: integer, minimum: 1}
+  host_reference:
+    type: object
+    additionalProperties: false
+    required: [min_free_gb, genomes, masking, minimap2_preset, align_threads, bowtie2_build_threads, test]
+    properties:
+      min_free_gb: {type: number, minimum: 0}
+      genomes:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: {type: string, pattern: "^[a-z][a-z0-9_]*$"}
+      masking:
+        type: object
+        additionalProperties: false
+        required: [resfinder, markers]
+        properties:
+          resfinder: {$ref: "#/$defs/mask_cutoffs"}
+          markers: {$ref: "#/$defs/mask_cutoffs"}
+      minimap2_preset: {type: string, enum: [asm5, asm10, asm20]}
+      align_threads: {type: integer, minimum: 1}
+      bowtie2_build_threads: {type: integer, minimum: 1}
+      test:
+        type: object
+        additionalProperties: false
+        required: [run, mate, reads, threads, min_mapq]
+        properties:
+          run: {type: string, pattern: "^[EDS]RR[0-9]+$"}
+          mate: {type: integer, enum: [1, 2]}
+          reads: {type: integer, minimum: 1}
+          threads: {type: integer, minimum: 1}
+          min_mapq: {type: integer, minimum: 0}
+  sample_path:
+    type: object
+    additionalProperties: false
+    required: [batch, include_controls, runs, max_in_progress, work_dir, hostfree_dir, min_free_gb,
+               download, fastp, host_removal, resistance, cell_count]
+    properties:
+      batch: {type: string, pattern: "^[a-z][a-z0-9_]*$"}
+      include_controls: {type: boolean}
+      runs:
+        type: array
+        uniqueItems: true
+        items: {type: string, pattern: "^[EDS]RR[0-9]+$"}
+      max_in_progress: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      hostfree_dir: {type: string, minLength: 1}
+      min_free_gb: {type: number, minimum: 0}
+      download:
+        type: object
+        additionalProperties: false
+        required: [sra_location, threads, compress_threads]
+        properties:
+          sra_location: {type: string, minLength: 1}
+          threads: {type: integer, minimum: 1}
+          compress_threads: {type: integer, minimum: 1}
+      fastp:
+        type: object
+        additionalProperties: false
+        required: [threads, detect_adapter_for_pe, trim_poly_g, cut_window_size, cut_mean_quality,
+                   qualified_quality_phred, length_required]
+        properties:
+          threads: {type: integer, minimum: 1, maximum: 16}
+          detect_adapter_for_pe: {type: boolean}
+          trim_poly_g: {type: boolean}
+          cut_window_size: {type: integer, minimum: 1, maximum: 1000}
+          cut_mean_quality: {type: integer, minimum: 1, maximum: 36}
+          qualified_quality_phred: {type: integer, minimum: 0}
+          length_required: {type: integer, minimum: 1}
+      host_removal:
+        type: object
+        additionalProperties: false
+        required: [threads, preset, min_mapq]
+        properties:
+          threads: {type: integer, minimum: 1}
+          preset: {type: string, enum: [--very-fast, --fast, --sensitive, --very-sensitive]}
+          min_mapq: {type: integer, minimum: 0}
+      resistance:
+        type: object
+        additionalProperties: false
+        required: [threads, kma_options, min_identity, min_coverage, compare_without_host_removal]
+        properties:
+          threads: {type: integer, minimum: 1}
+          kma_options: {type: string}
+          min_identity: {type: number, minimum: 0, maximum: 100}
+          min_coverage: {type: number, minimum: 0, maximum: 100}
+          compare_without_host_removal:
+            type: array
+            uniqueItems: true
+            items: {type: string, pattern: "^[EDS]RR[0-9]+$"}
+      cell_count:
+        type: object
+        additionalProperties: false
+        required: [threads, evalue, min_identity, query_cover, min_marker_reads]
+        properties:
+          threads: {type: integer, minimum: 1}
+          evalue: {type: number, exclusiveMinimum: 0}
+          min_identity: {type: number, minimum: 0, maximum: 100}
+          query_cover: {type: number, minimum: 0, maximum: 100}
+          min_marker_reads: {type: [integer, "null"], minimum: 0}
+  reads_profile:
+    type: object
+    additionalProperties: false
+    required: [hostfree_dirs, hostfree_s3, stage2_runs_dirs, kraken2_db, confidence, memory_mapping, threads,
+               kraken2_mem_mb, bracken_read_length, bracken_threshold, table_sets, contig_clade_shares]
+    properties:
+      hostfree_dirs: {type: array, items: {type: string}}
+      hostfree_s3: {type: array, items: {type: string, pattern: "^s3://"}}
+      stage2_runs_dirs: {type: array, items: {type: string}, minItems: 1}
+      kraken2_db: {type: string}
+      confidence:
+        type: object
+        additionalProperties: false
+        required: [main, summary]
+        properties:
+          main: {type: number, minimum: 0, maximum: 1}
+          summary: {type: number, minimum: 0, maximum: 1}
+      memory_mapping: {type: boolean}
+      threads: {type: integer, minimum: 1}
+      kraken2_mem_mb: {type: integer, minimum: 1000}
+      bracken_read_length: {type: integer, minimum: 1}
+      bracken_threshold: {type: integer, minimum: 0}
+      table_sets:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Za-z0-9_.-]+$"}
+        additionalProperties: {type: array, items: {type: string}, minItems: 1}
+      contig_clade_shares: {type: [string, "null"]}
+  reads_resistance:
+    type: object
+    additionalProperties: false
+    required: [kma_databases, kma_options, bacmet_threads, threads, args_oap_chunk_bytes, args_oap_chunks, table_sets]
+    properties:
+      kma_databases: {type: object, minProperties: 1, additionalProperties: {type: string}}
+      kma_options: {type: string}
+      bacmet_threads: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      args_oap_chunk_bytes: {type: integer, minimum: 1}
+      args_oap_chunks: {type: integer, minimum: 1}
+      table_sets:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Za-z0-9_.-]+$"}
+        additionalProperties: {type: array, items: {type: string}, minItems: 1}
+  virulence:
+    type: object
+    additionalProperties: false
+    required: [sequence_databases, phibase, kma_options, phibase_reads_threads, threads, table_sets]
+    properties:
+      sequence_databases: {type: object, minProperties: 1, additionalProperties: {type: string}}
+      phibase:
+        type: object
+        additionalProperties: false
+        required: [fasta, table]
+        properties:
+          fasta: {type: string}
+          table: {type: string}
+      kma_options: {type: string}
+      phibase_reads_threads: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      table_sets:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Za-z0-9_.-]+$"}
+        additionalProperties: {type: array, items: {type: string}, minItems: 1}
+  assembly:
+    type: object
+    additionalProperties: false
+    required: [megahit_memory, megahit_mem_mb, min_contig_length, threads, blast_databases, diamond_databases,
+               amrfinderplus_db, rgi_local_db, genomad_db, table_sets]
+    properties:
+      megahit_memory: {type: string}
+      megahit_mem_mb: {type: integer, minimum: 1000}
+      min_contig_length: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      blast_databases: {type: object, minProperties: 1, additionalProperties: {type: string}}
+      diamond_databases:
+        type: object
+        additionalProperties: false
+        required: [sarg, bacmet]
+        properties:
+          sarg: {type: string}
+          bacmet: {type: string}
+      amrfinderplus_db: {type: string}
+      rgi_local_db: {type: string}
+      genomad_db: {type: string}
+      table_sets:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Za-z0-9_.-]+$"}
+        additionalProperties: {type: array, items: {type: string}, minItems: 1}
+  level_comparison:
+    type: object
+    additionalProperties: false
+    required: [reads]
+    properties:
+      reads:
+        type: object
+        additionalProperties: false
+        required: [min_reads, min_coverage, min_reference_aa, kma_min_identity, phibase_min_identity]
+        properties:
+          min_reads: {type: integer, minimum: 1}
+          min_coverage: {type: number, minimum: 0, maximum: 100}
+          min_reference_aa: {type: integer, minimum: 0}
+          kma_min_identity: {type: number, minimum: 0, maximum: 100}
+          phibase_min_identity: {type: number, minimum: 0, maximum: 100}
+  culture_panel:
+    type: object
+    additionalProperties: false
+    required: [table_sets, search_threads, mcr_min_identity]
+    properties:
+      table_sets: {type: array, items: {type: string}, minItems: 1}
+      search_threads: {type: integer, minimum: 1}
+      mcr_min_identity: {type: number, minimum: 0, maximum: 100}
+  virulence_lens:
+    type: object
+    additionalProperties: false
+    required: [table_sets, diagnostic_min_identity, diagnostic_evalue, commensal_gut_relatives, lens_filter,
+               bin_flag, diagnostic_max_target_seqs, threads, species_lens, min_reference_length, taxonomy_nodes,
+               taxonomy_names]
+    properties:
+      table_sets: {type: array, items: {type: string}, minItems: 1}
+      diagnostic_min_identity: {type: number, minimum: 0, maximum: 100}
+      diagnostic_evalue: {type: number, exclusiveMinimum: 0}
+      commensal_gut_relatives: {type: array, items: {type: string}, minItems: 1}
+      lens_filter:
+        type: object
+        additionalProperties: false
+        required: [plant, human, animal, shared, generic]
+        properties:
+          plant: {$ref: "#/$defs/lens_filter_name"}
+          human: {$ref: "#/$defs/lens_filter_name"}
+          animal: {$ref: "#/$defs/lens_filter_name"}
+          shared: {$ref: "#/$defs/lens_filter_name"}
+          generic: {$ref: "#/$defs/lens_filter_name"}
+      bin_flag:
+        type: object
+        additionalProperties: false
+        required: [min_diagnostic_hits, genera]
+        properties:
+          min_diagnostic_hits: {type: integer, minimum: 1}
+          genera:
+            type: object
+            additionalProperties: false
+            required: [plant, human, animal]
+            properties:
+              plant: {type: array, items: {type: string}, minItems: 1}
+              human: {type: array, items: {type: string}, minItems: 1}
+              animal: {type: array, items: {type: string}, minItems: 1}
+      diagnostic_max_target_seqs: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      species_lens: {type: string, minLength: 1}
+      taxonomy_nodes: {type: string, minLength: 1}
+      taxonomy_names: {type: string, minLength: 1}
+      min_reference_length:
+        type: object
+        additionalProperties: false
+        required: [vfdb, victors, ecoli_vf]
+        properties:
+          vfdb: {type: integer, minimum: 0}
+          victors: {type: integer, minimum: 0}
+          ecoli_vf: {type: integer, minimum: 0}
+  metabat2_bins:
+    type: object
+    additionalProperties: false
+    required: [min_contig, seed, metabat2_threads, checkm2_threads, ani_threads, ani_timeout_s, same_species, refs_cache,
+               table_sets]
+    properties:
+      min_contig: {type: integer, minimum: 1}
+      seed: {type: integer}
+      metabat2_threads: {type: integer, minimum: 1}
+      checkm2_threads: {type: integer, minimum: 1}
+      ani_threads: {type: integer, minimum: 1}
+      ani_timeout_s: {type: integer, minimum: 1}
+      same_species:
+        type: object
+        additionalProperties: false
+        required: [ani, aligned_fraction]
+        properties:
+          ani: {type: number, minimum: 0, maximum: 100}
+          aligned_fraction: {type: number, minimum: 0, maximum: 1}
+      refs_cache: {type: [string, "null"]}
+      table_sets:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Za-z0-9_.-]+$"}
+        additionalProperties: {type: array, items: {type: string}, minItems: 1}
+  binning:
+    type: object
+    additionalProperties: false
+    required: [assembly_dir, batches, tag, include_controls, min_contig, metabat2_seed, concoct_seed, concoct_chunk,
+               min_completeness, max_contamination, threads, refinement_mem_mb, checkm1_data, checkm2_db, quality,
+               analysis_qualities]
+    properties:
+      assembly_dir: {type: string}
+      batches: {type: array, items: {type: string}, minItems: 1}
+      tag: {type: string, pattern: "^[A-Za-z0-9_.-]+$"}
+      include_controls: {type: boolean}
+      min_contig: {type: integer, minimum: 1000}
+      metabat2_seed: {type: integer, minimum: 1}
+      concoct_seed: {type: integer, minimum: 1}
+      concoct_chunk: {type: integer, minimum: 1000}
+      min_completeness: {type: integer, minimum: 0, maximum: 100}
+      max_contamination: {type: integer, minimum: 0, maximum: 100}
+      threads: {type: integer, minimum: 1}
+      refinement_mem_mb: {type: integer, minimum: 1000}
+      checkm1_data: {type: string}
+      checkm2_db: {type: string}
+      quality:
+        type: object
+        additionalProperties: false
+        required: [high, medium]
+        properties:
+          high: {$ref: "#/$defs/quality_class"}
+          medium: {$ref: "#/$defs/quality_class"}
+      analysis_qualities: {type: array, items: {type: string, enum: [high, medium, low]}, minItems: 1, uniqueItems: true}
+  funcgen:
+    type: object
+    additionalProperties: false
+    required: [eggnog_data_dir, gtdbtk_data_dir, table4_min_density_gain, table4_max_table11_density, eggnog_sensmode,
+               eggnog_threads, eggnog_mem_mb, eggnog_block_size, eggnog_index_chunks, gtdbtk_threads, gtdbtk_pplacer_cpus, gtdbtk_mem_mb, kegg_threads, module_complete_min,
+               group_qualities]
+    properties:
+      eggnog_data_dir: {type: string}
+      gtdbtk_data_dir: {type: string}
+      table4_min_density_gain: {type: number, minimum: 0}
+      table4_max_table11_density: {type: number, minimum: 0, maximum: 1}
+      eggnog_sensmode: {type: string, enum: [default, fast, mid-sensitive, sensitive, more-sensitive, very-sensitive, ultra-sensitive]}
+      eggnog_threads: {type: integer, minimum: 1}
+      eggnog_mem_mb: {type: integer, minimum: 1000}
+      eggnog_block_size: {type: number, exclusiveMinimum: 0}
+      eggnog_index_chunks: {type: integer, minimum: 1}
+      gtdbtk_threads: {type: integer, minimum: 1}
+      gtdbtk_pplacer_cpus: {type: integer, minimum: 1}
+      gtdbtk_mem_mb: {type: integer, minimum: 1000}
+      gtdbtk_classify_options: {type: string}
+      kegg_threads: {type: integer, minimum: 1}
+      module_complete_min: {type: number, minimum: 0, maximum: 100}
+      group_qualities: {type: array, items: {type: string, enum: [high, medium, low]}, minItems: 1}
+  contig_function_annotation:
+    type: object
+    additionalProperties: false
+    required: [min_contig_bp, domains, eggnog_threads, eggnog_mem_mb]
+    properties:
+      min_contig_bp: {type: integer, minimum: 1}
+      domains: {type: array, items: {type: string, enum: [bacteria, unclassified, archaea, eukaryota, viruses]}, minItems: 1, uniqueItems: true}
+      eggnog_threads: {type: integer, minimum: 1}
+      eggnog_mem_mb: {type: integer, minimum: 1000}
+  contig_function_counts:
+    type: object
+    additionalProperties: false
+    required: [genes, summary, domains, bacteria_domain, families]
+    properties:
+      genes: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      domains: {type: array, items: {type: string, enum: [bacteria, unclassified, archaea, eukaryota, viruses]}, minItems: 1, uniqueItems: true}
+      bacteria_domain: {type: string, minLength: 1}
+      families:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [family_id, name, evidence, identifiers]
+          properties:
+            family_id: {type: string, minLength: 1}
+            name: {type: string, minLength: 1}
+            evidence: {type: string, enum: [ko, cazy_family]}
+            identifiers: {type: array, items: {type: string, minLength: 2}, minItems: 1, uniqueItems: true}
+  nitrogen_recycling:
+    type: object
+    additionalProperties: false
+    required: [genes, summary, ko_counts, bin_function_table, n_bins, domains, bacteria_domain, top_genera,
+               min_steps_multi, unclassified_genus, routes]
+    properties:
+      genes: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      ko_counts: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      n_bins: {type: integer, minimum: 1}
+      domains: {type: array, items: {type: string, enum: [bacteria, unclassified, archaea, eukaryota, viruses]}, minItems: 1, uniqueItems: true}
+      bacteria_domain: {type: string, minLength: 1}
+      top_genera: {type: integer, minimum: 1}
+      min_steps_multi: {type: integer, minimum: 1}
+      unclassified_genus: {type: string, minLength: 1}
+      routes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [route_id, name, steps]
+          properties:
+            route_id: {type: string, minLength: 1}
+            name: {type: string, minLength: 1}
+            steps:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                additionalProperties: false
+                required: [step_id, name, kos]
+                properties:
+                  step_id: {type: string, minLength: 1}
+                  name: {type: string, minLength: 1}
+                  kos: {type: array, items: {type: string, pattern: "^K[0-9]{5}$"}, minItems: 1, uniqueItems: true}
+  bin_roles:
+    type: object
+    additionalProperties: false
+    required: [min_completeness, min_annotated_genes, butyrate_route, propionate_routes, vitamin_modules,
+               min_vitamin_modules, chitinase_families, min_chitinase_genes, plant_cell_wall_families,
+               min_plant_cell_wall_genes, starch_families, min_starch_genes, plant_benefit_kos, siderophore_kos,
+               min_siderophore_kos, min_plant_benefit_items]
+    properties:
+      min_completeness: {type: number, minimum: 0, maximum: 100}
+      min_annotated_genes: {type: integer, minimum: 0}
+      butyrate_route: {$ref: "#/$defs/ko_routes"}
+      propionate_routes: {$ref: "#/$defs/ko_routes"}
+      vitamin_modules:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: array, items: {type: string, pattern: "^M[0-9]{5}$"}, minItems: 1, uniqueItems: true}
+      min_vitamin_modules: {type: integer, minimum: 1}
+      chitinase_families: {$ref: "#/$defs/cazy_families"}
+      min_chitinase_genes: {type: integer, minimum: 1}
+      plant_cell_wall_families: {$ref: "#/$defs/cazy_families"}
+      min_plant_cell_wall_genes: {type: integer, minimum: 1}
+      starch_families: {$ref: "#/$defs/cazy_families"}
+      min_starch_genes: {type: integer, minimum: 1}
+      plant_benefit_kos: {$ref: "#/$defs/ko_routes"}
+      siderophore_kos: {type: array, items: {type: string, pattern: "^K[0-9]{5}$"}, minItems: 1, uniqueItems: true}
+      min_siderophore_kos: {type: integer, minimum: 1}
+      min_plant_benefit_items: {type: integer, minimum: 1}
+  bin_domain_check:
+    type: object
+    additionalProperties: false
+    required: [eukaryotic_contig_share_min, mitochondrial_genes, plastid_genes]
+    properties:
+      eukaryotic_contig_share_min: {type: number, minimum: 0, maximum: 1}
+      mitochondrial_genes: {type: string, minLength: 1}
+      plastid_genes: {type: string, minLength: 1}
+  plant_taxa_screen:
+    type: object
+    additionalProperties: false
+    required: [taxa, ref_cache, analysis_set_column, min_completeness, max_contamination, skani_args, flag_ani,
+               species_ani]
+    properties:
+      taxa: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      analysis_set_column: {type: string, minLength: 1}
+      min_completeness: {type: number, minimum: 0, maximum: 100}
+      max_contamination: {type: number, minimum: 0, maximum: 100}
+      skani_args: {type: string}
+      flag_ani: {type: number, minimum: 0, maximum: 100}
+      species_ani: {type: number, minimum: 0, maximum: 100}
+  plant_taxa_contigs:
+    type: object
+    additionalProperties: false
+    required: [min_length, minimap2_args, prefilter_min_identity, prefilter_min_cover, species_ani,
+               min_aligned_fraction]
+    properties:
+      min_length: {type: integer, minimum: 1}
+      minimap2_args: {type: string}
+      prefilter_min_identity: {type: number, minimum: 0, maximum: 1}
+      prefilter_min_cover: {type: number, minimum: 0, maximum: 1}
+      species_ani: {type: number, minimum: 0, maximum: 100}
+      min_aligned_fraction: {type: number, minimum: 0, maximum: 1}
+  pananatis_contigs:
+    type: object
+    additionalProperties: false
+    required: [genus, species]
+    properties:
+      genus: {type: string, minLength: 1}
+      species: {type: string, minLength: 1}
+  pananatis_mapping:
+    type: object
+    additionalProperties: false
+    required: [work_dir, reference, runs, hostfree_dirs, bowtie2_args, mapq, min_depth, identity_coverage,
+               threads, nice, clusters]
+    properties:
+      work_dir: {type: string, minLength: 1}
+      reference: {type: string, minLength: 1}
+      runs:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [run, sample_id, host]
+          properties:
+            run: {type: string, minLength: 1}
+            sample_id: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      hostfree_dirs:
+        type: array
+        minItems: 1
+        items: {type: string, minLength: 1}
+      bowtie2_args: {type: string}
+      mapq: {type: integer, minimum: 0}
+      min_depth: {type: integer, minimum: 1}
+      identity_coverage:
+        type: object
+        additionalProperties: false
+        required: [run, min_identity]
+        properties:
+          run: {type: string, minLength: 1}
+          min_identity: {type: number, exclusiveMinimum: 0, maximum: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer}
+      clusters:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [name, status]
+          properties:
+            name: {type: string, minLength: 1}
+            status: {enum: [annotated, not_annotated_in_reference]}
+            note: {type: string}
+            locus_tags:
+              type: array
+              minItems: 1
+              items: {type: string, minLength: 1}
+            decoy_locus_tags:
+              type: array
+              items: {type: string, minLength: 1}
+  bat_panel_origin:
+    type: object
+    additionalProperties: false
+    required: [culture_panel_set, genes, flank_bp, min_contig_bp, plasmid_score, full_identity, full_coverage,
+               ncbi_email]
+    properties:
+      culture_panel_set: {type: string, minLength: 1}
+      genes: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      flank_bp: {type: integer, minimum: 0}
+      min_contig_bp: {type: integer, minimum: 1}
+      plasmid_score: {type: number, minimum: 0, maximum: 1}
+      full_identity: {type: number, minimum: 0, maximum: 100}
+      full_coverage: {type: number, minimum: 0, maximum: 100}
+      ncbi_email: {type: string, minLength: 1}
+  bin_phylogeny:
+    type: object
+    additionalProperties: false
+    required: [min_completeness, cluster_ani, cluster_min_af, skani_args, reference_rank, outgroup_phylum,
+               outgroup_max_genomes, fasttree_args, iqtree_model, iqtree_ultrafast_bootstrap, iqtree_seed,
+               threads, nice, plant_screen_table, plant_screen_bin_column, plant_screen_tag_columns,
+               plant_screen_flag_column, figure, circular, host_structure]
+    properties:
+      min_completeness: {type: number, minimum: 0, maximum: 100}
+      cluster_ani: {type: number, minimum: 0, maximum: 100}
+      cluster_min_af: {type: number, minimum: 0, maximum: 100}
+      skani_args: {type: string}
+      reference_rank: {type: string, enum: [phylum, class, order, family, genus, species]}
+      outgroup_phylum: {type: string, minLength: 1}
+      outgroup_max_genomes: {type: integer, minimum: 1}
+      fasttree_args: {type: string}
+      iqtree_model: {type: string, minLength: 1}
+      iqtree_ultrafast_bootstrap: {type: integer, minimum: 1000}
+      iqtree_seed: {type: integer}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      plant_screen_table: {type: string}
+      plant_screen_bin_column: {type: string}
+      plant_screen_tag_columns: {type: array, items: {type: string, minLength: 1}}
+      plant_screen_flag_column: {type: string}
+      host_structure:
+        type: object
+        additionalProperties: false
+        required: [permutations, seed, biosample_metadata, signal_hosts, all_sample_factors, within_host, within_host_factors,
+                   missing_levels, min_bins_per_sample]
+        properties:
+          permutations: {type: integer, minimum: 99}
+          seed: {type: integer}
+          biosample_metadata: {type: string, minLength: 1}
+          signal_hosts: {type: array, items: {type: string, minLength: 1}, minItems: 2, maxItems: 2}
+          all_sample_factors: {type: array, items: {type: string, minLength: 1}}
+          within_host: {type: string, minLength: 1}
+          within_host_factors: {type: array, items: {type: string, minLength: 1}}
+          missing_levels: {type: array, items: {type: string}}
+          min_bins_per_sample: {type: array, items: {type: integer, minimum: 1}, minItems: 1}
+      figure:
+        type: object
+        additionalProperties: false
+        required: [title, tip_mm, tree_width_mm, strip_mm, label_width_mm, cell_height_frac, branch_width_pt,
+                   support_min, support_marker_pt, label_pt, header_pt, legend_pt, title_pt, header_band_mm,
+                   legend_band_mm, label_tip_kinds, label_min_cluster_size, scale_bar, png_dpi]
+        properties:
+          title: {type: string, minLength: 1}
+          tip_mm: {type: number, exclusiveMinimum: 0}
+          tree_width_mm: {type: number, exclusiveMinimum: 0}
+          strip_mm: {type: number, exclusiveMinimum: 0}
+          label_width_mm: {type: number, minimum: 0}
+          cell_height_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+          branch_width_pt: {type: number, exclusiveMinimum: 0}
+          support_min: {type: number, minimum: 0, maximum: 1}
+          support_marker_pt: {type: number, exclusiveMinimum: 0}
+          label_pt: {type: number, exclusiveMinimum: 0}
+          header_pt: {type: number, exclusiveMinimum: 0}
+          legend_pt: {type: number, exclusiveMinimum: 0}
+          title_pt: {type: number, exclusiveMinimum: 0}
+          header_band_mm: {type: number, exclusiveMinimum: 0}
+          legend_band_mm: {type: number, exclusiveMinimum: 0}
+          label_tip_kinds: {type: array, items: {type: string, enum: [bin, reference, outgroup]}}
+          label_min_cluster_size: {type: integer, minimum: 1}
+          scale_bar: {type: number, exclusiveMinimum: 0}
+          png_dpi: {type: integer, minimum: 72}
+      circular:
+        type: object
+        additionalProperties: false
+        required: [clade_ranks, support_min_tips, support_min, max_mm, png_dpi, ring_mm, ring_gap_mm,
+                   clade_label_pt, ring_header_pt, support_pt, callout_pt, legend_pt, label_min_bins,
+                   open_angle, bar_scale_pt, callout_offset, callout_offset_frac,
+                   callout_offset_step, hosts, callouts]
+        properties:
+          clade_ranks:
+            type: array
+            minItems: 1
+            items: {type: string, enum: [genus, family, order, class, phylum]}
+          support_min_tips: {type: integer, minimum: 2}
+          support_min: {type: number, minimum: 0, maximum: 1}
+          max_mm: {type: number, exclusiveMinimum: 0, maximum: 180}
+          png_dpi: {type: integer, minimum: 72}
+          ring_mm: {type: number, exclusiveMinimum: 0}
+          ring_gap_mm: {type: number, minimum: 0}
+          clade_label_pt: {type: number, exclusiveMinimum: 0}
+          ring_header_pt: {type: number, exclusiveMinimum: 0}
+          support_pt: {type: number, exclusiveMinimum: 0}
+          callout_pt: {type: number, exclusiveMinimum: 0}
+          legend_pt: {type: number, exclusiveMinimum: 0}
+          label_min_bins: {type: integer, minimum: 1}
+          open_angle: {type: number, minimum: 0, maximum: 60}
+          bar_scale_pt: {type: number, exclusiveMinimum: 0}
+          support_on_callouts_only: {type: boolean}
+          callout_italic: {type: boolean}
+          key_in_figure: {oneOf: [{type: boolean}, {type: string, enum: [short]}]}
+          short_key_columns: {type: integer, minimum: 1}
+          rim_range_labels: {type: array, items: {type: array, items: {type: integer}, minItems: 2, maxItems: 2}}
+          legend_position: {type: string, enum: [right, bottom]}
+          font_family: {type: string}
+          height_mm: {type: number, exclusiveMinimum: 0}
+          rim_stagger_tips: {type: number, exclusiveMinimum: 0}
+          rim_ring2_pwidth: {type: number, exclusiveMinimum: 0}
+          support_on_background: {type: boolean}
+          show_bin_bars: {type: boolean}
+          callout_offset: {type: array, items: {type: integer, minimum: 1}, uniqueItems: true}
+          callout_offset_frac: {type: number, minimum: 0}
+          callout_offset_step: {type: number, exclusiveMinimum: 0}
+          hosts:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [host, label, colour]
+              properties:
+                host: {type: string, minLength: 1}
+                label: {type: string, minLength: 1}
+                colour: {type: string, pattern: "^#[0-9A-Fa-f]{6}$"}
+          callouts:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [label]
+              properties:
+                label: {type: string, minLength: 1}
+                genus: {type: string}
+                species: {type: string}
+                tip: {type: string}
+                note: {type: string}
+  public_bats:
+    type: object
+    additionalProperties: false
+    required: [work_dir, min_free_gb, tmp_factor, threads, megahit_preset, megahit_memory, megahit_mem_mb,
+               min_contig_length, kraken2_confidence, eukaryota_taxid, run_samples, samples]
+    properties:
+      work_dir: {type: string, minLength: 1}
+      results_name: {type: string, pattern: "^[A-Za-z0-9_]+$"}
+      min_free_gb: {type: integer, minimum: 0}
+      tmp_factor: {type: number, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      megahit_preset: {type: string, enum: [meta-sensitive, meta-large]}
+      megahit_memory: {type: string}
+      megahit_mem_mb: {type: integer, minimum: 1000}
+      min_contig_length: {type: integer, minimum: 200}
+      kraken2_confidence: {type: number, minimum: 0, maximum: 1}
+      eukaryota_taxid: {type: integer}
+      run_samples:
+        type: array
+        uniqueItems: true
+        items: {type: string}
+      samples:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [sample, group, project, runs, read_pairs, sra_gb]
+          properties:
+            sample: {type: string, pattern: "^[A-Za-z0-9_]+$"}
+            group: {type: string, enum: [test, control, all]}
+            project: {type: string, pattern: "^PRJ[EDN][A-Z]?[0-9]+$"}
+            runs:
+              type: array
+              minItems: 1
+              uniqueItems: true
+              items: {type: string, pattern: "^[EDS]RR[0-9]+$"}
+            read_pairs: {type: integer, minimum: 1}
+            sra_gb: {type: number, minimum: 0}
+  plant_pathogen:
+    type: object
+    additionalProperties: false
+    required: [stage3f_dir, stage3c_dir, bin_dirs, metadata, blanks, phibase, gut_relatives, local_proteome, thresholds, threads]
+    properties:
+      stage3f_dir: {type: string}
+      stage3c_dir: {type: string}
+      bin_dirs:
+        type: array
+        items: {type: string}
+      metadata: {type: string}
+      blanks:
+        type: array
+        uniqueItems: true
+        items: {type: string, pattern: "^[EDS]RR[0-9]+$"}
+      phibase:
+        type: object
+        additionalProperties: false
+        required: [fasta, meta, host_types]
+        properties:
+          fasta: {type: string}
+          meta: {type: string}
+          host_types:
+            type: array
+            uniqueItems: true
+            items: {type: string, enum: [plant, animal, both]}
+      gut_relatives:
+        type: array
+        uniqueItems: true
+        minItems: 1
+        items: {type: string}
+      local_proteome:
+        type: object
+        additionalProperties: false
+        required: [label, path]
+        properties:
+          label: {type: string}
+          path: {type: string}
+      thresholds:
+        type: object
+        additionalProperties: false
+        required: [min_identity, diagnostic_min_identity, diagnostic_evalue, min_diagnostic_genes]
+        properties:
+          min_identity: {type: number, minimum: 0, maximum: 100}
+          diagnostic_min_identity: {type: number, minimum: 0, maximum: 100}
+          diagnostic_evalue: {type: number, exclusiveMinimum: 0}
+          min_diagnostic_genes: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+  erwiniaceae:
+    type: object
+    additionalProperties: false
+    required: [per_sample_table, pathogen_species, stage3c_dir, stage3f_dir, bin_dirs,
+               references, amylovora_label, ams_operon, thresholds, tree, threads]
+    properties:
+      per_sample_table: {type: string}
+      pathogen_species: {type: string}
+      stage3c_dir: {type: string}
+      stage3f_dir: {type: string}
+      bin_dirs:
+        type: array
+        items: {type: string}
+      references:
+        type: array
+        uniqueItems: true
+        minItems: 2
+        items: {type: string}
+      amylovora_label: {type: string}
+      ams_operon:
+        type: object
+        additionalProperties: false
+        required: [reference, genes]
+        properties:
+          reference: {type: string}
+          genes:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [gene, protein, locus_tag]
+              properties:
+                gene: {type: string}
+                protein: {type: string}
+                locus_tag: {type: string}
+      thresholds:
+        type: object
+        additionalProperties: false
+        required: [phibase_min_identity, contig_evalue, contig_min_hsp_bp, contig_min_aligned_bp,
+                   ortholog_evalue, ortholog_min_identity, ortholog_min_coverage,
+                   ams_min_identity, ams_min_coverage]
+        properties:
+          phibase_min_identity: {type: number, minimum: 0, maximum: 100}
+          contig_evalue: {type: number, exclusiveMinimum: 0}
+          contig_min_hsp_bp: {type: integer, minimum: 1}
+          contig_min_aligned_bp: {type: integer, minimum: 1}
+          ortholog_evalue: {type: number, exclusiveMinimum: 0}
+          ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+          ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+          ams_min_identity: {type: number, minimum: 0, maximum: 100}
+          ams_min_coverage: {type: number, minimum: 0, maximum: 1}
+      tree:
+        type: object
+        additionalProperties: false
+        required: [min_taxa_per_gene, min_shared_genes, mafft_options, model,
+                   ultrafast_bootstrap, alrt, seed]
+        properties:
+          min_taxa_per_gene: {type: integer, minimum: 3}
+          min_shared_genes: {type: integer, minimum: 1}
+          mafft_options: {type: string}
+          model: {type: string}
+          ultrafast_bootstrap: {type: integer, minimum: 1000}
+          alrt: {type: integer, minimum: 1000}
+          seed: {type: integer}
+      threads: {type: integer, minimum: 1}
+  frugivore_bins:
+    type: object
+    additionalProperties: false
+    required: [bins_table, bin_dir, samples_table, reads_profile_dir, stage3f_dir,
+               hostfree_dir, bin_qualities, genera, ani_references, anib, focus_bin,
+               lonsdalea_assemblies, phibase_host_types, phibase_strong_identity,
+               secretion, threads]
+    properties:
+      bins_table: {type: string}
+      bin_dir: {type: string}
+      samples_table: {type: string}
+      reads_profile_dir: {type: string}
+      stage3f_dir: {type: string}
+      hostfree_dir: {type: string}
+      bin_qualities:
+        type: array
+        uniqueItems: true
+        minItems: 1
+        items: {enum: [high, medium, low]}
+      genera:
+        type: array
+        uniqueItems: true
+        minItems: 1
+        items: {type: string}
+      ani_references:
+        type: array
+        uniqueItems: true
+        minItems: 2
+        items: {type: string}
+      anib:
+        type: object
+        additionalProperties: false
+        required: [fragment_bp, evalue, min_identity, min_coverage, timeout_seconds]
+        properties:
+          fragment_bp: {type: integer, minimum: 100}
+          evalue: {type: number, exclusiveMinimum: 0}
+          min_identity: {type: number, minimum: 0, maximum: 100}
+          min_coverage: {type: number, minimum: 0, maximum: 1}
+          timeout_seconds: {type: integer, minimum: 1}
+      focus_bin:
+        type: object
+        additionalProperties: false
+        required: [run, bin, batch, kraken2_genus, kraken2_genus_taxid]
+        properties:
+          run: {type: string}
+          bin: {type: string}
+          batch: {type: string}
+          kraken2_genus: {type: string}
+          kraken2_genus_taxid: {type: integer, minimum: 1}
+      lonsdalea_assemblies: {type: string}
+      phibase_host_types:
+        type: array
+        uniqueItems: true
+        minItems: 1
+        items: {type: string}
+      phibase_strong_identity: {type: number, minimum: 0, maximum: 100}
+      secretion:
+        type: object
+        additionalProperties: false
+        required: [references, reference_labels, evalue, min_identity, min_coverage, blanks]
+        properties:
+          references:
+            type: array
+            uniqueItems: true
+            minItems: 1
+            items: {type: string}
+          reference_labels:
+            type: object
+            additionalProperties: {type: string}
+          evalue: {type: number, exclusiveMinimum: 0}
+          min_identity: {type: number, minimum: 0, maximum: 100}
+          min_coverage: {type: number, minimum: 0, maximum: 1}
+          blanks:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [label, run]
+              properties:
+                label: {type: string}
+                run: {type: string}
+      threads: {type: integer, minimum: 1}
+  seeds:
+    type: object
+    required: [global]
+    additionalProperties: {type: integer}
+    properties:
+      global: {type: integer}
+  bin_function_table:
+    type: object
+    additionalProperties: false
+    required: [catalogue, eukaryotic_contig_share_min, group_qualities, specialist, group_presence,
+               universal_min_pct, top_functions, shortlist_functions, shortlist_max]
+    properties:
+      catalogue: {type: string, minLength: 1}
+      eukaryotic_contig_share_min: {type: number, minimum: 0, maximum: 1}
+      group_qualities: {type: array, items: {type: string, enum: [high, medium, low]}, minItems: 1}
+      specialist:
+        type: object
+        additionalProperties: false
+        required: [plant_polymer, chitinase, mucin]
+        properties:
+          plant_polymer: {$ref: "#/$defs/specialist_call"}
+          chitinase: {$ref: "#/$defs/specialist_call"}
+          mucin: {$ref: "#/$defs/specialist_call"}
+      group_presence:
+        type: object
+        additionalProperties: {$ref: "#/$defs/group_presence_rule"}
+      universal_min_pct: {type: number, minimum: 0, maximum: 100}
+      top_functions: {type: integer, minimum: 1}
+      shortlist_functions: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      shortlist_max: {type: integer, minimum: 1}
+  campylobacter:
+    type: object
+    additionalProperties: false
+    required: [work_dir, runs_tsv, assembly_dir, depth_dirs, reused_bins, assembly_stats, clade_shares,
+               genus_taxid, unclassified_taxid, min_contig, metabat2_seed, checkm2_db, quality,
+               analysis_qualities, anib_strains, anib_top_n, anib_fragment, ani_timeout_s, silva_fasta,
+               silva_max_target_seqs, barrnap_kingdom, threads, nice]
+    properties:
+      work_dir: {type: string, minLength: 1}
+      runs_tsv: {type: string, minLength: 1}
+      assembly_dir: {type: string, minLength: 1}
+      depth_dirs: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      reused_bins:
+        type: object
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [bins, depth]
+          properties:
+            bins: {type: string, minLength: 1}
+            depth: {type: string, minLength: 1}
+      assembly_stats: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      clade_shares: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      genus_taxid: {type: integer, minimum: 1}
+      unclassified_taxid: {type: integer, minimum: 1}
+      min_contig: {type: integer, minimum: 1}
+      metabat2_seed: {type: integer}
+      checkm2_db: {type: string, minLength: 1}
+      quality:
+        type: object
+        additionalProperties: false
+        required: [high, medium]
+        properties:
+          high: {$ref: "#/$defs/quality_class"}
+          medium: {$ref: "#/$defs/quality_class"}
+      analysis_qualities:
+        type: array
+        items: {type: string, enum: [high, medium, low]}
+        minItems: 1
+        uniqueItems: true
+      anib_strains: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+      anib_top_n: {type: integer, minimum: 0}
+      anib_fragment: {type: integer, minimum: 1}
+      ani_timeout_s: {type: integer, minimum: 1}
+      silva_fasta: {type: string, minLength: 1}
+      silva_max_target_seqs: {type: integer, minimum: 1}
+      barrnap_kingdom: {type: string, enum: [bac, arc, euk, mito]}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  campylobacter_mapping:
+    type: object
+    additionalProperties: false
+    required: [work_dir, runs_tsv, hostfree_dirs, cells, references, bowtie2_args, identity_filter, mapqs,
+               carrier_reference, carrier_breadth_pct, carrier_contig, targets, gyra_codon_86, rrna_23s_copies,
+               panel_reference, panel, amrfinder_organism, amrfinder_db, threads, nice]
+    properties:
+      work_dir: {type: string, minLength: 1}
+      runs_tsv: {type: string, minLength: 1}
+      hostfree_dirs: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      cells: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      references:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [reference, accession, organism]
+          properties:
+            reference: {type: string, minLength: 1}
+            accession: {type: string, minLength: 1}
+            organism: {type: string, minLength: 1}
+      bowtie2_args: {type: string}
+      identity_filter: {type: string, minLength: 1}
+      mapqs: {type: array, items: {type: integer, minimum: 0}, minItems: 1, uniqueItems: true}
+      carrier_reference: {type: string, minLength: 1}
+      carrier_breadth_pct: {type: number, minimum: 0, maximum: 100}
+      carrier_contig: {type: string, minLength: 1}
+      targets:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [target, start, end, note]
+          properties:
+            target: {type: string, minLength: 1}
+            start: {type: integer, minimum: 1}
+            end: {type: integer, minimum: 1}
+            note: {type: string}
+      gyra_codon_86: {type: array, items: {type: integer, minimum: 1}, minItems: 2, maxItems: 2}
+      rrna_23s_copies:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [name, start]
+          properties:
+            name: {type: string, minLength: 1}
+            start: {type: integer, minimum: 1}
+      panel_reference: {type: string, minLength: 1}
+      panel:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [target, contig, note]
+          properties:
+            target: {type: string, minLength: 1}
+            contig: {type: string, minLength: 1}
+            note: {type: string}
+      amrfinder_organism: {type: string, minLength: 1}
+      amrfinder_db: {type: string, minLength: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  host_disease:
+    type: object
+    additionalProperties: false
+    required: [out, samples, reads_report, bracken_species, contig_report, contig_labels, bins,
+               campylobacter_bins, campylobacter_carriage, vibrio_contig_check, vibrio_samples, plant_screen,
+               vf_databases, vf_contig_hits, vf_read_hits, phibase_meta, phibase_hits, vf_min_identity,
+               vf_min_ref_coverage, kma_min_identity, kma_min_coverage, phibase_min_identity,
+               phibase_min_length_aa, blank2_run, blank3_run, blanks, host_labels, host_order]
+    properties:
+      out: {type: string, minLength: 1}
+      samples: {type: string, minLength: 1}
+      reads_report: {type: string, minLength: 1}
+      bracken_species: {type: string, minLength: 1}
+      contig_report: {type: string, minLength: 1}
+      contig_labels: {type: string, minLength: 1}
+      bins: {type: string, minLength: 1}
+      campylobacter_bins: {type: string, minLength: 1}
+      campylobacter_carriage: {type: string, minLength: 1}
+      vibrio_contig_check: {type: string}
+      vibrio_samples: {type: string}
+      plant_screen: {type: string}
+      vf_databases: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      vf_contig_hits: {type: string, minLength: 1}
+      vf_read_hits: {type: string, minLength: 1}
+      phibase_meta: {type: string, minLength: 1}
+      phibase_hits: {type: string, minLength: 1}
+      vf_min_identity: {type: number, minimum: 0, maximum: 100}
+      vf_min_ref_coverage: {type: number, minimum: 0, maximum: 1}
+      kma_min_identity: {type: number, minimum: 0, maximum: 100}
+      kma_min_coverage: {type: number, minimum: 0, maximum: 100}
+      phibase_min_identity: {type: number, minimum: 0, maximum: 100}
+      phibase_min_length_aa: {type: integer, minimum: 1}
+      blank2_run: {type: string, minLength: 1}
+      blank3_run: {type: string, minLength: 1}
+      blanks: {type: object, additionalProperties: {type: string, minLength: 1}}
+      host_labels: {type: object, additionalProperties: {type: string, minLength: 1}}
+      host_order: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+  supplement:
+    type: object
+    additionalProperties: false
+    required: [expected_runs, raw_data_summary, assembly_bins, samples, biosample, sample_qc, kraken2_summaries, hunted, s3]
+    properties:
+      expected_runs: {type: integer, minimum: 1}
+      raw_data_summary: {type: string, minLength: 1}
+      assembly_bins: {type: string, minLength: 1}
+      samples: {type: string, minLength: 1}
+      biosample: {type: string, minLength: 1}
+      sample_qc: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      kraken2_summaries: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      hunted:
+        type: object
+        additionalProperties:
+          type: object
+          additionalProperties: {type: string, enum: ["yes", "no"]}
+      s3:
+        type: object
+        additionalProperties: false
+        required: [profile_sources, profile_check_tables, blank_flag_ratio, length_class_bounds, contig_domain_summary,
+                   contig_domain_labels, bins, analysis_bins, gtdbtk, bin_domain_check]
+        properties:
+          profile_sources:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [kraken2, bracken]
+              properties:
+                kraken2: {type: string, pattern: "\\{run\\}"}
+                bracken: {type: string, pattern: "\\{run\\}.*\\{level\\}"}
+          profile_check_tables: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+          blank_flag_ratio: {type: number, exclusiveMinimum: 0}
+          length_class_bounds: {type: array, items: {type: integer, minimum: 1}, minItems: 1, uniqueItems: true}
+          contig_domain_summary: {type: string, minLength: 1}
+          contig_domain_labels: {type: string, minLength: 1}
+          bins: {type: string, minLength: 1}
+          analysis_bins: {type: string, minLength: 1}
+          gtdbtk: {type: string, minLength: 1}
+          bin_domain_check: {type: string, minLength: 1}
+  supplement_s10:
+    type: object
+    additionalProperties: false
+    required: [samples, hits, bin_function_table, expected_bacterial_bins, lens_by_sample, load_low, load_high,
+               expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      hits: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      expected_bacterial_bins: {type: integer, minimum: 1}
+      lens_by_sample: {type: string, minLength: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  supplement_s10b:
+    type: object
+    additionalProperties: false
+    required: [samples, bin_function_table, expected_bacterial_bins, bin_metadata, load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      expected_bacterial_bins: {type: integer, minimum: 1}
+      bin_metadata: {type: string, minLength: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  supplement_s10d:
+    type: object
+    additionalProperties: false
+    required: [samples, by_animal, excluded_units, load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      by_animal: {type: string, minLength: 1}
+      excluded_units: {type: array, items: {type: string, minLength: 1}}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  supplement_s10e:
+    type: object
+    additionalProperties: false
+    required: [samples, genes, summary, counts, route_table, check_families, expected_routes, route_labels,
+               load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      genes: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      counts: {type: string, minLength: 1}
+      route_table: {type: string, minLength: 1}
+      check_families: {type: array, items: {type: string, minLength: 1}}
+      expected_routes: {type: integer, minimum: 1}
+      route_labels: {type: object, additionalProperties: {type: string, minLength: 1}, minProperties: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  supplement_s10f:
+    type: object
+    additionalProperties: false
+    required: [samples, counts, blank_genes, blank_summary, expected_families, load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      counts: {type: string, minLength: 1}
+      blank_genes: {type: string, minLength: 1}
+      blank_summary: {type: string, minLength: 1}
+      expected_families: {type: integer, minimum: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  supplement_s10g:
+    type: object
+    additionalProperties: false
+    required: [samples, cluster_table, cluster_label, s10e_routes, load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      cluster_table: {type: string, minLength: 1}
+      cluster_label: {type: string, minLength: 1}
+      s10e_routes: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  contig_function_blanks:
+    type: object
+    additionalProperties: false
+    required: [runs, eggnog_threads]
+    properties:
+      runs: {type: array, minItems: 1, items: {type: string, pattern: "^[SED]RR[0-9]+$"}}
+      eggnog_threads: {type: integer, minimum: 1}
+  acquired_genes_v5:
+    type: object
+    additionalProperties: false
+    required: [exclude]
+    properties:
+      exclude: {type: array, minItems: 1, items: {type: string, pattern: "^[^,]+$"}}
+  supplement_s10c:
+    type: object
+    additionalProperties: false
+    required: [samples, counts, expected_families, load_low, load_high, expected_animals]
+    properties:
+      samples: {type: string, minLength: 1}
+      counts: {type: string, minLength: 1}
+      expected_families: {type: integer, minimum: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+  plant_interaction_profile:
+    type: object
+    additionalProperties: false
+    required: [bin_table, bin_annotations, expected_bins, samples, expected_animals, erwiniaceae_references,
+               erwiniaceae_cache, escherichia_references, escherichia_proteins, escherichia_protein_dir, expected_erwiniaceae,
+               expected_escherichia, eggnog_data_dir, eggnog_sensmode, eggnog_block_size, eggnog_index_chunks,
+               eggnog_threads, eggnog_mem_mb, nice, flag_reference_statistic, families]
+    properties:
+      bin_table: {type: string, minLength: 1}
+      bin_annotations: {type: string, minLength: 1}
+      expected_bins: {type: integer, minimum: 1}
+      samples: {type: string, minLength: 1}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+      erwiniaceae_references: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      erwiniaceae_cache: {type: string, minLength: 1}
+      escherichia_references: {type: string, minLength: 1}
+      escherichia_proteins: {type: string, minLength: 1}
+      escherichia_protein_dir: {type: string, minLength: 1}
+      expected_erwiniaceae: {type: integer, minimum: 1}
+      expected_escherichia: {type: integer, minimum: 1}
+      eggnog_data_dir: {type: string, minLength: 1}
+      eggnog_sensmode: {type: string, minLength: 1}
+      eggnog_block_size: {type: number, minimum: 0.1}
+      eggnog_index_chunks: {type: integer, minimum: 1}
+      eggnog_threads: {type: integer, minimum: 1}
+      eggnog_mem_mb: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      flag_reference_statistic: {type: string, enum: [min, median, max]}
+      families:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [family_id, name, group, evidence, identifiers, reason]
+          properties:
+            family_id: {type: string, pattern: "^[a-z0-9_]+$"}
+            name: {type: string, minLength: 1}
+            group: {type: string, enum: [colonisation, polymer, growth_promotion]}
+            evidence: {type: string, enum: [ko, cazy_family, mixed]}
+            identifiers:
+              type: array
+              minItems: 1
+              items: {type: string, pattern: "^(K[0-9]{5}|(GH|GT|PL|CE|AA|CBM)[0-9]+)$"}
+            reason: {type: string, minLength: 1}
+  plant_association:
+    type: object
+    additionalProperties: false
+    required: [samples, blank_like, genes, summary, blank_genes, blank_summary, blank_run, bin_annotations, bin_table,
+               expected_bins, expected_animals, expected_flags, load_low, load_high, functions]
+    properties:
+      samples: {type: string, minLength: 1}
+      blank_like: {type: string, minLength: 1}
+      genes: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      blank_genes: {type: string, minLength: 1}
+      blank_summary: {type: string, minLength: 1}
+      blank_run: {type: string, minLength: 1}
+      bin_annotations: {type: string, minLength: 1}
+      bin_table: {type: string, minLength: 1}
+      expected_bins: {type: integer, minimum: 1}
+      expected_animals: {type: object, additionalProperties: {type: integer, minimum: 1}, minProperties: 1}
+      expected_flags: {type: object, additionalProperties: {type: integer, minimum: 0}, minProperties: 1}
+      load_low: {type: number, minimum: 0}
+      load_high: {type: number, minimum: 0}
+      functions:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [function_id, name, category, evidence, identifiers, reason]
+          properties:
+            function_id: {type: string, pattern: "^[a-z0-9_]+$"}
+            name: {type: string, minLength: 1}
+            category: {type: string, minLength: 1}
+            evidence: {type: string, enum: [ko, cazy_family, mixed, none]}
+            identifiers: {type: array, items: {type: string, pattern: "^(K[0-9]{5}|(GH|GT|PL|CE|AA|CBM)[0-9]+)$"}}
+            reason: {type: string, minLength: 1}
+  supplement_s13:
+    type: object
+    additionalProperties: false
+    required: [checks]
+    properties:
+      checks:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [name, label, layout, panels]
+          properties:
+            name: {type: string, pattern: "^[a-z]+$"}
+            label: {type: string, minLength: 1}
+            layout: {enum: [standard, escherichia]}
+            panels: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+
+  supplement_s12:
+    type: object
+    additionalProperties: false
+    required: [databases_file, driver_env, helper_packages, lock_tools, md5_cache, md5_threads, databases]
+    properties:
+      databases_file: {type: string, minLength: 1}
+      driver_env: {type: string, minLength: 1}
+      helper_packages:
+        type: object
+        additionalProperties: {type: array, items: {type: string}}
+      lock_tools:
+        type: object
+        additionalProperties: {type: array, items: {type: string}}
+      md5_cache: {type: string, minLength: 1}
+      md5_threads: {type: integer, minimum: 1}
+      databases:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [name, rules]
+          oneOf:
+            - required: [md5_files]
+            - required: [md5_unavailable]
+          properties:
+            name: {type: string, minLength: 1}
+            record: {type: string, minLength: 1}
+            version: {type: string}
+            release_date: {type: string}
+            retrieved: {type: string}
+            source: {type: string}
+            md5_files: {type: array, minItems: 1, items: {type: string}}
+            md5_glob: {type: string}
+            md5_exclude: {type: array, items: {type: string}}
+            md5_unavailable: {type: string}
+            verify: {type: object, additionalProperties: {type: string}}
+            verify_label: {type: string}
+            verify_md5sum: {type: string}
+            verify_table:
+              type: object
+              additionalProperties: false
+              required: [table, file_column, md5_column]
+              properties:
+                table: {type: string}
+                file_column: {type: string}
+                md5_column: {type: string}
+                match: {enum: [file, accession]}
+            verify_same: {type: array, items: {type: string}}
+            rules: {type: array, minItems: 1, items: {type: string}}
+            note: {type: string}
+  supplement_bins:
+    type: object
+    additionalProperties: false
+    required: [expected_bins, min_completeness, bins, analysis_bins, gtdbtk, bin_domain_check, selected_bins,
+               bin_tips, phylogeny_files]
+    properties:
+      expected_bins: {type: integer, minimum: 1}
+      min_completeness: {type: number, minimum: 0, maximum: 100}
+      bins: {type: string, minLength: 1}
+      analysis_bins: {type: string, minLength: 1}
+      gtdbtk: {type: string, minLength: 1}
+      bin_domain_check: {type: string, minLength: 1}
+      selected_bins: {type: string, minLength: 1}
+      bin_tips: {type: string, minLength: 1}
+      phylogeny_files:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [source, name, description]
+          properties:
+            source: {type: string, minLength: 1}
+            name: {type: string, pattern: "^[A-Za-z0-9_.]+$"}
+            description: {type: string, minLength: 1}
+            # Only for a matrix table, whose columns are sample names: the description of one cell.
+            matrix: {type: string, minLength: 1}
+  supplement_s5:
+    type: object
+    additionalProperties: false
+    required: [expected_bins, function_table, ko_counts, cazy_families, eggnog, unknown_cog_categories,
+               catalogue_sources]
+    properties:
+      expected_bins: {type: integer, minimum: 1}
+      function_table: {type: string, minLength: 1}
+      ko_counts: {type: string, minLength: 1}
+      cazy_families: {type: string, minLength: 1}
+      eggnog: {type: string, minLength: 1}
+      unknown_cog_categories: {type: array, minItems: 1, items: {type: string, pattern: "^[A-Z]$"}}
+      catalogue_sources:
+        type: object
+        additionalProperties: false
+        required: [by_evidence, by_function]
+        properties:
+          by_evidence: {type: object, additionalProperties: {$ref: "#/$defs/s5_source"}}
+          by_function: {type: object, additionalProperties: {$ref: "#/$defs/s5_source"}}
+  supplement_s7:
+    type: object
+    additionalProperties: false
+    required: [lens_dir, bin_function_table, expected_analysis_bins, expected_bacterial_bins, host_disease,
+               host_disease_min_bins, plant_taxa_bin_screen, plant_taxa_contigs, pananatis_contigs, pananatis_genome,
+               pananatis_identity, pananatis_clusters]
+    properties:
+      lens_dir: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      expected_analysis_bins: {type: integer, minimum: 1}
+      expected_bacterial_bins: {type: integer, minimum: 1}
+      host_disease: {type: string, minLength: 1}
+      host_disease_min_bins: {type: integer, minimum: 0}
+      plant_taxa_bin_screen: {type: string, minLength: 1}
+      plant_taxa_contigs: {type: string, minLength: 1}
+      pananatis_contigs: {type: string, minLength: 1}
+      pananatis_genome: {type: string, minLength: 1}
+      pananatis_identity: {type: string, minLength: 1}
+      pananatis_clusters: {type: string, minLength: 1}
+  public_bat_plant_markers_23:
+    type: object
+    additionalProperties: false
+    required: [samples, new_gene_samples, s11_bins, expected_s11_bins, expected_nathusius, low_yield_mb,
+               excluded_markers, threads, nice]
+    properties:
+      samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      new_gene_samples: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+      s11_bins: {type: string, minLength: 1}
+      expected_s11_bins: {type: integer, minimum: 1}
+      expected_nathusius: {type: integer, minimum: 1}
+      low_yield_mb: {type: number, minimum: 0}
+      excluded_markers: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  supplement_s11:
+    type: object
+    additionalProperties: false
+    required: [samples, selection, bioprojects, min_genus_pct, gtdbtk_threads, gtdbtk_mem_mb]
+    properties:
+      samples: {type: array, items: {type: string}}
+      selection: {type: string, minLength: 1}
+      bioprojects: {type: string, minLength: 1}
+      min_genus_pct: {type: number, minimum: 0, maximum: 100}
+      gtdbtk_threads: {type: integer, minimum: 1}
+      gtdbtk_mem_mb: {type: integer, minimum: 1}
+  supplement_s7j:
+    type: object
+    additionalProperties: false
+    required: [host_disease, expected_rows, bins, expected_analysis_bins, s7_columns, s7d_table]
+    properties:
+      host_disease: {type: string, minLength: 1}
+      expected_rows: {type: integer, minimum: 1}
+      bins: {type: string, minLength: 1}
+      expected_analysis_bins: {type: integer, minimum: 1}
+      s7_columns: {type: string, minLength: 1}
+      s7d_table: {type: string, minLength: 1}
+  supplement_s8:
+    type: object
+    additionalProperties: false
+    required: [level_comparison, read_supported, bacteria_only]
+    properties:
+      level_comparison: {type: string, minLength: 1}
+      read_supported: {type: string, minLength: 1}
+      bacteria_only: {type: boolean}
+  supplement_s6:
+    type: object
+    additionalProperties: false
+    required: [level_comparison, resistome_hits, resistome_samples, curation, read_supported, intrinsic_genes,
+               card_aliases, bat_panel_origin, database_comparison, bin_function_table, expected_bacterial_bins,
+               lc_check_skip_genes, thresholds]
+    properties:
+      level_comparison: {type: string, minLength: 1}
+      resistome_hits: {type: string, minLength: 1}
+      resistome_samples: {type: string, minLength: 1}
+      curation: {type: string, minLength: 1}
+      read_supported: {type: string, minLength: 1}
+      intrinsic_genes: {type: string, minLength: 1}
+      card_aliases: {type: string, minLength: 1}
+      bat_panel_origin: {type: string, minLength: 1}
+      database_comparison: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      expected_bacterial_bins: {type: integer, minimum: 1}
+      lc_check_skip_genes: {type: array, items: {type: string}}
+      thresholds:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [step, parameter, used_for]
+          properties:
+            step: {type: string, minLength: 1}
+            parameter: {type: string, minLength: 1}
+            used_for: {type: string, minLength: 1}
+            config: {type: string, minLength: 1}
+            value: {type: string, minLength: 1}
+            source: {type: string, minLength: 1}
+            source_text: {type: string, minLength: 1}
+          oneOf:
+            - required: [config]
+            - required: [value, source, source_text]
+  uric_acid_cluster:
+    type: object
+    additionalProperties: false
+    required: [labels, summary, bin_function_table, min_contig_bp, domains, bacteria_domain, max_evalue,
+               min_identity, min_query_cover, min_subject_cover, diamond_threads, diamond_block_size,
+               min_genes, window_bp, xdh_families, top_genera, unclassified_genus, uniprot_url, sha256,
+               families]
+    properties:
+      labels: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      min_contig_bp: {type: integer, minimum: 1}
+      domains: {type: array, items: {type: string, enum: [bacteria, unclassified, archaea, eukaryota, viruses]}, minItems: 1, uniqueItems: true}
+      bacteria_domain: {type: string, minLength: 1}
+      max_evalue: {type: number, exclusiveMinimum: 0}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_query_cover: {type: number, minimum: 0, maximum: 100}
+      min_subject_cover: {type: number, minimum: 0, maximum: 100}
+      diamond_threads: {type: integer, minimum: 1}
+      diamond_block_size: {type: number, exclusiveMinimum: 0}
+      min_genes: {type: integer, minimum: 2}
+      window_bp: {type: integer, minimum: 1}
+      xdh_families: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      top_genera: {type: integer, minimum: 1}
+      unclassified_genus: {type: string, minLength: 1}
+      uniprot_url: {type: string, minLength: 1}
+      sha256:
+        type: object
+        minProperties: 1
+        propertyNames: {pattern: "^[A-Z0-9]{6,10}$"}
+        additionalProperties: {type: string, pattern: "^[0-9a-f]{64}$"}
+      families:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [family_id, name, specific, accessions]
+          properties:
+            family_id: {type: string, minLength: 1}
+            name: {type: string, minLength: 1}
+            specific: {type: boolean}
+            accessions:
+              type: array
+              items: {type: string, pattern: "^[A-Z0-9]{6,10}$"}
+              minItems: 1
+              uniqueItems: true
+  plant_pathogen_markers:
+    type: object
+    additionalProperties: false
+    required: [labels, summary, bin_function_table, min_contig_bp, domains, bacteria_domain, max_evalue,
+               min_identity, min_query_cover, min_subject_cover, diamond_threads, diamond_block_size,
+               min_t3ss_markers, t3ss_families, unclassified_genus, uniprot_url, proteome_dir, families,
+               references]
+    properties:
+      labels: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      min_contig_bp: {type: integer, minimum: 1}
+      domains: {type: array, items: {type: string, enum: [bacteria, unclassified, archaea, eukaryota, viruses]}, minItems: 1, uniqueItems: true}
+      bacteria_domain: {type: string, minLength: 1}
+      max_evalue: {type: number, exclusiveMinimum: 0}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_query_cover: {type: number, minimum: 0, maximum: 100}
+      min_subject_cover: {type: number, minimum: 0, maximum: 100}
+      diamond_threads: {type: integer, minimum: 1}
+      diamond_block_size: {type: number, exclusiveMinimum: 0}
+      min_t3ss_markers: {type: integer, minimum: 1}
+      t3ss_families: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      unclassified_genus: {type: string, minLength: 1}
+      uniprot_url: {type: string, minLength: 1}
+      proteome_dir: {type: string, minLength: 1}
+      families:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [family_id, name, specific, decoy]
+          properties:
+            family_id: {type: string, minLength: 1}
+            name: {type: string, minLength: 1}
+            specific: {type: boolean}
+            # A decoy family is a paralogue set a gene can hit instead of a marker; best hit wins.
+            decoy: {type: boolean}
+      references:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [marker, family, source, accession, length_aa, sha256, organism]
+          properties:
+            marker: {type: string, minLength: 1}
+            family: {type: string, minLength: 1}
+            source: {type: string, enum: [uniprot, refseq]}
+            # Only a `refseq` reference names a proteome; the rule rejects the pairing if it is missing.
+            reference: {type: string, minLength: 1}
+            accession: {type: string, pattern: "^([A-Z0-9]{6,10}|[A-Z]{2}_[0-9]+\\.[0-9]+)$"}
+            length_aa: {type: integer, minimum: 1}
+            sha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+            organism: {type: string, minLength: 1}
+  plant_pathogen_markers_public:
+    type: object
+    additionalProperties: false
+    required: [samples, diet_table, identity_bands, full_length_cover, threads, nice]
+    properties:
+      # The public_bats samples to analyse; the panel and every threshold come from plant_pathogen_markers.
+      samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      diet_table: {type: string, minLength: 1}
+      identity_bands:
+        type: array
+        minItems: 1
+        items:
+          type: array
+          minItems: 2
+          maxItems: 2
+          prefixItems: [{type: number, minimum: 0, maximum: 100}, {type: string, minLength: 1}]
+      full_length_cover: {type: number, minimum: 0, maximum: 100}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  public_bat_function:
+    type: object
+    additionalProperties: false
+    required: [samples, cohort, threads, nice]
+    properties:
+      # public_bats samples; each must also be in plant_pathogen_markers_public.samples.
+      samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      cohort: {type: string, minLength: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  public_bat_function_set_b:
+    type: object
+    additionalProperties: false
+    required: [samples, new_gene_samples, family_definitions, expected_families, plant_definitions, cohort,
+               host_group, min_free_mem_gb, threads, nice]
+    properties:
+      samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      new_gene_samples: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+      family_definitions: {type: string, minLength: 1}
+      expected_families: {type: integer, minimum: 1}
+      plant_definitions: {type: string, minLength: 1}
+      cohort: {type: string, minLength: 1}
+      host_group: {type: string, minLength: 1}
+      min_free_mem_gb: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  strain_sharing:
+    type: object
+    additionalProperties: false
+    required: [genera, bin_table, bin_dir, samples, assembly_dir, public_dir, public_samples_table,
+               public_samples, min_animals, skani_args, ani_thresholds, min_aligned_fraction,
+               ani_mem_mb, public_match_min_ani, contig_min_length, contig_skani_args,
+               erwiniaceae_ref_cache, controls, threads, nice]
+    properties:
+      # Genus names as requested; the selection strips the GTDB alphabet suffix before matching.
+      genera: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      bin_table: {type: string, minLength: 1}
+      bin_dir: {type: string, minLength: 1}
+      samples: {type: string, minLength: 1}
+      # Stage 3c assemblies and Kraken2 contig labels, read-only; nothing is re-assembled or re-called.
+      assembly_dir: {type: string, minLength: 1}
+      public_dir: {type: string, minLength: 1}
+      # The plant marker run's own sample list: the finished samples. public_samples must match it
+      # exactly, so a sample still being assembled or binned cannot enter unnoticed.
+      public_samples_table: {type: string, minLength: 1}
+      public_samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      min_animals: {type: integer, minimum: 2}
+      skani_args: {type: string, minLength: 1}
+      # Species, lineage and strain thresholds, ascending; reported side by side, none is "the" answer.
+      ani_thresholds: {type: array, items: {type: number, minimum: 80, maximum: 100}, minItems: 1, uniqueItems: true}
+      min_aligned_fraction: {type: number, minimum: 0, maximum: 100}
+      ani_mem_mb: {type: integer, minimum: 1}
+      public_match_min_ani: {type: number, minimum: 80, maximum: 100}
+      contig_min_length: {type: integer, minimum: 1}
+      contig_skani_args: {type: string, minLength: 1}
+      erwiniaceae_ref_cache: {type: string, minLength: 1}
+      controls:
+        type: object
+        additionalProperties: false
+        required: [groups, erwiniaceae, same_species_pair, same_species_band, max_between_species_ani]
+        properties:
+          groups: {type: array, items: {enum: [erwiniaceae]}, minItems: 1, uniqueItems: true}
+          erwiniaceae: {type: array, items: {type: string, minLength: 1}, minItems: 2, uniqueItems: true}
+          same_species_pair: {type: array, items: {type: string, minLength: 1}, minItems: 2, maxItems: 2}
+          same_species_band: {type: array, items: {type: number, minimum: 80, maximum: 100}, minItems: 2, maxItems: 2}
+          max_between_species_ani: {type: number, minimum: 80, maximum: 100}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  plabase_annotation:
+    type: object
+    additionalProperties: false
+    required: [databases_dir, databases, genes, summary, assembly_dir, bin_table, samples, public_dir,
+               diet_table, public_samples, cohorts, erwiniaceae_ref_cache, escherichia_references,
+               escherichia_ref_cache, max_evalue, min_identity, min_query_cover, min_subject_cover,
+               max_target_seqs, diamond_sensitivity, diamond_block_size, diamond_index_chunks, mem_mb,
+               threads, nice]
+    properties:
+      databases_dir: {type: string, minLength: 1}
+      # PGPT, PIFAR and mgPGPT. Every pin field may be empty: that means NOT YET VERIFIED, and
+      # plabase_fetch refuses to start while `source` is empty. See
+      # docs/plant_association_checks/README.md section 3.1.
+      databases:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [description, optional, source, version, release_date, source_sha256, size_bytes,
+                     sequences, licence_source, licence_text, ontology]
+          properties:
+            description: {type: string, minLength: 1}
+            optional: {type: boolean}
+            source: {type: string}
+            version: {type: string}
+            release_date: {type: string}
+            source_sha256: {type: string, pattern: "^([0-9a-f]{64})?$"}
+            size_bytes: {type: integer, minimum: 0}
+            sequences: {type: integer, minimum: 0}
+            licence_source: {type: string}
+            licence_text: {type: string}
+            ontology: {type: string}
+      genes: {type: string, minLength: 1}
+      summary: {type: string, minLength: 1}
+      # contig_function keeps no protein FASTA; the proteins are the Stage 3c <run>/genes/<run>.faa.
+      assembly_dir: {type: string, minLength: 1}
+      bin_table: {type: string, minLength: 1}
+      samples: {type: string, minLength: 1}
+      public_dir: {type: string, minLength: 1}
+      diet_table: {type: string, minLength: 1}
+      public_samples: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      cohorts:
+        type: object
+        additionalProperties: false
+        required: [animals, public]
+        properties:
+          animals: {type: string, minLength: 1}
+          public: {type: string, minLength: 1}
+      erwiniaceae_ref_cache: {type: string, minLength: 1}
+      escherichia_references: {type: string, minLength: 1}
+      escherichia_ref_cache: {type: string, minLength: 1}
+      max_evalue: {type: number, exclusiveMinimum: 0}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_query_cover: {type: number, minimum: 0, maximum: 100}
+      min_subject_cover: {type: number, minimum: 0, maximum: 100}
+      max_target_seqs: {type: integer, minimum: 1}
+      diamond_sensitivity: {type: string, enum: [fast, mid-sensitive, sensitive, more-sensitive, very-sensitive, ultra-sensitive]}
+      diamond_block_size: {type: number, exclusiveMinimum: 0}
+      diamond_index_chunks: {type: integer, minimum: 1}
+      mem_mb: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  pathogen_profile:
+    type: object
+    additionalProperties: false
+    required: [taxa, ktaxonomy, bin_function_table, funcgen_bins, expected_bacterial_bins, run_dir, confidence,
+               batches, min_read_share]
+    properties:
+      taxa: {type: string, minLength: 1}
+      ktaxonomy: {type: string, minLength: 1}
+      bin_function_table: {type: string, minLength: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      expected_bacterial_bins: {type: integer, minimum: 1}
+      run_dir: {type: string, minLength: 1}
+      confidence: {type: string, enum: [main, summary]}
+      batches: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      min_read_share: {type: number, exclusiveMinimum: 0, maximum: 1}
+  escherichia_check:
+    type: object
+    additionalProperties: false
+    required: [genera, expected_bins, funcgen_bins, references, genes, ref_cache, skani_args, report_top_n,
+               mlst_scheme, sequence_databases, blast_task, evalue, max_target_seqs, blast_min_identity,
+               min_identity, min_coverage, threads]
+    properties:
+      genera: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      expected_bins: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      references: {type: string, minLength: 1}
+      genes: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      skani_args: {type: string}
+      report_top_n: {type: integer, minimum: 1}
+      mlst_scheme: {type: string, minLength: 1}
+      sequence_databases:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: string, minLength: 1}
+      blast_task: {type: string, enum: [blastn, megablast, dc-megablast]}
+      evalue: {type: number, exclusiveMinimum: 0}
+      max_target_seqs: {type: integer, minimum: 1}
+      blast_min_identity: {type: number, minimum: 0, maximum: 100}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_coverage: {type: number, minimum: 0, maximum: 1}
+      threads: {type: integer, minimum: 1}
+  escherichia_pathotype:
+    type: object
+    additionalProperties: false
+    required: [bins_list, bins_selected, expected_bins, references, gene_tables, ecoh_table, intimin,
+               ref_cache, sequence_databases, skani_args, report_top_n, blast_task, evalue,
+               max_target_seqs, blast_min_identity, min_identity, min_coverage, intimin_variable_bp,
+               intimin_min_identity, intimin_min_coverage, lee_sites, lee_site_reference,
+               lee_site_flank_bp, lee_site_max_distance_bp, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, iqtree_model, iqtree_options, threads,
+               nice, figure]
+    properties:
+      bins_list: {type: string, minLength: 1}
+      bins_selected: {type: string, minLength: 1}
+      expected_bins: {type: integer, minimum: 1}
+      references: {type: string, minLength: 1}
+      gene_tables: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      ecoh_table: {type: string, minLength: 1}
+      intimin: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      sequence_databases:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: string, minLength: 1}
+      skani_args: {type: string}
+      report_top_n: {type: integer, minimum: 1}
+      blast_task: {type: string, enum: [blastn, megablast, dc-megablast]}
+      evalue: {type: number, exclusiveMinimum: 0}
+      max_target_seqs: {type: integer, minimum: 1}
+      blast_min_identity: {type: number, minimum: 0, maximum: 100}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_coverage: {type: number, minimum: 0, maximum: 1}
+      intimin_variable_bp: {type: integer, minimum: 100}
+      intimin_min_identity: {type: number, minimum: 0, maximum: 100}
+      intimin_min_coverage: {type: number, minimum: 0, maximum: 1}
+      lee_sites: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      lee_site_reference: {type: string, minLength: 1}
+      lee_site_flank_bp: {type: integer, minimum: 0}
+      lee_site_max_distance_bp: {type: integer, minimum: 0}
+      seed_genome: {type: string, minLength: 1}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      iqtree_model: {type: string, minLength: 1}
+      iqtree_options: {type: string}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer}
+      figure:
+        type: object
+        additionalProperties: false
+        required: [width_mm, height_mm, dpi, ani_vmin, gene_groups]
+        properties:
+          width_mm: {type: number, exclusiveMinimum: 0}
+          height_mm: {type: number, exclusiveMinimum: 0}
+          dpi: {type: integer, minimum: 72}
+          ani_vmin: {type: number, minimum: 0, maximum: 100}
+          gene_groups: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+  escherichia_genome_sizes:
+    type: object
+    additionalProperties: false
+    required: [groupings, nice]
+    properties:
+      groupings:
+        type: array
+        items: {type: string, enum: [pathotype, panel_group]}
+        minItems: 1
+        uniqueItems: true
+      nice: {type: integer, minimum: 0, maximum: 19}
+  campylobacter_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, min_jejuni_per_origin,
+               funcgen_bins, bins, expected_per_target, skani_args, skani_screen_identity,
+               ani_trusted_identity, report_top_n, threads, work_dir, nice, seed_genome,
+               ortholog_evalue, ortholog_min_identity, ortholog_min_coverage, core_min_occupancy,
+               min_core_genes, max_core_genes, mafft_options, fasttree_options, max_sister_tips,
+               mlst_scheme, min_panel_clonal_complexes, read_samples, read_samples_meta,
+               read_reference, read_bam_dir, read_bam_suffix, read_min_depth, read_min_mapq,
+               combine, genes, t6ss_genes, sequence_databases, blast_task, evalue, max_target_seqs,
+               blast_min_identity, min_identity, min_coverage, t6ss_min_identity, t6ss_min_coverage,
+               locus_partial_min, amr_determinants, amrfinder_organism, amrfinder_db]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      min_jejuni_per_origin:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      mlst_scheme: {type: string, minLength: 1}
+      min_panel_clonal_complexes: {type: integer, minimum: 1}
+      read_samples:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: string, pattern: "^[SED]RR[0-9]+$"}
+      read_samples_meta:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [host]
+          properties:
+            host: {type: string, minLength: 1}
+      read_reference: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      read_bam_dir: {type: string, minLength: 1}
+      read_bam_suffix: {type: string, minLength: 1}
+      read_min_depth: {type: integer, minimum: 1}
+      read_min_mapq: {type: integer, minimum: 0}
+      combine:
+        type: object
+        additionalProperties: {type: string, minLength: 1}
+      genes: {type: string, minLength: 1}
+      t6ss_genes: {type: string, minLength: 1}
+      sequence_databases:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: string, minLength: 1}
+      blast_task: {type: string, enum: [blastn, megablast, dc-megablast]}
+      evalue: {type: number, exclusiveMinimum: 0}
+      max_target_seqs: {type: integer, minimum: 1}
+      blast_min_identity: {type: number, minimum: 0, maximum: 100}
+      min_identity: {type: number, minimum: 0, maximum: 100}
+      min_coverage: {type: number, minimum: 0, maximum: 1}
+      t6ss_min_identity: {type: number, minimum: 0, maximum: 100}
+      t6ss_min_coverage: {type: number, minimum: 0, maximum: 1}
+      locus_partial_min: {type: integer, minimum: 1}
+      amr_determinants: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+      amrfinder_organism: {type: string, minLength: 1}
+      amrfinder_db: {type: string, minLength: 1}
+  vibrio_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_group]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_group: {type: string, minLength: 1}
+
+  bartonella_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_group]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_group: {type: string, minLength: 1}
+
+  chlamydia_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_genomes]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_genomes:
+        type: array
+        minItems: 1
+        items: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+
+  rickettsia_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_group]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_group: {type: string, minLength: 1}
+
+  streptococcus_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_group]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_group: {type: string, minLength: 1}
+
+  enterococcus_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_genomes]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_genomes:
+        type: array
+        minItems: 1
+        items: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+
+  opportunist_check:
+    type: object
+    additionalProperties: false
+    required: [references, ref_cache, expected_references, min_per_group, funcgen_bins, bins,
+               expected_per_target, skani_args, skani_screen_identity, ani_trusted_identity,
+               species_boundary, report_top_n, threads, work_dir, nice, seed_genome, ortholog_evalue,
+               ortholog_min_identity, ortholog_min_coverage, core_min_occupancy, min_core_genes,
+               max_core_genes, mafft_options, fasttree_options, max_sister_tips, outgroup_group]
+    properties:
+      references: {type: string, minLength: 1}
+      ref_cache: {type: string}
+      expected_references: {type: integer, minimum: 1}
+      min_per_group:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      funcgen_bins: {type: string, minLength: 1}
+      bins:
+        type: object
+        minProperties: 1
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [target, gtdb_genus, host]
+          properties:
+            target: {type: string, minLength: 1}
+            gtdb_genus: {type: string, minLength: 1}
+            host: {type: string, minLength: 1}
+      expected_per_target:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: integer, minimum: 1}
+      skani_args: {type: string}
+      skani_screen_identity: {type: number, minimum: 0, maximum: 100}
+      ani_trusted_identity: {type: number, minimum: 0, maximum: 100}
+      species_boundary: {type: number, minimum: 0, maximum: 100}
+      report_top_n: {type: integer, minimum: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+      seed_genome: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      ortholog_evalue: {type: number, exclusiveMinimum: 0}
+      ortholog_min_identity: {type: number, minimum: 0, maximum: 100}
+      ortholog_min_coverage: {type: number, minimum: 0, maximum: 1}
+      core_min_occupancy: {type: number, minimum: 0, maximum: 1}
+      min_core_genes: {type: integer, minimum: 1}
+      max_core_genes: {type: integer, minimum: 1}
+      mafft_options: {type: string}
+      fasttree_options: {type: string}
+      max_sister_tips: {type: integer, minimum: 1}
+      outgroup_group: {type: string, minLength: 1}
+
+  vibrio_typing:
+    type: object
+    additionalProperties: false
+    required: [references, annotations, annotation_cache, mlst_scheme, nearest_min_shared,
+               anchor_reference, anchor_contig, anchor_left, anchor_right, flank_min_coverage,
+               cluster_evalue, same_cluster_min_frac, same_cluster_min_identity, marker_references,
+               marker_evalue, gene_present_min_frac, gene_present_min_identity,
+               gene_partial_min_frac, orf_evalue, orf_min_identity, no_match_call, threads,
+               work_dir, nice]
+    properties:
+      references: {type: string, minLength: 1}
+      annotations: {type: string, minLength: 1}
+      annotation_cache: {type: string}
+      mlst_scheme: {type: string, minLength: 1}
+      nearest_min_shared: {type: integer, minimum: 1, maximum: 7}
+      anchor_reference: {type: string, pattern: "^GC[AF]_[0-9]+\\.[0-9]+$"}
+      anchor_contig: {type: string, minLength: 1}
+      anchor_left: {type: string, minLength: 1}
+      anchor_right: {type: string, minLength: 1}
+      flank_min_coverage: {type: number, exclusiveMinimum: 0, maximum: 1}
+      cluster_evalue: {type: number, exclusiveMinimum: 0}
+      same_cluster_min_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+      same_cluster_min_identity: {type: number, minimum: 0, maximum: 100}
+      marker_references:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: string, minLength: 1}
+      marker_evalue: {type: number, exclusiveMinimum: 0}
+      gene_present_min_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+      gene_present_min_identity: {type: number, minimum: 0, maximum: 100}
+      gene_partial_min_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+      orf_evalue: {type: number, exclusiveMinimum: 0}
+      orf_min_identity: {type: number, minimum: 0, maximum: 100}
+      no_match_call: {type: string, minLength: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+
+  vibrio_markers:
+    type: object
+    additionalProperties: false
+    required: [markers, sources, source_cache, task, evalue, hsp_min_identity, hsp_min_length,
+               present_min_frac, present_min_identity, partial_min_frac, partial_min_identity,
+               capacity_basis, marker_order, threads, work_dir, nice]
+    properties:
+      markers: {type: string, minLength: 1}
+      sources: {type: string, minLength: 1}
+      source_cache: {type: string}
+      task: {type: string, enum: [blastn, megablast, dc-megablast]}
+      evalue: {type: number, exclusiveMinimum: 0}
+      hsp_min_identity: {type: number, minimum: 0, maximum: 100}
+      hsp_min_length: {type: integer, minimum: 1}
+      present_min_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+      present_min_identity: {type: number, minimum: 0, maximum: 100}
+      partial_min_frac: {type: number, exclusiveMinimum: 0, maximum: 1}
+      partial_min_identity: {type: number, minimum: 0, maximum: 100}
+      capacity_basis: {type: string, minLength: 1}
+      marker_order:
+        type: array
+        minItems: 1
+        items: {type: string, minLength: 1}
+      threads: {type: integer, minimum: 1}
+      work_dir: {type: string, minLength: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  plant_association_markers:
+    type: object
+    additionalProperties: false
+    required: [panel_tsv, panel_faa, samples, labels, assembly_dir, blank_run, blank_like, load_low,
+               expected_flags, all_bins, all_bin_dir, analysis_bins, expected_all_bins,
+               expected_analysis_bins, public_dir, public_genes_dir, public_diet_table, plant_diets,
+               insect_diets, public_extra_samples, ceiling_genomes, ceiling_protein_dir, erwiniaceae_references, floor_proteins,
+               floor_protein_dir, expected_ceiling, expected_erwiniaceae, expected_floor, short_contig_bp,
+               domains, bacteria_domain, max_evalue, tiers, diamond_block_size, threads, nice]
+    properties:
+      panel_tsv: {type: string, minLength: 1}
+      panel_faa: {type: string, minLength: 1}
+      samples: {type: string, minLength: 1}
+      labels: {type: string, minLength: 1}
+      assembly_dir: {type: string, minLength: 1}
+      blank_run: {type: string, minLength: 1}
+      blank_like: {type: string, minLength: 1}
+      load_low: {type: number, minimum: 0}
+      expected_flags: {type: object, additionalProperties: {type: integer, minimum: 0}, minProperties: 1}
+      all_bins: {type: string, minLength: 1}
+      all_bin_dir: {type: string, minLength: 1}
+      analysis_bins: {type: string, minLength: 1}
+      expected_all_bins: {type: integer, minimum: 1}
+      expected_analysis_bins: {type: integer, minimum: 1}
+      public_dir: {type: string, minLength: 1}
+      public_genes_dir: {type: string, minLength: 1}
+      public_diet_table: {type: string, minLength: 1}
+      public_extra_samples: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+      plant_diets: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      insect_diets: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      ceiling_genomes: {type: string, minLength: 1}
+      ceiling_protein_dir: {type: string, minLength: 1}
+      erwiniaceae_references: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      floor_proteins: {type: string, minLength: 1}
+      floor_protein_dir: {type: string, minLength: 1}
+      expected_ceiling: {type: integer, minimum: 1}
+      expected_erwiniaceae: {type: integer, minimum: 1}
+      expected_floor: {type: integer, minimum: 1}
+      short_contig_bp: {type: array, minItems: 2, maxItems: 2, items: {type: integer, minimum: 1}}
+      domains: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      bacteria_domain: {type: string, minLength: 1}
+      max_evalue: {type: number, exclusiveMinimum: 0}
+      tiers:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [tier_id, length_class, min_identity, min_query_cover, min_subject_cover, partial_gene]
+          properties:
+            tier_id: {type: string, minLength: 1}
+            length_class: {type: string, enum: [long, short]}
+            min_identity: {type: number, minimum: 0, maximum: 100}
+            min_query_cover: {type: number, minimum: 0, maximum: 100}
+            min_subject_cover: {type: number, minimum: 0, maximum: 100}
+            partial_gene: {type: boolean}
+      diamond_block_size: {type: number, minimum: 0.1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  blank_filtered_plant_markers:
+    type: object
+    additionalProperties: false
+    required: [pam_dir, ppm_contigs, ppm_tier, min_identity, min_query_cover, min_gene_identity,
+               min_gene_cover, threads, nice]
+    properties:
+      pam_dir: {type: string, minLength: 1}
+      ppm_contigs: {type: string, minLength: 1}
+      ppm_tier: {type: string, minLength: 1}
+      min_identity: {type: number, exclusiveMinimum: 0, maximum: 1}
+      min_query_cover: {type: number, exclusiveMinimum: 0, maximum: 1}
+      min_gene_identity: {type: number, minimum: 0, maximum: 100}
+      min_gene_cover: {type: number, exclusiveMinimum: 0, maximum: 1}
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  blank_similar_contigs:
+    type: object
+    additionalProperties: false
+    required: [domains, expected_domain_contigs, min_contig_bp, expected_animals, assembly_dir,
+               binning_dir, analysis_bins,
+               read_min_identity, read_min_query_cover, blank_min_contig_bp, asm_min_identity,
+               asm_min_cover, assembly_mem_mb, kmer, kmer_min_share, kmer_batch_bp, kmer_mem_mb,
+               strong_min_rules, strong_min_blank_reads,
+               acquired_genes, virulence_dir, virulence_clusters, virulence_members, vfdb_min_identity,
+               vfdb_min_coverage, min_other_databases, plant_marker_tables, threads, nice]
+    properties:
+      domains:
+        type: array
+        items: {type: string, enum: [bacteria, unclassified]}
+        minItems: 1
+        uniqueItems: true
+      expected_domain_contigs:
+        type: object
+        additionalProperties: false
+        properties:
+          bacteria: {type: integer, minimum: 1}
+          unclassified: {type: integer, minimum: 1}
+        minProperties: 1
+      min_contig_bp: {type: integer, minimum: 1}
+      expected_animals: {type: integer, minimum: 1}
+      assembly_dir: {type: string, minLength: 1}
+      binning_dir: {type: string, minLength: 1}
+      analysis_bins: {type: string, minLength: 1}
+      read_min_identity: {type: number, exclusiveMinimum: 0, maximum: 1}
+      read_min_query_cover: {type: number, exclusiveMinimum: 0, maximum: 1}
+      blank_min_contig_bp: {type: integer, minimum: 1}
+      asm_min_identity: {type: number, exclusiveMinimum: 0, maximum: 1}
+      asm_min_cover: {type: number, exclusiveMinimum: 0, maximum: 1}
+      assembly_mem_mb: {type: integer, minimum: 1}
+      kmer: {type: integer, minimum: 1, maximum: 31}
+      kmer_min_share: {type: number, exclusiveMinimum: 0, maximum: 1}
+      kmer_batch_bp: {type: integer, minimum: 1}
+      kmer_mem_mb: {type: integer, minimum: 1}
+      strong_min_rules: {type: integer, minimum: 1, maximum: 3}
+      strong_min_blank_reads: {type: integer, minimum: 1}
+      acquired_genes: {type: string, minLength: 1}
+      virulence_dir: {type: string, minLength: 1}
+      virulence_clusters: {type: string, minLength: 1}
+      virulence_members: {type: string, minLength: 1}
+      vfdb_min_identity: {type: number, minimum: 0, maximum: 100}
+      vfdb_min_coverage: {type: number, minimum: 0, maximum: 100}
+      min_other_databases: {type: integer, minimum: 1}
+      plant_marker_tables:
+        type: array
+        items: {type: string, minLength: 1}
+        minItems: 1
+        uniqueItems: true
+      threads: {type: integer, minimum: 1}
+      nice: {type: integer, minimum: 0, maximum: 19}
+  # Shared contig rules for the 60 animals (definitions only; see docs/contig_rules/README.md).
+  contig_rules:
+    type: object
+    additionalProperties: false
+    required: [contig_set, length_tiers, floor_change_required, strain_sharing_floor, blank_similar,
+               versions, version_layout, version_column_pattern, first_clean_version, weak_flag_info,
+               recompute_denominators, main_version, bins, acquired_review,
+               public_bats, panel_tiers, genus_groups, comparison, sample_blank_like]
+    properties:
+      contig_set:
+        type: object
+        additionalProperties: false
+        required: [id, label, domains, excluded_domains, labels, legacy_column_aliases,
+                   strict_bacterial_suffix]
+        properties:
+          id: {type: string, const: B}
+          label: {type: string, minLength: 1}
+          domains:
+            type: array
+            items: {type: string, enum: [bacteria, unclassified]}
+            minItems: 2
+            uniqueItems: true
+          excluded_domains:
+            type: array
+            items: {type: string, enum: [eukaryota, archaea, viruses]}
+            minItems: 3
+            uniqueItems: true
+          labels: {type: string, minLength: 1}
+          legacy_column_aliases: {type: array, items: {type: string, minLength: 1}, minItems: 1}
+          strict_bacterial_suffix: {type: string, minLength: 1}
+      length_tiers:
+        type: object
+        additionalProperties: false
+        required: [primary, short]
+        properties:
+          primary: {$ref: "#/$defs/contig_length_tier"}
+          short: {$ref: "#/$defs/contig_length_tier"}
+      floor_change_required:
+        type: array
+        items: {type: string, minLength: 1}
+        uniqueItems: true
+      strain_sharing_floor:
+        type: object
+        additionalProperties: false
+        required: [min_bp, scope]
+        properties:
+          min_bp: {type: integer, minimum: 1}
+          scope: {type: string, minLength: 1}
+      blank_similar:
+        type: object
+        additionalProperties: false
+        required: [table, source_commit, rules, flag_column, grade_column, grades, strong_min_rules,
+                   strong_min_blank_reads, covers_length_tier, short_tier_blank_cleaned,
+                   short_tier_label]
+        properties:
+          table: {type: string, minLength: 1}
+          source_commit: {type: string, pattern: "^[0-9a-f]{7,40}$"}
+          rules:
+            type: array
+            items: {type: string, enum: [rule_reads, rule_assembly, rule_kmers]}
+            minItems: 3
+            uniqueItems: true
+          flag_column: {type: string, minLength: 1}
+          grade_column: {type: string, minLength: 1}
+          grades: {type: array, items: {type: string, enum: [strong, weak, none]}, minItems: 3}
+          strong_min_rules: {type: integer, minimum: 1, maximum: 3}
+          strong_min_blank_reads: {type: integer, minimum: 1}
+          covers_length_tier: {type: string, enum: [primary, short]}
+          short_tier_blank_cleaned: {type: boolean, const: false}
+          short_tier_label: {type: string, minLength: 1}
+          density_grade:
+            type: object
+            additionalProperties: false
+            required: [reads_per_kb_column, grade_column, grades, strong_grade,
+                       min_blank_reads_per_kb, min_rules, report_thresholds_per_kb, table,
+                       apply_bin_rule]
+            properties:
+              reads_per_kb_column: {type: string, minLength: 1}
+              grade_column: {type: string, minLength: 1}
+              grades:
+                type: array
+                items: {type: string, enum: [strong_by_density, flagged_below_density, none]}
+                minItems: 3
+                uniqueItems: true
+              strong_grade: {type: string, const: strong_by_density}
+              min_blank_reads_per_kb: {type: number, exclusiveMinimum: 0}
+              min_rules: {type: integer, minimum: 1, maximum: 3}
+              report_thresholds_per_kb:
+                type: array
+                items: {type: number, exclusiveMinimum: 0}
+                minItems: 1
+                uniqueItems: true
+              table: {type: string, minLength: 1}
+              apply_bin_rule: {type: boolean}
+      versions:
+        type: array
+        minItems: 4
+        maxItems: 4
+        items:
+          type: object
+          additionalProperties: false
+          required: [version_id, label, drop_grades, description]
+          properties:
+            version_id: {type: string, enum: [B, B_clean_strong, B_clean_all, B_clean_density]}
+            label: {type: string, enum: [B, B-clean-strong, B-clean-all, B-clean-density]}
+            drop_grades:
+              type: array
+              items: {type: string, enum: [strong, weak]}
+              uniqueItems: true
+            drop_density_grades:
+              type: array
+              items: {type: string, enum: [strong_by_density]}
+              uniqueItems: true
+            description: {type: string, minLength: 1}
+      version_layout: {type: string, const: columns}
+      version_column_pattern: {type: string, pattern: "\\{quantity\\}.*\\{version_id\\}"}
+      first_clean_version: {type: string, const: B_clean_strong}
+      weak_flag_info:
+        type: object
+        additionalProperties: false
+        required: [contig_column, summary_column_pattern]
+        properties:
+          contig_column: {type: string, minLength: 1}
+          summary_column_pattern: {type: string, pattern: "\\{quantity\\}"}
+      recompute_denominators: {type: boolean, const: true}
+      # Null until the author picks one; a string must then be one of the version ids.
+      main_version: {type: [string, "null"], enum: [B, B_clean_strong, B_clean_all, B_clean_density, null]}
+      bins:
+        type: object
+        additionalProperties: false
+        required: [all_bins, analysis_bins, expected_all_bins, expected_analysis_bins,
+                   analysis_set_column, drop_rule, info_rules, per_bin_measures, info_columns]
+        properties:
+          all_bins: {type: string, minLength: 1}
+          analysis_bins: {type: string, minLength: 1}
+          expected_all_bins: {type: integer, minimum: 1}
+          expected_analysis_bins: {type: integer, minimum: 1}
+          analysis_set_column: {type: string, minLength: 1}
+          drop_rule:
+            type: object
+            additionalProperties: false
+            required: [min_blank_reads_per_mb, requires_asm5_alignment, min_flagged_bp_share,
+                       flagged_bp_share_column, applies_to_versions,
+                       reads_per_mb_table, reads_per_mb_column, asm5_table, asm5_preset,
+                       asm5_measured_for_this_rule, expected_dropped]
+            properties:
+              min_blank_reads_per_mb: {type: number, exclusiveMinimum: 0}
+              requires_asm5_alignment: {type: boolean, const: true}
+              min_flagged_bp_share: {type: number, exclusiveMinimum: 0, maximum: 1}
+              flagged_bp_share_column: {type: string, minLength: 1}
+              applies_to_versions:
+                type: array
+                items: {type: string, enum: [B_clean_strong, B_clean_all]}
+                minItems: 2
+                uniqueItems: true
+              reads_per_mb_table: {type: string, minLength: 1}
+              reads_per_mb_column: {type: string, minLength: 1}
+              asm5_table: {type: string, minLength: 1}
+              asm5_preset: {type: string, const: asm5}
+              asm5_measured_for_this_rule:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [bin, blank_reference, aligned_columns, bin_bp_aligned, ani_percent]
+                  properties:
+                    bin: {type: string, pattern: "^[A-Z0-9]+__bin\\.[0-9]+$"}
+                    blank_reference: {type: string, enum: [Blank2, Blank3, pooled]}
+                    aligned_columns: {type: integer, minimum: 0}
+                    bin_bp_aligned: {type: integer, minimum: 0}
+                    ani_percent: {type: ["number", "null"], minimum: 0, maximum: 100}
+              expected_dropped:
+                type: array
+                items: {type: string, pattern: "^[A-Z0-9]+__bin\\.[0-9]+$"}
+                uniqueItems: true
+          info_rules:
+            type: object
+            additionalProperties: false
+            required: [earlier_rule, rule_A, rule_B]
+            properties:
+              earlier_rule:
+                type: object
+                additionalProperties: false
+                required: [description, bp_share_column, bp_share_above]
+                properties:
+                  description: {type: string, minLength: 1}
+                  bp_share_column: {type: string, minLength: 1}
+                  bp_share_above: {type: number, exclusiveMinimum: 0, maximum: 1}
+              rule_A:
+                type: object
+                additionalProperties: false
+                required: [description, table, column, bp_share_above]
+                properties:
+                  description: {type: string, minLength: 1}
+                  table: {type: string, minLength: 1}
+                  column: {type: string, minLength: 1}
+                  bp_share_above: {type: number, exclusiveMinimum: 0, maximum: 1}
+              rule_B:
+                type: object
+                additionalProperties: false
+                required: [description, table, column]
+                properties:
+                  description: {type: string, minLength: 1}
+                  table: {type: string, minLength: 1}
+                  column: {type: string, minLength: 1}
+          per_bin_measures:
+            type: object
+            additionalProperties: false
+            required: [table, covered_share_column, ribosomal_fold_column, ribosomal_p_column]
+            properties:
+              table: {type: string, minLength: 1}
+              covered_share_column: {type: string, minLength: 1}
+              ribosomal_fold_column: {type: string, minLength: 1}
+              ribosomal_p_column: {type: string, minLength: 1}
+          info_columns:
+            type: array
+            items: {type: string, minLength: 1}
+            minItems: 1
+            uniqueItems: true
+      acquired_review:
+        type: object
+        additionalProperties: false
+        required: [table, exclude_without_confirmation, confirmed_exclusions]
+        properties:
+          table: {type: string, minLength: 1}
+          exclude_without_confirmation: {type: boolean, const: false}
+          confirmed_exclusions: {type: array, items: {type: string, minLength: 1}, uniqueItems: true}
+      public_bats:
+        type: object
+        additionalProperties: false
+        required: [contig_set, apply_blank_filter, read_only, results_dir, write_allowed]
+        properties:
+          contig_set: {type: string, const: B}
+          apply_blank_filter: {type: boolean, const: false}
+          read_only: {type: boolean, const: true}
+          results_dir: {type: string, minLength: 1}
+          write_allowed: {type: boolean, const: false}
+      panel_tiers:
+        type: array
+        minItems: 3
+        maxItems: 3
+        items:
+          type: object
+          additionalProperties: false
+          required: [tier_id, min_identity, min_query_cover, min_subject_cover, sensitivity_tier]
+          properties:
+            tier_id: {type: string, enum: [primary, sens60, sens40]}
+            min_identity: {type: number, exclusiveMinimum: 0, maximum: 100}
+            min_query_cover: {type: number, exclusiveMinimum: 0, maximum: 100}
+            min_subject_cover: {type: number, exclusiveMinimum: 0, maximum: 100}
+            sensitivity_tier: {type: boolean}
+      genus_groups:
+        type: object
+        additionalProperties: false
+        required: [ceiling, floor, strip_gtdb_suffix]
+        properties:
+          ceiling:
+            type: object
+            additionalProperties: false
+            required: [label, genera]
+            properties:
+              label: {type: string, minLength: 1}
+              genera:
+                type: array
+                items: {type: string, pattern: "^[A-Z][a-z]+$"}
+                minItems: 1
+                uniqueItems: true
+          floor:
+            type: object
+            additionalProperties: false
+            required: [label, genera, is_complement]
+            properties:
+              label: {type: string, minLength: 1}
+              genera: {type: array, items: {type: string, pattern: "^[A-Z][a-z]+$"}, uniqueItems: true}
+              is_complement: {type: boolean, const: true}
+          strip_gtdb_suffix: {type: boolean}
+      comparison:
+        type: object
+        additionalProperties: false
+        required: [unit, test, correction, correct_over, effect_size, samples, load_column,
+                   load_subsets]
+        properties:
+          unit: {type: string, const: animal}
+          test: {type: string, const: mann_whitney_u}
+          correction: {type: string, const: holm}
+          correct_over: {type: string, minLength: 1}
+          effect_size: {type: string, minLength: 1}
+          samples: {type: string, minLength: 1}
+          load_column: {type: string, minLength: 1}
+          load_subsets:
+            type: array
+            minItems: 3
+            maxItems: 3
+            items:
+              type: object
+              additionalProperties: false
+              required: [subset_id, min_cell_equivalents, label]
+              properties:
+                subset_id: {type: string, enum: [all, load80, load350]}
+                min_cell_equivalents: {type: ["number", "null"], minimum: 0}
+                label: {type: string, minLength: 1}
+      sample_blank_like:
+        type: object
+        additionalProperties: false
+        required: [table, flag_column, flag_is_membership, expected_flagged_animals,
+                   sequence_share_column, sequence_share_source]
+        properties:
+          table: {type: string, minLength: 1}
+          flag_column: {type: string, minLength: 1}
+          flag_is_membership: {type: boolean, const: true}
+          expected_flagged_animals: {type: integer, minimum: 0}
+          sequence_share_column: {type: string, minLength: 1}
+          sequence_share_source: {type: string, minLength: 1}
+  bin_habitat:
+    type: object
+    additionalProperties: false
+    required: [bin_table, bin_fasta, gtdb_table, min_ani, min_alignment_fraction, plant_flag_min_share,
+               plant_flag_min_relatives, pinned_tables, databases_yaml, erwiniaceae_key, reference_dirs,
+               ncbi_report_url, ncbi_batch_size, download_retries, download_pause_s, gtdb_metadata_url,
+               gtdb_metadata_sha256, groups, unknown_group, plant_group, host_group_order,
+               source_group_order, host_keywords, source_keywords]
+    properties:
+      bin_table: {type: string, minLength: 1}
+      bin_fasta: {type: string, minLength: 1}
+      gtdb_table: {type: string, minLength: 1}
+      min_ani: {type: number, minimum: 50, maximum: 100}
+      min_alignment_fraction: {type: number, minimum: 0, maximum: 100}
+      plant_flag_min_share: {type: number, exclusiveMinimum: 0, maximum: 1}
+      plant_flag_min_relatives: {type: integer, minimum: 1}
+      pinned_tables:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [path, accession_column, panel]
+          properties:
+            path: {type: string, minLength: 1}
+            accession_column: {type: string, minLength: 1}
+            panel: {type: string, minLength: 1}
+            base_url_column: {type: string, minLength: 1}
+            file_column: {type: string, minLength: 1}
+            sha256_column: {type: string, minLength: 1}
+      databases_yaml: {type: string, minLength: 1}
+      erwiniaceae_key: {type: string, minLength: 1}
+      reference_dirs: {type: array, minItems: 1, items: {type: string, minLength: 1}}
+      ncbi_report_url: {type: string, pattern: "^https://"}
+      ncbi_batch_size: {type: integer, minimum: 1, maximum: 1000}
+      download_retries: {type: integer, minimum: 1}
+      download_pause_s: {type: number, minimum: 0}
+      gtdb_metadata_url: {type: string, pattern: "^https://"}
+      gtdb_metadata_sha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+      groups: {type: array, minItems: 2, uniqueItems: true, items: {type: string, minLength: 1}}
+      unknown_group: {type: string, minLength: 1}
+      plant_group: {type: string, minLength: 1}
+      host_group_order: {type: array, minItems: 1, uniqueItems: true, items: {type: string, minLength: 1}}
+      source_group_order: {type: array, minItems: 1, uniqueItems: true, items: {type: string, minLength: 1}}
+      host_keywords:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: array, minItems: 1, uniqueItems: true, items: {type: string, minLength: 2}}
+      source_keywords:
+        type: object
+        minProperties: 1
+        additionalProperties: {type: array, minItems: 1, uniqueItems: true, items: {type: string, minLength: 2}}
+$defs:
+  s5_source:
+    type: object
+    additionalProperties: false
+    required: [database, tool]
+    properties:
+      database: {type: string, minLength: 1}
+      tool: {type: string, minLength: 1}
+  specialist_call:
+    type: object
+    additionalProperties: false
+    required: [functions, min_genes]
+    properties:
+      functions: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      min_genes: {type: integer, minimum: 1}
+      # Optional lower threshold, used only when one of these CAZy families is in the same bin.
+      support_families: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      min_genes_with_support: {type: integer, minimum: 1}
+    dependentRequired:
+      support_families: [min_genes_with_support]
+      min_genes_with_support: [support_families]
+  group_presence_rule:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      any_of: {type: array, items: {type: string, minLength: 1}, minItems: 1, uniqueItems: true}
+      min_of:
+        type: object
+        additionalProperties: false
+        required: [functions, min_functions]
+        properties:
+          functions: {type: array, items: {type: string, minLength: 1}, minItems: 2, uniqueItems: true}
+          min_functions: {type: integer, minimum: 1}
+  lens_filter_name:
+    type: string
+    enum: [all, commensal]
+  quality_class:
+    type: object
+    additionalProperties: false
+    required: [completeness, contamination]
+    properties:
+      completeness: {type: number, minimum: 0, maximum: 100}
+      contamination: {type: number, minimum: 0, maximum: 100}
+  mask_cutoffs:
+    type: object
+    additionalProperties: false
+    required: [min_identity, min_aligned_bp]
+    properties:
+      min_identity: {type: number, exclusiveMinimum: 0, maximum: 1}
+      min_aligned_bp: {type: integer, minimum: 1}
+  ko_routes:
+    type: object
+    minProperties: 1
+    additionalProperties: {type: array, items: {type: string, pattern: "^K[0-9]{5}$"}, minItems: 1, uniqueItems: true}
+  cazy_families:
+    type: array
+    items: {type: string, pattern: "^(GH|GT|PL|CE|AA|CBM)[0-9]+$"}
+    minItems: 1
+    uniqueItems: true
+  contig_length_tier:
+    type: object
+    additionalProperties: false
+    required: [min_bp, max_bp, partial_genes, label]
+    properties:
+      min_bp: {type: integer, minimum: 1}
+      max_bp: {type: ["integer", "null"], minimum: 1}
+      partial_genes: {type: boolean}
+      label: {type: string, minLength: 1}

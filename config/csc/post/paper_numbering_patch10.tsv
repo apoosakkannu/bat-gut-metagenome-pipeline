@@ -1,0 +1,13 @@
+# Supplementary numbering of the patch 10 tables (scripts/csc/post/rules/p10_excluded_bins.smk).
+#
+# Same layout and columns as config/csc/post/paper_numbering.tsv and paper_numbering_patch9.tsv, in a file of its own
+# because patch 10 adds new files only. `source` is the TSV under results/public_bats_csc/post/<set>/excluded_bins/;
+# post_excluded_bins_paper copies each row to excluded_bins/paper/<file name> beside the filtered copies of the
+# patch 6 and patch 9 tables. Additional file 13 is the first free number after patch 9's 12. Layout only: change the
+# numbers, labels and titles freely; nothing else reads them.
+item	kind	additional_file	number	title	source
+S13a	additional	13	S13a	Bins left out of the second paper by the leaving-out rules: sample, bin, taxon, rule, condition, GTDB classification, contigs and bases	excluded_bins.tsv
+S13b	additional	13	S13b	Bins, animals and contigs before and after leaving the bins out, in total and per diet group	bins_before_after.tsv
+S13c	additional	13	S13c	Taxa left out, with the table the decision comes from	excluded_taxa.tsv
+S13d	additional	13	S13d	Identical bins of one animal (counted once)	duplicate_bins.tsv
+S13e	additional	13	S13e	Contigs in no bin that Kraken2 places in a left-out taxon (kept; information only)	unbinned_excluded_taxa.tsv

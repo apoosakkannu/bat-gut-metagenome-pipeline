@@ -1,0 +1,148 @@
+marker	family_id	family	specific	role	reference_proteins
+hrcC	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcJ	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcN	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcQ	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcR	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcS	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcT	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcU	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrcV	t3ss_hrc	hrc type III secretion system core	no	marker	2
+hrpA	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	2
+hrpB	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpE	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpG	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpJ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpK	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpL	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpN	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	2
+hrpP	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpQ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpT	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpV	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpW	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+hrpZ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	yes	marker	1
+avrE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+dspE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	2
+dspF	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopA1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAA1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAB2	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAE1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAF1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAG1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAH1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAI1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAM1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopAS1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopB1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopD1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopE1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopF2	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopG1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopH1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopI1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopK1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopM1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopN1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopO1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopQ1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopR1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopT1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopU1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopW1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopX1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopY1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+hopZ1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	yes	marker	1
+amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsD	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	yes	marker	1
+pehA	pectinase	pectate lyase and polygalacturonase	no	marker	2
+pelB	pectinase	pectate lyase and polygalacturonase	no	marker	1
+lsc	levansucrase	levansucrase	no	marker	1
+iaaH	auxin	indole-3-acetic acid biosynthesis	yes	marker	1
+iaaM	auxin	indole-3-acetic acid biosynthesis	yes	marker	1
+hsvG	ppath	Pantoea agglomerans pPATH genes pthG and hsvG	yes	marker	1
+pthG	ppath	Pantoea agglomerans pPATH genes pthG and hsvG	yes	marker	1
+cfa1	coronatine	coronatine biosynthesis	yes	marker	1
+cfa2	coronatine	coronatine biosynthesis	yes	marker	1
+cfa3	coronatine	coronatine biosynthesis	yes	marker	1
+cfa4	coronatine	coronatine biosynthesis	yes	marker	1
+cfa5	coronatine	coronatine biosynthesis	yes	marker	1
+cfa6	coronatine	coronatine biosynthesis	yes	marker	1
+cfa7	coronatine	coronatine biosynthesis	yes	marker	1
+cfa8	coronatine	coronatine biosynthesis	yes	marker	1
+cfa9	coronatine	coronatine biosynthesis	yes	marker	1
+cfl	coronatine	coronatine biosynthesis	yes	marker	1
+cmaA	coronatine	coronatine biosynthesis	yes	marker	1
+cmaB	coronatine	coronatine biosynthesis	yes	marker	1
+cmaC	coronatine	coronatine biosynthesis	yes	marker	1
+cmaD	coronatine	coronatine biosynthesis	yes	marker	1
+cmaE	coronatine	coronatine biosynthesis	yes	marker	1
+cmaT	coronatine	coronatine biosynthesis	yes	marker	1
+cmaU	coronatine	coronatine biosynthesis	yes	marker	1
+corP	coronatine	coronatine biosynthesis	yes	marker	1
+corR	coronatine	coronatine biosynthesis	yes	marker	1
+corS	coronatine	coronatine biosynthesis	yes	marker	1
+salA	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrB1	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrB2	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrC	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrD	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrE	syringomycin	syringomycin biosynthesis	yes	marker	1
+syrP	syringomycin	syringomycin biosynthesis	yes	marker	1
+inaZ	ice_nucleation	ice nucleation protein	yes	marker	1
+hivirC	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+hivirD	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+hivirE	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+hivirF	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+hivirG	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+pepM	hivir	HiVir phosphonate cluster around pepM	no	marker	2
+ppd	hivir	HiVir phosphonate cluster around pepM	no	marker	1
+flhA	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+flhB	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliF	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliG	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliH	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliI	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliJ	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliM	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliN	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliP	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliQ	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+fliR	decoy_flagellar	Flagellar export apparatus and switch (decoy)	no	decoy	1
+wcaA	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wcaC	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wcaJ	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wcaL	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wza	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wzb	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+wzc	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	no	decoy	1
+invA	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+invC	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+invG	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+prgH	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+prgJ	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+prgK	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+spaP	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+spaQ	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+spaR	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+spaS	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	no	decoy	1
+ssaC	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	no	decoy	1
+ssaJ	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	no	decoy	1
+ssaN	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	no	decoy	1
+ssaV	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	no	decoy	1
+escC	decoy_lee	Escherichia coli LEE injectisome (decoy)	no	decoy	1
+escN	decoy_lee	Escherichia coli LEE injectisome (decoy)	no	decoy	1
+escV	decoy_lee	Escherichia coli LEE injectisome (decoy)	no	decoy	1

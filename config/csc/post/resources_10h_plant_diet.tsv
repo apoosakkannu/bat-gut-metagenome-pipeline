@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 10h; standard library only, on two login-node tables)
+post_plant_diet_10h	1	4	1

@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 21; skani on four bins + matplotlib (treeplot_python), small tables)
+post_figures_21	1	8	1

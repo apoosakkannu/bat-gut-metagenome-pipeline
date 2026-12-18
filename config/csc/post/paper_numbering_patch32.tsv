@@ -1,0 +1,6 @@
+# Supplementary numbering of patch 32 (scripts/csc/post/rules/p32_figure2.smk): the figure table of Figure 2
+# redrawn for the human-pathogen screen of patches 27 and 28 (Anbu, 2026-12-16). S12be follows patch 31's S12bd in
+# Additional file 12. `source` is under results/public_bats_csc/post/<set>/figures_32/.
+# Layout only: change the numbers, file labels and titles freely.
+item	kind	additional_file	number	title	source
+S12be	additional	12	S12be	The values plotted in Figure 2, one row per drawn mark. Panel A (row_type share): for each species drawn, its taxon number, host group and call (Table S12at), and per diet the animals of the diet, the carrier animals and the share in percent (Table S12au). Panel B: per diet and call the animals, median, first and third quartile, whisker ends (the most extreme value within 1.5 times the interquartile range), minimum and maximum of the box plot (row_type box, equal to Table S12av), the Kruskal-Wallis H, df, asymptotic p and Benjamini-Hochberg q of Table S12av (row_type test, with the q column named), and the number of species of each call in every animal (row_type animal), recomputed with the presence rule of Table S12an and checked against Table S12av	figure_2_data.tsv

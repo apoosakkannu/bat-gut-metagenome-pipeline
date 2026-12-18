@@ -1,0 +1,83 @@
+alias	path	state	rule	note
+S1	supplement/S1_samples_508_cleaned_v2.tsv	cleaned	blank_read_removal_cleaned_s1 (the _v2 file adds cell_equivalents_per_million_host_free_pairs, rule supplement_s1_s3f_s16)	"S1 on the blank-cleaned reads (cell equivalents, load tiers, host-free pairs after removal) with the 508 analysis bins; the text's ""S1b"""
+S1u	supplement/S1_samples_508_unfiltered.tsv	unfiltered	blank_read_removal_cleaned_s1	S1 before read-level blank removal
+S2	supplement/S2_raw_qc.tsv	cleaned	supplement_tables	raw read QC (no cleaning step applies)
+S3b	supplement/S3b_contig_domain.tsv	unfiltered	supplement_s3	Kraken2 domain of every contig >= 500 bp, no contig filter
+S3d	supplement/S3d_read_blank_removal_v2.tsv	cleaned	blank_read_removal_cleaned_s3	read-level blank removal per animal
+S3e	supplement/S3e_read_profiles_cleaned.tsv	cleaned	blank_read_removal_cleaned_s3	Kraken2 read profiles of the blank-cleaned reads
+DOM	docs/taxonomy_b_clean_density/domain_shares.tsv	cleaned	manuscript_step_taxonomy_b_clean_density (workflow/scripts/taxonomy_b_clean_density.py)	domain shares of set B by length class, B and B_clean_density columns
+T2N	docs/taxonomy_b_clean_density/table2_numbers.tsv	cleaned	manuscript_step_taxonomy_b_clean_density	Table 2 numbers, B and B_clean_density columns
+BRM_TAXA	results/blank_read_removal/all/taxa_losing_most.tsv	cleaned	blank_read_removal_report (workflow/scripts/blank_read_removal.py)	taxa losing the most read pairs in blank removal
+BRM_GUT	results/blank_read_removal/all/gut_taxa.tsv	cleaned	blank_read_removal_report (workflow/scripts/blank_read_removal.py)	named gut taxa in blank removal
+FIG2	results/manuscript/taxonomy_figure_blank_removed.tsv	cleaned	table1_fig1	Figure 2 data on the blank-cleaned reads
+S4	supplement/S4_bins_508.tsv	cleaned	bin_set_508	bins, 508 bacterial analysis bins
+T3	results/manuscript/table3_bin_taxonomy_508.tsv	cleaned	table3_508	Table 3
+TIPS	results/bin_phylogeny/bin_tips_508.tsv	cleaned	bin_phylogeny_select (508 overlay rebuild, bin_set_508)	bins drawn in the Figure 3 tree
+CL	results/bin_phylogeny/clusters_508.tsv	cleaned	bin_phylogeny_cluster (508 overlay rebuild, bin_set_508)	95% ANI species clusters of the tree bins
+ANN	supplement/S9_phylogeny/bin_phylogeny_annotation_508.tsv	cleaned	supplement_s9 (508 overlay rebuild, bin_set_508)	tips of the Figure 3 tree
+CHS	supplement/S9_phylogeny/cluster_host_summary_508.tsv	cleaned	supplement_s9 (508 overlay rebuild, bin_set_508)	clusters per host combination
+HS	supplement/S9_phylogeny/host_signal_508.tsv	cleaned	supplement_s9 (508 overlay rebuild, bin_set_508)	host signal on the tree
+PM	supplement/S9_phylogeny/permanova_508.tsv	cleaned	supplement_s9 (508 overlay rebuild, bin_set_508)	PERMANOVA on weighted UniFrac
+S5E	supplement/S5e_contig_marker_counts_final_cleaned.tsv	cleaned	blank_read_removal_cleaned_percell	contig marker counts per animal, B_clean_density, cleaned cell equivalents
+S5EG	supplement/S5e_contig_marker_counts_by_host_group_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	contig marker counts by host group, B_clean_density
+S5E_BY	docs/function_b_clean_density/s5e_marker_counts_by_animal.tsv	cleaned	function_b_clean_density (workflow/rules/set_b_clean_density.smk)	marker counts per animal, B and B_clean_density columns side by side
+S10C	supplement/S10c_contig_marker_comparisons_set_b_cleaned.tsv	cleaned	blank_read_removal_cleaned_s10	S10c rerun on the cleaned cell equivalents (version B_clean_density rows are the cleaned reference)
+S10G	supplement/S10g_nitrogen_recycling_cluster_comparisons_cleaned.tsv	cleaned	blank_read_removal_cleaned_s10	S10g on the cleaned cell equivalents
+UAC	results/uric_acid_cluster/clusters.tsv	cleaned	uric_acid_cluster_tables (workflow/rules/uric_acid_cluster.smk)	uric acid gene clusters on contigs
+UAC_BIN	results/uric_acid_cluster/cluster_by_bin.tsv	cleaned	uric_acid_cluster_tables (workflow/rules/uric_acid_cluster.smk)	uric acid gene clusters per bin
+S5A	supplement/S5a_bin_function_508.tsv	cleaned	bin_set_508	bin function, 508 bins
+T9	supplement/Table9_function_groups_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Table 9
+BSH	results/manuscript/binned_share_by_host_group_508.tsv	cleaned	binned_share_508	share of assembled bases in the analysis bins
+S11A	supplement/S11a_public_bat_samples.tsv	cleaned	supplement_s11	public bat samples (public run, read only)
+S11B	supplement/S11b_public_bat_bins.tsv	cleaned	supplement_s11	public bat bins (public run, read only)
+XCF	docs/cross_cohort_function/tests.tsv	cleaned	cross_cohort_function_tables (workflow/rules/cross_cohort_function.smk)	cross-cohort function tests (our animals with the 23 public bats)
+XCFM	docs/cross_cohort_function/group_medians.tsv	cleaned	cross_cohort_function_tables (workflow/rules/cross_cohort_function.smk)	cross-cohort function group medians
+T4	supplement/Table4_resistance_genes_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Table 4 at the final rules
+S10D	supplement/S10d_acquired_comparisons_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	S10d at the final rules
+S6B	supplement/S6b_read_supported_acquired_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	read-supported acquired calls
+S6E	supplement/S6e_bat_panel_origin_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	origin of the bat culture-panel calls
+RST	results/read_supported_taxonomy/summary.tsv	unfiltered	read_supported_taxonomy_tables	Kraken2 of the supporting reads (the reads themselves are unchanged by blank removal)
+CARD2	results/manuscript/card_acquired_v2_genes_508.tsv	cleaned	card_acquired_v2_tables (508 overlay rebuild, bin_set_508)	CARD acquired genes, 508 bins
+T6	supplement/Table6_virulence_lens_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Table 6 at the final rules
+T6V	supplement/Table6_vfdb_row_final.tsv	cleaned	manuscript_step_audit_followup_table6_vfdb	Table 6 VFDB row at the final rules
+S7C	supplement/S7c_lens_by_host_group_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	lens by host group at the final rules
+VFAM	docs/virulence_b_clean_density/families_by_host_group.tsv	cleaned	manuscript_step_virulence_b_clean_density	virulence families, B and B_clean_density columns
+S15	supplement/S15_pathogen_taxa_master.tsv	cleaned	pathogen_taxa_master	pathogen taxa master list
+T6B	supplement/Table6b_escherichia_bins_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Escherichia bins
+T6C	supplement/Table6c_campylobacter_bins_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Campylobacter bins
+T6D	supplement/Table6d_vibrio_bin_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	Vibrio cholerae bin
+ECA	docs/bat_ecoli_trio_ani/bin_vs_bin_ani.tsv	cleaned	none (workflow/scripts/bat_ecoli_trio_ani.py is committed but not wired into Snakemake)	ANI between the Escherichia bins
+ECR	docs/bat_ecoli_trio_ani/bin_vs_reference_ani.tsv	cleaned	none (workflow/scripts/bat_ecoli_trio_ani.py is committed but not wired into Snakemake)	ANI of the Escherichia bins to reference genomes
+S14	supplement/S14_pathogen_species_bins_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	pathogen species bins
+T8	results/manuscript/table8_selected_bins_508.tsv	cleaned	table8 (508 overlay rebuild, bin_set_508)	Table 8
+S7B	supplement/S7b_lens_by_bin_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	virulence lens flag per bin
+PMT	docs/plant_markers_b_clean_density/tier_summary.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	plant marker panels by tier, B and B_clean_density
+PMM	docs/plant_markers_b_clean_density/marker_summary.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	plant markers one row per marker
+PMF	docs/plant_markers_b_clean_density/family_summary.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	plant markers by family
+PMB	docs/plant_markers_b_clean_density/named_bins.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	the named plant-associated bins and their markers
+PMA	docs/plant_markers_b_clean_density/by_animal.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	plant markers per animal, both cohorts
+PMC	docs/plant_markers_b_clean_density/comparisons.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	plant marker group comparisons
+GT	docs/plant_marker_gene_trees/marker_summary.tsv	cleaned	none (docs/plant_marker_gene_trees/scripts/*.py are committed beside the tables but not wired into Snakemake)	marker gene trees, one row per marker
+GTN	docs/plant_marker_gene_trees/nearest_reference.tsv	cleaned	none (docs/plant_marker_gene_trees/scripts/*.py are committed beside the tables but not wired into Snakemake)	nearest reference of every tree sequence
+GTD	docs/plant_marker_gene_trees/bat_diet_comparison.tsv	cleaned	none (docs/plant_marker_gene_trees/scripts/*.py are committed beside the tables but not wired into Snakemake)	marker identity by bat diet
+SSB	docs/strain_sharing_public_bats_23/bins_selected.tsv	cleaned	strain_sharing_public_bats_23 (docs/strain_sharing_public_bats_23/build_tables.py, not wired into Snakemake)	genomes compared for strain sharing (34 bins, 14 public bins, 11 controls)
+SSP	docs/strain_sharing_public_bats_23/ani_pairs.tsv	cleaned	strain_sharing_public_bats_23 (docs/strain_sharing_public_bats_23/build_tables.py, not wired into Snakemake)	ANI of every compared pair
+SSL	docs/strain_sharing_public_bats_23/lineage_sharing_99.tsv	cleaned	strain_sharing_public_bats_23 (docs/strain_sharing_public_bats_23/build_tables.py, not wired into Snakemake)	lineages shared at 99% ANI
+AMS	docs/plant_markers_b_clean_density/amylovoran_by_bin.tsv	cleaned	none (workflow/scripts/plant_markers_b_clean_density.py is committed but not wired into Snakemake)	amylovoran operon per bin
+T7B	results/manuscript/table7b_pananatis_13_1.tsv	cleaned	table7b	Pantoea ananatis in bat 13_1
+ERW	results/erwiniaceae/ams_genes_per_sample.tsv	cleaned	erwiniaceae_ams_sample_table	amylovoran genes per sample
+S8A	supplement/S8a_acquired_three_levels_final.tsv	cleaned	manuscript_step_audit_followup_final_tables	acquired genes at three levels, per animal
+CARDA	results/manuscript/card_acquired_by_animal_508.tsv	cleaned	card_acquired_tables (508 overlay rebuild, bin_set_508)	CARD-only acquired carriers per animal
+NOTE1	results/manuscript_text_numbers/supplementary_note_1.tsv	cleaned	manuscript_text_numbers_extra_tables	new: every Supplementary Note 1 number
+HUNT	results/manuscript_text_numbers/hunted_vs_live_caught.tsv	cleaned	manuscript_text_numbers_extra_tables	new: hunted against live-caught mallards
+V5A	results/manuscript/acquired_v5_animal_genes_508.tsv	cleaned	acquired_genes_v5 (508 overlay rebuild, bin_set_508)	acquired v5 calls per animal
+INT	results/escherichia_pathotype/intimin.tsv	n/a	escherichia_pathotype (committed in dc51738)	intimin typing, 3' variable region
+S7E	supplement/S7e_plant_taxa_bin_screen_508.tsv	cleaned	bin_set_508	plant-taxa bin screen, skani and ANIb
+LTS	docs/plant_markers_loose_tier/loose_tier_summary.tsv	cleaned	plant_markers_loose_tier (workflow/rules/plant_markers_loose_tier.smk, dc51738; committed copy under docs/)	loose-cover tier summary, versions B and B_clean_density
+LTG	docs/plant_markers_loose_tier/loose_tier_genes.tsv	cleaned	plant_markers_loose_tier (workflow/rules/plant_markers_loose_tier.smk, dc51738; committed copy under docs/)	every accepted loose-tier marker gene
+LTB	docs/plant_markers_loose_tier/loose_tier_by_bin_marker.tsv	cleaned	plant_markers_loose_tier (workflow/rules/plant_markers_loose_tier.smk, dc51738; committed copy under docs/)	per bin and marker
+LTD	docs/plant_markers_loose_tier/loose_tier_decoy_losses.tsv	unfiltered	plant_markers_loose_tier (workflow/rules/plant_markers_loose_tier.smk, dc51738; committed copy under docs/)	decoy losses
+LTP	docs/plant_markers_loose_tier/loose_tier_panel.tsv	n/a	plant_markers_loose_tier (workflow/rules/plant_markers_loose_tier.smk, dc51738; committed copy under docs/)	the plant-pathogen panel
+PBT	results/public_bat_plant_markers_23/tier_summary.tsv	unfiltered	public_bat_plant_markers_23 (run unchanged, read only)	public-bat tiers
+PBC	results/public_bat_plant_markers_23/comparisons.tsv	unfiltered	public_bat_plant_markers_23 (run unchanged, read only)	diet comparisons
+PBS	results/public_bat_plant_markers_23/markers_by_sample.tsv	unfiltered	public_bat_plant_markers_23 (run unchanged, read only)	public-bat markers per sample

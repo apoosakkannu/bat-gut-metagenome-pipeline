@@ -1,0 +1,11 @@
+# Stage 3l binning pilot: metaWRAP bin_refinement (CheckM 1.0.12 + pplacer). Solve needs flexible channel priority
+# (old python 2.7 builds); libidn2 pinned to an older build for the 7-day package-age gate.
+name: metawrap
+channels:
+  - bioconda
+  - conda-forge
+  - nodefaults
+dependencies:
+  - metawrap-refinement==1.3.0=hdfd78af_3
+  - libidn2==2.3.8=hfac485b_1
+  - time==1.10

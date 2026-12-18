@@ -1,0 +1,34 @@
+# E. coli pathotype markers of the second paper (patch 8, scripts/csc/post/pathotype.py).
+#
+# `match` is a Python regular expression tested against the gene symbol case-insensitively and fully (re.fullmatch),
+# because the five virulence sources spell the same gene differently:
+#   vfdb / ecoli_vf      the plain symbol, `eae`, `papC`, `iucC`
+#   victors              capitalised, `Hlya`, `Ibea`, `Iuca`, `Iuta` (results/manuscript/virulence_families.tsv)
+#   virulencefinder      subtyped or allele-suffixed, `eae-a01-alpha_1`, `papA_F19`, `papA_fteA_F10`
+#   phibase              the protein identifier, which carries no gene symbol, so PHI-base never sets a marker here
+# Patterns are therefore anchored on purpose: `eae` must not match `eaeH` (a separate adhesin, present in this data)
+# and `ibeA` must not match `ibeB` / `ibeC`.
+#
+# `system` groups markers that the ExPEC rule counts once (decision of 11 December: two distinct systems, with the
+# aerobactin genes iucA-iucD and iutA counted as one system). `marker` is the name used in the output columns;
+# several rows may share a marker.
+marker	system	role	match	note
+stx1	stx	stec	stx1[ab]?(-.+)?	Shiga toxin 1, holotoxin or either subunit; a subtype suffix is tolerated
+stx2	stx	stec	stx2[a-g]?[ab]?(-.+)?	Shiga toxin 2, holotoxin, subunit or subtype
+eae	eae	attaching_effacing	eae(-.+)?	intimin, LEE5; the VirulenceFinder entries carry the subtype, `eae-a01-alpha_1`. Not eaeH.
+bfpA	bfp	epec	bfpA	bundle-forming pilus structural subunit, the typical-EPEC plasmid marker
+elt	lt	etec	elt[ab]	heat-labile enterotoxin subunit
+est	st	etec	est[ai][ab]?|estII|sta1|stb	heat-stable enterotoxin (STa / STb); the symbols differ between databases
+aggR	aggR	eaec	aggR	AggR, the master regulator of the typical EAEC plasmid
+aap	aap_aai_aat	eaec	aap	dispersin; added for this patch (11 December)
+aaiC	aap_aai_aat	eaec	aaiC	type VI secretion of the EAEC chromosomal island
+aatA	aap_aai_aat	eaec	aatA	dispersin transporter. An unrelated avian adhesin is also called aatA, so this marker alone is not EAEC.
+ipaH	ipaH	eiec	ipaH[0-9._]*	invasion plasmid antigen H family, EIEC and Shigella
+pap	pap	expec	pap[a-k](_.+)?	P fimbria; `papA_F19`, `papA_fteA_F10` are VirulenceFinder allele names
+sfa_foc	sfa_foc_afa_dra	expec	sfa[a-z]|foc[a-z]	S and F1C fimbriae; focG added for this patch (11 December)
+afa_dra	sfa_foc_afa_dra	expec	afa[a-z][0-9]?|dra[a-ep]|daa[a-z]	Afa/Dr adhesins, the same fimbrial system group as sfa/foc
+iuc	aerobactin	expec	iuc[a-d]	aerobactin biosynthesis
+iutA	aerobactin	expec	iutA	ferric aerobactin receptor; one locus with iucA-iucD, so one system
+ibeA	ibeA	expec	ibeA	invasion of brain endothelium. Not ibeB or ibeC.
+hlyA	hly_cnf	expec	hlyA	alpha-haemolysin. The Enterococcus hyaluronidase `hylA` is a different gene and does not match.
+cnf	hly_cnf	expec	cnf[12]	cytotoxic necrotising factor

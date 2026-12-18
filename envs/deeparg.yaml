@@ -1,0 +1,7 @@
+name: deeparg
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - deeparg==1.0.4

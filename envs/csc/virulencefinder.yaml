@@ -1,0 +1,12 @@
+# CSC route (Anbu 2026-12-04): CGE VirulenceFinder, the fifth virulence database (contig screens, no read screen).
+# Built on Roihu by Anbu on 2026-12-04 (3.2.1; its lock envs/csc/virulencefinder.linux-64.pin.txt is still to be committed). VirulenceFinder is a
+# Python module here: scripts/csc/run_virulencefinder.sh starts `bin/python -m virulencefinder ... -b bin/blastn`.
+# BLAST+ pinned to 2.17.0 = the route's BLAST module and the stand-in check.
+name: csc_virulencefinder
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - virulencefinder==3.2.1
+  - blast==2.17.0

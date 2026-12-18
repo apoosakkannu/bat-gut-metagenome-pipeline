@@ -1,0 +1,10 @@
+# Tables of the second paper replaced by patch 33's combined human-pathogen list (Anbu, 2026-12-16). The patches
+# that write them still run (patch 33 reads them), but scripts/csc/post/make_manuscript_folder.sh does not copy a
+# table listed here into the manuscript folder, so the paper holds one human classification. Figure 2 is patch 33's.
+additional_file	number	numbered_in	replaced_by	why
+12	S12ao	paper_numbering_patch26.tsv	S12bf	the Bartlett species and their diet test; S12bf holds every listed species with its list status, list names and the same test, on the combined call
+12	S12ap	paper_numbering_patch26.tsv	S12bg	established and putative listed species per animal; S12bg counts established and emerging species of the combined list
+12	S12at	paper_numbering_patch27.tsv	S12bh	S12bh is S12at without its human rows (the animal and plant rows byte for byte); the human screen call, papers and PMIDs are columns of S12bf
+12	S12au	paper_numbering_patch27.tsv	S12bi	S12bi is S12au without its human rows; the human species and their diet test are in S12bf; only the BH q of the animal and plant rows changes
+12	S12av	paper_numbering_patch27.tsv	S12bj	S12bj is S12av without its two human counts; the human counts are in S12bg; only the BH q changes
+12	S12be	paper_numbering_patch32.tsv	S12bk	the figure table of Figure 2, redrawn on the combined list

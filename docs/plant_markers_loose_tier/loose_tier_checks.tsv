@@ -1,0 +1,3 @@
+check	got	expected	result
+plant_pathogen B/primary at the published 40/50/50: marker genes	713	713	PASS
+plant_pathogen B/primary at the published 40/50/50: markers found	52	52	PASS

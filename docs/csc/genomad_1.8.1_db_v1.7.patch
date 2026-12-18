@@ -1,0 +1,767 @@
+diff --git a/config/csc/csc.yaml b/config/csc/csc.yaml
+index 432e99f5d422635e0fa0b72226ff78b72bf304db..c47dcc9a82b95bc93cb065c9969fa76744156287 100644
+--- a/config/csc/csc.yaml
++++ b/config/csc/csc.yaml
+@@ -143,7 +143,7 @@ assembly:
+   # Relative paths follow databases_dir (screens patch, docs/csc/screens_for_public_bats.patch).
+   blast_databases:
+     megares4: megares/blast/megares_v4.00
+-  genomad_db: genomad_db_v1.9/genomad_db
++  genomad_db: genomad_db_v1.7/genomad_db
+ csc_host:
+   # false = the run without host removal (test plan); the runtime file sets it.
+   enabled: true
+diff --git a/config/csc/databases_csc.yaml b/config/csc/databases_csc.yaml
+index b7fd4f73d2fe2d729a096f21ec738389ccdc46d4..10a24876bb3d1e9d33803246f852606e187b75b7 100644
+--- a/config/csc/databases_csc.yaml
++++ b/config/csc/databases_csc.yaml
+@@ -135,16 +135,20 @@ downloads:
+     table_sha256: ddef5db169a91a432831f51a88b1042209ee46717e39546a6258399496d32ffc
+     route: download
+     downloaded: null
+-  genomad_db_v1.9:
+-    version: 1.9 (for geNomad 1.10-1.13)
+-    source: https://portal.nersc.gov/genomad/__data__/genomad_db_v1.9.tar.gz
+-    source_size_bytes: 842023773
+-    source_sha256: 47a54faa9584422d6ea1328550d0c78d5fc9ac82ddd1ca9532c1ed365c8e572c
+-    # In place on Roihu (Anbu 2026-12-04): version.txt 1.9, 27 files, 1,471,630,421 bytes unpacked.
++  genomad_db_v1.7:
++    # Fallback of docs/csc/genomad_1.8.1_db_v1.7.patch: the base pipeline's geNomad 1.8.1 with its database v1.7.
++    # The packed size was not recorded in the base pipeline (it used `genomad download-database`); the check is on
++    # the unpacked folder instead, against the workstation copy (birds-bat-s3c-1117/db/genomad_db, 2026-11-17):
++    # 27 regular files (+ 8 symlinks), 1,467,872,536 bytes, folder digest below.
++    version: 1.7 (for geNomad 1.8, as in the base pipeline)
++    source: https://portal.nersc.gov/genomad/__data__/genomad_db_v1.7.tar.gz
++    source_size_bytes: null
++    source_sha256: null
+     unpacked_files: 27
+-    unpacked_bytes: 1471630421
++    unpacked_bytes: 1467872536
++    folder_digest_sha256: 8bd0e9ab00f7659df414e59874bf35ef1f82bfbe7b67c874d035334bfde26ac6
+     route: download
+-    downloaded: 2026-12-04
++    downloaded: null
+ host_genomes:
+   # Host read removal (scripts/csc/rules/host_removal.smk); approved by Anbu 2026-12-03. Full table with closeness,
+   # NCBI names and alternatives: docs/csc/host_genomes.tsv. Downloaded by `setup_databases.sh host_genomes` into
+diff --git a/docs/csc/methods_software.md b/docs/csc/methods_software.md
+index ee4e6cd98f77ac65d250c87015b9047c7d36fcb6..03afd6a757b3be4f5cd7154ec42df3afbf8ff208 100644
+--- a/docs/csc/methods_software.md
++++ b/docs/csc/methods_software.md
+@@ -41,12 +41,12 @@ runs. Base pipeline = `supplement/S12_tools_databases.tsv`.
+ | ABRicate | 1.4.0 | `abricate` | resistance and virulence screens | 1.4.0 |
+ | KMA | 1.7.1 (bioconda `kma-1.7.1-h118bc1c_0`; Roihu lock, 5 packages) | `kma` | read-based screens (ResFinder and the other KMA databases) | 1.4.15 |
+ | RGI | 6.0.3 (bioconda pyha8f3691_1; Python 3.7.8, its own DIAMOND 0.8.36, BLAST 2.16.0, Prodigal 2.6.3) | `rgi` = the base pipeline's lock `envs/rgi.linux-64.pin.txt` as it is | CARD screen, CARD 4.0.2 (`rgi load --local`) | 6.0.3, same lock, CARD 4.0.2 |
+-| geNomad | 1.13.0 (bioconda `genomad-1.13.0-pyhdfd78af_0`; Python 3.12.13 `hd63d673_0_cpython`, MMseqs2 18.8cc5c, Keras 3.11.2, TensorFlow 2.17.0 cpu, aragorn 1.2.41, pyrodigal 3.7.1; Roihu lock, 140 packages), database v1.9. On trial: RAE_8 first; fallback 1.8.1 + v1.7 (`docs/csc/genomad_1.8.1_db_v1.7.patch`) | `genomad` | plasmid and virus labels | 1.8.1 (Python 3.11.9, MMseqs2 14.7e284, Keras 2.15.0), database v1.7 |
++| geNomad | 1.8.1 (bioconda `genomad-1.8.1-pyhdfd78af_0`; Python 3.11.9, MMseqs2 14.7e284, Keras 2.15.0), database v1.7 | `genomad` = the base pipeline's lock `envs/genomad.linux-64.pin.txt` as it is | plasmid and virus labels | 1.8.1, same lock, database v1.7 |
+ | ARGs-OAP | 3.2.4 (bioconda `args_oap-3.2.4-pyhdfd78af_0`; Python 3.14.10, its own DIAMOND 2.1.10, BWA 0.7.19, SAMtools 1.25, BLAST 2.17.0) with its bundled SARG, structure files and ko30 | `args_oap` = the base pipeline's lock `envs/args_oap.linux-64.pin.txt` as it is | read-based ARG screen, SARG | 3.2.4, same lock, same SARG (sha256 checked at setup) |
+ 
+-Differences from the base pipeline among these environments: MetaBAT2 (2.17 -> 2.18), KMA (1.4.15 -> 1.7.1) and
+-geNomad (1.8.1 -> 1.13.0, database v1.7 -> v1.9). Unchanged: Snakemake, MaxBin2, metaWRAP-refinement, Pyrodigal,
+-AMRFinderPlus, ABRicate, RGI and ARGs-OAP (ARGs-OAP pinned to 3.2.4 on 2026-12-03 so that its results stay comparable).
++Differences from the base pipeline among these environments: MetaBAT2 (2.17 -> 2.18) and KMA (1.4.15 -> 1.7.1).
++Unchanged: Snakemake, MaxBin2, metaWRAP-refinement, Pyrodigal, AMRFinderPlus, ABRicate, RGI, geNomad (1.8.1, database
++v1.7, after the RAE_8 test) and ARGs-OAP (ARGs-OAP pinned to 3.2.4 on 2026-12-03 so that its results stay comparable).
+ 
+ ## Methods sentence (draft)
+ 
+@@ -55,5 +55,5 @@ reads with Bowtie2 2.5.4 and SAMtools 1.24, and assembled with MEGAHIT 1.2.9; co
+ 2.17.2 (PlusPF database of 2026-02-26). Contigs were binned with MetaBAT2 2.18, MaxBin2 2.2.7 and CONCOCT 1.1.0, refined with metaWRAP 1.3.0, and
+ the bins were assessed with CheckM2 1.1.0 and classified with GTDB-Tk 2.7.2 (GTDB release 232). Screens used BLAST+
+ 2.17.0, DIAMOND 2.2.5, Prodigal 2.6.3, Pyrodigal 3.7.1, HMMER 3.4, SeqKit 2.13.0, eggNOG-mapper 2.1.15,
+-AMRFinderPlus 4.2.7, ABRicate 1.4.0, KMA 1.7.1, RGI 6.0.3 (CARD 4.0.2), geNomad 1.13.0 (database v1.9) and ARGs-OAP 3.2.4. The workflow ran with
++AMRFinderPlus 4.2.7, ABRicate 1.4.0, KMA 1.7.1, RGI 6.0.3 (CARD 4.0.2), geNomad 1.8.1 (database v1.7) and ARGs-OAP 3.2.4. The workflow ran with
+ Snakemake 8.30.0 on CSC's Roihu supercomputer (CSC modules of bio-apps/v202603 and Tykky 0.6.0 environments).
+diff --git a/docs/csc/nathusius_differences.md b/docs/csc/nathusius_differences.md
+index 7d1b36592c0546bf7329481505fe893f570d7ea9..de069662ca8ad17e543582f1438534e7debaaa7a 100644
+--- a/docs/csc/nathusius_differences.md
++++ b/docs/csc/nathusius_differences.md
+@@ -19,14 +19,13 @@ versions confirmed on Roihu by Anbu, 2026-12-03; `config/csc/tool_modules.tsv`,
+ | Bin quality | CheckM2 1.0.2, database v2 (uniref100.KO.1.dmnd, sha256 aff3badc...) | CheckM2 1.1.0, database v3 (CSC copy, sha256 1b86ef3e...) |
+ | Bin taxonomy | GTDB-Tk 2.4.1, GTDB release 220 | GTDB-Tk 2.7.2 (py-gtdbtk module), GTDB release 232, once over all bins of the set |
+ | Read-based ARG screen | ARGs-OAP 3.2.4 (SARG of the 3.2.4 package) | ARGs-OAP 3.2.4, the base pipeline's lock and SARG (sha256 checked); not 4.0.0 (Anbu, 2026-12-03) |
+-| Plasmid / virus labels of contigs | geNomad 1.8.1, database v1.7 | geNomad 1.13.0, database v1.9 (on trial, RAE_8 first; fallback to 1.8.1 + v1.7) |
++| Plasmid / virus labels of contigs | geNomad 1.8.1, database v1.7 | same: geNomad 1.8.1, database v1.7 (base pipeline's lock; 1.13.0 + v1.9 failed the RAE_8 check) |
+ | Workflow | Snakemake 8.30.0, conda environments | Snakemake 8.30.0 (Tykky), CSC modules + Tykky, one Slurm job per sample |
+ 
+ For the Methods, in short: the Nathusius' bats were re-processed from the SRA reads with the same route and versions as
+ the public bats (above), so their numbers differ from the base pipeline through the host index (species-specific,
+ unmasked), the assembly settings (meta-large, 200 bp), CheckM2 1.1.0 with database v3, GTDB-Tk 2.7.2 with R232, and
+-MetaBAT2 2.18 (tagged release, Bioconda) instead of 2.17, geNomad 1.13.0 with database v1.9 instead of 1.8.1 with v1.7
+-(if kept after the RAE_8 test), KMA 1.7.1 instead of 1.4.15, and the version changes of fastp (0.24.0 -> 1.3.6),
++MetaBAT2 2.18 (tagged release, Bioconda) instead of 2.17, KMA 1.7.1 instead of 1.4.15, and the version changes of fastp (0.24.0 -> 1.3.6),
+ SAMtools (1.21 -> 1.24), Kraken2 (2.1.3 -> 2.17.2) with the PlusPF database instead of Standard-16 (contig labels of
+ fungi and protists become possible), and the SRA download with sra-tools 3.3.0 (the public bats used
+ 3.1.1).
+diff --git a/envs/csc/genomad.linux-64.pin.txt b/envs/csc/genomad.linux-64.pin.txt
+index 231593b2f8178097b091021563962cdbd085e9dc..c4f394aa9742c064090bcab8b77ce52e3e1e6c70 100644
+--- a/envs/csc/genomad.linux-64.pin.txt
++++ b/envs/csc/genomad.linux-64.pin.txt
+@@ -1,305 +1,168 @@
+-# Explicit lock exported by scripts/csc/lock_aged.py (package-age gate: no package younger than 7 days)
++# Explicit lock exported by workflow/scripts/lock_envs.py
+ # source: genomad.yaml
+-# solved_utc: 2026-12-03T21:23:58Z; cutoff: uploaded before 2026-11-26T21:23:58Z
+-# platform: linux-64; rounds: 3
+-# pin: libzlib<1.3.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.3.2 hc0fcb76_4 (0.2 d))
+-# pin: zlib<1.3.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.3.2 hc0fcb76_4 (0.2 d))
+-# pin: aws-c-common<1.0.7  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.0.7 hebe6cf0_0 (0.9 d))
+-# pin: libdeflate<1.27  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.27 h3e2fecd_0 (2.4 d))
+-# pin: libpython<3.13.18  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.13.18 hd51c5da_101_cp313 (6.7 d))
+-# pin: libfreetype6<2.15.0  (relaxed: the exact pin made the solve impossible; the newest solve had picked 2.15.0 h5e6c136_0 (1.1 d))
+-# pin: libssh2<1.11.1  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.11.1 h6154650_2 (2.1 d))
+-# pin: libxgboost<3.4.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.4.2 cpu_hcb71bd3_1 (0.1 d))
+-# pin: aws-c-io<1.1.3  (relaxed: the exact pin made the solve impossible; the newest solve had picked 1.1.3 hb517676_0 (0.9 d))
+-# pin: libfreetype<2.15.0  (relaxed: the exact pin made the solve impossible; the newest solve had picked 2.15.0 ha770c72_0 (1.1 d))
+-# pin: libtiff<4.7.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 4.7.2 h57b6509_4 (1.9 d))
+-# pin: python<3.13.18  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.13.18 hf47f18c_101_cp313 (6.7 d))
+-# pin: cpython<3.13.18  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.13.18 py313hd8ed1ab_101 (6.7 d))
+-# pin: llvmlite<0.50.0  (relaxed: the exact pin made the solve impossible; the newest solve had picked 0.50.0 py313h7be33de_2 (3.3 d))
+-# pin: narwhals<2.30.0  (relaxed: the exact pin made the solve impossible; the newest solve had picked 2.30.0 pyh5ded981_0 (3.1 d))
+-# pin: pip<26.3  (relaxed: the exact pin made the solve impossible; the newest solve had picked 26.3 pyh145f28c_0 (1.0 d))
+-# pin: python-crfsuite<0.9.12  (relaxed: the exact pin made the solve impossible; the newest solve had picked 0.9.12 py313h901f96d_2 (6.2 d))
+-# pin: python-gil<3.13.18  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.13.18 h4df99d1_101 (6.7 d))
+-# pin: py-xgboost<3.4.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.4.2 cpu_pyh718b53a_1 (0.1 d))
+-# pin: xgboost<3.4.2  (relaxed: the exact pin made the solve impossible; the newest solve had picked 3.4.2 cpu_pyhb39878e_1 (0.1 d))
++# solved_utc: 2026-11-16T09:33:25Z
++# platform: linux-64
+ @EXPLICIT
+-# _openmp_mutex 4.5 20_gnu age_days=293.9
++https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda#3fd02989038a1e1cee627c14c2d73f29
++https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda#e82d33173910cc8da8da4e51d732ff3e
++https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda#d904c7ddd95e026254b4b80808ee9e12
++https://conda.anaconda.org/conda-forge/noarch/python_abi-3.11-9_cp311.conda#18e91a03be08122180f208723e42a52e
++https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda#abccc3810d2b97e570dee487f2b46e38
+ https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#a9f577daf3de00bca7c3c76c0ecbd1de
+-# _python_abi3_support 1.0 hd8ed1ab_3 age_days=140.2
+-https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda#3845f3d75991bae0fb90884662f4327c
+-# absl-py 2.5.1 pyh5ded981_0 age_days=52.3
+-https://conda.anaconda.org/conda-forge/noarch/absl-py-2.5.1-pyh5ded981_0.conda#d109f9e8818dc94d2e42e3044a048aff
+-# aragorn 1.2.41 h7b50bb2_5 age_days=646.2
++https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#735629b400b70eeab21a2ba8f5b1c2ce
+ https://conda.anaconda.org/bioconda/linux-64/aragorn-1.2.41-h7b50bb2_5.tar.bz2#4d61210644f1e9a1f5cb97fc35d8018a
+-# archspec 0.2.6 pyhd8ed1ab_0 age_days=63.2
+-https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.6-pyhd8ed1ab_0.conda#220aede804de4d19b044897a7e1598ce
+-# aria2 1.37.0 hbc8128a_2 age_days=896.9
+-https://conda.anaconda.org/conda-forge/linux-64/aria2-1.37.0-hbc8128a_2.conda#03b8874fa70df577f3eee53085d025cf
+-# astunparse 1.6.3 pyhd8ed1ab_3 age_days=695.4
+-https://conda.anaconda.org/conda-forge/noarch/astunparse-1.6.3-pyhd8ed1ab_3.conda#d3f195dfdbbf736e4ec178bbec2a975c
+-# aws-c-cal 1.0.0 hcf7459e_1 age_days=62.3
+-https://conda.anaconda.org/conda-forge/linux-64/aws-c-cal-1.0.0-hcf7459e_1.conda#2009b71b358163738f339c76640b512c
+-# aws-c-common 1.0.6 hebe6cf0_0 age_days=12.7
+-https://conda.anaconda.org/conda-forge/linux-64/aws-c-common-1.0.6-hebe6cf0_0.conda#963e7f5baa8ddad3526fc338e1cb0e8d
+-# aws-c-io 1.1.2 hb517676_2 age_days=10.1
+-https://conda.anaconda.org/conda-forge/linux-64/aws-c-io-1.1.2-hb517676_2.conda#2fb9f06e3a574afc75ea94023cd91d7d
+-# bzip2 1.0.8 hda65f42_10 age_days=120.7
+ https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda#e675fabcf81499adc7edf58124fb1e01
+-# c-ares 1.34.9 hebe6cf0_0 age_days=44.3
+ https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda#78b505af04bf7a87ca957ef0cb5946f5
+-# ca-certificates 2026.11.20 hbd8a1cb_0 age_days=12.7
+-https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#05f63e1cbcb57e737619f989a2b8c8b3
+-# cached-property 2.0.1 pyhcf101f3_0 age_days=100.2
+-https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda#70e764e549c6c25de5e429d6e4a28b39
+-# cached_property 2.0.1 pyhcf101f3_0 age_days=100.2
+-https://conda.anaconda.org/conda-forge/noarch/cached_property-2.0.1-pyhcf101f3_0.conda#256d863ded0f79464391a075944d24a6
+-# certifi 2026.11.20 pyhd8ed1ab_0 age_days=12.5
+-https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda#b2f5cabdd5426f1f88a3efe00cde8909
+-# charset-normalizer 3.5.3 h1114479_0 age_days=10.4
+-https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.3-h1114479_0.conda#75cade43c8565442523b42bd3c1f99bd
+-# click 8.5.1 pyh5ded981_0 age_days=26.5
+-https://conda.anaconda.org/conda-forge/noarch/click-8.5.1-pyh5ded981_0.conda#d996564510ceb5744c225b93891316dc
+-# cloudpickle 3.1.3 pyh5ded981_0 age_days=13.5
+-https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.3-pyh5ded981_0.conda#ace8fcab8fce1b26619fdfaaf0864512
+-# cpython 3.12.16 py312hd8ed1ab_0 age_days=38.4
+-https://conda.anaconda.org/conda-forge/noarch/cpython-3.12.16-py312hd8ed1ab_0.conda#43352168a612c5c29c468bbd46ebdfa6
+-# flatbuffers 24.3.25 h59595ed_0 age_days=982.2
+-https://conda.anaconda.org/conda-forge/linux-64/flatbuffers-24.3.25-h59595ed_0.conda#2941a8c4e4871cdfa738c8c1a7611533
+-# gast 0.7.0 pyhd8ed1ab_0 age_days=368.4
+-https://conda.anaconda.org/conda-forge/noarch/gast-0.7.0-pyhd8ed1ab_0.conda#377a825d91b5d6fcc0e6cdb98bbe9799
+-# gawk 5.4.2 h3da4d68_0 age_days=10.2
+-https://conda.anaconda.org/conda-forge/linux-64/gawk-5.4.2-h3da4d68_0.conda#c647b9f35daa207b46d57abeb11b393b
+-# genomad 1.13.0 pyhdfd78af_0 age_days=50.7
+-https://conda.anaconda.org/bioconda/noarch/genomad-1.13.0-pyhdfd78af_0.conda#9fc495de30b2ce76a65f859351a95fb1
+-# giflib 5.2.2 ha257d8a_1 age_days=134.7
+ https://conda.anaconda.org/conda-forge/linux-64/giflib-5.2.2-ha257d8a_1.conda#bd7c3a8586ed0101f094962100d30a63
+-# gmp 6.3.0 hfd2156b_3 age_days=112.3
+-https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda#576e32739f323438bf69ab006c21be7b
+-# google-pasta 0.2.0 pyhd8ed1ab_2 age_days=723.2
+-https://conda.anaconda.org/conda-forge/noarch/google-pasta-0.2.0-pyhd8ed1ab_2.conda#005b9749218cb8c9e94ac2a77ca3c8c0
+-# grpcio 1.65.5 py312h374181b_0 age_days=800.1
+-https://conda.anaconda.org/conda-forge/linux-64/grpcio-1.65.5-py312h374181b_0.conda#f2d4f1b911cce3eb0c7d73eab80a3ba6
+-# h5py 3.13.0 nompi_py312hedeef09_100 age_days=652.6
+-https://conda.anaconda.org/conda-forge/linux-64/h5py-3.13.0-nompi_py312hedeef09_100.conda#ed73cf6f5e1ce5e823e6efcf54cbdc51
+-# hdf5 1.14.3 nompi_h2d575fe_108 age_days=725.3
+-https://conda.anaconda.org/conda-forge/linux-64/hdf5-1.14.3-nompi_h2d575fe_108.conda#b74598031529dafb2a66f9e90f26f2dc
+-# icu 75.1 he02047a_0 age_days=873.6
+-https://conda.anaconda.org/conda-forge/linux-64/icu-75.1-he02047a_0.conda#8b189310083baabfb622af68fd9d3ae3
+-# idna 3.20 pyh5ded981_0 age_days=73.1
+-https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda#ee73be987f9de9ea5c2fdaeefa7b6491
+-# importlib-metadata 10.0.0 pyh5ded981_0 age_days=40.9
+-https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.0.0-pyh5ded981_0.conda#8401f0ee3de84b5a549c47cf3038909b
+-# joblib 1.6.0 pyhcf101f3_0 age_days=94.4
+-https://conda.anaconda.org/conda-forge/noarch/joblib-1.6.0-pyhcf101f3_0.conda#4ebc70ef1af2e21cdc8edb1bfa1ec28d
+-# keras 3.11.2 pyh753f3f9_0 age_days=476.3
+-https://conda.anaconda.org/conda-forge/noarch/keras-3.11.2-pyh753f3f9_0.conda#ad0b91bf2bab8992ae5869f0fce16301
+-# keyutils 1.6.3 h7cc23a3_1 age_days=111.0
+ https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda#ba55d1b89fd7775e67de8291029b4059
+-# krb5 1.21.3 h659f571_0 age_days=889.7
+-https://conda.anaconda.org/conda-forge/linux-64/krb5-1.21.3-h659f571_0.conda#3f43953b7d3fb3aaa1d0d0723d91e368
+-# ld_impl_linux-64 2.46.1 default_hbd61a6d_103 age_days=55.2
+-https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda#2362c70e7e79827c32db35547d9c179b
+-# lerc 4.3.0 he78707d_0 age_days=33.8
+-https://conda.anaconda.org/conda-forge/linux-64/lerc-4.3.0-he78707d_0.conda#78908f9592dbe2cebd57082bf8c57000
+-# libabseil 20240722.0 cxx17_hbbce691_4 age_days=698.2
+-https://conda.anaconda.org/conda-forge/linux-64/libabseil-20240722.0-cxx17_hbbce691_4.conda#488f260ccda0afaf08acb286db439c2f
+-# libaec 1.1.8 h659bb9a_1 age_days=15.4
+-https://conda.anaconda.org/conda-forge/linux-64/libaec-1.1.8-h659bb9a_1.conda#8085dc935558907b03953f480b8772d4
+-# libasprintf 1.0 h0e23cf9_1 age_days=23.3
+-https://conda.anaconda.org/conda-forge/linux-64/libasprintf-1.0-h0e23cf9_1.conda#ea259f7807b7b9691e3b75201ae1f81d
+-# libblas 3.11.0 12_h4a7cf45_openblas age_days=29.1
+-https://conda.anaconda.org/conda-forge/linux-64/libblas-3.11.0-12_h4a7cf45_openblas.conda#d718330824f78deef9ca46fe62a33820
+-# libcblas 3.11.0 12_h0358290_openblas age_days=29.1
+-https://conda.anaconda.org/conda-forge/linux-64/libcblas-3.11.0-12_h0358290_openblas.conda#074ad2000c240d26e791e6aa9d055e30
+-# libcurl 8.10.1 hbbe4b11_0 age_days=806.4
+-https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.10.1-hbbe4b11_0.conda#6e801c50a40301f6978c53976917b277
+-# libdeflate 1.25 hd45a770_1 age_days=120.7
+-https://conda.anaconda.org/conda-forge/linux-64/libdeflate-1.25-hd45a770_1.conda#40f9b31aa9cf007789867df0decd0492
+-# libedit 3.1.20260512 pl5321h373387f_0 age_days=57.9
+-https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda#27dbd7e2984b8fe48e069379636ccfdd
+-# libev 4.33 h280c20c_3 age_days=120.6
+ https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h280c20c_3.conda#7bc31538d6e3fb349e897353969237ec
+-# libexpat 2.11.0 hd2095e1_0 age_days=7.9
+-https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda#47c5c4a042f288a54654ebe79bafd1b3
+-# libffi 3.5.2 h3435931_0 age_days=311.1
++https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.9.0-hd2095e1_0.conda#317ecabe4a58b3068c7958dc5eb89e43
+ https://conda.anaconda.org/conda-forge/linux-64/libffi-3.5.2-h3435931_0.conda#a360c33a5abe61c07959e449fa1453eb
+-# libfreetype 2.14.2 ha770c72_0 age_days=272.9
+-https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.14.2-ha770c72_0.conda#26c746d14402a3b6c684d045b23b9437
+-# libfreetype6 2.14.2 h73754d4_0 age_days=272.9
+-https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.14.2-h73754d4_0.conda#8eaba3d1a4d7525c6814e861614457fd
+-# libgcc 16.2.0 ha9f2e26_7 age_days=69.8
+-https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#735629b400b70eeab21a2ba8f5b1c2ce
+-# libgcc-ng 16.2.0 h69a702a_7 age_days=69.8
+ https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_7.conda#2005515ac9340f816fb2ac7e83afe553
+-# libgettextpo 1.0 h0e23cf9_1 age_days=23.3
+-https://conda.anaconda.org/conda-forge/linux-64/libgettextpo-1.0-h0e23cf9_1.conda#fe7c5ca444198a8bd92726461f390b1f
+-# libgfortran 16.2.0 h69a702a_7 age_days=69.8
+-https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_7.conda#3a8d285f5f22138ef826ad54cf267e73
+-# libgfortran5 16.2.0 h6b99dfc_7 age_days=69.8
+ https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_7.conda#7719ed7be38ad8c492c4bd5cc2bce0c4
+-# libgomp 16.2.0 he0feb66_7 age_days=69.8
+-https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda#d904c7ddd95e026254b4b80808ee9e12
+-# libgrpc 1.65.5 hf5c653b_0 age_days=800.1
+-https://conda.anaconda.org/conda-forge/linux-64/libgrpc-1.65.5-hf5c653b_0.conda#3b0048cabc6815a4d8874a0240519d32
+-# libiconv 1.18 h0cb94f2_3 age_days=107.6
+ https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda#f92233bf33e24a25668bb2119e2c51f9
+-# libjpeg-turbo 3.2.1 h7cc23a3_0 age_days=36.8
+ https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.1-h7cc23a3_0.conda#5fd2b2218f7c28c71e95738a4fffaf78
+-# liblapack 3.11.0 12_h47877c9_openblas age_days=29.1
+-https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda#fdb860223496082e2b4922f00fd9233f
+-# liblzma 5.8.3 hb03c661_1 age_days=115.6
+ https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda#1390b7c5ac0b1d8e447bc5efa6d3c8c2
+-# libnghttp2 1.68.1 h877daf1_0 age_days=260.2
+-https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.68.1-h877daf1_0.conda#2a45e7f8af083626f009645a6481f12d
+-# libnsl 2.0.1 hb9d3cd8_1 age_days=533.1
+ https://conda.anaconda.org/conda-forge/linux-64/libnsl-2.0.1-hb9d3cd8_1.conda#d864d34357c3b65a4b731f78c0801dc4
+-# libopenblas 0.3.34 pthreads_hf13c14d_2 age_days=83.2
+-https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda#7e19fcd73d7f0997d3cb3326d2586a86
+-# libpng 1.6.55 h421ea60_0 age_days=296.8
+-https://conda.anaconda.org/conda-forge/linux-64/libpng-1.6.55-h421ea60_0.conda#5f13ffc7d30ffec87864e678df9957b4
+-# libprotobuf 5.27.5 h5b01275_2 age_days=797.6
+-https://conda.anaconda.org/conda-forge/linux-64/libprotobuf-5.27.5-h5b01275_2.conda#66ed3107adbdfc25ba70454ba11e6d1e
+-# libpython 3.13.17 hd51c5da_100_cp313 age_days=42.4
+-https://conda.anaconda.org/conda-forge/linux-64/libpython-3.13.17-hd51c5da_100_cp313.conda#e67509e13ba01c938274503c0089c63f
+-# libre2-11 2024.07.02 hbbce691_2 age_days=703.6
+-https://conda.anaconda.org/conda-forge/linux-64/libre2-11-2024.07.02-hbbce691_2.conda#b2fede24428726dd867611664fb372e8
+-# libsqlite 3.52.0 h0c1763c_0 age_days=272.2
+-https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.52.0-h0c1763c_0.conda#a7bda2babcbb004443cb1c0be9a8c353
+-# libssh2 1.11.0 h0841786_0 age_days=1278.9
+-https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.0-h0841786_0.conda#1f5a58e686b13bcfde88b93f547d23fe
+-# libstdcxx 16.2.0 h934c35e_7 age_days=69.8
+ https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda#9b6707e0caca917fa6ea9ee473f37a5d
+-# libstdcxx-ng 16.2.0 hdf11a46_7 age_days=69.8
+-https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-ng-16.2.0-hdf11a46_7.conda#25a23bde5e26d548374f3e02b4669670
+-# libtiff 4.7.1 h9d88235_1 age_days=397.1
+-https://conda.anaconda.org/conda-forge/linux-64/libtiff-4.7.1-h9d88235_1.conda#cd5a90476766d53e901500df9215e927
+-# libuuid 2.42.4 hcfc3c73_1 age_days=28.3
+ https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda#d852293faea3c04a6e896b908b43aded
+-# libwebp-base 1.6.0 hd42ef1d_1 age_days=120.1
+-https://conda.anaconda.org/conda-forge/linux-64/libwebp-base-1.6.0-hd42ef1d_1.conda#9332b53d0ea93c5d39e33be03a0c611a
+-# libxcrypt 4.4.38 h280c20c_0 age_days=120.9
+ https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda#f7a7ff5a6ab331e037abd34f379a631d
+-# libxgboost 3.4.1 cpu_hcb71bd3_0 age_days=106.0
+-https://conda.anaconda.org/conda-forge/linux-64/libxgboost-3.4.1-cpu_hcb71bd3_0.conda#cfc01aefb3254a90e3f212f21032654c
+-# libxml2 2.13.9 h04c0eec_0 age_days=400.1
+-https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.13.9-h04c0eec_0.conda#35eeb0a2add53b1e50218ed230fa6a02
+-# libzlib 1.3.1 hb9d3cd8_2 age_days=791.3
+-https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.1-hb9d3cd8_2.conda#edb0dca6bc32e4f4789199455a1dbeb8
+-# llvmlite 0.46.0 py312h7424e68_0 age_days=359.4
+-https://conda.anaconda.org/conda-forge/linux-64/llvmlite-0.46.0-py312h7424e68_0.conda#7b8f200683fab3c020c37254debfcbc5
+-# markdown 3.11.4 pyh5ded981_0 age_days=8.0
+-https://conda.anaconda.org/conda-forge/noarch/markdown-3.11.4-pyh5ded981_0.conda#c9b980f9796f59a34ede3d7751cf8e27
+-# markdown-it-py 4.3.0 pyhd8ed1ab_0 age_days=22.1
+-https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.3.0-pyhd8ed1ab_0.conda#975dce37a9e7d56c4f56981666578b07
+-# markupsafe 3.0.4 py312h8b7ec3f_5 age_days=17.5
+-https://conda.anaconda.org/conda-forge/linux-64/markupsafe-3.0.4-py312h8b7ec3f_5.conda#24b9617c5570806c654908e3cc97788c
+-# mdurl 0.1.2 pyhd8ed1ab_1 age_days=730.1
+-https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda#592132998493b3ff25fd7479396e8351
+-# ml_dtypes 0.4.0 py312hf9745cd_2 age_days=820.1
+-https://conda.anaconda.org/conda-forge/linux-64/ml_dtypes-0.4.0-py312hf9745cd_2.conda#c070bbf2a3c9e2e6d2c64b219e2e78da
+-# mmseqs2 18.8cc5c hd6d6fdc_0 age_days=494.4
+-https://conda.anaconda.org/bioconda/linux-64/mmseqs2-18.8cc5c-hd6d6fdc_0.tar.bz2#a11c5e78c9e77099aa3a2291710292e3
+-# mpfr 4.2.2 ha2cb11d_1 age_days=105.3
+-https://conda.anaconda.org/conda-forge/linux-64/mpfr-4.2.2-ha2cb11d_1.conda#7dcc10f6c0bc3596d5519a710a84dfd4
+-# namex 0.1.0 pyhd8ed1ab_0 age_days=555.4
+-https://conda.anaconda.org/conda-forge/noarch/namex-0.1.0-pyhd8ed1ab_0.conda#3eb854547a0183b994431957fa0e05d2
+-# narwhals 2.29.0 pyh5ded981_0 age_days=15.9
+-https://conda.anaconda.org/conda-forge/noarch/narwhals-2.29.0-pyh5ded981_0.conda#bdf2c992c91671e7348955256746c097
+-# ncurses 6.6 hdb14827_1 age_days=115.5
+ https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda#ee6c0cd80a60961a1f48aa3e0b91f986
+-# numba 0.64.0 py312hd1dde6f_0 age_days=276.1
+-https://conda.anaconda.org/conda-forge/linux-64/numba-0.64.0-py312hd1dde6f_0.conda#cd04438ee6bd0adad4cd49f963a84ef2
+-# numpy 1.26.4 py312heda63a1_0 age_days=1031.3
+-https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda#d8285bea2a350f63fab23bf460221f3f
+-# openssl 3.6.5 h781a0a9_0 age_days=60.6
+ https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda#5a51a2ea653f120240b1a9bf76e0aae9
+-# opt_einsum 3.4.0 pyhd8ed1ab_1 age_days=725.1
++https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda#576e32739f323438bf69ab006c21be7b
++https://conda.anaconda.org/conda-forge/linux-64/libaec-1.1.7-h659bb9a_0.conda#779052a50021fa0d3cf1a26c42bf15c6
++https://conda.anaconda.org/conda-forge/linux-64/libasprintf-0.25.1-h0e23cf9_2.conda#708966b4a89392fe7b7d348f41501ffc
++https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda#27dbd7e2984b8fe48e069379636ccfdd
++https://conda.anaconda.org/conda-forge/linux-64/libgettextpo-0.25.1-h0e23cf9_2.conda#de2346aa9d78288e6924b01a2db091c1
++https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_7.conda#3a8d285f5f22138ef826ad54cf267e73
++https://conda.anaconda.org/conda-forge/linux-64/liblzma-devel-5.8.3-hb03c661_1.conda#6d83d6a332c19424e9e66b69b180ec11
++https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-ng-16.2.0-hdf11a46_7.conda#25a23bde5e26d548374f3e02b4669670
++https://conda.anaconda.org/conda-forge/linux-64/libunistring-0.9.10-h7f98852_0.tar.bz2#7245a044b4a1980ed83196176b78b73a
++https://conda.anaconda.org/conda-forge/linux-64/libxgboost-3.4.2-cpu_hcb71bd3_0.conda#69c8822d1036ceb7c64f0fedd58f7012
++https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.2.13-h4ab18f5_6.conda#27329162c0dc732bcf67a4e0cd488125
++https://conda.anaconda.org/conda-forge/linux-64/perl-5.32.1-10_h7cc23a3_perl5.conda#dfa988f7a513f0f441ba36d128b5d327
++https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda#69c01c781e7c8190bbdaf79e3848c5ca
++https://conda.anaconda.org/conda-forge/linux-64/xz-gpl-tools-5.8.3-ha02ee65_1.conda#137db930adb0b3c5407485e0e1a50cfa
++https://conda.anaconda.org/conda-forge/linux-64/xz-tools-5.8.3-hb03c661_1.conda#10d693a2db6e8339e4eebcb3a3dae88d
++https://conda.anaconda.org/conda-forge/linux-64/flatbuffers-23.5.26-h59595ed_1.conda#913a1c6fd00b66f33392a129e835ceca
++https://conda.anaconda.org/conda-forge/linux-64/icu-73.2-h59595ed_0.conda#cc47e1facc155f91abd89b11e48e72ff
++https://conda.anaconda.org/conda-forge/linux-64/krb5-1.21.3-h659f571_0.conda#3f43953b7d3fb3aaa1d0d0723d91e368
++https://conda.anaconda.org/conda-forge/linux-64/libabseil-20230802.1-cxx17_h59595ed_0.conda#2785ddf4cb0e7e743477991d64353947
++https://conda.anaconda.org/conda-forge/linux-64/libgfortran-ng-16.2.0-h69a702a_7.conda#a31f744c0c83d31dacf9c01b2e3c12a2
++https://conda.anaconda.org/conda-forge/linux-64/libidn2-2.3.8-hfac485b_1.conda#842a81de672ddcf476337c8bde3cad33
++https://conda.anaconda.org/conda-forge/linux-64/libllvm14-14.0.6-hcd5def8_4.conda#73301c133ded2bf71906aa2104edae8b
++https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.58.0-h47da74e_1.conda#700ac6ea6d53d5510591c4344d5c989a
++https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda#7e19fcd73d7f0997d3cb3326d2586a86
++https://conda.anaconda.org/conda-forge/linux-64/libpng-1.6.43-h2797004_0.conda#009981dd9cfcaa4dbfa25ffaed86bcae
++https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.46.0-hde9e2c9_0.conda#18aa975d2094c34aef978060ae7da7d8
++https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.0-h0841786_0.conda#1f5a58e686b13bcfde88b93f547d23fe
++https://conda.anaconda.org/conda-forge/linux-64/mpfr-4.2.2-ha2cb11d_1.conda#7dcc10f6c0bc3596d5519a710a84dfd4
++https://conda.anaconda.org/conda-forge/linux-64/snappy-1.1.10-hdb0a2a9_1.conda#78b8b85bdf1f42b8a2b3cb577d8742d1
++https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h4845f30_101.conda#d453b98d9c83e71da0741bb0ff4d76bc
++https://conda.anaconda.org/conda-forge/linux-64/xz-5.8.3-ha02ee65_1.conda#36a079606b3aaf9d726211825f182452
++https://conda.anaconda.org/conda-forge/linux-64/zlib-1.2.13-h4ab18f5_6.conda#559d338a4234c2ad6e676f460a093e67
++https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.6-ha6fb4c9_0.conda#4d056880988120e29d75bfff282e0f45
++https://conda.anaconda.org/conda-forge/linux-64/gawk-5.4.1-h0a3468a_0.conda#64fd8d804a6aaef55d6d6c562446d72b
++https://conda.anaconda.org/conda-forge/linux-64/libblas-3.11.0-12_h4a7cf45_openblas.conda#d718330824f78deef9ca46fe62a33820
++https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.8.0-hca28451_1.conda#b8afb3e3cb3423cc445cf611ab95fdb0
++https://conda.anaconda.org/conda-forge/linux-64/libprotobuf-4.24.4-hf27288f_0.conda#1a0287ab734591ad63603734f923016b
++https://conda.anaconda.org/conda-forge/linux-64/libre2-11-2023.09.01-h7a70373_1.conda#e61d774293f3ccfb82561a627e846de4
++https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.12.7-hc051c1a_1.conda#340278ded8b0dc3a73f3660bbb0adbc6
++https://conda.anaconda.org/conda-forge/linux-64/python-3.11.9-hb806964_0_cpython.conda#ac68acfa8b558ed406c75e98d3428d7b
++https://conda.anaconda.org/conda-forge/linux-64/wget-1.21.4-hda4d442_0.conda#361e96b664eac64a33c20dfd11affbff
++https://conda.anaconda.org/conda-forge/noarch/absl-py-2.5.1-pyh5ded981_0.conda#d109f9e8818dc94d2e42e3044a048aff
++https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda#e51e09bf3b91c62b7461a9f94e92c2c9
++https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.6-pyhd8ed1ab_0.conda#220aede804de4d19b044897a7e1598ce
++https://conda.anaconda.org/conda-forge/linux-64/aria2-1.37.0-h347180d_1.conda#994e82762f73b1e037c1445a109c1a01
++https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda#c6b0543676ecb1fb2d7643941fe375f2
++https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda#42834439227a4551b939beeeb8a4b085
++https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py311heb3be6f_0.conda#fea6c1e36427ac60dc3ecd31314dffe8
++https://conda.anaconda.org/conda-forge/noarch/cached_property-2.0.1-pyhcf101f3_0.conda#256d863ded0f79464391a075944d24a6
++https://conda.anaconda.org/conda-forge/noarch/certifi-2026.10.23-pyhd8ed1ab_3.conda#6e761a5c8fd92be3a9fec46ade31b481
++https://conda.anaconda.org/conda-forge/noarch/click-8.5.1-pyh5ded981_0.conda#d996564510ceb5744c225b93891316dc
++https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.2-pyhcf101f3_1.conda#61b8078a0905b12529abc622406cb62c
++https://conda.anaconda.org/conda-forge/noarch/cpython-3.11.18-py311hd8ed1ab_0.conda#d85bc1f0651fab6fb5f288b14731f954
++https://conda.anaconda.org/conda-forge/linux-64/frozenlist-1.8.0-py311h8485e21_1.conda#ee2c7c70e9603bddab43ff124a8c3bb1
++https://conda.anaconda.org/conda-forge/noarch/gast-0.7.0-pyhd8ed1ab_0.conda#377a825d91b5d6fcc0e6cdb98bbe9799
++https://conda.anaconda.org/conda-forge/linux-64/hdf5-1.14.3-nompi_hdf9ad27_105.conda#7e1729554e209627636a0f6fabcdd115
++https://conda.anaconda.org/conda-forge/noarch/hpack-4.2.0-pyhd8ed1ab_0.conda#b395909221b9bd1df066e5930e18855b
++https://conda.anaconda.org/conda-forge/noarch/hyperframe-6.1.0-pyhd8ed1ab_0.conda#8e6923fc12f1fe8f8c4e5c9f343256ac
++https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda#ee73be987f9de9ea5c2fdaeefa7b6491
++https://conda.anaconda.org/conda-forge/noarch/keras-2.15.0-pyhd8ed1ab_0.conda#91e789823c9a5577a0a6979d7e594159
++https://conda.anaconda.org/conda-forge/linux-64/libcblas-3.11.0-12_h0358290_openblas.conda#074ad2000c240d26e791e6aa9d055e30
++https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda#fdb860223496082e2b4922f00fd9233f
++https://conda.anaconda.org/conda-forge/linux-64/llvmlite-0.42.0-py311ha6695c7_1.conda#d6e13a53b4f0cc38f4a348f47bfd5b97
++https://conda.anaconda.org/conda-forge/linux-64/markupsafe-3.0.4-py311h364832d_4.conda#449dcbf45dad722a7839afbed7997af6
++https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda#592132998493b3ff25fd7479396e8351
++https://conda.anaconda.org/conda-forge/linux-64/multidict-6.9.1-py311h92159aa_0.conda#08905be6d51d52e034df8371dcc3865e
++https://conda.anaconda.org/conda-forge/noarch/narwhals-2.28.0-pyh5ded981_0.conda#0854bb3ee7fc73ce67edae458ead7abf
+ https://conda.anaconda.org/conda-forge/noarch/opt_einsum-3.4.0-pyhd8ed1ab_1.conda#52919815cd35c4e1a0298af658ccda04
+-# optree 0.20.0 py312ha5105d2_3 age_days=15.4
+-https://conda.anaconda.org/conda-forge/linux-64/optree-0.20.0-py312ha5105d2_3.conda#67449ceb0a52467614250874c09bccf6
+-# packaging 26.4 pyhc364b38_0 age_days=8.7
+-https://conda.anaconda.org/conda-forge/noarch/packaging-26.4-pyhc364b38_0.conda#df83250ef4f2a8c4ed3a3fea9f13f96f
+-# pip 26.2.2 pyh8b19718_2 age_days=30.9
+-https://conda.anaconda.org/conda-forge/noarch/pip-26.2.2-pyh8b19718_2.conda#475fb40617684d16415f574187bc974b
+-# protobuf 5.27.5 py312h2ec8cdc_0 age_days=801.2
+-https://conda.anaconda.org/conda-forge/linux-64/protobuf-5.27.5-py312h2ec8cdc_0.conda#97e667bddac5a90cd16a407796fa21c8
+-# py-xgboost 3.4.1 cpu_pyh35227d3_0 age_days=106.0
+-https://conda.anaconda.org/conda-forge/noarch/py-xgboost-3.4.1-cpu_pyh35227d3_0.conda#2fe77fc288061159077f3ba1393d9444
+-# pygments 2.21.0 pyhcf101f3_0 age_days=108.1
++https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda#936687ed80f295a1f5dbcf8bd34c252c
++https://conda.anaconda.org/conda-forge/linux-64/propcache-0.5.2-py311h3778330_0.conda#a7465a61562f01c2efd02d6af7b21ee7
++https://conda.anaconda.org/conda-forge/noarch/pyasn1-0.6.5-pyh5ded981_0.conda#5a89b2b23939e4d004c9e94e32d0a627
++https://conda.anaconda.org/conda-forge/noarch/pycparser-3.12-pyh5ded981_1.conda#3c2d671ef0bc5a0e8d1f7e6c4286af0b
+ https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda#2882dee445dfa45b0c5afce3ffb7730a
+-# pyrodigal 3.7.1 py312h247cb63_1 age_days=263.1
+-https://conda.anaconda.org/bioconda/linux-64/pyrodigal-3.7.1-py312h247cb63_1.conda#6a8b2a5779d50c21f5132a7dc14bf311
+-# pyrodigal-gv 0.3.2 pyh7e72e81_0 age_days=840.3
+-https://conda.anaconda.org/bioconda/noarch/pyrodigal-gv-0.3.2-pyh7e72e81_0.tar.bz2#a49e72608424af0cc265fd52a78df6b9
+-# python 3.12.13 hd63d673_0_cpython age_days=273.2
+-https://conda.anaconda.org/conda-forge/linux-64/python-3.12.13-hd63d673_0_cpython.conda#7eccb41177e15cc672e1babe9056018e
+-# python-crfsuite 0.9.11 py312h8285ef7_3 age_days=409.1
+-https://conda.anaconda.org/conda-forge/linux-64/python-crfsuite-0.9.11-py312h8285ef7_3.conda#c2d791eb13acc917acef4c8bfd991f5b
+-# python-flatbuffers 25.12.19 pyh9d96877_0 age_days=142.1
++https://conda.anaconda.org/conda-forge/noarch/pyjwt-2.15.1-pyh5ded981_0.conda#ceb86f6237588761137d5b3387e049ca
++https://conda.anaconda.org/conda-forge/noarch/pysocks-1.7.1-pyha55dd90_7.conda#461219d1a5bd61342293efa2c0c90eac
++https://conda.anaconda.org/conda-forge/linux-64/python-crfsuite-0.9.12-py311hdfc3925_1.conda#fe11d2f09eb2bef3edb1c70b3e09a3d5
+ https://conda.anaconda.org/conda-forge/noarch/python-flatbuffers-25.12.19-pyh9d96877_0.conda#3a28cf4d2187c1dfb0c31aedbf275b8c
+-# python-gil 3.12.16 hd8ed1ab_0 age_days=38.4
+-https://conda.anaconda.org/conda-forge/noarch/python-gil-3.12.16-hd8ed1ab_0.conda#4541180b99fd60eb8725b220e5c7fdd9
+-# python_abi 3.12 9_cp312 age_days=92.9
+-https://conda.anaconda.org/conda-forge/noarch/python_abi-3.12-9_cp312.conda#4c32076993e6270825441d059ab5c18b
+-# re2 2024.07.02 h9925aae_2 age_days=703.6
+-https://conda.anaconda.org/conda-forge/linux-64/re2-2024.07.02-h9925aae_2.conda#e84ddf12bde691e8ec894b00ea829ddf
+-# readline 8.3 hd6e31c0_1 age_days=107.6
+-https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda#69c01c781e7c8190bbdaf79e3848c5ca
+-# requests 2.34.2 pyhcf101f3_0 age_days=202.3
+-https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda#4a85203c1d80c1059086ae860836ffb9
+-# rich 15.0.0 pyhcf101f3_0 age_days=235.4
+-https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda#0242025a3c804966bf71aa04eee82f66
+-# rich-click 1.9.9 pyhfa0c392_0 age_days=89.1
+-https://conda.anaconda.org/conda-forge/noarch/rich-click-1.9.9-pyhfa0c392_0.conda#1affdfeb4b74d1a1152999f3eedc7e60
+-# s2n 1.7.14 h9f1c1ea_1 age_days=10.2
+-https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.14-h9f1c1ea_1.conda#eba27dee2363e832672b0bc3182d63f1
+-# scikit-learn 1.9.1 np2py312h91ec553_1 age_days=72.5
+-https://conda.anaconda.org/conda-forge/linux-64/scikit-learn-1.9.1-np2py312h91ec553_1.conda#2117db7d37a14155ecb8d8454de6baad
+-# scipy 1.17.1 py312h54fa4ab_1 age_days=190.5
+-https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py312h54fa4ab_1.conda#15995ecb2ef890778ba9a3750190f09d
+-# setuptools 84.2.1 pyhe730653_0 age_days=43.5
++https://conda.anaconda.org/conda-forge/linux-64/re2-2023.09.01-h7f4b329_1.conda#30c0f66cbc5927a12662acf94067e780
+ https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda#d41f95b8f1553165b2cc2f37162dac9c
+-# six 1.17.0 pyhe01879c_1 age_days=499.2
+ https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda#3339e3b65d58accf4ca4fb8748ab16b3
+-# snappy 1.2.2 h34e00bb_2 age_days=72.6
+-https://conda.anaconda.org/conda-forge/linux-64/snappy-1.2.2-h34e00bb_2.conda#2b7e31ffbd476eecf33b3b833692339c
+-# taxopy 0.14.0 pyhdfd78af_0 age_days=667.7
+ https://conda.anaconda.org/bioconda/noarch/taxopy-0.14.0-pyhdfd78af_0.tar.bz2#1f71053df4f3c02ad9807a4b70f02ce0
+-# tensorboard 2.17.1 pyhd8ed1ab_0 age_days=840.5
+-https://conda.anaconda.org/conda-forge/noarch/tensorboard-2.17.1-pyhd8ed1ab_0.conda#1a6c7a02498c952ba92e08b0abe0c48c
+-# tensorboard-data-server 0.7.0 py312h4eba8b5_4 age_days=363.5
+-https://conda.anaconda.org/conda-forge/linux-64/tensorboard-data-server-0.7.0-py312h4eba8b5_4.conda#7d6b10ed9058f6a97cd8007605b61c33
+-# tensorflow 2.17.0 cpu_py312h69ecde4_3 age_days=778.2
+-https://conda.anaconda.org/conda-forge/linux-64/tensorflow-2.17.0-cpu_py312h69ecde4_3.conda#199fdb40bf814259fbefdca109dca726
+-# tensorflow-base 2.17.0 cpu_py312h4c54302_3 age_days=778.2
+-https://conda.anaconda.org/conda-forge/linux-64/tensorflow-base-2.17.0-cpu_py312h4c54302_3.conda#86125a155194ea79fe3257b84f7f42d7
+-# tensorflow-estimator 2.17.0 cpu_py312h4f468f2_3 age_days=778.2
+-https://conda.anaconda.org/conda-forge/linux-64/tensorflow-estimator-2.17.0-cpu_py312h4f468f2_3.conda#2f9e813eb501bee0055655e3bbdc6fed
+-# termcolor 3.3.0 pyhd8ed1ab_0 age_days=338.4
++https://conda.anaconda.org/conda-forge/linux-64/tensorboard-data-server-0.7.0-py311h97c413e_4.conda#e2d333d85b459ca7fce89351e2ca3c9e
+ https://conda.anaconda.org/conda-forge/noarch/termcolor-3.3.0-pyhd8ed1ab_0.conda#bc6228906129e420c74a5ebaf0d63936
+-# threadpoolctl 3.8.0 pyhc455866_0 age_days=23.4
+-https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.8.0-pyhc455866_0.conda#a84c9b62a40f5d6f1c07df8117ae770b
+-# tk 8.6.13 noxft_h366c992_103 age_days=311.0
+-https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h366c992_103.conda#cffd3bdd58090148f4cfcd831f4b26ab
+-# typing-extensions 4.16.0 h69aa097_0 age_days=154.3
+-https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda#c680b5747e8c4c8f23dca0bb7042a8fc
+-# typing_extensions 4.16.0 pyhcf101f3_0 age_days=154.3
++https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.7.0-pyhc455866_0.conda#8c05910e780502e362d658f00f5ec10f
+ https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda#c70ad746c22219b9700931707482992c
+-# tzdata 2026e h5d301ff_0 age_days=41.4
+-https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda#abccc3810d2b97e570dee487f2b46e38
+-# urllib3 2.8.0 pyh5ded981_1 age_days=20.3
+-https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.0-pyh5ded981_1.conda#8ce0b6bfc873bf2c25b083dd5ee29489
+-# werkzeug 3.1.9 pyh5ded981_0 age_days=66.9
++https://conda.anaconda.org/conda-forge/linux-64/wrapt-1.14.1-py311hd4cff14_1.tar.bz2#f195e35cb733b64c8f7c2912f7bfa640
++https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda#3a99defa674883e167603f141728de7e
++https://conda.anaconda.org/conda-forge/noarch/aiosignal-1.4.0-pyhd8ed1ab_0.conda#421a865222cd0c9d83ff08bc78bf3a61
++https://conda.anaconda.org/conda-forge/noarch/astunparse-1.6.3-pyhd8ed1ab_3.conda#d3f195dfdbbf736e4ec178bbec2a975c
++https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda#70e764e549c6c25de5e429d6e4a28b39
++https://conda.anaconda.org/conda-forge/linux-64/cffi-2.1.0-py311h03d9500_0.conda#95f915485a5ce932a680b50926079064
++https://conda.anaconda.org/conda-forge/noarch/google-pasta-0.2.0-pyhd8ed1ab_2.conda#005b9749218cb8c9e94ac2a77ca3c8c0
++https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda#e652ac7756069c456d0da2a922cd7df5
++https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-10.0.0-pyh5ded981_0.conda#8401f0ee3de84b5a549c47cf3038909b
++https://conda.anaconda.org/conda-forge/noarch/joblib-1.6.0-pyhcf101f3_0.conda#4ebc70ef1af2e21cdc8edb1bfa1ec28d
++https://conda.anaconda.org/conda-forge/linux-64/libgrpc-1.59.3-hd6c4280_0.conda#896c137eaf0c22f2fef58332eb4a4b83
++https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.2.0-pyhd8ed1ab_0.conda#6d03368f2b2b0a5fb6839df53b2eb5e0
++https://conda.anaconda.org/bioconda/linux-64/mmseqs2-14.7e284-pl5321h6a68c12_2.tar.bz2#14b0844c8dc44f70a644ac4af4546826
++https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py311h64a7726_0.conda#a502d7aad449a1206efb366d6a12c52d
++https://conda.anaconda.org/conda-forge/linux-64/protobuf-4.24.4-py311h46cbc50_0.conda#83b241e2db8adb55d7ec110a913fea80
++https://conda.anaconda.org/conda-forge/noarch/pyasn1-modules-0.4.2-pyhd8ed1ab_0.conda#c689b62552f6b63f32f3322e463f3805
++https://conda.anaconda.org/bioconda/linux-64/pyrodigal-3.7.1-py311h26ae33e_1.conda#9ca24a9ba7d073f14a7ae151c07bd7e4
++https://conda.anaconda.org/conda-forge/noarch/python-gil-3.11.18-hd8ed1ab_0.conda#d0500cde201e09916c37a251ffe22d4c
++https://conda.anaconda.org/conda-forge/noarch/pyu2f-0.1.5-pyhd8ed1ab_1.conda#644bd4ca9f68ef536b902685d773d697
++https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda#c680b5747e8c4c8f23dca0bb7042a8fc
+ https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda#cb4014ab1e412ad4a8aeeee11577065e
+-# wheel 0.48.0 pyhd8ed1ab_0 age_days=112.5
+ https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda#9a2124517bfd5d792e0f7b86eefdfeb8
+-# wrapt 2.5.2 py312h1b36aeb_0 age_days=34.4
+-https://conda.anaconda.org/conda-forge/linux-64/wrapt-2.5.2-py312h1b36aeb_0.conda#9ed157b6b69bf78ba3dab27a99b4cf62
+-# xgboost 3.4.1 cpu_pyhb39878e_0 age_days=106.0
+-https://conda.anaconda.org/conda-forge/noarch/xgboost-3.4.1-cpu_pyhb39878e_0.conda#169bcd642ffdb251c64267103da4069d
+-# zipp 4.1.2 pyh5ded981_0 age_days=42.9
+-https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda#3a99defa674883e167603f141728de7e
+-# zlib 1.3.1 hb9d3cd8_2 age_days=791.3
+-https://conda.anaconda.org/conda-forge/linux-64/zlib-1.3.1-hb9d3cd8_2.conda#c9f075ab2f33b3bbee9e62d4ad0a6cd8
+-# zstd 1.5.7 hb78ec9c_6 age_days=365.2
+-https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_6.conda#4a13eeac0b5c8e5b8ab496e6c4ddd829
++https://conda.anaconda.org/conda-forge/linux-64/yarl-1.24.5-py311h3778330_0.conda#63c08dc16a8ef875ba32bbc2494f1108
++https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda#3845f3d75991bae0fb90884662f4327c
++https://conda.anaconda.org/conda-forge/linux-64/aiohttp-3.14.3-py311h55b9665_0.conda#4cd9ca8498df95c75519a46c4bd0d13b
++https://conda.anaconda.org/conda-forge/linux-64/grpcio-1.59.3-py311ha6695c7_0.conda#8b7f57993b47eb6e5614eaee6b992c2c
++https://conda.anaconda.org/conda-forge/linux-64/h5py-3.13.0-nompi_py311hb639ac4_100.conda#5e6c88350ad81f42e63f2b470b6a4b86
++https://conda.anaconda.org/conda-forge/noarch/markdown-3.11.3-pyh5ded981_0.conda#3b24b328ea4593136b77ec4b7b2bec74
++https://conda.anaconda.org/conda-forge/linux-64/ml_dtypes-0.2.0-py311h320fe9a_2.conda#e9682ccd21f992ce131013e92300776a
++https://conda.anaconda.org/conda-forge/linux-64/numba-0.59.1-py311h96b013e_0.conda#cd581f19ea0c298ec6ef612fdf7d041c
++https://conda.anaconda.org/conda-forge/noarch/pip-26.2.2-pyh8b19718_2.conda#475fb40617684d16415f574187bc974b
++https://conda.anaconda.org/bioconda/noarch/pyrodigal-gv-0.3.2-pyh7e72e81_0.tar.bz2#a49e72608424af0cc265fd52a78df6b9
++https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda#0242025a3c804966bf71aa04eee82f66
++https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py311hbe70eeb_1.conda#089de2ee37e4e19885c985a4fe4aaf14
++https://conda.anaconda.org/conda-forge/linux-64/zstandard-0.23.0-py311h49ec1c0_3.conda#493d5b49a7b416746b2fe41c82e27dce
++https://conda.anaconda.org/conda-forge/linux-64/charset-normalizer-3.5.2-h1114479_0.conda#78d5c6112c9320a1a797935cecfec7c2
++https://conda.anaconda.org/conda-forge/linux-64/cryptography-50.0.1-py311hc91d8b8_1.conda#f68d2562d5f1a828fa82dfa2e91e27da
++https://conda.anaconda.org/conda-forge/noarch/rich-click-1.9.9-pyhfa0c392_0.conda#1affdfeb4b74d1a1152999f3eedc7e60
++https://conda.anaconda.org/conda-forge/linux-64/scikit-learn-1.9.1-np2py311h1e9b377_1.conda#4f9cf6d0567b243c16099c441186bbf7
++https://conda.anaconda.org/conda-forge/noarch/urllib3-2.5.0-pyhd8ed1ab_0.conda#436c165519e140cb08d246a4472a9d6a
++https://conda.anaconda.org/conda-forge/noarch/oauthlib-4.0.1-pyh5ded981_0.conda#c0857f922fec23e9eac98c3a13005467
++https://conda.anaconda.org/conda-forge/noarch/py-xgboost-3.4.2-cpu_pyh718b53a_0.conda#633a51f1bbc0ee8cb41e4349e72ebb47
++https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda#4a85203c1d80c1059086ae860836ffb9
++https://conda.anaconda.org/conda-forge/noarch/google-auth-2.62.1-pyh5ded981_0.conda#c7d1269d063827927f97243f24fa7d66
++https://conda.anaconda.org/conda-forge/noarch/requests-oauthlib-2.0.0-pyhd8ed1ab_1.conda#a283b764d8b155f81e904675ef5e1f4b
++https://conda.anaconda.org/conda-forge/noarch/xgboost-3.4.2-cpu_pyhb39878e_0.conda#47fd06b1468d3ad95419fa9d5e952ac4
++https://conda.anaconda.org/conda-forge/noarch/google-auth-oauthlib-1.5.0-pyh5ded981_0.conda#37ee2a88129a2f09d48e0c136259b99c
++https://conda.anaconda.org/conda-forge/noarch/tensorboard-2.15.2-pyhd8ed1ab_0.conda#be92712a3adb1f9371551a72c5881cd9
++https://conda.anaconda.org/conda-forge/linux-64/tensorflow-base-2.15.0-cpu_py311h6aa969b_2.conda#023e5082e665e9a432a498693e03ce16
++https://conda.anaconda.org/conda-forge/linux-64/tensorflow-estimator-2.15.0-cpu_py311ha26c8b9_2.conda#a02a2e580dc884808bcad87c8136c653
++https://conda.anaconda.org/conda-forge/linux-64/tensorflow-2.15.0-cpu_py311hd3d7757_2.conda#02a1656b5b1ddd99c418a615e22a98a5
++https://conda.anaconda.org/bioconda/noarch/genomad-1.8.1-pyhdfd78af_0.tar.bz2#691f99b18cb314cd274671082a587fed
+diff --git a/envs/csc/genomad.yaml b/envs/csc/genomad.yaml
+index fa4be89634a395d2bdd70e83e8d3fcac538975cf..e059da21fd4a83463c7f1c7926868c6ddeaee400 100644
+--- a/envs/csc/genomad.yaml
++++ b/envs/csc/genomad.yaml
+@@ -1,10 +1,173 @@
+-# CSC route, latest version (bioconda, first upload at least 7 days before 2026-12-03). Lock made on Roihu by
+-# scripts/csc/lock_aged.py (7-day package-age gate), 2026-12-03, and committed: envs/csc/genomad.linux-64.pin.txt
+-# (140 packages). build_software.sh installs from that lock.
++# CSC route FALLBACK (docs/csc/genomad_1.8.1_db_v1.7.patch): geNomad 1.8.1 = the base pipeline's environment, installed
++# from its lock as it is (envs/genomad.linux-64.pin.txt, solved 2026-11-16 with the 7-day package-age gate; copied to
++# envs/csc/genomad.linux-64.pin.txt), with database v1.7 as in the base pipeline.
++# Generated by scripts/csc/lock_to_yaml.py from envs/csc/genomad.linux-64.pin.txt: every package of the lock, exact build.
+ name: csc_genomad
+ channels:
+   - conda-forge
+   - bioconda
+   - nodefaults
+ dependencies:
+-  - genomad==1.13.0
++  - conda-forge::ca-certificates==2026.10.23=hbd8a1cb_0
++  - conda-forge::ld_impl_linux-64==2.46.1=bootstrap_ha15bf96_3
++  - conda-forge::libgomp==16.2.0=he0feb66_7
++  - conda-forge::python_abi==3.11=9_cp311
++  - conda-forge::tzdata==2026e=h5d301ff_0
++  - conda-forge::_openmp_mutex==4.5=20_gnu
++  - conda-forge::libgcc==16.2.0=ha9f2e26_7
++  - bioconda::aragorn==1.2.41=h7b50bb2_5
++  - conda-forge::bzip2==1.0.8=hda65f42_10
++  - conda-forge::c-ares==1.34.9=hebe6cf0_0
++  - conda-forge::giflib==5.2.2=ha257d8a_1
++  - conda-forge::keyutils==1.6.3=h7cc23a3_1
++  - conda-forge::libev==4.33=h280c20c_3
++  - conda-forge::libexpat==2.9.0=hd2095e1_0
++  - conda-forge::libffi==3.5.2=h3435931_0
++  - conda-forge::libgcc-ng==16.2.0=h69a702a_7
++  - conda-forge::libgfortran5==16.2.0=h6b99dfc_7
++  - conda-forge::libiconv==1.18=h0cb94f2_3
++  - conda-forge::libjpeg-turbo==3.2.1=h7cc23a3_0
++  - conda-forge::liblzma==5.8.3=hb03c661_1
++  - conda-forge::libnsl==2.0.1=hb9d3cd8_1
++  - conda-forge::libstdcxx==16.2.0=h934c35e_7
++  - conda-forge::libuuid==2.42.4=hcfc3c73_1
++  - conda-forge::libxcrypt==4.4.38=h280c20c_0
++  - conda-forge::ncurses==6.6=hdb14827_1
++  - conda-forge::openssl==3.6.5=h781a0a9_0
++  - conda-forge::gmp==6.3.0=hfd2156b_3
++  - conda-forge::libaec==1.1.7=h659bb9a_0
++  - conda-forge::libasprintf==0.25.1=h0e23cf9_2
++  - conda-forge::libedit==3.1.20260512=pl5321h373387f_0
++  - conda-forge::libgettextpo==0.25.1=h0e23cf9_2
++  - conda-forge::libgfortran==16.2.0=h69a702a_7
++  - conda-forge::liblzma-devel==5.8.3=hb03c661_1
++  - conda-forge::libstdcxx-ng==16.2.0=hdf11a46_7
++  - conda-forge::libunistring==0.9.10=h7f98852_0
++  - conda-forge::libxgboost==3.4.2=cpu_hcb71bd3_0
++  - conda-forge::libzlib==1.2.13=h4ab18f5_6
++  - conda-forge::perl==5.32.1=10_h7cc23a3_perl5
++  - conda-forge::readline==8.3=hd6e31c0_1
++  - conda-forge::xz-gpl-tools==5.8.3=ha02ee65_1
++  - conda-forge::xz-tools==5.8.3=hb03c661_1
++  - conda-forge::flatbuffers==23.5.26=h59595ed_1
++  - conda-forge::icu==73.2=h59595ed_0
++  - conda-forge::krb5==1.21.3=h659f571_0
++  - conda-forge::libabseil==20230802.1=cxx17_h59595ed_0
++  - conda-forge::libgfortran-ng==16.2.0=h69a702a_7
++  - conda-forge::libidn2==2.3.8=hfac485b_1
++  - conda-forge::libllvm14==14.0.6=hcd5def8_4
++  - conda-forge::libnghttp2==1.58.0=h47da74e_1
++  - conda-forge::libopenblas==0.3.34=pthreads_hf13c14d_2
++  - conda-forge::libpng==1.6.43=h2797004_0
++  - conda-forge::libsqlite==3.46.0=hde9e2c9_0
++  - conda-forge::libssh2==1.11.0=h0841786_0
++  - conda-forge::mpfr==4.2.2=ha2cb11d_1
++  - conda-forge::snappy==1.1.10=hdb0a2a9_1
++  - conda-forge::tk==8.6.13=noxft_h4845f30_101
++  - conda-forge::xz==5.8.3=ha02ee65_1
++  - conda-forge::zlib==1.2.13=h4ab18f5_6
++  - conda-forge::zstd==1.5.6=ha6fb4c9_0
++  - conda-forge::gawk==5.4.1=h0a3468a_0
++  - conda-forge::libblas==3.11.0=12_h4a7cf45_openblas
++  - conda-forge::libcurl==8.8.0=hca28451_1
++  - conda-forge::libprotobuf==4.24.4=hf27288f_0
++  - conda-forge::libre2-11==2023.09.01=h7a70373_1
++  - conda-forge::libxml2==2.12.7=hc051c1a_1
++  - conda-forge::python==3.11.9=hb806964_0_cpython
++  - conda-forge::wget==1.21.4=hda4d442_0
++  - conda-forge::absl-py==2.5.1=pyh5ded981_0
++  - conda-forge::aiohappyeyeballs==2.7.1=pyhd8ed1ab_0
++  - conda-forge::archspec==0.2.6=pyhd8ed1ab_0
++  - conda-forge::aria2==1.37.0=h347180d_1
++  - conda-forge::attrs==26.1.0=pyhcf101f3_0
++  - conda-forge::blinker==1.9.0=pyhff2d567_0
++  - conda-forge::brotli-python==1.2.1=py311heb3be6f_0
++  - conda-forge::cached_property==2.0.1=pyhcf101f3_0
++  - conda-forge::certifi==2026.10.23=pyhd8ed1ab_3
++  - conda-forge::click==8.5.1=pyh5ded981_0
++  - conda-forge::cloudpickle==3.1.2=pyhcf101f3_1
++  - conda-forge::cpython==3.11.18=py311hd8ed1ab_0
++  - conda-forge::frozenlist==1.8.0=py311h8485e21_1
++  - conda-forge::gast==0.7.0=pyhd8ed1ab_0
++  - conda-forge::hdf5==1.14.3=nompi_hdf9ad27_105
++  - conda-forge::hpack==4.2.0=pyhd8ed1ab_0
++  - conda-forge::hyperframe==6.1.0=pyhd8ed1ab_0
++  - conda-forge::idna==3.20=pyh5ded981_0
++  - conda-forge::keras==2.15.0=pyhd8ed1ab_0
++  - conda-forge::libcblas==3.11.0=12_h0358290_openblas
++  - conda-forge::liblapack==3.11.0=12_h47877c9_openblas
++  - conda-forge::llvmlite==0.42.0=py311ha6695c7_1
++  - conda-forge::markupsafe==3.0.4=py311h364832d_4
++  - conda-forge::mdurl==0.1.2=pyhd8ed1ab_1
++  - conda-forge::multidict==6.9.1=py311h92159aa_0
++  - conda-forge::narwhals==2.28.0=pyh5ded981_0
++  - conda-forge::opt_einsum==3.4.0=pyhd8ed1ab_1
++  - conda-forge::packaging==26.3=pyhc364b38_0
++  - conda-forge::propcache==0.5.2=py311h3778330_0
++  - conda-forge::pyasn1==0.6.5=pyh5ded981_0
++  - conda-forge::pycparser==3.12=pyh5ded981_1
++  - conda-forge::pygments==2.21.0=pyhcf101f3_0
++  - conda-forge::pyjwt==2.15.1=pyh5ded981_0
++  - conda-forge::pysocks==1.7.1=pyha55dd90_7
++  - conda-forge::python-crfsuite==0.9.12=py311hdfc3925_1
++  - conda-forge::python-flatbuffers==25.12.19=pyh9d96877_0
++  - conda-forge::re2==2023.09.01=h7f4b329_1
++  - conda-forge::setuptools==84.2.1=pyhe730653_0
++  - conda-forge::six==1.17.0=pyhe01879c_1
++  - bioconda::taxopy==0.14.0=pyhdfd78af_0
++  - conda-forge::tensorboard-data-server==0.7.0=py311h97c413e_4
++  - conda-forge::termcolor==3.3.0=pyhd8ed1ab_0
++  - conda-forge::threadpoolctl==3.7.0=pyhc455866_0
++  - conda-forge::typing_extensions==4.16.0=pyhcf101f3_0
++  - conda-forge::wrapt==1.14.1=py311hd4cff14_1
++  - conda-forge::zipp==4.1.2=pyh5ded981_0
++  - conda-forge::aiosignal==1.4.0=pyhd8ed1ab_0
++  - conda-forge::astunparse==1.6.3=pyhd8ed1ab_3
++  - conda-forge::cached-property==2.0.1=pyhcf101f3_0
++  - conda-forge::cffi==2.1.0=py311h03d9500_0
++  - conda-forge::google-pasta==0.2.0=pyhd8ed1ab_2
++  - conda-forge::h2==4.4.1=pyhcf101f3_0
++  - conda-forge::importlib-metadata==10.0.0=pyh5ded981_0
++  - conda-forge::joblib==1.6.0=pyhcf101f3_0
++  - conda-forge::libgrpc==1.59.3=hd6c4280_0
++  - conda-forge::markdown-it-py==4.2.0=pyhd8ed1ab_0
++  - bioconda::mmseqs2==14.7e284=pl5321h6a68c12_2
++  - conda-forge::numpy==1.26.4=py311h64a7726_0
++  - conda-forge::protobuf==4.24.4=py311h46cbc50_0
++  - conda-forge::pyasn1-modules==0.4.2=pyhd8ed1ab_0
++  - bioconda::pyrodigal==3.7.1=py311h26ae33e_1
++  - conda-forge::python-gil==3.11.18=hd8ed1ab_0
++  - conda-forge::pyu2f==0.1.5=pyhd8ed1ab_1
++  - conda-forge::typing-extensions==4.16.0=h69aa097_0
++  - conda-forge::werkzeug==3.1.9=pyh5ded981_0
++  - conda-forge::wheel==0.48.0=pyhd8ed1ab_0
++  - conda-forge::yarl==1.24.5=py311h3778330_0
++  - conda-forge::_python_abi3_support==1.0=hd8ed1ab_3
++  - conda-forge::aiohttp==3.14.3=py311h55b9665_0
++  - conda-forge::grpcio==1.59.3=py311ha6695c7_0
++  - conda-forge::h5py==3.13.0=nompi_py311hb639ac4_100
++  - conda-forge::markdown==3.11.3=pyh5ded981_0
++  - conda-forge::ml_dtypes==0.2.0=py311h320fe9a_2
++  - conda-forge::numba==0.59.1=py311h96b013e_0
++  - conda-forge::pip==26.2.2=pyh8b19718_2
++  - bioconda::pyrodigal-gv==0.3.2=pyh7e72e81_0
++  - conda-forge::rich==15.0.0=pyhcf101f3_0
++  - conda-forge::scipy==1.17.1=py311hbe70eeb_1
++  - conda-forge::zstandard==0.23.0=py311h49ec1c0_3
++  - conda-forge::charset-normalizer==3.5.2=h1114479_0
++  - conda-forge::cryptography==50.0.1=py311hc91d8b8_1
++  - conda-forge::rich-click==1.9.9=pyhfa0c392_0
++  - conda-forge::scikit-learn==1.9.1=np2py311h1e9b377_1
++  - conda-forge::urllib3==2.5.0=pyhd8ed1ab_0
++  - conda-forge::oauthlib==4.0.1=pyh5ded981_0
++  - conda-forge::py-xgboost==3.4.2=cpu_pyh718b53a_0
++  - conda-forge::requests==2.34.2=pyhcf101f3_0
++  - conda-forge::google-auth==2.62.1=pyh5ded981_0
++  - conda-forge::requests-oauthlib==2.0.0=pyhd8ed1ab_1
++  - conda-forge::xgboost==3.4.2=cpu_pyhb39878e_0
++  - conda-forge::google-auth-oauthlib==1.5.0=pyh5ded981_0
++  - conda-forge::tensorboard==2.15.2=pyhd8ed1ab_0
++  - conda-forge::tensorflow-base==2.15.0=cpu_py311h6aa969b_2
++  - conda-forge::tensorflow-estimator==2.15.0=cpu_py311ha26c8b9_2
++  - conda-forge::tensorflow==2.15.0=cpu_py311hd3d7757_2
++  - bioconda::genomad==1.8.1=pyhdfd78af_0
+diff --git a/scripts/csc/make_csc_config.py b/scripts/csc/make_csc_config.py
+index 161a985b9ed8da1e48f989042885573a2e0a9721..1e6f7a360b7399803b440fc7966c6303e1bd524b 100644
+--- a/scripts/csc/make_csc_config.py
++++ b/scripts/csc/make_csc_config.py
+@@ -60,7 +60,7 @@ assembly:
+   # Relative paths follow databases_dir (screens patch, docs/csc/screens_for_public_bats.patch).
+   blast_databases:
+     megares4: megares/blast/megares_v4.00
+-  genomad_db: genomad_db_v1.9/genomad_db""")
++  genomad_db: genomad_db_v1.7/genomad_db""")
+ # Host read removal (scripts/csc/rules/host_removal.smk). Not a key of config/config.schema.yaml: scripts/csc/Snakefile
+ # takes it out of the config before validation. Per sample: the combined index (bat nuclear genome + the bat
+ # mitochondrial genome(s) of the species mapped to it + human GCF_009914755.1 + NC_012920.1), docs/csc/host_genomes.tsv.
+diff --git a/scripts/csc/setup_databases.sh b/scripts/csc/setup_databases.sh
+index e4b70d07a5f8bb73a72f3ae83fd45b8c561de9f6..e94ec9284dc6d863dbc71dca63bb331c2734e777 100755
+--- a/scripts/csc/setup_databases.sh
++++ b/scripts/csc/setup_databases.sh
+@@ -243,12 +243,19 @@ db_phibase() { start phibase || return 0; cd "$D"
+   record "$D" phi-base_v4-19_2026-03-25.csv ddef5db169a91a432831f51a88b1042209ee46717e39546a6258399496d32ffc
+   finish; }   # DIAMOND database: rule virulence_phibase_subset (screens patch)
+ 
+-db_genomad() { start genomad_db_v1.9 || return 0; cd "$D"
+-  fetch https://portal.nersc.gov/genomad/__data__/genomad_db_v1.9.tar.gz genomad_db_v1.9.tar.gz
+-  [ "$(stat -c %s genomad_db_v1.9.tar.gz)" = 842023773 ] || die "genomad_db_v1.9.tar.gz: unexpected size"
+-  record "$D" genomad_db_v1.9.tar.gz -
+-  tar -xzf genomad_db_v1.9.tar.gz && rm genomad_db_v1.9.tar.gz
+-  [ "$(cat genomad_db/version.txt)" = 1.9 ] || die "genomad_db/version.txt is not 1.9"; finish; }
++db_genomad() { start genomad_db_v1.7 || return 0; cd "$D"
++  # Fallback: database v1.7 for geNomad 1.8.1 (base pipeline). Checked as an unpacked folder against the workstation
++  # copy: 27 regular files, 1,467,872,536 bytes, digest = sha256 of `sha256sum` over the files in C-locale path order.
++  fetch https://portal.nersc.gov/genomad/__data__/genomad_db_v1.7.tar.gz genomad_db_v1.7.tar.gz
++  record "$D" genomad_db_v1.7.tar.gz -
++  tar -xzf genomad_db_v1.7.tar.gz && rm genomad_db_v1.7.tar.gz
++  [ "$(cat genomad_db/version.txt)" = 1.7 ] || die "genomad_db/version.txt is not 1.7"
++  local n b g
++  n=$(find genomad_db -type f | wc -l); b=$(find genomad_db -type f -printf '%s\n' | awk '{s+=$1} END{print s}')
++  g=$(cd genomad_db && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -d' ' -f1)
++  [ "$n" = 27 ] && [ "$b" = 1467872536 ] || die "genomad_db: $n files, $b bytes (expected 27, 1467872536)"
++  [ "$g" = 8bd0e9ab00f7659df414e59874bf35ef1f82bfbe7b67c874d035334bfde26ac6 ] || die "genomad_db folder digest $g"
++  echo -e "genomad_db/ (folder)\t$g\t8bd0e9ab…\tok\t$TODAY" >> RECORD.tsv; finish; }
+ 
+ # Host genomes for host read removal (docs/csc/host_genomes.tsv). host_genomes downloads the nuclear assemblies the
+ # sample sheet needs (or HOST_IDS="<acc> ..."), human GCF_009914755.1 and the mitochondrial genomes, with the NCBI md5

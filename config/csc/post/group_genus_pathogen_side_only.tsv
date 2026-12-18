@@ -1,0 +1,19 @@
+# Genera whose genus-level hits belong to the pathogen side of the table only (decision of 12 December).
+#
+# These five genera hold both reported pathogens and plant-associated bacteria. A bin that GTDB names only to the
+# genus cannot be put on one side or the other, so it stays on the pathogen side and is never counted in the plant
+# or plant_associated groups. pathogen_extended.py enforces this in two ways:
+#
+#   1. it stops if config/csc/post/pathogen_taxa_second_paper_extension.tsv adds a genus-rank target of one of
+#      these genera in group plant or plant_associated, so the rule cannot be lost by editing the list;
+#   2. a bin named only to the genus never reaches the plant groups through a species target, because a species
+#      target matches on the species name.
+#
+# Species targets of these genera are unaffected: Pantoea ananatis, Pantoea allii and Pantoea agglomerans are
+# plant rows, because GTDB named those bins to species.
+genus	note
+Enterobacter	pathogen-side genus target of the patch 8 list
+Klebsiella	pathogen-side genus target of the patch 8 list
+Serratia	the patch 8 list has the species target Serratia marcescens; genus-level Serratia bins stay on the pathogen side
+Pantoea	plant rows are species targets only
+Erwinia	plant rows are species targets only; E. aphidicola, the commonest Erwinia of this material, is a commensal of aphids

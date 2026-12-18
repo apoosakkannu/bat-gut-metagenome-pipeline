@@ -1,0 +1,8 @@
+name: diamond
+# Cell counts: ARGs-OAP 3.2.4 ko30 marker genes (args_oap requires diamond >=2.0.15).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - diamond==2.1.10

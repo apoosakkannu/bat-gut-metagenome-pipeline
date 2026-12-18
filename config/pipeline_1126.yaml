@@ -1,0 +1,139 @@
+# Settings of the rules added by the commit `pipeline: pathogen taxa, set-B tables, level comparison and S3f`.
+#
+# These blocks belong in config/config.yaml beside the rules they drive. They are kept in a file of their own
+# because the task that produced them was asked to add new files only and to leave config/config.yaml untouched;
+# docs/pipeline_1126/proposals/snakefile_config_manifest.md proposes the move. The new rule files read this file
+# directly, so the rules work either way, and nothing here overrides an existing config key.
+#
+# `contig_rules` is NOT repeated here: function_b_clean_density and resistome_b_clean_density take the single
+# `contig_rules:` block of config/config.yaml, so there is one definition of the contig rules in the repository.
+
+pathogen_taxa_master:
+  samples: resources/samples.tsv
+  blanks:
+  - SRR31860990
+  - SRR31860989
+  expected_animals: 60
+  version: cleaned
+  reports:
+    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
+    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+  min_read_share: 0.001
+  bin_set_508: results/bin_set_508/bin_function_table_508.tsv
+  expected_bins: 508
+  s7j: supplement/S7j_host_disease_all.tsv
+  expected_s7j_rows: 3791
+  pathogen_taxa: config/pathogen_taxa.tsv
+  ktaxonomy: WORKDIR/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index/ktaxonomy.tsv
+  table_name: S15_pathogen_taxa_master.tsv
+  columns_name: S15_columns.tsv
+s7j_read_shares:
+  s7j: supplement/S7j_host_disease_all.tsv
+  reports:
+    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
+  bracken:
+    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/bracken_c01_S.tsv
+    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/bracken_kept_S.tsv
+  tables:
+  - - supplement/S7j_host_disease_all.tsv
+    - S7j_host_disease_all_{version}_v2.tsv
+  - - supplement/S7j_host_disease_all_508.tsv
+    - S7j_host_disease_all_508_{version}_v2.tsv
+  blanks:
+  - SRR31860990
+  - SRR31860989
+supplement_s1_s3f_s16:
+  s1_tables:
+    S1_samples_cleaned_v2.tsv: supplement/S1_samples_cleaned.tsv
+    S1_samples_508_cleaned_v2.tsv: supplement/S1_samples_508_cleaned.tsv
+  s1_columns:
+    S1_samples_cleaned_v2.tsv: supplement/S1_samples_cleaned.columns.tsv
+    S1_samples_508_cleaned_v2.tsv: supplement/S1_samples_508_cleaned.columns.tsv
+  s1_columns_out:
+    S1_samples_cleaned_v2.tsv: S1_samples_cleaned_v2.columns.tsv
+    S1_samples_508_cleaned_v2.tsv: S1_samples_508_cleaned_v2.columns.tsv
+  s1_for_correlations: supplement/S1_samples_cleaned.tsv
+  expected_animals: 60
+  dna_yield_column: ''
+  s16_name: S16_host_share_correlations.tsv
+  cleaned_vs_unfiltered: docs/cleaned_all_levels/cleaned_vs_unfiltered.tsv
+  s3f_name: S3f_cleaned_vs_unfiltered.tsv
+  extra_rows:
+  - {table: "S7j host disease (v2, one share definition)", status: rebuilt 2026-11-26, rows: "3791", cells_changed: "5122", columns_changed: "4", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "0"}
+  - {table: "S7j host disease 508 (v2)", status: rebuilt 2026-11-26, rows: "3791", cells_changed: "5122", columns_changed: "4", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "0"}
+  - {table: "S5e contig markers on set B", status: rebuilt 2026-11-26, rows: "780", cells_changed: "551", columns_changed: "2", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "0"}
+  - {table: "S10c contig markers on set B", status: rebuilt 2026-11-26, rows: "156", cells_changed: "23", columns_changed: "4", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "23"}
+  - {table: "S10d acquired on set B", status: rebuilt 2026-11-26, rows: "36", cells_changed: "0", columns_changed: "0", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "0"}
+  - {table: "Table 4 on set B", status: rebuilt 2026-11-26, rows: "15", cells_changed: "0", columns_changed: "0", p_values_changed: "0", holm_crossings: "0", calls_changed: "0", medians_changed: "0"}
+level_comparison_head:
+  committed: results/level_comparison
+  rebuilt: results/level_comparison_head/tables
+  tables:
+  - - genes.tsv
+    - run_accession,gene_set,gene
+  - - by_sample.tsv
+    - run_accession,gene_set
+  - - by_host_group.tsv
+    - host_group,gene_set
+  - - summary.tsv
+    - host_group,gene_set
+function_b_clean_density:
+  results: results
+  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  sample_sheet: resources/samples.tsv
+  samples: supplement/S1_samples.tsv
+  bin_function: results/bin_function_table/bin_function_table.tsv
+  original_counts: results/contig_function_counts/counts_by_sample.tsv
+  expected_families: 13
+  plant_definitions: results/plant_association/plant_association_definitions.tsv
+  genes: results/contig_function/contig_genes.tsv.gz
+  blank_genes: results/contig_function_blanks/contig_genes.tsv.gz
+  blank_summary: results/contig_function_blanks/summary_by_sample.tsv
+  load_low: 80
+  load_high: 350
+  expected_animals:
+    Mallard: 13
+    Nathusius bat: 18
+  original_s10c: supplement/S10c_contig_marker_comparisons.tsv
+  original_plant_per_animal: results/plant_association/plant_association_per_animal.tsv
+  original_plant_unclassified_per_animal: results/plant_association/plant_association_unclassified_per_animal.tsv
+resistome_b_clean_density:
+  results: results
+  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  curation: config/megares_curation.tsv
+  aliases: config/card_aliases.tsv
+  stage3c_sets:
+  - ''
+  - _blackbird
+  - _nathusius_bat
+  - _wood_pigeon
+  exclude_units:
+  - mphb
+  original_by_animal: results/manuscript/acquired_v5_by_animal.tsv
+  original_table4_v2: results/manuscript/table4_v2.tsv
+  original_s10d: supplement/S10d_acquired_v5_comparisons.tsv
+  read_supported: results/read_supported_acquired/genes.tsv
+  previous_rebuild_dir: docs/resistome_contig_rules
+  samples: supplement/S1_samples.tsv
+  load_low: 80
+  load_high: 350
+set_b_cleaned_samples: supplement/S1_samples_cleaned.tsv
+erwiniaceae_followup:
+  resistance:
+    bins_508: supplement/S4_bins_508.tsv
+    t1a: docs/erwiniaceae_cross_check/T1a_T2_bins_gtdb_silva_ani.tsv
+    panel_origin: supplement/S6e_bat_panel_origin_final.tsv
+    published_animal_genes: docs/resistome_b_clean_density/animal_genes.tsv
+  bookkeeping:
+    runinfo: docs/erwiniaceae_followup/prjna977964_runinfo.csv
+    expected_runs: 351
+    t3: docs/erwiniaceae_cross_check/T3_link_to_16S_survey_PRJNA977964.tsv
+    expected_blank_biosamples:
+      Blank2_shotgun: SAMN35539498
+      Blank3_shotgun: SAMN35539499
+    paper_counts:
+      birds: 263
+      bats: 88
+      extraction_controls: 3
+      pcr_controls: 1

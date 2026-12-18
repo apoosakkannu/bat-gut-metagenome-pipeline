@@ -1,0 +1,18 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 37.
+# post_plant_panel_37_hits is one DIAMOND run of 161 reference proteins against the 7,636 PHI-base proteins, and
+# post_plant_ext_37_search one of 188 proteins against each animal's pyrodigal proteins, the same query the plant
+# screens already searched with a panel of the same size; the rest is the standard library on finished tables.
+# post_plant_check_37 is the whole patch: one search per animal, then the combine, the diet tables and the copies.)
+post_plant_panel_37_hits	4	8	1
+post_plant_panel_37_specificity_tables	1	4	1
+post_plant_panel_37_bins	1	4	1
+post_plant_ext_candidates_37	1	4	1
+post_plant_panel_37_coverage	1	4	1
+post_plant_ext_37_search	4	16	2
+post_plant_ext_37_tables	1	8	1
+post_plant_ext_37_combine	1	8	1
+post_plant_ext_37_diet	1	4	1
+post_plant_check_37	4	16	6
+post_plant_family_diet_37	1	8	1
+post_plant_aod_37_hits	4	8	1
+post_plant_aod_candidates_37	1	4	1

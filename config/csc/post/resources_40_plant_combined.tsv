@@ -1,0 +1,14 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 40.
+# Nothing here searches or aligns anything: every step is the standard library on tables the screens, patch 37 and
+# patch 10i already wrote. The largest read is the per-animal markers_by_contig_<panel>_<tier>.tsv.gz of both
+# panels and all three tiers (post_plant_combined_40_animals), a few megabytes per animal, held one animal at a
+# time. post_plant_combined_40 is the whole patch, including the extension screen it depends on through patch 37's
+# post_plant_ext_37_combine.)
+post_plant_combined_40_animals	1	8	1
+post_plant_combined_40_families	1	8	1
+post_plant_combined_40_noninsect	1	8	1
+post_plant_combined_40_bins	1	8	1
+post_plant_combined_40_compare	1	4	1
+post_plant_combined_40_multifamily	1	8	1
+post_plant_combined_40_contigs	1	8	1
+post_plant_combined_40	4	16	6

@@ -1,0 +1,18 @@
+decoy_marker	family_id	family	genes_removed	share_of_removed
+fliI	decoy_flagellar	Flagellar export apparatus and switch (decoy)	138	39.7
+fliP	decoy_flagellar	Flagellar export apparatus and switch (decoy)	50	14.4
+wzc	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	31	8.9
+escN	decoy_lee	Escherichia coli LEE injectisome (decoy)	24	6.9
+wza	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	23	6.6
+spaQ	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	18	5.2
+wzb	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	17	4.9
+invC	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	14	4.0
+fliQ	decoy_flagellar	Flagellar export apparatus and switch (decoy)	12	3.4
+ssaN	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	8	2.3
+ssaV	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	5	1.4
+wcaL	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	4	1.1
+flhA	decoy_flagellar	Flagellar export apparatus and switch (decoy)	2	0.6
+spaP	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	1	0.3
+ssaJ	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	1	0.3
+TOTAL		every decoy	348	100.0
+CANDIDATES		genes the thresholds accept before the decoy rule: the marker genes kept plus the genes removed	1061	

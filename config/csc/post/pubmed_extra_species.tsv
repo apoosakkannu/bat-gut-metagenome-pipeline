@@ -1,0 +1,121 @@
+# Species searched by patch 27's PubMed screen in addition to the species of taxa_all_ncbi.tsv (patch 26's
+# taxa_found.tsv, S12an) that were found in at least five animals. These stand on the second paper's own pathogen
+# lists, so they are searched whether or not they reach that cut-off and whether or not they were found on contigs at
+# all; scripts/csc/post/pubmed_screen_27.py marks each row's result with `found_on_contigs`.
+#
+# Built on 15 December 2026 from, in this order:
+#   config/csc/post/pathogen_taxa_second_paper.tsv            species rows (patch 8; config/pathogen_taxa.tsv itself
+#                                                             is a frozen input of the base pipeline)
+#   config/csc/post/pathogen_taxa_second_paper_extension.tsv  species rows and their GTDB aliases (patch 9)
+#   config/plant_pathogen_taxa.tsv                            genus + species of the plant pathogen panel
+#   the request of 15 December                                Pseudomonas syringae, Xylella fastidiosa,
+#                                                             Riemerella anatipestifer
+# Genus rows of those lists are not here: the screen is a species screen. A name is resolved to a species taxon number
+# through the Kraken2 database's names.dmp with patch 26's rule, so an old name on these lists still reaches the
+# species it is now called; a name that resolves to nothing is written to pubmed_skipped.tsv and reported.
+#
+# Patch 28 (16 December 2026): the two GTDB-Tk spellings `Escherichia boydii` and `Sarcina perfringens` are out -
+# their NCBI names, Shigella boydii and Clostridium perfringens, are in the file and are the names the screen uses.
+# 101 species became 99.
+#
+# Hand-edited file. Add a row to search one more species; nothing here changes a call.
+species	source	note
+Acidovorax citrulli	plant_pathogen_taxa.tsv	
+Acinetobacter baumannii	pathogen_taxa_second_paper.tsv	
+Agrobacterium tumefaciens	plant_pathogen_taxa.tsv	
+Bacillus cereus	pathogen_taxa_second_paper_extension.tsv	
+Bacillus paranthracis	pathogen_taxa_second_paper_extension.tsv	
+Burkholderia gladioli	plant_pathogen_taxa.tsv	
+Burkholderia glumae	plant_pathogen_taxa.tsv	
+Campylobacter coli	pathogen_taxa_second_paper.tsv	
+Campylobacter jejuni	pathogen_taxa_second_paper.tsv	
+Campylobacter lari	pathogen_taxa_second_paper.tsv	
+Campylobacter novaezeelandiae	pathogen_taxa_second_paper.tsv	
+Clavibacter michiganensis	plant_pathogen_taxa.tsv	
+Clostridioides difficile	pathogen_taxa_second_paper.tsv	
+Clostridium botulinum	pathogen_taxa_second_paper.tsv	
+Clostridium perfringens	pathogen_taxa_second_paper.tsv;pathogen_taxa_second_paper_extension.tsv	
+Curtobacterium flaccumfaciens	plant_pathogen_taxa.tsv	
+Dickeya aquatica	plant_pathogen_taxa.tsv	
+Dickeya chrysanthemi	plant_pathogen_taxa.tsv	
+Dickeya dadantii	plant_pathogen_taxa.tsv	
+Dickeya dianthicola	plant_pathogen_taxa.tsv	
+Dickeya fangzhongdai	plant_pathogen_taxa.tsv	
+Dickeya paradisiaca	plant_pathogen_taxa.tsv	
+Dickeya solani	plant_pathogen_taxa.tsv	
+Dickeya zeae	plant_pathogen_taxa.tsv	
+Edwardsiella ictaluri	pathogen_taxa_second_paper_extension.tsv	
+Edwardsiella tarda	pathogen_taxa_second_paper_extension.tsv	
+Enterococcus cecorum	pathogen_taxa_second_paper.tsv	
+Enterococcus faecalis	pathogen_taxa_second_paper.tsv	
+Enterococcus faecium	pathogen_taxa_second_paper.tsv	
+Erwinia amylovora	plant_pathogen_taxa.tsv	
+Erwinia aphidicola	pathogen_taxa_second_paper_extension.tsv;plant_pathogen_taxa.tsv	
+Erwinia billingiae	plant_pathogen_taxa.tsv	
+Erwinia mallotivora	plant_pathogen_taxa.tsv	
+Erwinia persicina	plant_pathogen_taxa.tsv	
+Erwinia piriflorinigrans	plant_pathogen_taxa.tsv	
+Erwinia psidii	plant_pathogen_taxa.tsv	
+Erwinia pyrifoliae	plant_pathogen_taxa.tsv	
+Erwinia rhapontici	plant_pathogen_taxa.tsv	
+Erwinia tasmaniensis	pathogen_taxa_second_paper_extension.tsv;plant_pathogen_taxa.tsv	
+Erwinia tracheiphila	plant_pathogen_taxa.tsv	
+Erwinia uzenensis	plant_pathogen_taxa.tsv	
+Escherichia albertii	pathogen_taxa_second_paper.tsv	
+Escherichia coli	pathogen_taxa_second_paper.tsv	
+Escherichia fergusonii	pathogen_taxa_second_paper.tsv	
+Escherichia marmotae	pathogen_taxa_second_paper.tsv	
+Gibbsiella quercinecans	pathogen_taxa_second_paper_extension.tsv	
+Lactiplantibacillus plantarum	pathogen_taxa_second_paper_extension.tsv	
+Lactococcus formosensis	pathogen_taxa_second_paper_extension.tsv	
+Lactococcus garvieae	pathogen_taxa_second_paper_extension.tsv	
+Lactococcus petauri	pathogen_taxa_second_paper_extension.tsv	
+Lonsdalea populi	pathogen_taxa_second_paper_extension.tsv;plant_pathogen_taxa.tsv	
+Lonsdalea quercina	plant_pathogen_taxa.tsv	
+Mannheimia varigena	pathogen_taxa_second_paper_extension.tsv	
+Mycobacterium avium	pathogen_taxa_second_paper.tsv	
+Pantoea agglomerans	pathogen_taxa_second_paper_extension.tsv;plant_pathogen_taxa.tsv	
+Pantoea allii	pathogen_taxa_second_paper_extension.tsv	
+Pantoea ananatis	pathogen_taxa_second_paper_extension.tsv;plant_pathogen_taxa.tsv	
+Pantoea stewartii	plant_pathogen_taxa.tsv	
+Pasteurella multocida	pathogen_taxa_second_paper.tsv	
+Pectobacterium atrosepticum	plant_pathogen_taxa.tsv	
+Pectobacterium betavasculorum	plant_pathogen_taxa.tsv	
+Pectobacterium brasiliense	plant_pathogen_taxa.tsv	
+Pectobacterium carotovorum	plant_pathogen_taxa.tsv	
+Pectobacterium odoriferum	plant_pathogen_taxa.tsv	
+Pectobacterium parmentieri	plant_pathogen_taxa.tsv	
+Pectobacterium polaris	plant_pathogen_taxa.tsv	
+Pectobacterium versatile	plant_pathogen_taxa.tsv	
+Pectobacterium wasabiae	plant_pathogen_taxa.tsv	
+Pseudomonas aeruginosa	pathogen_taxa_second_paper.tsv	
+Pseudomonas savastanoi	plant_pathogen_taxa.tsv	
+Pseudomonas syringae	plant_pathogen_taxa.tsv;request_2026-12-15	
+Ralstonia solanacearum	plant_pathogen_taxa.tsv	
+Rathayibacter toxicus	plant_pathogen_taxa.tsv	
+Rathayibacter tritici	plant_pathogen_taxa.tsv	
+Rhizobium rhizogenes	plant_pathogen_taxa.tsv	
+Riemerella anatipestifer	pathogen_taxa_second_paper.tsv;request_2026-12-15	
+Serratia marcescens	pathogen_taxa_second_paper.tsv	
+Shigella boydii	pathogen_taxa_second_paper_extension.tsv	
+Spiroplasma citri	plant_pathogen_taxa.tsv	
+Staphylococcus aureus	pathogen_taxa_second_paper.tsv	
+Staphylococcus chromogenes	pathogen_taxa_second_paper_extension.tsv	
+Streptococcus agalactiae	pathogen_taxa_second_paper.tsv	
+Streptococcus dysgalactiae	pathogen_taxa_second_paper_extension.tsv	
+Streptococcus gallolyticus	pathogen_taxa_second_paper.tsv	
+Streptococcus pasteurianus	pathogen_taxa_second_paper.tsv	
+Streptococcus pyogenes	pathogen_taxa_second_paper.tsv	
+Streptococcus suis	pathogen_taxa_second_paper.tsv	
+Streptomyces scabiei	plant_pathogen_taxa.tsv	
+Vibrio cholerae	pathogen_taxa_second_paper.tsv	
+Vibrio parahaemolyticus	pathogen_taxa_second_paper.tsv	
+Xanthomonas campestris	plant_pathogen_taxa.tsv	
+Xanthomonas euvesicatoria	plant_pathogen_taxa.tsv	
+Xanthomonas oryzae	plant_pathogen_taxa.tsv	
+Xanthomonas phaseoli	plant_pathogen_taxa.tsv	
+Xylella fastidiosa	plant_pathogen_taxa.tsv;request_2026-12-15	
+Yersinia enterocolitica	pathogen_taxa_second_paper.tsv	
+Yersinia pestis	pathogen_taxa_second_paper.tsv	
+Yersinia pseudotuberculosis	pathogen_taxa_second_paper.tsv	
+Yersinia ruckeri	pathogen_taxa_second_paper.tsv	

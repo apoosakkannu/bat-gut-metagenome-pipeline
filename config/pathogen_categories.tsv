@@ -1,0 +1,55 @@
+label	category	basis
+Campylobacter jejuni	established_human	Recognised cause of human campylobacteriosis; the manuscript plan places the blackbird ST-1959 bin here.
+Campylobacter coli	established_human	Recognised cause of human campylobacteriosis.
+Campylobacter lari	established_human	Recognised, less common cause of human enteritis.
+Campylobacter novaezeelandiae	emerging_animal	Described from birds and water; disease role unknown; the manuscript plan lists it as emerging, animal-related.
+Salmonella	established_human	Recognised cause of human salmonellosis (zoonotic).
+Escherichia coli	established_human	Diarrhoeagenic and extraintestinal human pathotypes; the manuscript plan places the bat LEE-positive lineage here.
+Escherichia marmotae	emerging_human	Few human infections reported; the manuscript plan lists it as emerging, human-related.
+Escherichia albertii	emerging_human	Recently recognised cause of human diarrhoea, few outbreaks.
+Escherichia fergusonii	emerging_animal	Opportunist reported mainly from poultry and livestock, limited evidence.
+Shigella	established_human	Recognised cause of human shigellosis.
+Vibrio cholerae	established_human	Recognised cause of human cholera (non-toxigenic strains cause sporadic infection); the manuscript plan places the bat bin here.
+Vibrio parahaemolyticus	established_human	Recognised cause of human seafood-borne gastroenteritis.
+Yersinia	established_human	Genus of recognised human pathogens (Y. enterocolitica, Y. pseudotuberculosis, Y. pestis).
+Listeria	established_human	Genus of a recognised human pathogen (L. monocytogenes).
+Clostridium perfringens	established_human	Recognised cause of human food poisoning and gas gangrene; also necrotic enteritis in poultry.
+Clostridium botulinum	established_human	Recognised cause of human botulism; also avian botulism.
+Clostridioides difficile	established_human	Recognised cause of human antibiotic-associated colitis.
+Helicobacter	emerging_animal	The bins are unnamed bird lineages whose disease role is unknown; the category follows the bins, not the genus.
+Staphylococcus aureus	established_human	Recognised human pathogen.
+Streptococcus pyogenes	established_human	Recognised human pathogen.
+Streptococcus agalactiae	established_human	Recognised cause of neonatal sepsis and meningitis.
+Streptococcus suis	established_animal	Recognised pig pathogen; human cases are zoonotic.
+Streptococcus gallolyticus	established_human	Recognised cause of human endocarditis and bacteraemia.
+Streptococcus pasteurianus	established_human	Recognised cause of neonatal meningitis and bacteraemia; the manuscript plan places the blackbird bin here.
+Enterococcus faecalis	established_human	Recognised opportunistic human pathogen; the manuscript plan places the bat bin here.
+Enterococcus faecium	established_human	Recognised opportunistic human pathogen.
+Enterococcus cecorum	established_animal	Recognised cause of spondylitis and septicaemia in poultry; the manuscript plan places it here.
+Klebsiella	established_human	Genus of recognised human pathogens (K. pneumoniae, K. oxytoca).
+Pseudomonas aeruginosa	established_human	Recognised opportunistic human pathogen.
+Acinetobacter baumannii	established_human	Recognised opportunistic human pathogen.
+Aeromonas	established_animal	The bat bin is A. salmonicida, a recognised fish pathogen; the manuscript plan places it here.
+Serratia marcescens	emerging_human	Opportunist; the manuscript plan lists the bat Serratia as emerging, human-related.
+Proteus	established_human	Genus of a recognised cause of human urinary infection (P. mirabilis).
+Enterobacter	established_human	Genus of recognised human nosocomial pathogens (E. cloacae complex).
+Citrobacter	established_human	Genus of recognised human pathogens (C. freundii, C. koseri).
+Hafnia	emerging_human	Opportunist with limited evidence; the manuscript plan lists the bat Hafnia as emerging, human-related.
+Morganella	emerging_human	Opportunist with limited evidence, like Hafnia and Providencia.
+Providencia	emerging_human	Opportunist with limited evidence; the manuscript plan lists the bat Providencia as emerging, human-related.
+Raoultella	emerging_human	Opportunist with limited evidence.
+Plesiomonas	emerging_human	Occasional cause of human gastroenteritis, limited evidence.
+Arcobacter	emerging_human	Emerging enteric pathogen of humans, limited evidence.
+Fusobacterium	emerging_animal	The bins are F. mortiferum, F. pullicola and unnamed bird lineages whose disease role is unknown; the category follows the bins, not the genus.
+Pasteurella multocida	established_animal	Recognised cause of fowl cholera and mammalian pasteurellosis.
+Riemerella anatipestifer	established_animal	Recognised cause of duck septicaemia.
+Erysipelothrix	established_animal	Recognised cause of erysipelas in birds and pigs.
+Chlamydia	established_animal	The mallard bin is C. abortus of the avian clade; the manuscript plan places it here.
+Mycobacterium avium	established_animal	Recognised cause of avian mycobacteriosis.
+Avibacterium	established_animal	Recognised cause of infectious coryza in poultry.
+Ornithobacterium	established_animal	Recognised cause of respiratory disease in poultry.
+Bartonella	emerging_animal	The bins are a bat-associated species, not an established cause of disease; the manuscript plan lists it here.
+Leptospira	established_human	Recognised cause of human leptospirosis (zoonotic).
+Brucella	established_animal	Recognised cause of brucellosis in livestock; human cases are zoonotic.
+Coxiella	established_human	Recognised cause of human Q fever (zoonotic).
+Rickettsia	emerging_animal	The bins are ancestral-group Rickettsia, not established causes of disease; the manuscript plan lists it here.

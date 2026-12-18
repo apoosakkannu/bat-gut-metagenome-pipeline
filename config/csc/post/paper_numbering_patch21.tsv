@@ -1,0 +1,5 @@
+# Supplementary numbering of patch 21 (scripts/csc/post/rules/p21_figures.smk; Anbu, 2026-12-14). S12am follows patch
+# 20's S12al in Additional file 12. `source` is under results/public_bats_csc/post/<set>/figures_21/.
+# Layout only: change the numbers, file labels and titles freely.
+item	kind	additional_file	number	title	source
+S12am	additional	12	S12am	Gibbsiella quercinecans bins of Table S12ah compared with each other: average nucleotide identity (ANI, skani) and aligned fraction of each bin (af_a: share of bin_a aligned to bin_b; af_b: share of bin_b aligned to bin_a) for every pair, with the CheckM2 quality of both bins (low_quality_pair = yes when a bin is low quality and its values are indicative only), diet, study and each bin's ANI to its closest GTDB reference	gibbsiella_quercinecans_bin_pairs.tsv

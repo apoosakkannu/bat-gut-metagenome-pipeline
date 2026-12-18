@@ -1,0 +1,64 @@
+# Patch 38c (Anbu, 2026-12-17), CHECK ONLY: group B3, toxins and effectors. The rule was fixed before the tables
+# were built and is written here as data: edit `in_b3` and rerun post_vfdb_effectors_38c; nothing else in the patch
+# decides it. Patches 38 and 38b are not changed, and neither are groups A, B, B2 or the removed secretion systems.
+#
+# Anbu's rule of 17 December, in his words: "A VFDB hit is in B3 if its category is Exotoxin, or if its category is
+# Effector delivery system and the `component` column of vfdb_secretion_systems.tsv says effector (the secreted
+# proteins, not the machine). Nothing else, and no list of names added by hand."
+#
+# Anbu's addition of 17 December, after reading the first cut: the secreted toxins among the 18 `single_protein`
+# names of Effector delivery system join B3 as a NAMED list, decided name by name, with the reason for each. The
+# rule therefore has two kinds of row, and a named row is the only place a virulence-factor name is written down.
+#
+#   `category`   the VFDB category of patch 38's mapping (config/csc/post/vfdb_category_groups.tsv), exactly as the
+#                abricate VFDB header writes it
+#   `component`  the component of the gene's virulence-factor name in config/csc/post/vfdb_secretion_systems.tsv
+#                (apparatus, secreted_effector, single_protein), or `*` when the category is decided whatever the
+#                component is. Only `Effector delivery system` has a component at all; every other category of the
+#                database is outside that file, and its genes carry `not_in_the_split_category`.
+#   `vf_name`    empty on a category row, which is the rule read off the two columns above. A row WITH a name
+#                decides that one virulence factor and overrides the category row for it; it must be a name of
+#                config/csc/post/vfdb_secretion_systems.tsv with that same component, and a name the file does not
+#                hold with that component stops the run, so a misspelling cannot pass silently.
+#   `in_b3`      yes or no, nothing else
+#
+# Lookup order for one gene: its (category, component, vf_name) row first, then the (category, component) row, then
+# the category's `*` row. Every category of vfdb_category_groups.tsv must have a row here, and every component
+# value of vfdb_secretion_systems.tsv must have a row under `Effector delivery system`; a missing one stops the
+# run, so a new VFDB version or a new component cannot be grouped silently.
+#
+# The `single_protein` category row stays `no`, so the six names Anbu left out stay out and the check row
+# `single_protein_hits_left_out_of_b3` of Table S14aa counts exactly those six: the adhesins Intimin, YadA and
+# LigA and the enzymes IgA1 protease, LasA and LasB. Table S14z prints the description the VFDB header itself
+# carries beside every named row, so each of these twelve decisions can be checked against the database's own
+# annotation rather than against this file.
+category	component	vf_name	in_b3	decided_by	reason
+Exotoxin	*		yes	anbu	Anbu's rule: the category is Exotoxin, whatever the gene is
+Effector delivery system	secreted_effector		yes	anbu	Anbu's rule: the category is Effector delivery system and the component says effector - the secreted proteins
+Effector delivery system	apparatus		no	anbu	Anbu's rule: the machine, not the secreted protein. Machine parts of the type III, IV and VII systems stay out
+Effector delivery system	single_protein		no	anbu	Anbu's rule: a single protein is in B3 only if it is named below. The six that are not are adhesins (Intimin, YadA, LigA) and enzymes (IgA1 protease, LasA, LasB)
+Effector delivery system	not_in_the_split_category		no	default	Default: cannot occur - a gene of this category always has a virulence-factor name in the secretion file, which the mapping step stops on. The row exists so the component vocabulary is complete
+Effector delivery system	single_protein	ToxB	yes	anbu	Anbu, 17 December: a toxin by name and by annotation, the large clostridial-toxin-family ToxB of the pO157 plasmid of enterohaemorrhagic Escherichia coli
+Effector delivery system	single_protein	Exolysin	yes	anbu	Anbu, 17 December: ExlA, the pore-forming two-partner-secretion toxin of Pseudomonas aeruginosa strains without a type III system; it lyses host cells
+Effector delivery system	single_protein	Lymphostatin/LifA	yes	anbu	Anbu, 17 December: lymphostatin, the large glycosyltransferase that blocks lymphocyte proliferation and cytokine release; a toxin acting on host immune cells
+Effector delivery system	single_protein	Efa-1/LifA	yes	anbu	Anbu, 17 December: the same protein as Lymphostatin/LifA under its other name, so the two are decided together. NOTE the VFDB name reads `EHEC factor for adherence`, so the annotation calls it an adhesin as well as a lymphostatin; kept in for the lymphostatin activity, and Table S14z prints the header description so this can be rechecked
+Effector delivery system	single_protein	CpnT	yes	anbu	Anbu, 17 December: channel protein with necrosis-inducing toxin, whose TNT domain is the NAD-hydrolysing toxin of Mycobacterium tuberculosis
+Effector delivery system	single_protein	Sat	yes	anbu	Anbu, 17 December: secreted autotransporter toxin of uropathogenic Escherichia coli, a toxin by name and by its vacuolating effect on kidney and bladder cells
+Effector delivery system	single_protein	Vat	yes	anbu	Anbu, 17 December: vacuolating autotransporter toxin of avian pathogenic Escherichia coli, a toxin by name and by effect
+Effector delivery system	single_protein	Pet	yes	anbu	Anbu, 17 December: plasmid-encoded toxin of enteroaggregative Escherichia coli, an enterotoxin that damages the cytoskeleton of intestinal cells
+Effector delivery system	single_protein	EspC	yes	anbu	Anbu, 17 December: the enterotoxin of enteropathogenic Escherichia coli, cytotoxic and enterotoxic in its own right
+Effector delivery system	single_protein	EspP	yes	anbu	Anbu, 17 December: extracellular serine protease of enterohaemorrhagic Escherichia coli, cytotoxic and a cleaver of coagulation factor V. NOTE the annotation is a protease, like the excluded IgA1 protease; kept in for the cytotoxic effect
+Effector delivery system	single_protein	Pic	yes	anbu	Anbu, 17 December: a serine protease autotransporter of the enterobacteriaceae (SPATE) with mucinase and haemagglutinin activity. NOTE the annotation is a protease, like the excluded IgA1 protease; kept in as a SPATE
+Effector delivery system	single_protein	Tsh	yes	anbu	Anbu, 17 December: temperature-sensitive haemagglutinin of avian pathogenic Escherichia coli, a SPATE. NOTE the VFDB name is a haemagglutinin, so by annotation it reads as an adhesin with protease activity rather than a toxin; it is the weakest of the twelve on the name test
+Adherence	*		no	anbu	Anbu's rule: Adherence stays out of B3
+Invasion	*		no	anbu	Anbu's rule: Invasion stays out of B3
+Immune modulation	*		no	anbu	Anbu's rule: Immune modulation stays out of B3
+Exoenzyme	*		no	anbu	Anbu's rule: Exoenzyme stays out of B3
+Biofilm	*		no	anbu	Anbu's rule: Biofilm stays out of B3
+Motility	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
+Nutritional/Metabolic factor	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
+Stress survival	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
+Regulation	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
+Antimicrobial activity/Competitive advantage	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38
+Post-translational modification	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38
+Others	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38

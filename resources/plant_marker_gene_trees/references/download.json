@@ -1,0 +1,5 @@
+{"source":"NCBI Datasets v2 API","url_prefix":"https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession","accession_list":"docs/plant_marker_gene_trees/tree_members.tsv",
+ "accessions_requested":40,"genomes_with_proteins":40,"genomes_without_proteins":0,
+ "include_annotation_type":"PROT_FASTA","started_utc":"2026-12-12T17:08:16Z",
+ "finished_utc":"2026-12-12T17:08:27Z","zip_sha256":"f74b26be3e4f85f5453a369ea253a9adaabcf9bfa89e3746cf7a229049f06054","zip_bytes":35788646,
+ "curl":"curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 brotli/1.0.9 libidn2/2.3.0 libpsl/0.21.1 (+libidn2/2.3.0) libssh/0.10.4/openssl/zlib nghttp2/1.43.0","fetched_by":"scripts/csc/fetch_plant_tree_references.sh"}

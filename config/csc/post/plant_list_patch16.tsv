@@ -1,0 +1,68 @@
+# The plant-pathogen list of patch 16 (Anbu, 2026-12-14): the 53 species of config/plant_pathogen_taxa.tsv that have a
+# reference genome (its 57 genome rows; the pathovars of Pseudomonas syringae and P. savastanoi collapse to their
+# species; Candidatus Phytoplasma spp. and Erwinia uzenensis have no genome and are not rows) plus the three taxa of
+# patch 9's `plant` group that are not among them: Gibbsiella quercinecans, Pantoea allii and the genus Xylella
+# (genus_fallback, as in patch 9; Xylella fastidiosa stays a species row of the 53). Pantoea ananatis, P. agglomerans
+# and Lonsdalea populi are on both lists and are one row each. 56 rows.
+#
+# Same columns as config/csc/post/pathogen_taxa_second_paper.tsv (read by pathogen_extended.load_targets) plus
+# list_group (plant_pathogen_taxa = the 53, added = the three) and basis. No GTDB alias is written from memory; the
+# contig step's name_pairs_in_bins.tsv lists every Kraken2 / GTDB-Tk pair that names a list taxon on one side only.
+# scripts/csc/post/plant_contigs_16.py stops if the 53 rows differ from config/plant_pathogen_taxa.tsv.
+label	rank	ncbi_name	gtdb_aliases	grain	list_group	basis	note
+Pseudomonas syringae	species	Pseudomonas syringae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000007805.1, GCF_000012245.1)	pathovars syringae, tomato of config/plant_pathogen_taxa.tsv in one row
+Pseudomonas savastanoi	species	Pseudomonas savastanoi		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000012205.1, GCF_000164015.3)	pathovars phaseolicola, savastanoi of config/plant_pathogen_taxa.tsv in one row
+Ralstonia solanacearum	species	Ralstonia solanacearum		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001587155.1)	
+Agrobacterium tumefaciens	species	Agrobacterium tumefaciens		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_013318015.2)	
+Rhizobium rhizogenes	species	Rhizobium rhizogenes		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_016864595.1)	
+Xanthomonas oryzae	species	Xanthomonas oryzae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_004136375.1)	pathovars oryzae of config/plant_pathogen_taxa.tsv in one row
+Xanthomonas campestris	species	Xanthomonas campestris		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000007145.1)	pathovars campestris of config/plant_pathogen_taxa.tsv in one row
+Xanthomonas euvesicatoria	species	Xanthomonas euvesicatoria		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_017724035.1)	
+Xanthomonas phaseoli	species	Xanthomonas phaseoli		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001482665.1)	pathovars manihotis of config/plant_pathogen_taxa.tsv in one row
+Erwinia amylovora	species	Erwinia amylovora		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_043228865.1)	
+Erwinia pyrifoliae	species	Erwinia pyrifoliae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_002952315.1)	
+Erwinia piriflorinigrans	species	Erwinia piriflorinigrans		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001050515.1)	
+Erwinia psidii	species	Erwinia psidii		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_003846135.1)	
+Erwinia tracheiphila	species	Erwinia tracheiphila		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_021365465.1)	
+Erwinia mallotivora	species	Erwinia mallotivora		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_025388845.1)	
+Erwinia rhapontici	species	Erwinia rhapontici		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_020683125.1)	
+Erwinia persicina	species	Erwinia persicina		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_019844095.1)	
+Erwinia aphidicola	species	Erwinia aphidicola		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_054780415.1)	
+Erwinia billingiae	species	Erwinia billingiae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000196615.1)	
+Erwinia tasmaniensis	species	Erwinia tasmaniensis		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000026185.1)	
+Pantoea stewartii	species	Pantoea stewartii		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_011044475.1)	
+Pantoea ananatis	species	Pantoea ananatis		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000233595.1)	
+Pantoea agglomerans	species	Pantoea agglomerans		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_019048385.1)	
+Lonsdalea populi	species	Lonsdalea populi		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_015999465.1)	
+Lonsdalea quercina	species	Lonsdalea quercina		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_900107885.1)	
+Xylella fastidiosa	species	Xylella fastidiosa		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_028891345.1)	
+Dickeya dadantii	species	Dickeya dadantii		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_003049785.1)	
+Dickeya solani	species	Dickeya solani		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001644705.1)	
+Dickeya zeae	species	Dickeya zeae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_002887555.1)	
+Dickeya chrysanthemi	species	Dickeya chrysanthemi		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000023565.1)	
+Dickeya dianthicola	species	Dickeya dianthicola		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_003403135.1)	
+Dickeya fangzhongdai	species	Dickeya fangzhongdai		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_002812485.1)	
+Dickeya paradisiaca	species	Dickeya paradisiaca		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000023545.1)	
+Dickeya aquatica	species	Dickeya aquatica		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_900095885.1)	
+Pectobacterium carotovorum	species	Pectobacterium carotovorum		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_013488025.1)	
+Pectobacterium atrosepticum	species	Pectobacterium atrosepticum		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000740965.1)	
+Pectobacterium brasiliense	species	Pectobacterium brasiliense		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_009873295.1)	
+Pectobacterium parmentieri	species	Pectobacterium parmentieri		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001742145.1)	
+Pectobacterium odoriferum	species	Pectobacterium odoriferum		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_009931295.1)	
+Pectobacterium polaris	species	Pectobacterium polaris		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_002288545.1)	
+Pectobacterium versatile	species	Pectobacterium versatile		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_003932035.1)	
+Pectobacterium betavasculorum	species	Pectobacterium betavasculorum		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000749845.1)	
+Pectobacterium wasabiae	species	Pectobacterium wasabiae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001742185.1)	
+Clavibacter michiganensis	species	Clavibacter michiganensis		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_021216655.1)	
+Candidatus Liberibacter asiaticus	species	Candidatus Liberibacter asiaticus		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000590865.3)	
+Acidovorax citrulli	species	Acidovorax citrulli		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_022493915.1)	
+Burkholderia glumae	species	Burkholderia glumae		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_000960995.1)	
+Burkholderia gladioli	species	Burkholderia gladioli		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_016698705.1)	
+Streptomyces scabiei	species	Streptomyces scabiei		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_051172975.1)	
+Curtobacterium flaccumfaciens	species	Curtobacterium flaccumfaciens		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_024925425.1)	
+Rathayibacter toxicus	species	Rathayibacter toxicus		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_014770185.1)	
+Rathayibacter tritici	species	Rathayibacter tritici		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001641005.1)	
+Spiroplasma citri	species	Spiroplasma citri		species	plant_pathogen_taxa	config/plant_pathogen_taxa.tsv (GCF_001886855.1)	
+Gibbsiella quercinecans	species	Gibbsiella quercinecans		species	added	config/csc/post/pathogen_taxa_second_paper_extension.tsv (group plant)	acute oak decline
+Pantoea allii	species	Pantoea allii		species	added	config/csc/post/pathogen_taxa_second_paper_extension.tsv (group plant)	onion centre rot
+Xylella	genus	Xylella		genus_fallback	added	config/csc/post/pathogen_taxa_second_paper_extension.tsv (group plant)	genus row as in patch 9; X. fastidiosa is also a species row of the 53

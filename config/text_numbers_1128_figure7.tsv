@@ -1,0 +1,18 @@
+quantity_id	text_value	expr	unit	note
+fig7_plant_eating_public_with_bin	2	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'plant-eating','item':'public samples with a bin of these genera'})	bats	Figure 7C; public bats of S11a (fruit and nectar diets) with an S11b bin of the nine Figure 7A genera
+fig7_plant_eating_public	13	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'plant-eating','item':'public samples'})	bats	Figure 7C
+fig7_insect_eating_with_bin	15	sm(vals('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':['public samples with a bin of these genera','ours samples with a bin of these genera']}))	bats	Figure 7C; 5 public + 10 own Nathusius' bats
+fig7_insect_eating	28	sm(vals('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':['public samples','ours samples']}))	bats	Figure 7C; 10 public + 18 own
+fig7_public_insect_with_bin	5	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':'public samples with a bin of these genera'})	bats	Figure 7C
+fig7_public_insect	10	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':'public samples'})	bats	Figure 7C
+fig7_own_bats_with_bin	10	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':'ours samples with a bin of these genera'})	bats	Figure 7C; own Nathusius' bats with a T1a (S19a) bin of the nine genera, low-quality bins dropped
+fig7_own_bats	18	cell('results/manuscript/plant_bacteria_figure.tsv','value',{'panel':'C','key':'insect-eating','item':'ours samples'})	bats	Figure 7C
+fig7_bin_10_7_hrp_hrc_markers	16	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','hrp_hrc_markers_final',{'sample_id':'10_7','bin':'bin.3'})	markers	Figure 7B / S7p; L. populi bin, distinct hrp/hrc markers after the final blank cleaning (16 before)
+fig7_bin_10_7_all_markers	21	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','all_markers_final',{'sample_id':'10_7','bin':'bin.3'})	markers	S7p; all plant-pathogen markers after cleaning (21 before)
+fig7_bin_3551_hrp_hrc_markers	11	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','hrp_hrc_markers_final',{'sample_id':'3551','bin':'bin.2'})	markers	Figure 7B / S7p; E. tasmaniensis bin (11 before)
+fig7_bin_3551_all_markers	16	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','all_markers_final',{'sample_id':'3551','bin':'bin.2'})	markers	S7p (16 before)
+fig7_bin_4550_hrp_hrc_markers	9	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','hrp_hrc_markers_final',{'sample_id':'4550','bin':'bin.31'})	markers	Figure 7B / S7p; Pseudomonas_E bin; 10 before cleaning (hrcJ removed)
+fig7_bin_4550_all_markers	12	cell('supplement/S7p_plant_pathogen_markers_by_bin.tsv','all_markers_final',{'sample_id':'4550','bin':'bin.31'})	markers	S7p; 13 before cleaning
+fig7_check_plant_eating_public	13	n('supplement/S11a_public_bat_samples.tsv',{'diet':['frugivory','nectarivory']})	bats	cross-check from S11a alone
+fig7_check_public_insect	10	n('supplement/S11a_public_bat_samples.tsv',{'diet':'insectivory'})	bats	cross-check from S11a alone
+fig7_check_own_bats_with_bin	10	len({r['sample_id'] for r in rows('docs/erwiniaceae_cross_check/T1a_T2_bins_gtdb_silva_ani.tsv',{'host':'Nathusius bat'}) if r['quality']!='low'})	bats	cross-check from T1a (S19a) alone

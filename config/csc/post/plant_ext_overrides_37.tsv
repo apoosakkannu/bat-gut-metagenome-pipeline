@@ -1,0 +1,22 @@
+# Patch 37, item 3: hand decisions that override the function-class rules of
+# scripts/csc/post/plant_ext_candidates_37.py for single PHI-base proteins.
+#
+# The rules classify a PHI-base entry from its gene name and its Function text. A handful of entries carry a Function
+# text that the rules would read the wrong way; each of them is decided here instead, with the reason that is written
+# into the candidate table (Table S17i). Nothing else overrides a rule, and a protein listed here that is not in the
+# candidate pool makes the test fail, so a stale row cannot sit unnoticed.
+#
+# decision: include or exclude. class: the family_id of the extension panel when the decision is include, else NA.
+# reason: one line, written into the table as `override: <reason>`.
+phibase_protein	gene	decision	class	reason
+Q3BYJ7	hrcC	include	t3ss_hrc	hrcC is the type III secretion core pore, not an effector; PHI-base writes `Effector protein` for the whole T3SS entry
+Q3BYK6	hrcU	include	t3ss_hrc	hrcU is the type III secretion export-gate switch, not an effector; same PHI-base Function text as hrcC
+C5A9K2	T3SS	exclude	NA	the entry is the whole Burkholderia glumae type III secretion system, with no single gene or locus tag to pin
+Q4UQG2	hpaS	exclude	NA	hpaS is the sensor kinase of the hpaS/hpaR two-component system, a regulator, despite the hpa prefix
+Q3BYL2	hpaA	include	t3ss_hrp	hpaA is a type III secretion control protein; PHI-base writes `secreted regulator`, not a general regulator
+Q8PC98	pip	exclude	NA	proline iminopeptidase is a peptidase of host proteins, not a plant cell-wall-degrading enzyme
+B2SKA7	Ax21	exclude	NA	Ax21 is a quorum-sensing sulfated peptide read as an immunity activator, not a class of the existing panel
+R9RX08	AVR1-CO39	exclude	NA	the PHI-base entry is the Magnaporthe oryzae avirulence protein tested in Xanthomonas oryzae, not a Xanthomonas gene
+Q8XS97	cbhA	include	cwde	beta-1,4-cellobiohydrolase is a plant cell-wall-degrading enzyme, the class the existing panel calls pectinase
+Q4UQD0	XC_3703	exclude	NA	a cyclic-di-GMP effector of the signalling network, not a type III secreted effector
+E2J5T5	rsmAXoo	exclude	NA	RsmA is a post-transcriptional regulator; PHI-base writes `RNA-binding protein`

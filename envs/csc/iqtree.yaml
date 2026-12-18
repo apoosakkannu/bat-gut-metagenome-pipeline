@@ -1,0 +1,10 @@
+# CSC set-level steps, patch 3 (bin phylogeny, docs/csc/post/p3_phylogeny.md): the first manuscript's environment
+# envs/iqtree.yaml, installed from its lock as it is (envs/iqtree.linux-64.pin.txt, copied to envs/csc/). Not a new solve.
+#   bash scripts/csc/build_software.sh skani fasttree iqtree treeplot ggtree
+name: csc_iqtree
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - iqtree==2.3.6

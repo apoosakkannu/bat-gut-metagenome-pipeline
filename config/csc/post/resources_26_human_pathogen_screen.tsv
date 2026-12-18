@@ -1,0 +1,2 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh builds --time "<hours>:00:00", so whole hours only; patch 26; standard library, reads every animal's contig_labels.tsv.gz as patch 17 does, plus the Kraken2 database's names.dmp and nodes.dmp)
+post_human_pathogen_screen_26	1	16	3

@@ -1,0 +1,9 @@
+name: refpy
+# Python for the Stage 2a reference scripts (standard library + PyYAML).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.8
+  - pyyaml==6.0.2

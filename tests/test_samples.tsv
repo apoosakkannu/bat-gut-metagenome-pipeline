@@ -1,0 +1,5 @@
+sample_id	run_accession	biosample_accession	host	country	collection_date	year	group	batch	collection_date_biosample	id_16S	sex	age	site_16S	season	date_16S	latitude_used	longitude_used	coordinate_source	prop_pathogenic_16S	bloomer_over_0.9
+8A85286_shotgun	SRR31861025	SAMN46042775	Black bird	Denmark	2020-08-19	2020	sample	blackbird	2020-08-19	8A85286	Male	Young	Tinning Mose	Breeding	2020-08-19	56.266	9.957	16S sheet	0.338	no
+11A_Sauvo_Mallard_shotgun	SRR31861005	SAMN46042793	Mallard	Finland	2021-10-29	2021	sample	mallard	2021-10-29	11A_Sauvo_Mallard	Female	Adult	Sauvo	Autumn	2021-10-29	60.34	22.7	approximate centre of Sauvo municipality (my estimate)	0.315	no
+3551_shotgun	SRR31861034	SAMN46042748	Nathusius bat	Finland	2020-07-21	2020	sample	nathusius_bat	2020-07-21	3551	Male	Adult	Seurasaari	Breeding	2020-07-21	60.18402	24.88701	16S sheet	0.138	no
+1A_1_Petaajavesi_wood_shotgun	SRR31860999	SAMN46042798	Wood pigeon	Finland	2021-08-16	2021	sample	wood_pigeon	2021-08-16	1A_1_Petaajavesi_wood						62.1519	25.274	BioSample lat_lon (no 16S record)		

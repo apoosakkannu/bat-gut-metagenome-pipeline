@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 2)
+post_virulence	4	32	6
+post_virulence_draft	4	32	6

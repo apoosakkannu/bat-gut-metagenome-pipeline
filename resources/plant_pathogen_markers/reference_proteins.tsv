@@ -1,0 +1,162 @@
+marker	family_id	family	specific	decoy	source	reference	accession	organism	length_aa	sha256
+hrcC	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155366.1	Erwinia amylovora	676	a17593b23b0139e3521d44cb1eb7c1da15fc86dde58db0dda6d37923189f85cd
+hrcC	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		O87441	Pseudomonas syringae pv. tomato	700	246c580eae53d72adae233bc0e7d1d46f4ebfc99e588cb4e1dff9a633969a2c6
+hrcJ	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155361.1	Erwinia amylovora	260	29a9fb5a5094650c7d03bdfac847e6edae0dd9c95e7653c92f4a5ada7764d4c7
+hrcJ	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		Q60241	Pseudomonas syringae pv. syringae	268	976522cb7c0329e22677a7dfcec4c341924e76c5d9381e76f4b674f4db35e94d
+hrcN	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155347.1	Erwinia amylovora	454	f0bd6e5bfbf9e3b8433a554060425471337aab82ecdccd909fad51bd90ceffc0
+hrcN	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		Q52371	Pseudomonas syringae pv. syringae	449	486dd63cef66113f6195a9312d63fff8485b3ffe841c9623d5757af19ab87ae0
+hrcQ	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155343.1	Erwinia amylovora	338	0c3c965c7e9e0eb35accdae3e517d0c7f27da996ddbc6012050ed3485aea2088
+hrcQ	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		C8BNU6	Pseudomonas syringae pv. syringae	393	d0396251b858ba296f4ba244131ec1d14e93f63c1ff358f814ca9e4a7f47f161
+hrcR	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155342.1	Erwinia amylovora	217	2c8eed139c59831b40712a885b7c2ff8f8a9466cb0ed409aab7b489c0a98323c
+hrcR	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		A5YJ93	Pseudomonas syringae pv. syringae	208	fb93c22ea00164d6559875ba9843410278d24ceff7edcede0f2e215d93f6b602
+hrcS	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155341.1	Erwinia amylovora	86	f83575546d88a0ed3480831496b2762a66aa87e25b747ad56227a86c24baafc9
+hrcS	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		C8BNU8	Pseudomonas syringae pv. syringae	87	3579a8963f94a0886be25d45124c5d7da20bd171f84bdead721d03833493be37
+hrcT	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155340.1	Erwinia amylovora	265	0de8f4e9cd7dd919809a55e7da38e40f281eae9eea412a16241a7b7fc748e74d
+hrcT	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		C8BNU9	Pseudomonas syringae pv. syringae	268	73969b2d36d1ca2008b73936bd501d7ba349ecdcb238457e1530041b23883ca4
+hrcU	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155339.1	Erwinia amylovora	360	1fa7735daf3ae7590af48f459f60dd5dc95a273f896987c27250abeafe417b6d
+hrcU	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		Q887B9	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	359	60b41f6a096118a16c2cb031ca68458a54f5ee2c52afdb3a85ee92a0800d94c1
+hrcV	t3ss_hrc	hrc type III secretion system core	false	false	refseq	erwinia_amylovora_ATCC49946	WP_004155349.1	Erwinia amylovora	715	173d83883242daf36914d95c1c4835458c284ba3e6a4df8f730c09825776d7dd
+hrcV	t3ss_hrc	hrc type III secretion system core	false	false	uniprot		Q9F0H9	Pseudomonas syringae pv. tomato	696	3bb1315373de2c317d9ca4ef13be8ad9a83218be7d8c4517e56f42b567261e5c
+hrpA	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155359.1	Erwinia amylovora	75	48e25b430b88db6c34d486a9245a94bfe10c158e9ba6de619041b256c1b42759
+hrpA	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		Q52473	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	113	f53b65d49694e089630be413d69127305c9b9d291201ddf80c1dd143ac3259d2
+hrpB	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155360.1	Erwinia amylovora	120	55cde1706ab109dcba1c15a7dcc1fea8309cdc98aafa994f6079958c0564145f
+hrpE	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155363.1	Erwinia amylovora	196	98f7fd91499862bba50060f69f915bd89e549a9fc2fed1821c074e1a8984884d
+hrpG	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155365.1	Erwinia amylovora	143	af0cddb01d6e249662524774027b1e52ccf237c2683e8982a18d145000e1b7fd
+hrpJ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155350.1	Erwinia amylovora	388	23ac6d17f3667dce7c0f80ffd08de879dc036cd9f70ddd696993389a45972e02
+hrpK	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155333.1	Erwinia amylovora	762	64f480c3cb7112e78238f238675234462b1fd37a949750882b70101753da5dfb
+hrpL	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		P37929	Pseudomonas syringae pv. syringae	184	805ca2bf4c1ad92783fc2930f9648b97cb87182ce5f580eee46512415bdc7806
+hrpN	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155369.1	Erwinia amylovora	403	822d07038f97b7873d68c5603d98dabe4a5489dbdbd82bd580c54626d2dbc748
+hrpN	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		Q01099	Erwinia amylovora	403	822d07038f97b7873d68c5603d98dabe4a5489dbdbd82bd580c54626d2dbc748
+hrpP	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155345.1	Erwinia amylovora	158	23056a44852a3a57c2e98905b99498da9ddeddeb018d02055d68b464a117d348
+hrpQ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155348.1	Erwinia amylovora	310	4d2527668b0a91e1cb6eb71f3fa121d2958a16b5c627ca23f2049b9f3fe67ff8
+hrpR	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		P37930	Pseudomonas syringae pv. syringae	314	f78524b8f64cbe2471fc2b1ad1a9c533fafed19a4949f910241f9c10a6e2470e
+hrpS	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		P37931	Pseudomonas syringae pv. syringae	302	5caa1428e2c5600ad5cb9d9176294c8888d0dad32b4beeb9a83a64fd8d5aa737
+hrpT	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155367.1	Erwinia amylovora	64	bc7acbb877a015ef6695f29cc4aa2ebff93e06df482d6c7264425877c400e317
+hrpV	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155368.1	Erwinia amylovora	116	1a3f631527c145ce70d8ca58caa8e30e8d8c9ebeb52a22295d8c4362b9193a01
+hrpW	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155373.1	Erwinia amylovora	447	ecf82b6dffdcb91fdd5f58f45fe06b0f4f0d7c93c40b0e7966048894d0e17811
+hrpZ	t3ss_hrp	hrp type III secretion system, plant-pathogen parts	true	false	uniprot		P35674	Pseudomonas syringae pv. syringae	341	6a2e62bc90c47583f59a06ff03aef3f97d5dd0656b27cff8743941e0846cddcc
+avrE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q887C9	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	1795	9e33ba91165ab1eca1a2134fba23a50b5cd10cf9ef60c7daed9834796a1149e1
+dspE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155375.1	Erwinia amylovora	1838	f9e43e81ac96fd8f3d784bda71a74e37702a19413e526beeb86108d8fe873f91
+dspE	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		O54581	Erwinia amylovora	1838	f9e43e81ac96fd8f3d784bda71a74e37702a19413e526beeb86108d8fe873f91
+dspF	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004155376.1	Erwinia amylovora	139	347799d2b563edef2a236002d242255a972f273191b3ed21bfbb031abd8304f9
+hopA1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q87UE5	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	380	eeb3f4ba798670c44f937f756872e27e584759c23bd152e39270792ea6db3f9c
+hopAA1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		G3XDB9	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	486	fc8edff7e7ab8ab3bcfd1a2333976a1363dda874fff5567ed6c81ca9641d579e
+hopAB2	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q8RSY1	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	553	6b9807c36bea7f009a1752514d7f46f296367688475090fd0a5d8919a9557453
+hopAE1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q7PC62	Pseudomonas syringae pv. syringae (strain B728a)	914	6cebefe7eb1d80d46ff5417bbb0929a34eeee29d2849f24f474106c39eac158c
+hopAF1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q886L1	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	284	b64d73c445a358086f458609df32604d70c89c83170c65c4e5c574e56a7ad3fb
+hopAG1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888W3	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	152	121ac5bf761ee93e1e24dc9b8f833ac11350e8b8052de2d183fe6d464cbc7061
+hopAH1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888W1	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	422	d1be0e326d66bf3b5b1a4a545d742afb0406e6c7879c1576e72e233cfc160965
+hopAI1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888W0	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	261	219bec16c602d4eaf5ae75cd12427c9f280b3eb601a51b57e3085e574ba6ae2a
+hopAM1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q877R9	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	276	d844285e3d63a26e16a6fb2470aabdae3dfee537d2fcf7a82faf20100a746f7b
+hopAS1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q5D158	Pseudomonas savastanoi pv. phaseolicola (strain 1448A / Race 6)	1361	bae843dc5044c04b4ef6ceb8e5ee1aa811b35143f01bd23d5eb8f6c2e1ad0df3
+hopB1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		G3XDC6	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	466	31f2275c938c6b4f462d4cbabfe50789a8adb68ac057ff0dd55a39588bfa2dc7
+hopD1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888Y8	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	705	1fd3ece88953fa5f2e3a3a9c1b6326cae9f8cb05df2683738dd3a375de7d3d93
+hopE1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q87X57	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	211	e6a09c0988e8a9e6773a7c1e46b52409e2da5f1f859f657972f6cc02f00cad81
+hopF2	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88A90	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	204	ec42a9333c0db31532f24672acc179f7d4a2f05335520acd86d7804bac9b7c9c
+hopG1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q87W42	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	493	45bd235f75eb06b29cf6afb0401f89561422345f7fa6ec5ab1a803ac54780106
+hopH1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88A09	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	218	f470d28558824b2b8db9c4e229f4deaf9b9574945d8954adfe57d4d8218447df
+hopI1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q87W07	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	488	64711dc40a37f9aaaf84e3715bafdb3cf0cb77e8825434476d174d0e210ccdfb
+hopK1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88BH0	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	338	8ae1fdef31db0ce4c6dc731932d39ca2bbad046fdae973e3d80f127f3ba8f9b3
+hopM1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q887D0	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	712	dcfb15fd7e518b277998ec2b65f3ebd0f1a9bbcdc8024933efb43838ad270e79
+hopN1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		G3XDC5	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	350	786aa4c709e3d5a51c19f665e452568ea4533cc1ad0b02ecf20ad5e9d15a516c
+hopO1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88BP8	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	283	17b7af349fb2b4a08a5f092a981d354b82fd864bf16fa83d4abb84f6a1aceba6
+hopQ1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888Y7	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	447	1a4c2f6a5be8f7d0d7ca2326657582030952a2c8ab8fa7c6a207f687de833b93
+hopR1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q888Y1	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	1957	e9b28cebc770d5469788db7573b31a475762ebedb4ad53cb15a87f3fd1c062d1
+hopT1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88BP7	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	378	7110733fa24c1416b7030058a80cf6e5ea6630734268d0a7420dc7081d910299
+hopU1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88A91	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	264	1598a70af7e7a138457396b74b16bb48b3d30a94e63a5fa6ef9744e25a3cb48c
+hopW1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q8RP17	Pseudomonas syringae pv. maculicola	774	c4402a0346e8c6b848b69804377073fc3332f322e18be640bd1595180e6e1569
+hopX1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88BQ2	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	384	dd80629a8893bacd47fac650a3abe76ddfb7707ebdd903b80b4c2ced291854fa
+hopY1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		Q88BF6	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	287	d922adb89e0b1d440879dcff944bb9fc18cbc1b873e4a5df7d3e59fbb98ce5ab
+hopZ1	effector	type III effectors (AvrE, DspE/DspF, Hop family)	true	false	uniprot		A0FDY3	Pseudomonas syringae pv. syringae	369	61a52e0d63f077b955fb6244a5b002aa7bd0e7b4fca20bac1061eb802b55ff62
+amsA	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158326.1	Erwinia amylovora	726	c250eb38c51a640ddbc5dc7b0701b77aadba9e672b56e84138f34aa7b8171be8
+amsB	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158325.1	Erwinia amylovora	301	f114ee5e1be16033947d91014c058ae3fd09ea97a6ded030d4660df03a0b5d05
+amsC	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158324.1	Erwinia amylovora	375	e9a299c1fd5991d1c4698c5edd3c1689c822a0d894025844566cb9fcb4d6ea7e
+amsD	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158320.1	Erwinia amylovora	351	be3da300dd93d7e6fb0042080fd866eec0dd0ea0098d30fbe91948a742a99be2
+amsE	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158319.1	Erwinia amylovora	266	22823c65720af001d6afb834ae37eee22cd04b61956ef5fb93740556b602724e
+amsF	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004162445.1	Erwinia amylovora	743	2f96c856cb63c9ce4a1713d3c87dfc674092e5e45d719698624d7cc58eaac720
+amsG	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158333.1	Erwinia amylovora	477	297a83e8370017debfc32cfa085e78277d7cc6b2e51c99681e185857db649591
+amsH	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_169799810.1	Erwinia amylovora	377	130c7c2edbe2300e99a3c15821afe48576550daa30fb8fefe4c6fca3909b6e95
+amsI	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158327.1	Erwinia amylovora	144	de6fd62eec6541f13a4d158631b95b28fe76ed71369760fb3201a7ab189c35ee
+amsJ	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158314.1	Erwinia amylovora	415	5749573eccf5b8dd8b7b639f548af6d70087a6caf4ece37052146965025ed1fd
+amsK	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158313.1	Erwinia amylovora	407	a8abd6f0caaa5fae7a01966d8bcb912c6ffae66602fdca0c0eb45683d6f926ad
+amsL	amylovoran	amylovoran biosynthesis operon amsA-amsL	true	false	refseq	erwinia_amylovora_ATCC49946	WP_004158311.1	Erwinia amylovora	446	da0ea4f8153b39f5431511d46fd17503b2ad90e5d3cbd1e8ed337986818fbf80
+pehA	pectinase	pectate lyase and polygalacturonase	false	false	uniprot		P20041	Ralstonia solanacearum	529	29ec829a45bff1b6c1c41cfba925980cd09a3f1fb50c88892ccc135be5f7aea1
+pehA	pectinase	pectate lyase and polygalacturonase	false	false	uniprot		P26509	Pectobacterium parmentieri	402	c5c0dfb70c9c2207a8742faa9e6acc1fbba5acb05ed7684c77d57b41b2d28a27
+pelB	pectinase	pectate lyase and polygalacturonase	false	false	uniprot		E0SJQ6	Dickeya dadantii (strain 3937)	375	14b57f80a3aa4fbdca768ff5a8a37a2046667ab6af25447fdf9f2de57cdf4525
+lsc	levansucrase	levansucrase	false	false	uniprot		Q46654	Erwinia amylovora	415	b5fcc018c8783d26ad3b7c677bd31ee529b83a9ee21dc6a3498cf90b178d2450
+iaaH	auxin	indole-3-acetic acid biosynthesis	true	false	uniprot		P06618	Pseudomonas savastanoi	455	574083ef0db63485f6690d94aa7d7c65281ae65490a1fc8ec92559f2f2f073ba
+iaaM	auxin	indole-3-acetic acid biosynthesis	true	false	uniprot		P06617	Pseudomonas savastanoi	557	37449032bae8a4f21986a2c0cd00cc35ce411c9e3f93a035972d617b06858a5e
+hsvG	ppath	Pantoea agglomerans pPATH genes pthG and hsvG	true	false	uniprot		Q47867	Pantoea agglomerans pv. gypsophilae	671	5299dcf5b6c97e6dc7124615ef966d2e4908eb21c390892f78ea35138f401da0
+pthG	ppath	Pantoea agglomerans pPATH genes pthG and hsvG	true	false	uniprot		O85666	Pantoea agglomerans pv. gypsophilae	488	ed864a1e1de7eed8836f68cc304308e8bb0f6a696d025591624ed18222c6b1f1
+cfa1	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W75	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	83	24f24fb76c88ba735e977d27232168ed9d3975fef42217486f067b8c80fbc0c9
+cfa2	coronatine	coronatine biosynthesis	true	false	uniprot		P72238	Pseudomonas savastanoi pv. glycinea	165	1f6b780842d22099dc8f3339acf64a33caf738655307249d446359a0fd228450
+cfa3	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W73	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	381	f35ced7e93f4ed3be2bfdfe1599b021838f89e39ee3703e4177d603edc90d847
+cfa4	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W72	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	177	58ff6c9612228157ae82ec341dc3755cef9aa273a9db5b6e7e34c938972cae22
+cfa5	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W71	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	472	ba421bd8aaff3f9c5944ba9fa4320c1d574c21a6d35867a466a83fc153e36b09
+cfa6	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W70	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	2719	86baa7a564d01e9ddc0b04dfae22ac6f8ba03b0d7a35794a57b79a9d69f06ef1
+cfa7	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W69	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	2066	649228d19af5f616ef991fc54dedb44f97f5a37232774383939ed0f63f4d8062
+cfa8	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W67	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	401	9407154e5acad18d637aad10a2b6807ff449bd4d1b96ae67933c651083b04a84
+cfa9	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W66	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	247	e3b3967a9a778962f2cdcdab505a712ecfa9b6d6b8cdb785e740bb61448a6acc
+cfl	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W76	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	509	500ffe464b57269c7471ed388b7362b8356d2b1c32174c82ab12b547823ed394
+cmaA	coronatine	coronatine biosynthesis	true	false	uniprot		Q6TNA5	Pseudomonas savastanoi pv. glycinea	595	776f39db4cebd60c995db4126c1d7b74f3d09165045ca791087bdcb41aae4aa7
+cmaB	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W55	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	309	114111d75aadc78099f389a1969bc7c6df8fbb98386e45563d68ef82e2f7288d
+cmaC	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W54	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	140	10cb9633a4a475c2aefe9492bb023aa1eb13b8719bdad33df0f34842d0f422c5
+cmaD	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W58	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	76	644f88ebf85def9b8ff46c38bf5837a45d67ea666573e6f69b5d248067d351a4
+cmaE	coronatine	coronatine biosynthesis	true	false	uniprot		Q6TNA6	Pseudomonas savastanoi pv. glycinea	282	7a387c207379e6ce577b0ac00b8c833e6a98e129cf65dfcb0820bc49948da228
+cmaT	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W53	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	253	34cf363a5e0ac7ea7b853517695a807dc4a34aad15ff241b1c532fdec9c3e668
+cmaU	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W51	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	203	03c292c573c24acc5556eb9779d934b1437be6ac7b1211dd04590f87006cbcf0
+corP	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W59	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	57	15bce5113ff6c1281bff05e3f1b73234345a72e19afb3afacb2631ddbef5bcbd
+corR	coronatine	coronatine biosynthesis	true	false	uniprot		Q87W60	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	199	4826daa297ce1d4a215daa1106ad2ce33eebaf79eec8f20e755178811a5c2afa
+corS	coronatine	coronatine biosynthesis	true	false	uniprot		D3NQ26	Pseudomonas syringae pv. tomato (strain ATCC BAA-871 / DC3000)	491	4456743f8bddd97ea1230379040bb5f5454f97ad9854fca51a0d722874a6d234
+salA	syringomycin	syringomycin biosynthesis	true	false	uniprot		Q93NJ9	Pseudomonas syringae pv. syringae	284	643f3224862902683fb3a249af172a9ea32e5b59d54a56f3f830010dc999a4dc
+syrB1	syringomycin	syringomycin biosynthesis	true	false	uniprot		Q52400	Pseudomonas syringae pv. syringae	614	136f11eb7d662dc3b70dd87a739ac0c009cc0d1d44d3af52485e9f384b40f734
+syrB2	syringomycin	syringomycin biosynthesis	true	false	uniprot		Q9RBY6	Pseudomonas syringae pv. syringae	310	7a9fb8b295f400b9fe8f945eb366e96ce9ededb6760178bd8800ae6700ea98b0
+syrC	syringomycin	syringomycin biosynthesis	true	false	uniprot		Q52401	Pseudomonas syringae pv. syringae	433	3e309e13fe4fe8e55120e199aba2cc0edc73f4988a75a1ee9cd60bf2f992af45
+syrD	syringomycin	syringomycin biosynthesis	true	false	uniprot		P33951	Pseudomonas syringae pv. syringae	566	925c4affc0d0572b0e838e5d13f8ed7a878bdaa4762ef91158a7ffafdae415e7
+syrE	syringomycin	syringomycin biosynthesis	true	false	uniprot		O85168	Pseudomonas syringae pv. syringae	9376	75148f24b103c5f85263b58a1a7783ad463723ece0309777ed6a3829001ed9f2
+syrP	syringomycin	syringomycin biosynthesis	true	false	uniprot		P97053	Pseudomonas syringae pv. syringae	353	bdd07eab9f064e65e8d526e057b39e14b415885c515cf690f4a398a049cd2004
+inaZ	ice_nucleation	ice nucleation protein	true	false	uniprot		P06620	Pseudomonas syringae pv. syringae	1200	265ba8b8ae39c4aedfad8785f16878df3153bc464925dff89f1c8c403312cdd6
+hivirC	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606800.1	Pantoea ananatis PA13	336	40d2f773fafed2775b1f95fe8425cdbb9f899fab4d21c799a5cad869239e77a6
+hivirD	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606801.1	Pantoea ananatis PA13	89	c35388deef4e48450234cbc34c2d2771e4f5c32aabadb65386642efc72243379
+hivirE	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606802.1	Pantoea ananatis	612	3b4226d4ed59b79801c54885cb5e0971b5f6ecf12eb1990131d4d10fc46875ad
+hivirF	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606803.1	Pantoea ananatis	376	c0bd7134b28e81201d1981eaf0f421f519a67a6f9d5bb2473868fdd55164b057
+hivirG	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606804.1	Pantoea ananatis	432	cecbad4ec038f163715031c2f8e3e168d2f27663f793b230cbdbac8534b2a42e
+pepM	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606798.1	Pantoea ananatis PA13	308	b60a75292e1b4d4e766adab1d78d0c633b1524ff952c21d2f23ac65bcb403000
+pepM	hivir	HiVir phosphonate cluster around pepM	false	false	uniprot		A0ACE3JF17	Pantoea ananatis LMG 5342	284	cb25569f37c00b061494d3f5caa80822f7e4809fbdf68727daa4c13c6604410e
+ppd	hivir	HiVir phosphonate cluster around pepM	false	false	refseq	pantoea_ananatis_PA13	WP_014606799.1	Pantoea ananatis PA13	381	851a91debd5c20271ee985bd84552fb0e4cda6ef79504e783a7a7d6cb7afb2fb
+flhA	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P76298	Escherichia coli (strain K12)	692	03e8d47113117008df0bfab65ca9d670ea635f019f83387e5ab7474e682daee0
+flhB	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P76299	Escherichia coli (strain K12)	382	8e28474fe510caa68d9ed303e1d490d0f79b2a3d89d34e336768684c1cd72dda
+fliF	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P25798	Escherichia coli (strain K12)	552	13520b97663d55343b0e1f9270b7deb7654866d9ca7c443184fa38071516535d
+fliG	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P0ABZ1	Escherichia coli (strain K12)	331	57724ac37159e9a4bafe7af2adc7fb54e99f51bb8821763649b129b6fa669c6f
+fliH	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P31068	Escherichia coli (strain K12)	228	7431037402a72ffa8bd020b678ff78754ab28ab672166eaed6e917191695d2b5
+fliI	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P52612	Escherichia coli (strain K12)	457	ed383ef40d6e85653c2c9d2891bb234a3588209ea517768cd30553019afb3127
+fliJ	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P52613	Escherichia coli (strain K12)	147	8ec1278498d22ed08c67f8e46981770f527f764b7547404b6cc6a0add83af696
+fliM	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P06974	Escherichia coli (strain K12)	334	0965ebfa42c3435c294bcb74db7cbe12419dfb62bbd9b54f39a0584ac01a559a
+fliN	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P15070	Escherichia coli (strain K12)	137	bb36efb61c3996ff9e1164ef201ad39fc8f62e2868e34605fac57ffb78608487
+fliP	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P0AC05	Escherichia coli (strain K12)	245	05f232a83ec2533f1975f18058ad94c674e5be1bf149a049028aba812fa01374
+fliQ	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P0AC07	Escherichia coli (strain K12)	89	86bebed8320d37dcc1878922d72a70b569058847c8389f45ff3ca031b8849e33
+fliR	decoy_flagellar	Flagellar export apparatus and switch (decoy)	false	true	uniprot		P33135	Escherichia coli (strain K12)	261	31760a209c34df69254c0544cab0f332c45deba834751aa2155e70d85c748ee1
+wcaA	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P77414	Escherichia coli (strain K12)	279	d11ac65925221ca4d7a5bc896a2ba2974939fcb7c660daa6953c53fdafa26769
+wcaC	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P71237	Escherichia coli (strain K12)	405	f0725dbcbd8a10c708a494a2aa176321af2412dd99acb2dc2df099d536d1b528
+wcaJ	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P71241	Escherichia coli (strain K12)	464	94bd02f47a1e2a72e6ec5a17ece34479d42f2599838a1685ba2e8b160423d8fc
+wcaL	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P71243	Escherichia coli (strain K12)	406	8e1100f1bdaf8725654293c37620d9799e8ee2d87d89631e52f136921f523d58
+wza	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P0A930	Escherichia coli (strain K12)	379	c694d128264c0379a390d1b8cab3d271ce60402fb005c0f18fe255c716ae7aae
+wzb	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P0AAB2	Escherichia coli (strain K12)	147	aa25113a776f68599e3ed8ef36edd11c00a4ee9d85ceeb6196001c20015c2137
+wzc	decoy_capsule	Colanic acid capsule export and synthesis (decoy)	false	true	uniprot		P76387	Escherichia coli (strain K12)	720	e8bec4b73482a6776bfe9ce20d5bf0f1d5888d8746d7f6c2de4dc06d45dc1bf6
+invA	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P0A1I3	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	685	6fd89836c7f692ff37f5670ceaf308202a2639b7d2b79e124abbc02982312530
+invC	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P0A1B9	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	431	2e74f78c6296fc12453633115aa6016de04afbb7800d1a0628128cdb6796cc47
+invG	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P35672	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	562	578aa7949fc2fc2e2d2b84308e14cb8f18de934503abad73e81f71fa105956b2
+prgH	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P41783	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	392	75eacd571e931732c8fbf558cd3f727a0cf252b674b5a88ce9796d6e0b7aff9f
+prgJ	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P41785	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	101	0f49b0c09c65b1341fba7b9671b5a2bd17201115198a538a16b2aebcb9a7c643
+prgK	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P41786	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	252	0d856864f623dcbe7b66f117b2ffcc485a72b96f0f6d269ccf7b107b9b8d02a2
+spaP	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P40700	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	224	5bf847eb6e6f43cee67e4bdb18f10c78e131185d3d2971bb69f6616084407ddb
+spaQ	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P0A1L7	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	86	c4d589fcde070dcf25da2dab56515801eefbc6670671b60c8c2963d46def91b2
+spaR	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P40701	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	263	07bb559a34cd5cc0694b8cc23fc9fa9effa57b3380e3d7dbddc5201863f151ea
+spaS	decoy_spi1	Salmonella SPI-1 injectisome (decoy)	false	true	uniprot		P40702	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	356	813e1b6f43c275c820ce82b13202d2f9758d000c841be7158f9b549921cc573f
+ssaC	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	false	true	uniprot		D0ZWR9	Salmonella typhimurium (strain 14028s / SGSC 2262)	497	b34cdb7e5c45aeb9372e000e713625e12bfa6a3e3f133c34bdb652f438858c49
+ssaJ	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	false	true	uniprot		P74852	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	249	ddf3749c60fa553853d70d53ae265423300c7561c339dde1493b2776d0b8462f
+ssaN	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	false	true	uniprot		P74857	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	433	45c05ba528ef33fa5de68ea98f3950cf133acdd2e4b54dee05bf26d29437a963
+ssaV	decoy_spi2	Salmonella SPI-2 injectisome (decoy)	false	true	uniprot		P74856	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	681	178c9e5695f8e4afe2583378baa178b8639974bacd9ae43f364e25df2406ed7c
+escC	decoy_lee	Escherichia coli LEE injectisome (decoy)	false	true	uniprot		B7UMB3	Escherichia coli O127:H6 (strain E2348/69 / EPEC)	512	c13a09a46d5ced8282ebae538665d9b686485739796d7ad1ab3872ce79b26d0b
+escN	decoy_lee	Escherichia coli LEE injectisome (decoy)	false	true	uniprot		O52140	Escherichia coli	446	43a014aa744c3fddc871f141011f39b0ab7b7397c285f6e3ce920e4ee2700361
+escV	decoy_lee	Escherichia coli LEE injectisome (decoy)	false	true	uniprot		O52139	Escherichia coli	675	2b2317b623f8654d4808f2423f96fc00b55417518192de406aad8bb9dc583551

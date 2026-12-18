@@ -1,0 +1,27 @@
+# Supplementary numbering of patch 41 (scripts/csc/post/rules/p41_ams_trees.smk): the amsH and amsI protein trees
+# with the bat sequences of the main rule AND of the 60 % tier, and how specific each marker and marker family is
+# at the two settings.
+#
+# Same layout and the same columns as config/csc/post/paper_numbering_patch40.tsv, including the `target` column.
+# Every row of patch 41 is built by the one target post_ams_trees_41.
+#
+# `source` is the TSV under results/public_bats_csc/post/<set>/ams_trees_41/; each row is copied to
+# ams_trees_41/paper_41/<file name> with a caption line in ams_trees_41/paper_41/captions.tsv.
+#
+# The numbers are the next free letters of Additional file 17, which holds S17a-e (patch 10i), S17f-k (patch 37)
+# and S17l-r (patch 40). Nothing of it is renumbered or rewritten: Table S17b (one row per tree of patch 10i) and
+# Figure 3 keep their contents, and patch 41's trees are new files in a folder of their own. The target fails when
+# a number here is used in another numbering file.
+#
+# Two settings are compared throughout. `main` is the rule the paper's trees are built on (the primary tier of the
+# screens, identity >= 80 % over >= 80 % of the reference, with patch 10i's four filters on top: the left-out taxa
+# of patch 10, in_analysis_set, a protein recovered for the tree, and a marker of the tree panel). `sens60` is the
+# screens' 60 % tier (identity >= 60 %, cover >= 80 %), which contains the primary tier.
+#
+# The supplementary figure (Figure 3 drawn again on the patch 41 amsH tree) is not a table and is not numbered
+# here; it is written as ams_trees_41/figure/supplementary_figure_s2.pdf / .png with its own caption file.
+item	kind	additional_file	number	title	source	target
+S17s	additional	17	S17s	The tips of the amsH and amsI protein trees of patch 41, one row per bat sequence: marker, tree_key, label, tier (main or sens60), selection (main_rule, sens60_all_genus or sens60_top5, which rule put the bin on the tree), bin_id, sample (the animal), host_species, diet, study, bin, genus and genus_source (gtdbtk, or kraken2_contigs when GTDB-Tk did not name the bin), gtdb_genus, gtdb_name, kraken2_genus, quality, completeness, contamination, identity, query_cover, subject_cover, bitscore, best_contig, gene, length_aa and reference_accession. The reference tips are patch 10i's and are listed in Table S17c	tips.tsv	post_ams_trees_41
+S17t	additional	17	S17t	What the readability sample leaves out, one row per marker and genus: marker, genus, genus_source, rule (all_bins for Erwinia, Pantoea, Lonsdalea, Gibbsiella and Rahnella, top5_by_identity for every other genus), bins_main, bins_sens60, bins_on_tree, bins_left_out, animals_on_tree, animals_left_out, min_identity_on_tree, max_identity_left_out, bins_on_tree_list and bins_left_out_list. bins_left_out is the number Table S17s cannot show, and max_identity_left_out says whether the sample dropped a bin that scored above the ones it kept	sampling.tsv	post_ams_trees_41
+S17u	additional	17	S17u	Bins per genus at the two settings, one row per grain, key, tier and genus: grain (marker or family), key (amsH, amsI or the family_id), family, specific, tier (main or sens60), genus, genus_source, bins, animals, diets and bin_list. The marker rows give amsH and amsI separately; the family rows give every marker family of the existing plant-pathogen panel (t3ss_hrp, effector, coronatine and the rest) on the same grain, so the two settings can be compared family by family	genus_by_marker.tsv	post_ams_trees_41
+S17v	additional	17	S17v	Table S17u in one row per grain, key and tier: grain, key, family, specific, tier, genera (how many different genera carry the marker or family), bins, animals, bins_gtdbtk, bins_kraken2_contigs, bins_without_genus, top_genera (the ten largest as genus:bins) and genus_list. The row pair main / sens60 of a key is the specificity of that marker or family at the two settings, which is what the hand counts of 17 December are checked against in ams_checks.tsv	genus_summary.tsv	post_ams_trees_41

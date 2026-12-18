@@ -1,0 +1,10 @@
+# CSC route, latest version (bioconda, first upload at least 7 days before 2026-12-03). Lock made on Roihu by
+# scripts/csc/lock_aged.py (7-day package-age gate), 2026-12-03, and committed: envs/csc/genomad.linux-64.pin.txt
+# (140 packages). build_software.sh installs from that lock.
+name: csc_genomad
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - genomad==1.13.0

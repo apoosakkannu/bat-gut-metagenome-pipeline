@@ -1,0 +1,11 @@
+name: pysam
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python==3.12.7
+  - pysam==0.22.1
+  - numpy==1.26.4
+  - ca-certificates<2026.11.20
+  - libpsl<0.23.1

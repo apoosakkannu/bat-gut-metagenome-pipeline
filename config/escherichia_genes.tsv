@@ -1,0 +1,52 @@
+gene	gene_group	match	note
+eae	LEE	^eae[Aa]?$	intimin, LEE5
+tir	LEE	^tir$	translocated intimin receptor, LEE5
+ler	LEE	^ler$	LEE master regulator, LEE1
+escC	LEE	^escC$	LEE1
+escD	LEE	^escD$	LEE2
+escE	LEE	^escE$	LEE1
+escF	LEE	^escF$	LEE4
+escG	LEE	^escG$	LEE1
+escI	LEE	^escI$	LEE1
+escJ	LEE	^escJ$	LEE2
+escK	LEE	^escK$	LEE2
+escL	LEE	^escL$	LEE2
+escN	LEE	^escN$	LEE3 ATPase
+escO	LEE	^escO$	LEE3
+escP	LEE	^escP$	LEE3
+escQ	LEE	^(escQ|sepQ|sepQ/escQ)$	LEE3, SepQ synonym
+escR	LEE	^escR$	LEE3
+escS	LEE	^escS$	LEE3
+escT	LEE	^escT$	LEE3
+escU	LEE	^escU$	LEE3
+escV	LEE	^escV$	LEE3 export gate
+sepD	LEE	^sepD$	LEE2
+sepL	LEE	^sepL$	LEE4
+espZ	LEE	^(espZ|sepZ|sepZ/espZ)$	LEE2, SepZ synonym
+cesAB	LEE	^(cesA|cesAB)$	LEE4 chaperone
+cesD	LEE	^cesD$	LEE2 chaperone
+cesD2	LEE	^cesD2$	LEE3 chaperone
+cesF	LEE	^cesF$	LEE4 chaperone
+cesL	LEE	^cesL$	LEE2 chaperone
+cesT	LEE	^cesT$	LEE5 chaperone
+espA	LEE	^espA$	LEE4 translocon filament
+espB	LEE	^espB$	LEE4 translocon
+espD	LEE	^espD$	LEE4 translocon
+espF	LEE	^espF$	LEE4 effector
+espG	LEE	^espG1?$	LEE1 effector
+espH	LEE	^espH$	LEE3 effector
+grlA	LEE	^grlA$	LEE regulator
+grlR	LEE	^grlR$	LEE regulator
+map	LEE	^map$	LEE5 effector
+stx1	toxin	^stx1[AB]$	Shiga toxin 1 subunits
+stx2	toxin	^stx2[AB]$	Shiga toxin 2 subunits (prototype subunits only)
+elt	toxin	^elt[AB]$	ETEC heat-labile enterotoxin subunits
+est	toxin	^(estIa|stb)$	ETEC heat-stable enterotoxins (STa, STb)
+ipaH	invasion	^ipa[Hh].*$	Shigella/EIEC invasion plasmid antigen H family
+aggR	adhesion	^aggR$	EAEC regulator
+bfpA	adhesion	^bfpA$	typical EPEC bundle-forming pilus
+papC	adhesion	^papC$	P fimbria usher (ExPEC)
+fimH	adhesion	^fimH$	type 1 fimbria adhesin
+iucA	iron	^iucA$	aerobactin biosynthesis (ExPEC)
+ibeA	invasion	^ibeA$	invasion of brain endothelium (NMEC)
+kpsM	capsule	^kpsM$	group 2 capsule transport (ExPEC)

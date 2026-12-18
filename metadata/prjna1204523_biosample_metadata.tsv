@@ -1,0 +1,63 @@
+sra_run_accession	biosample_accession	sample_name	host	host_scientific_name	geo_loc_name	collection_date	organism	env_broad_scale	env_local_scale	env_medium	lat_lon
+SRR31860986	SAMN46042755	24_1_shotgun	Nathusius bat		Latvia	2020-08-24	bat gut metagenome	missing	missing	bat feces 10	56.1625 N 21.0656 E
+SRR31860987	SAMN46042754	18_33_shotgun	Nathusius bat		Latvia	2020-08-18	bat gut metagenome	missing	missing	bat feces 9	56.1625 N 21.0656 E
+SRR31860988	SAMN46042753	18_30_shotgun	Nathusius bat		Latvia	2020-08-18	bat gut metagenome	missing	missing	bat feces 8	56.1625 N 21.0656 E
+SRR31860989	SAMN46042807	Blank3_shotgun	missing		missing	missing	metagenome	missing	missing	missing	missing
+SRR31860990	SAMN46042806	Blank2_shotgun	missing		missing	missing	metagenome	missing	missing	missing	missing
+SRR31860991	SAMN46042752	17_19_shotgun	Nathusius bat		Latvia	2020-08-17	bat gut metagenome	missing	missing	bat feces 7	56.1625 N 21.0656 E
+SRR31860992	SAMN46042805	D22_Chize_wood_shotgun	Wood pigeon		France	2021-05-20	gut metagenome	missing	missing	bird cloacal swab 42	46.0484 N 0.2536 E
+SRR31860993	SAMN46042804	8A_kronoby_wood_shotgun	Wood pigeon		Finland	2021-08-19	gut metagenome	missing	missing	bird cloacal swab 41	63.72859 N 23.03387 E
+SRR31860994	SAMN46042803	15A_Vilppula_wood_shotgun	Wood pigeon		Finland	2021-08-11	gut metagenome	missing	missing	bird cloacal swab 40	60.833 N 26.667 E
+SRR31860995	SAMN46042802	7A_Oittila_wood_shotgun	Wood pigeon		Finland	2021-08-10	gut metagenome	missing	missing	bird cloacal swab 39	61.950 N 25.750 E
+SRR31860996	SAMN46042801	12_Chize_wood_shotgun	Wood pigeon		France	2021-05-27	gut metagenome	missing	missing	bird cloacal swab 38	46.1643 N 0.4434 E
+SRR31860997	SAMN46042800	2A_Kuortane_wood_shotgun	Wood pigeon		Finland	2021-08-10	gut metagenome	missing	missing	bird cloacal swab 37	62.807 N 23.5069 E
+SRR31860998	SAMN46042799	B2_Lappajarvikk_wood_shotgun	Wood pigeon		Finland	2021-08-10	gut metagenome	missing	missing	bird cloacal swab 36	62.2248 N 23.6296 E
+SRR31860999	SAMN46042798	1A_1_Petaajavesi_wood_shotgun	Wood pigeon		Finland	2021-08-16	gut metagenome	missing	missing	bird cloacal swab 35	62.1519 N 25.274 E
+SRR31861000	SAMN46042797	41_Saintes_Mallard_shotgun	Mallard		France	2021-01-20	gut metagenome	missing	missing	bird cloacal swab 34	43.4532 N 4.4291 E
+SRR31861001	SAMN46042796	21_Saintes_Mallard_shotgun	Mallard		France	2021-01-08	gut metagenome	missing	missing	bird cloacal swab 33	43.4532 N 4.4291 E
+SRR31861002	SAMN46042751	13_1_shotgun	Nathusius bat		Latvia	2020-08-13	bat gut metagenome	missing	missing	bat feces 6	56.1625 N 21.0656 E
+SRR31861003	SAMN46042795	20_Saintes_Mallard_shotgun	Mallard		France	2021-01-08	gut metagenome	missing	missing	bird cloacal swab 32	43.4532 N 4.4291 E
+SRR31861004	SAMN46042794	7_Outines_Mallard_shotgun	Mallard		France	2021-02-03	gut metagenome	missing	missing	bird cloacal swab 31	48.5549 N 4.6505 E
+SRR31861005	SAMN46042793	11A_Sauvo_Mallard_shotgun	Mallard		Finland	2021-10-29	gut metagenome	missing	missing	bird cloacal swab 30	66.9279 N 25.2929 E
+SRR31861006	SAMN46042792	3A_Sauvo_Mallard_shotgun	Mallard		Finland	2021-10-29	gut metagenome	missing	missing	bird cloacal swab 29	66.9279 N 25.2929 E
+SRR31861007	SAMN46042791	7A_Kuopio_Mallard_shotgun	Mallard		Finland	2021-08-29	gut metagenome	missing	missing	bird cloacal swab 28	62.8894 N 27.519 E
+SRR31861008	SAMN46042790	3A_Kuopio_Mallard_shotgun	Mallard		Finland	2021-08-29	gut metagenome	missing	missing	bird cloacal swab 27	62.8894 N 27.519 E
+SRR31861009	SAMN46042789	F2_Luhanka_Mallard_shotgun	Mallard		Finland	2021-08-20	gut metagenome	missing	missing	bird cloacal swab 26	61.7969 N 25.7036 E
+SRR31861010	SAMN46042788	E5_Luhanka_Mallard_shotgun	Mallard		Finland	2021-08-20	gut metagenome	missing	missing	bird cloacal swab 25	61.7969 N 25.7036 E
+SRR31861011	SAMN46042787	66_Oye_Mallard_shotgun	Mallard		France	2020-10-07	gut metagenome	missing	missing	bird cloacal swab 24	51.0011 N 2.0556 E
+SRR31861012	SAMN46042786	62_Oye_Mallard_shotgun	Mallard		France	2020-10-01	gut metagenome	missing	missing	bird cloacal swab 23	51.0011 N 2.0556 E
+SRR31861013	SAMN46042750	10_7_shotgun	Nathusius bat		Latvia	2020-08-10	bat gut metagenome	missing	missing	bat feces 5	56.1625 N 21.0656 E
+SRR31861014	SAMN46042785	5_Arrigny_Mallard_shotgun	Mallard		France	2020-08-18	gut metagenome	missing	missing	bird cloacal swab 22	48.5693 N 4.7059 E
+SRR31861015	SAMN46042784	D26_shotgun	Black bird		France	2021-05-20	gut metagenome	missing	missing	bird cloacal swab 21	46.0979416 N 0.41341646 E
+SRR31861016	SAMN46042783	3_denmark_shotgun	Black bird		Denmark	2020-07-11	gut metagenome	missing	missing	bird cloacal swab 20	55.055703 N 10.563112 E
+SRR31861017	SAMN46042782	D13_shotgun	Black bird		France	2021-05-18	gut metagenome	missing	missing	bird cloacal swab 19	46.11259975 N 0.44947775 E
+SRR31861018	SAMN46042781	9_chize_shotgun	Black bird		France	2021-05-20	gut metagenome	missing	missing	bird cloacal swab 18	46.15228441 N 0.43701086 E
+SRR31861019	SAMN46042780	LV45_shotgun	Black bird		Latvia	1905-07-12	gut metagenome	missing	missing	bird cloacal swab 17	56.1625 N 21.0656 E
+SRR31861020	SAMN46042779	LV18_shotgun	Black bird		Latvia	1905-07-12	gut metagenome	missing	missing	bird cloacal swab 16	56.1625 N 21.0656 E
+SRR31861021	SAMN46042778	LV09_shotgun	Black bird		Latvia	1905-07-12	gut metagenome	missing	missing	bird cloacal swab 15	56.1625 N 21.0656 E
+SRR31861022	SAMN46042777	LV07_shotgun	Black bird		Latvia	1905-07-12	gut metagenome	missing	missing	bird cloacal swab 14	56.1625 N 21.0656 E
+SRR31861023	SAMN46042776	8A85331_shotgun	Black bird		Denmark	2020-08-28	gut metagenome	missing	missing	bird cloacal swab 13	56.266 N 9.957 E
+SRR31861024	SAMN46042749	4550_shotgun	Nathusius bat		Finland	2020-07-21	bat gut metagenome	missing	missing	bat feces 4	60.18402 N 24.88701 E
+SRR31861025	SAMN46042775	8A85286_shotgun	Black bird		Denmark	2020-08-19	gut metagenome	missing	missing	bird cloacal swab 12	56.266 N 9.957 E
+SRR31861026	SAMN46042774	14_denmark_shotgun	Black bird		Denmark	2020-09-20	gut metagenome	missing	missing	bird cloacal swab 11	55.3422 N 10.7366 E
+SRR31861027	SAMN46042773	13_denmark_shotgun	Black bird		Denmark	2020-09-14	gut metagenome	missing	missing	bird cloacal swab 10	54.728 N 10.6952 E
+SRR31861028	SAMN46042772	A810992_shotgun	Black bird		Finland	1905-07-13	gut metagenome	missing	missing	bird cloacal swab 9	59.8283 N 22.9659 E
+SRR31861029	SAMN46042771	A810991_shotgun	Black bird		Finland	1905-07-13	gut metagenome	missing	missing	bird cloacal swab 8	59.8283 N 22.9659 E
+SRR31861030	SAMN46042770	A810982_shotgun	Black bird		Finland	1905-07-13	gut metagenome	missing	missing	bird cloacal swab 7	59.8283 N 22.9659 E
+SRR31861031	SAMN46042769	A809585_shotgun	Black bird		Finland	2020-08-11	gut metagenome	missing	missing	bird cloacal swab 6	59.81156961 N 22.89457406 E
+SRR31861032	SAMN46042767	A686078_shotgun	Black bird		Finland	2020-06-04	gut metagenome	missing	missing	bird cloacal swab 4	60.06292894 N 23.6906787 E
+SRR31861033	SAMN46042766	14_vantaa_shotgun	Black bird		Finland	2020-10-01	gut metagenome	missing	missing	bird cloacal swab 3	60.249 N 25.118 E
+SRR31861034	SAMN46042748	3551_shotgun	Nathusius bat		Finland	2020-07-21	bat gut metagenome	missing	missing	bat feces 3	60.18402 N 24.88701 E
+SRR31861035	SAMN46042768	A686080_shotgun	Black bird		Finland	2020-09-23	gut metagenome	missing	missing	bird cloacal swab 5	60.06292894 N 23.6906787 E
+SRR31861036	SAMN46042765	9_vantaa_shotgun	Black bird		Finland	2020-09-14	gut metagenome	missing	missing	bird cloacal swab 2	60.249 N 25.118 E
+SRR31861037	SAMN46042764	2_vantaa_shotgun	Black bird		Finland	2020-09-02	gut metagenome	missing	missing	bird cloacal swab 1	60.249 N 25.118 E
+SRR31861038	SAMN46042763	BA05554F_shotgun	Nathusius bat		Finland	2021-07-14	bat gut metagenome	missing	missing	bat feces 18	60.18402 N 24.88701 E
+SRR31861039	SAMN46042762	BA05381_shotgun	Nathusius bat		Finland	2020-09-07	bat gut metagenome	missing	missing	bat feces 17	63.4216 N 21.0674 E
+SRR31861040	SAMN46042760	5574F_shotgun	Nathusius bat		Finland	2021-07-21	bat gut metagenome	missing	missing	bat feces 15	60.505 N 27.7287 E
+SRR31861041	SAMN46042759	5573F_shotgun	Nathusius bat		Finland	2021-07-21	bat gut metagenome	missing	missing	bat feces 14	60.505 N 27.7287 E
+SRR31861042	SAMN46042758	5572F_shotgun	Nathusius bat		Finland	2021-07-21	bat gut metagenome	missing	missing	bat feces 13	60.505 N 27.7287 E
+SRR31861043	SAMN46042761	BA05380_shotgun	Nathusius bat		Finland	2020-09-07	bat gut metagenome	missing	missing	bat feces 16	63.4216 N 21.0674 E
+SRR31861044	SAMN46042757	25_9_shotgun	Nathusius bat		Latvia	2020-08-24	bat gut metagenome	missing	missing	bat feces 12	56.1625 N 21.0656 E
+SRR31861045	SAMN46042756	25_10_shotgun	Nathusius bat		Latvia	2020-08-24	bat gut metagenome	missing	missing	bat feces 11	56.1625 N 21.0656 E
+SRR31861046	SAMN46042747	96_shotgun	Nathusius bat		Poland	2020-07-20	bat gut metagenome	missing	missing	bat feces 2	52.7335 N 23.7895 E
+SRR31861047	SAMN46042746	91_shotgun	Nathusius bat		Poland	2020-07-21	bat gut metagenome	missing	missing	bat feces 1	52.6011 N 23.5836 E
