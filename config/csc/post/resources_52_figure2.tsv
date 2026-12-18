@@ -1,0 +1,3 @@
+# target	cores	mem_gb	hours (scripts/csc/submit_post.sh; patch 52: the three-panel Figure 2, matplotlib only, reads S12bk,
+# the plant-marker tables and one tree; minutes, not hours)
+post_figure2_52	1	4	1
