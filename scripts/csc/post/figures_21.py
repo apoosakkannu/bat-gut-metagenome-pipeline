@@ -141,8 +141,18 @@ def plt_setup():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    fdir = os.environ.get("FIGURE_FONT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "fonts")
+    for f in ("Regular", "Bold", "Italic", "BoldItalic"):
+        p = os.path.join(fdir, f"LiberationSans-{f}.ttf")
+        if not os.path.exists(p):
+            sys.exit(f"figures_21: font file {p} is missing (put the four LiberationSans-*.ttf files in {fdir})")
+        font_manager.fontManager.addfont(p)
     plt.rcParams.update({
-        "font.family": "DejaVu Sans", "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7,
+        "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic",
+        "mathtext.bf": "Liberation Sans:bold", "mathtext.cal": "Liberation Sans", "mathtext.sf": "Liberation Sans",
+        "mathtext.tt": "Liberation Sans",
+        "font.family": "Liberation Sans", "font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7,
         "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "axes.linewidth": 0.6,
         "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42, "svg.fonttype": "none"})
     return plt
@@ -231,7 +241,7 @@ def strip(ax, groups, colours, seed, size=9):
 
 
 def letter(ax, s, x=-0.16):
-    ax.text(x, 1.04, s, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom", ha="left")
+    ax.text(x, 1.04, s.lower(), transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom", ha="left")
 
 
 def tick(label, n):
