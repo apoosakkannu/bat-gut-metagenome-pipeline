@@ -11,7 +11,7 @@ ALL_BATCHES="old23 A B C N F G H J"
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 # check_batch <batch> <approvals...>: the batch must exist and be approved. old23 and A are approved in route.env;
-# B, C, N (the base pipeline's Nathusius' bats), F, G, H and J also need `--i-approve <batch>` on the command line. ALL (every sample of the sheet, one job set) needs
+# B, C, N (the first manuscript's Nathusius' bats), F, G, H and J also need `--i-approve <batch>` on the command line. ALL (every sample of the sheet, one job set) needs
 # `--i-approve ALL` AND config/csc/tests_passed.txt, which Anbu creates after RAE_8 and KM1902 have passed.
 check_batch() {
   local b=$1; shift

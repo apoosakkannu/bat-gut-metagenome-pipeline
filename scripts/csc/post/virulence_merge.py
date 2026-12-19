@@ -1,5 +1,5 @@
 """CGE VirulenceFinder as a fifth source in the contig and bin virulence calls of a CSC set, beside VFDB, Victors,
-the E. coli set and PHI-base (decision of 9 December). The calling rule is the base pipeline's and is not changed:
+the E. coli set and PHI-base (decision of 9 December). The calling rule is the first manuscript's and is not changed:
 
   vfdb / victors / ecoli_vf   blastn_<db>/hits.tsv.gz, identity >= 90 % and aligned length >= 80 % of the reference
                               (the Stage 3c `main` rule; virulence_tables.py, level_comparison.py)
@@ -18,11 +18,11 @@ usage: virulence_merge.py calls <stage3f dir> <runs file> <sheet> <binning dir> 
          virulence_merged_counts.tsv    per sample: contigs and bins called by the four databases, by VirulenceFinder,
                                         by VirulenceFinder only, and merged (every contig / bin, and bacteria-only)
        virulence_merge.py lens <merged contigs tsv> <virulence_lens_contigs.tsv> <out tsv>
-         virulence_lens_contigs_merged.tsv: the base pipeline's contig lens table with the VirulenceFinder gene,
+         virulence_lens_contigs_merged.tsv: the first manuscript's contig lens table with the VirulenceFinder gene,
          database and species-group columns, and a row for every contig only VirulenceFinder calls
        virulence_merge.py families <virulence_families.tsv> <virulencefinder_families.tsv> <out tsv>
          virulence_families_merged.tsv: the family table with the VirulenceFinder genes, samples and contigs of each
-         family beside the base pipeline's columns, and a row for every family only VirulenceFinder reaches
+         family beside the first manuscript's columns, and a row for every family only VirulenceFinder reaches
 
 Read-level tables are not touched: VirulenceFinder is an assembly-route tool and has no read route here.
 Standard library apart from contig_domain_common (the repository's own module).

@@ -1,5 +1,5 @@
 """CSC patch 35 (17 December 2026): a copy of workflow/scripts/virulence_lens.py with ONE change, the PHI-base hit rule
-as a setting (`phibase_hit_rule`, below). The copy exists so that the base pipeline's script, which the paper's
+as a setting (`phibase_hit_rule`, below). The copy exists so that the first manuscript's script, which the paper's
 lens tables list as an input, is not touched: changing it would make snakemake rebuild every lens table. Without
 the setting this copy gives the same tables as the original. scripts/csc/post/tests/test_phibase_rule_35.sh checks
 that the two files differ only in these lines.
@@ -38,7 +38,7 @@ Thresholds are the Stage 3f PHI-base ones: blastp identity >= 80 % over >= 60 aa
 optional settings key `phibase_hit_rule` changes them (CSC patch 35, 17 December 2026): `min_identity`, `min_aln`
 (amino acids), `min_reference_fraction` (0 = no such cut) and `reference_fraction_of` (`alignment`: the DIAMOND
 `length` column over the reference length `slen`, gaps included; `span`: (send - sstart + 1) / slen). Without the key
-the rule is the one above, so the base pipeline's tables do not change.
+the rule is the one above, so the first manuscript's tables do not change.
 
 Each label is counted three times: all hits, and diagnostic hits under each of two filters. A PHI-base protein is
 diagnostic when it has no homolog at or above the diagnostic identity in the reference proteomes:
@@ -77,7 +77,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 
-# Patch 35: this copy lives in scripts/csc/post; its helpers are the base pipeline's, in workflow/scripts.
+# Patch 35: this copy lives in scripts/csc/post; its helpers are the first manuscript's, in workflow/scripts.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "workflow", "scripts"))
 from virulence_source_species import source  # noqa: E402  (the header -> species parsing of the source table)
 from phibase_domain import Taxonomy, protein_domains, protein_gene_species  # noqa: E402  (the bacterial/eukaryote split)

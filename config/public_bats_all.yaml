@@ -4,7 +4,7 @@
 # Batch A = PRJNA1185808 (14). Batch B (PRJNA954561) and C (PRJNA415003) are added only after approval.
 public_bats:
   results_name: public_bats_all
-  work_dir: WORKDIR/public-bats-all-1203/work
+  work_dir: /home/resi/workspace/.resi/work/public-bats-all-1203/work
   # Run only the new samples. The 23 of the first set are listed (unchanged, from config.yaml) so the modules that check
   # their sample lists against public_bats.samples still parse; their files stay in results/public_bats.
   run_samples: [BJ1920, BJ1921, BJ1933, BJ2166, BJ2172, XY1834, XY1835, XY1836, XY1839, XY1912, YZ1902, YZ1903, YZ1907, YZ1908]

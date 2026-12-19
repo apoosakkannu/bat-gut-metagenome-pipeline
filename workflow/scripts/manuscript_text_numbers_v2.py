@@ -241,16 +241,16 @@ def mode_checks(quant, tables, filled, filled_notes, old_rows, old_filled, remov
         else:
             changed_rows.append(dict(id=r["id"], value=r["value"], context=r["context"], quantity_id=r["quantity_id"],
                                      table_value=r["table_value"], status=r["status"],
-                                     source=r["source_table_and_column (pipeline)"], rule=r["rule (pipeline)"]))
+                                     source=r["source_table_and_column (Resi)"], rule=r["rule (Resi)"]))
     wr(f"{out}/status_changes.tsv", ch, ["id", "old_id", "value", "quantity_id", "status_7766c57", "table_value_7766c57",
                                          "status_v2", "table_value_v2", "why"])
     wr(f"{out}/changed_rows.tsv", changed_rows, list(changed_rows[0].keys()))
     mm = [dict(list_="main", id=r["id"], value=r["value"], context=r["context"], quantity_id=r["quantity_id"],
-               table_value=r["table_value"], status=r["status"], source=r["source_table_and_column (pipeline)"],
+               table_value=r["table_value"], status=r["status"], source=r["source_table_and_column (Resi)"],
                note=r["note"]) for r in v2 if r["status"] in ("mismatch", "error")]
     mm += [dict(list_="supplementary notes", id=r["id"], value=r["value"], context=r["context"],
                 quantity_id=r["quantity_id"], table_value=r["table_value"], status=r["status"],
-                source=r["source_table_and_column (pipeline)"], note=r["note"])
+                source=r["source_table_and_column (Resi)"], note=r["note"])
            for r in notes if r["status"] in ("mismatch", "error")]
     wr(f"{out}/mismatches.tsv", mm, ["list_", "id", "value", "context", "quantity_id", "table_value", "status", "source", "note"])
 

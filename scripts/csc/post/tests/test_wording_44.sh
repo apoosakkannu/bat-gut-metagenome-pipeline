@@ -36,7 +36,7 @@ while IFS='|' read -r word file content; do
   n=$((n + 1)); d="$W/a/$n"; mkdir -p "$d"; printf '%b' "$content" > "$d/$file"
   ok "the check fails on '$word' in $file" '! check "$d" && grep -qi -- "$word" "$W/hits.tsv"'
 done <<'EOF'
-manuscript|Additional_file_15_Table_S15p.tsv|group\tdecision\nA\tkept the base pipeline category\n
+manuscript|Additional_file_15_Table_S15p.tsv|group\tdecision\nA\tkept the first manuscript category\n
 paper|Additional_file_12_Table_S12a.tsv|label\tnote\nX\tsee the second paper\n
 patch|Additional_file_12_Table_S12a.tsv|label\tnote\nX\tthe patch 8 row\n
 patch|Additional_file_12_Table_S12a.tsv|label\tsource\nX\tpatch_8_list\n
@@ -59,7 +59,7 @@ printf 'sample\tbin_a_in_analysis_set\tbin_b_in_analysis_set\tn_supporting_paper
 printf 'file\tlabel\ttitle\tsource\tversion\nf.tsv\tTable S1\tTaxa per animal\tresults/public_bats_csc/post/ALL/x.tsv\tnew in patch 10\n' \
   > "$W/a/neg/captions/captions_paper_paper.tsv"
 printf 'file\tcopied_from\nx\tresults/public_bats_csc/post/ALL/paper/x.tsv\n' > "$W/a/neg/INDEX.tsv"
-printf 'a\tb\nthe base pipeline\t1\n' > "$W/a/neg/_old_copies/Additional_file_15_Table_S15p.tsv"
+printf 'a\tb\nthe first manuscript\t1\n' > "$W/a/neg/_old_copies/Additional_file_15_Table_S15p.tsv"
 printf 'not a table: Stage 3c, results/, patch 4\n' > "$W/a/neg/Figure_1.png"
 ok "the check passes the reworded S13d header (patch 48), PubMed papers, captions' source/version, INDEX.tsv, _old_copies and figures" 'check "$W/a/neg"'
 ok "the check reports file, line, column, word and context" 'check "$W/a/1" || true; awk -F"\t" "NF==5 && \$2==2 && \$3==\"decision\" && tolower(\$4)==\"manuscript\"" "$W/hits.tsv" | grep -q .'
@@ -93,16 +93,16 @@ both() {  # <source> <numbered name>: hits as written, none after the copy
   copy "$src" "$W/c/out/$name"
   ok "$name: no hit after the copy" 'check "$W/c/out/$name" || { cut -f2- "$W/hits.tsv" | head -5; false; }'
 }
-# 1. S15p: this set's curation = the base pipeline's rows + the review rows (config/csc/post/megares_curation_review.tsv)
+# 1. S15p: this set's curation = the first manuscript's rows + the review rows (config/csc/post/megares_curation_review.tsv)
 grep -v '^#' $C/megares_curation_review.tsv > "$W/c/src/review.tsv"
 both "$W/c/src/review.tsv" Additional_file_15_Table_S15p.tsv
 col() { awk -F'\t' -v c="$2" 'NR==1{for(i=1;i<=NF;i++)h[$i]=i; next}{print $h[c]}' "$1"; }
 ok "S15p: the 16 rows read 'kept the curated category' in decision" '[ "$(col "$W/c/out/Additional_file_15_Table_S15p.tsv" decision | grep -c "^kept the curated category (the draft for this set proposed")" = 16 ]'
 ok "S15p: and the curated wording in category_reason" '[ "$(col "$W/c/out/Additional_file_15_Table_S15p.tsv" category_reason | grep -c "^curated category kept")" = 16 ]'
 ok "S15p: no category, headline or group changes" 'for c in megares_group megares_accession category headline; do [ "$(col "$W/c/src/review.tsv" $c | md5sum)" = "$(col "$W/c/out/Additional_file_15_Table_S15p.tsv" $c | md5sum)" ] || exit 1; done'
-printf 'megares_group\tdecision\nX\tkept [base pipeline row; group not hit in this set]\n' > "$W/c/src/added.tsv"
+printf 'megares_group\tdecision\nX\tkept [first manuscript row; group not hit in this set]\n' > "$W/c/src/added.tsv"
 both "$W/c/src/added.tsv" Additional_file_15_Table_S15p_added.tsv
-# 2. S18g: config/megares_curation.tsv, whose source column the base pipeline's draft and apply scripts wrote
+# 2. S18g: config/megares_curation.tsv, whose source column the first manuscript's draft and apply scripts wrote
 grep -v '^#' config/megares_curation.tsv > "$W/c/src/curation.tsv"
 both "$W/c/src/curation.tsv" Additional_file_18_Table_S18g.tsv
 ok "S18g: only the source column changes (and decision, for the names of patch 46e)" '"$PY" -c "

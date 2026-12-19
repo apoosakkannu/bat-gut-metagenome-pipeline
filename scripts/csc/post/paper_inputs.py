@@ -1,7 +1,7 @@
-"""Inputs of the second paper's tables in the base pipeline's supplement layouts, from the CSC set's results.
+"""Inputs of the second paper's tables in the first manuscript's supplement layouts, from the CSC set's results.
 
-The base pipeline's table scripts read its supplementary tables (S1 samples, S3b contig domains, S3c bin GTDB,
-S11 public bat samples) and those were built from base-pipeline-only sources (BioSample sheet, hunted status, batch
+The first manuscript's table scripts read its supplementary tables (S1 samples, S3b contig domains, S3c bin GTDB,
+S11 public bat samples) and those were built from first-manuscript-only sources (BioSample sheet, hunted status, batch
 QC tables). Here the same columns are filled from the CSC results; every column says where it comes from in the
 `<table>.columns.tsv` written beside it. Nothing is recomputed except sums and shares of existing counts.
 
@@ -11,8 +11,8 @@ QC tables). Here the same columns are filled from the CSC results; every column 
        read profile when present, else NA), assembly_size_mb, n50_bp (Stage 3c contigs >= 500 bp), contigs_ge_1500bp,
        bins_high_quality, bins_medium_quality, bins_low_quality, bins_analysis_set, binned
   s3b  <post dir> <context.json> <stage3c runs dir> <out S3b.tsv>
-       run / host_group / all rows x domain (contig_domain_common.contig_domains, the base pipeline's labels) x length
-       class 500-999, 1000-1499, 1500-4999, 5000-9999, >=10000 and all (the base pipeline's S3b classes)
+       run / host_group / all rows x domain (contig_domain_common.contig_domains, the first manuscript's labels) x length
+       class 500-999, 1000-1499, 1500-4999, 5000-9999, >=10000 and all (the first manuscript's S3b classes)
   s3c  <gtdbtk summary.tsv> <out S3c.tsv>      bin_id, gtdb_classification, red_value, closest reference and ANI
   s11  <post dir> <context.json> <sheet tsv> <csc.yaml samples json> <out dir>
        the views supplement_s11.py reads: selection.tsv (sample_alias, project, run_accession, host_species, diet,
@@ -121,7 +121,7 @@ DOMAINS = ("bacteria", "unclassified", "eukaryota", "archaea", "viruses")
 
 
 def s3b(post, ctx_path, asm, out):
-    from contig_domain_common import contig_domains  # the base pipeline's labels (as contig_domain.py)
+    from contig_domain_common import contig_domains  # the first manuscript's labels (as contig_domain.py)
     ctx = json.load(open(ctx_path))
     sheet = {r["run_accession"]: r for r in rd(f"{post}/sheet.tsv")}
     per = {}

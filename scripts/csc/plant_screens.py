@@ -1,4 +1,4 @@
-"""Plant marker screens of the CSC route (second paper): the two plant marker panels of the base pipeline's public
+"""Plant marker screens of the CSC route (second paper): the two plant marker panels of the first manuscript's public
 bats, per sample (rules in scripts/csc/rules/plant_screens.smk).
 
 usage:
@@ -7,7 +7,7 @@ usage:
   plant_screens.py tables  SETTINGS SAMPLE OUT_DIR
   plant_screens.py combine BATCH [SAMPLES_DIR PLANT_DIR OUT_DIR]       (login node, standard library only)
 
-What the base pipeline used for its 23 public bats (workflow/rules/public_bat_plant_markers_23.smk, commit
+What the first manuscript used for its 23 public bats (workflow/rules/public_bat_plant_markers_23.smk, commit
 eb1d38c, on top of plant_pathogen_markers_public.smk and plant_association_markers.smk) is reused here, not
 restated:
   genes    workflow/scripts/public_bat_plant_markers_23.py `genes` -> plant_association_markers.py `public_genes`:
@@ -51,7 +51,7 @@ def load_module(path, name):
 
 
 def p23(cfg):
-    """The base pipeline's public_bat_plant_markers_23.py, unchanged."""
+    """The first manuscript's public_bat_plant_markers_23.py, unchanged."""
     if cfg["script_dir"] not in sys.path:
         sys.path.insert(0, cfg["script_dir"])
     return load_module(f"{cfg['script_dir']}/public_bat_plant_markers_23.py", "public_bat_plant_markers_23")
@@ -79,7 +79,7 @@ def fasta(path):
 
 
 def check_panels(cfg):
-    """Both pinned panel FASTAs against the sha256 of every protein in the base pipeline's config and panel table."""
+    """Both pinned panel FASTAs against the sha256 of every protein in the first manuscript's config and panel table."""
     ppm = fasta(cfg["ppm_faa"])
     want = [(f"{r['marker']}|{r['accession']}", r["sha256"]) for r in cfg["ppm_references"]]
     if list(ppm) != [k for k, _ in want]:
@@ -115,7 +115,7 @@ def sheet_row(cfg, sample):
     die(f"{sample} not in {cfg['sample_sheet']}")
 
 
-# The sheet's `diet` column (fruit, nectar, insect, blood, meat, fish) against the base pipeline's labels of
+# The sheet's `diet` column (fruit, nectar, insect, blood, meat, fish) against the first manuscript's labels of
 # plant_diets / insect_diets. `diet_recorded` is free text in batches B, N, F-J (e.g. Nathusius' bats: "insectivory
 # (species; not recorded per animal)") and fell into `other` when it was compared instead (fixed 2026-12-04).
 SHEET_DIET = {"frugivory": "fruit", "nectarivory": "nectar", "insectivory": "insect"}
@@ -194,8 +194,8 @@ def tables(cfg, sample, out_dir):
         denom[r["length_class"]] += int(r["contig_bp"])
     sr = sheet_row(cfg, sample)
     host, diet, study, dgroup = sr["species"], sr.get("diet_recorded", ""), sr["study"], diet_group(cfg, sr)
-    # Anbu 2026-12-04: the flag (the base pipeline's 20 Mb) is counted on all set B contigs >= 500 bp, as the
-    # per-Mb rates are; the base pipeline counted only the >= 1,500 bp contigs.
+    # Anbu 2026-12-04: the flag (the first manuscript's 20 Mb) is counted on all set B contigs >= 500 bp, as the
+    # per-Mb rates are; the first manuscript counted only the >= 1,500 bp contigs.
     low = "yes" if sum(denom.values()) / 1e6 < float(cfg["low_yield_mb"]) else "no"
     contig_bin, bins = sample_bins(cfg, sample)
     excluded = set(cfg["excluded_markers"])
@@ -285,7 +285,7 @@ def tables(cfg, sample, out_dir):
 
 
 def gtdb_lowest(classification):
-    """supplement_s11.gtdb_lowest of the base pipeline (S11b gtdb_lowest_rank / gtdb_name)."""
+    """supplement_s11.gtdb_lowest of the first manuscript (S11b gtdb_lowest_rank / gtdb_name)."""
     parts = [x for x in classification.split(";") if len(x) > 3 and x[1:3] == "__"]
     if not parts or classification.startswith("Unclassified"):
         return "unclassified", classification or "unclassified"

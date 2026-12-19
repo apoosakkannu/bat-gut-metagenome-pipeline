@@ -2,7 +2,7 @@
 # Item 4 test (Anbu, 2026-12-04): before resubmitting RAE_8, check that every tool the rules start works from inside
 # the Snakemake container, through scripts/csc/bin/hostexec (no sample data except 40 reads for an ARGs-OAP stage one,
 # 2026-12-07; ~2-5 min). Run in the CSC checkout:
-#   sbatch --account=project_XXXXXXX --partition=test --time=00:15:00 --cpus-per-task=2 --mem=8G \
+#   sbatch --account=project_2023029 --partition=test --time=00:15:00 --cpus-per-task=2 --mem=8G \
 #     --output=logs/public_bats_csc/nested_test_%j.out --wrap "bash scripts/csc/test_nested_tools.sh"
 # Prints (1) the lines of the metabat2 Tykky wrapper that decide what happens inside a container, (2) where hostexec
 # finds each tool, (3) logs/public_bats_csc/nested_test/<job>/summary.tsv; exit 0 only when every row is PASS.

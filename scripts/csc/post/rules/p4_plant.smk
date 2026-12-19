@@ -1,6 +1,6 @@
 """Patch 4: plant follow-up on a CSC set: plant_taxa_screen (bins vs the 57 plant-pathogen taxa references, skani +
 ANIb), plant_taxa_contigs (contigs >= 3 kb vs the same references, minimap2 + ANIb) and plant_interaction_profile
-(distinct plant-interaction KO / CAZy families per bacterial bin, against the base pipeline's Erwiniaceae ceiling
+(distinct plant-interaction KO / CAZy families per bacterial bin, against the first manuscript's Erwiniaceae ceiling
 and Escherichia floor panels). docs/csc/post/p4_plant.md. Needs patch 1 (bins, bin_function_table).
 
 With this file present (POST_PLANT_TAXA_READY) patch 2's virulence families get their plant lens and patch 3's
@@ -201,7 +201,7 @@ rule post_plant_taxa_contigs_table:
 
 rule post_plant_interaction_profile:
     """Distinct plant-interaction families per bacterial bin of the set (plant_interaction_profile.py tables), with the
-    base pipeline's reference panels (their eggNOG rows that carry a family: resources/csc_post/plant_interaction)."""
+    first manuscript's reference panels (their eggNOG rows that carry a family: resources/csc_post/plant_interaction)."""
     input:
         bft=rules.post_bins_na.output.bft,
         annotations=f"{FNS}/eggnog/eggnog.annotations.tsv",

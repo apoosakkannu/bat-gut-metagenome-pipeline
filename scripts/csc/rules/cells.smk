@@ -1,6 +1,6 @@
 """CSC route: cell number per public bat sample (copies per cell), part of the screens job (target public_bat_screens).
 
-The base pipeline's per-set tables divide gene depth by Stage 2b cells.tsv (rp_cells, reads_profile.stage2_runs_dirs).
+The first manuscript's per-set tables divide gene depth by Stage 2b cells.tsv (rp_cells, reads_profile.stage2_runs_dirs).
 The public bats have no Stage 2b; ARGs-OAP 3.2.4 stage one of their read screens already counts cells with the same
 ko30 method (nCell), so this rule only reads it: results/public_bats_csc/stage2_cells/<sample>/cells.tsv
 (scripts/csc/cells_from_args_oap.py; seconds, no extra CPU time). csc.yaml lists that folder in

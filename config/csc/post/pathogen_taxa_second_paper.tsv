@@ -1,5 +1,5 @@
 # Pathogen taxa of the second paper (patch 8). A copy of config/pathogen_taxa.tsv, which is a frozen input of the
-# base pipeline (its 54 groups feed pathogen_taxa_master / S15 and the manuscript number register) and is NOT
+# first manuscript (its 54 groups feed pathogen_taxa_master / S15 and the manuscript number register) and is NOT
 # changed by this patch. Two differences, both from the public bat bins (decision of 11 December):
 #
 #   Yersinia   the genus row is replaced by four species rows. The Yersinia bins of this set are Y. entomophaga (an

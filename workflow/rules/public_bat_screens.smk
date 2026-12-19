@@ -13,7 +13,7 @@ contigs at {ASW}/runs/<run>/megahit/asm/<run>.contigs.fa. For a public bat sampl
                              sample named after its SRA run (SRR..., ERR..., batches F-J) matches both the rule and its
                              copy; a ruleorder per pair picks the copy (the same job either way; 2026-12-08).
   public_bat_screen_contigs  writes the sample's MEGAHIT contigs of at least assembly.min_contig_length (500 bp, as in
-                             the base pipeline; Anbu 2026-12-03 - the public bat assembly keeps >= 200 bp) where
+                             the first manuscript; Anbu 2026-12-03 - the public bat assembly keeps >= 200 bp) where
                              the contig screens expect them. For public bat names it outranks assembly_megahit, which
                              never runs for them. public_bat_screens.min/max_contig_length override the range for the
                              supporting-information run on contigs of 200-499 bp (run_screens.sh --short-contigs;
@@ -26,7 +26,7 @@ AMRFinderPlus, RGI) of the 200-499 bp contigs, in a separate results folder; sup
 Not included: the per-set tables (they need cell counts, rp_cells, which the public bats do not have yet). The CSC
 tables of the contig screens come from scripts/csc/contig_tables.py: every hit on set B contigs >= 500 bp (Kraken2 bacteria and
 unclassified; Anbu 2026-12-04, no 1,500 bp tier), hits on other domains and the optional 200-499 bp run apart.
-The screens run on every contig >= 500 bp; set B is applied to the hits, as in the base pipeline (Stage 3c).
+The screens run on every contig >= 500 bp; set B is applied to the hits, as in the first manuscript (Stage 3c).
 With the plant screens (scripts/csc/rules/plant_screens.smk) the target also makes each sample's plant marker tables.
 """
 PBSC = config.get("public_bat_screens", {})

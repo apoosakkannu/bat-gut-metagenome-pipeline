@@ -22,7 +22,7 @@ Every rule of the screen is the existing one, taken from the existing code rathe
 The columns are plant_screens.CONTIG_COLS, SAMPLE_COLS, BIN_COLS and TIER_COLS, so the new tables can be read with
 the readers of the old ones and the two panels can be put side by side.
 
-The marker set column has one value here, `all`: the excluded_markers of the base pipeline (hrpR, hrpS, ams) are
+The marker set column has one value here, `all`: the excluded_markers of the first manuscript (hrpR, hrpS, ams) are
 markers of the existing panel and none of them is in the extension.
 """
 import collections

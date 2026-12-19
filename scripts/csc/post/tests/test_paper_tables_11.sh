@@ -94,7 +94,7 @@ ok "S18a: eight studies, 270 animals analysed" "[ \$(tail -n +2 $W/m/studies.tsv
 ok "S18b: the after-start run is listed" "grep -q 'ERR15951188' $W/m/left_out_runs.tsv"
 ok "S18b: batch D runs listed" "grep -q 'PRJNA1012124' $W/m/left_out_runs.tsv"
 ok "S18c: fastp 1.3.6, Kraken2 2.17.2 + PlusPF, geNomad 1.13.0 v1.9, skani, FastTree" "grep -q '^fastp	1.3.6' $W/m/software.tsv && grep -q '^Kraken2	2.17.2.*PlusPF 2026-02-26' $W/m/software.tsv && grep -q '^geNomad	1.13.0.*v1.9' $W/m/software.tsv && grep -q '^skani	0.4.0' $W/m/software.tsv && grep -q '^FastTree	2.1.11' $W/m/software.tsv"
-ok "S18c: no KMA, no ARGs-OAP, no 'base pipeline'" "! grep -q -i -E '^(KMA|ARGs-OAP)	|base pipeline' $W/m/software.tsv"
+ok "S18c: no KMA, no ARGs-OAP, no 'first manuscript'" "! grep -q -i -E '^(KMA|ARGs-OAP)	|first manuscript' $W/m/software.tsv"
 ok "S18c: a module version that differs from tool_modules.tsv stops" "sed 's/^fastp	1.3.6/fastp	9.9/' config/csc/post/methods_software_11.tsv > $W/sw_bad.tsv; ! $PY -I $S methods config/csc/samples.tsv config/csc/left_out_runs.tsv docs/csc/batches_DG_check/batches_DG_check.tsv docs/csc/host_genomes.tsv config/csc/tool_modules.tsv $W/sw_bad.tsv $W/post.txt $W/m 2>/dev/null"
 ok "S18e: 36 species" "[ \$(tail -n +2 $W/m/species_diet.tsv | wc -l) = 36 ]"
 ok "S18d: host genome rows" "[ \$(tail -n +2 $W/m/host_genomes.tsv | wc -l) -ge 30 ]"

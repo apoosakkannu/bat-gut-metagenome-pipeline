@@ -2,7 +2,7 @@
 VirulenceFinder families, without the bins patch 10 leaves out (docs/csc/post/p10c_excluded_groups.md).
 
 Patch 10 filters the per-bin rows of these steps; their per-host-group tables count bins and cannot be corrected
-row by row. Here the steps are rerun with the base pipeline's scripts, unchanged, on patch 10b's filtered view of
+row by row. Here the steps are rerun with the first manuscript's scripts, unchanged, on patch 10b's filtered view of
 the set (excluded_bins/view/O), in patch 1, 2 and 4's order:
 
   post_xc_fns                  excluded_view_10c.py fns: the function job's folder with eggNOG rows of the left-out

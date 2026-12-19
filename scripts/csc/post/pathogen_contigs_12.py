@@ -45,7 +45,7 @@ Acquired
   Version 3 (patch 15; the paper's version): ACQ is patch 10e's contigs_only/acquired_tables/acquired_v3_animal_genes.tsv,
   the calls resistance_v3_tables.py reads (rows acquired_v3 = 1). Per animal, acquired_genes_bin_n = the distinct gene
   units of those rows with a bin in bins_509 (a supporting call on a contig of a bacterial analysis bin of the set;
-  the column name is the base pipeline's, the bins are the set's), so the carriers are those of S15g / S15n
+  the column name is the first manuscript's, the bins are the set's), so the carriers are those of S15g / S15n
   (acquired_genes_bin_n > 0). Every animal of the taxa step's by_animal.tsv is an animal here (0 without a row).
   The per-animal table of patch 10e (acquired_v5_by_animal.tsv, columns acquired_genes_bin_n and acquired_genes_bin;
   patch 12 read version 5) is still read when given. Animals per diet with at least one, the same three animal sets

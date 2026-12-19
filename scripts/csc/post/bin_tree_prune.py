@@ -55,7 +55,7 @@ def header(path):
 
 
 def line_end(path):
-    """The source table's line ending (the base pipeline's scripts write csv's default CRLF), so a table with
+    """The source table's line ending (the first manuscript's scripts write csv's default CRLF), so a table with
     nothing removed is byte-identical to its source."""
     with open(path, "rb") as h:
         return "\r\n" if h.readline().endswith(b"\r\n") else "\n"
@@ -321,7 +321,7 @@ def main(xdir, sheet, bph, settings, out, trees):
 
 def callouts(annotation, settings, out_json, out_tsv):
     """The figure settings with only the call-outs that still match a bin tip of the pruned annotation, matched as
-    bin_phylogeny_collapse.py matches them (it stops on a call-out with no tip), and without the base pipeline's
+    bin_phylogeny_collapse.py matches them (it stops on a call-out with no tip), and without the first manuscript's
     hand layout by rim number. The dropped call-outs are listed."""
     S = json.loads(settings)
     rows = [r for r in rd(annotation) if r["tip_kind"] == "bin"]
@@ -335,7 +335,7 @@ def callouts(annotation, settings, out_json, out_tsv):
         if not hit:
             print(f"call-out {n} ({spec.get('label')}) has no bin tip in the pruned tree: dropped")
     S["circular"]["callouts"] = kept
-    # Hand layout of the base pipeline's figure, by rim number (rim_range_labels: crowded runs labelled as one
+    # Hand layout of the first manuscript's figure, by rim number (rim_range_labels: crowded runs labelled as one
     # range; callout_offset: call-outs moved off the rim). The numbers move when a call-out or a genus clade goes,
     # and the R script stops on a range that no longer fits, so the pruned figure starts without them.
     for key in ("rim_range_labels", "callout_offset"):

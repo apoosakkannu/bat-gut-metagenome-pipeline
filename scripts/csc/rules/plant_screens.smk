@@ -1,17 +1,17 @@
 """Plant marker screens of the CSC route (second paper): the plant-pathogen marker panel (commit a429c2e) and the
-plant-associated bacterial gene panel (commit db03ee3) on every sample's contigs and bins, as the base pipeline ran
+plant-associated bacterial gene panel (commit db03ee3) on every sample's contigs and bins, as the first manuscript ran
 them on its 23 public bats (workflow/rules/public_bat_plant_markers_23.smk, on top of
 plant_pathogen_markers_public.smk and plant_association_markers.smk). Target `public_bat_plant_screens`; the screens
 patch adds the same outputs to `public_bat_screens`, so they run in the main screens job.
 
-Nothing of either panel is restated here. Read from config/config.yaml as the base pipeline left it:
+Nothing of either panel is restated here. Read from config/config.yaml as the first manuscript left it:
   plant_pathogen_markers         references (161 proteins, sha256 each), families (decoy flags), diamond_block_size
   plant_association_markers      panel_tsv / panel_faa (85 proteins), short_contig_bp [500, 1500], domains
                                  [bacteria, unclassified], bacteria_domain, max_evalue 1e-10,
                                  plant_diets / insect_diets
   public_bat_plant_markers_23    excluded_markers (second marker set), low_yield_mb 20 (on CSC counted on all
                                  set B contigs >= 500 bp, like the per-Mb rates)
-The plant-pathogen reference FASTA is the one the base pipeline searched (results/plant_pathogen_markers/
+The plant-pathogen reference FASTA is the one the first manuscript searched (results/plant_pathogen_markers/
 reference/marker_proteins.faa of 2026-11-22), committed as resources/plant_pathogen_markers/marker_proteins.faa so
 that nothing is fetched from UniProt; scripts/csc/plant_screens.py checks every protein of both panels against its
 pinned sha256 before any table is written.
@@ -28,7 +28,7 @@ Rules, in the order of public_bat_plant_markers_23.smk:
                             per contig (6 files), per sample, per bin
                             (metaWRAP refined bins with their CheckM2 quality), per tier.
 Contigs and bins only, no reads. Outputs: results/public_bats_csc/plant_screens/runs/<sample>/.
-Four threads per step, as in the base pipeline (there at nice 19, which has no use in a Slurm job).
+Four threads per step, as in the first manuscript (there at nice 19, which has no use in a Slurm job).
 """
 PLS = f"{RESULTS}/plant_screens"
 PLS_PPM = config["plant_pathogen_markers"]
@@ -36,7 +36,7 @@ PLS_PAM = config["plant_association_markers"]
 PLS_P23 = config["public_bat_plant_markers_23"]
 PLS_THREADS = PLS_P23["threads"]
 # Tiers: csc_contig_screens.plant_tiers (csc.yaml; Anbu 2026-12-04: one set of contigs >= 500 bp, the first
-# manuscript's cut-offs), not the base pipeline's long-only primary/sens60/sens40 + short tier.
+# manuscript's cut-offs), not the first manuscript's long-only primary/sens60/sens40 + short tier.
 PLS_TIERS = CSC_CONTIG_SCREENS["plant_tiers"]
 PLS_SETTINGS = json.dumps(
     {
@@ -86,7 +86,7 @@ rule public_bat_plant_genes:
         f"{BENCH}/plant_screens/{{run}}.genes_{{which}}.tsv"
     threads: PLS_THREADS
     resources:
-        # pyrodigal keeps every gene of the class in memory: up to 19.4 GB RSS (F_2918 short).
+        # pyrodigal keeps every gene of the class in memory: up to 19.4 GB RSS (F_2918 short, first manuscript).
         mem_mb=24000,
     conda:
         "../../../envs/pyrodigal.yaml"

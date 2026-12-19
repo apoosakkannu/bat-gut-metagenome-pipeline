@@ -4,7 +4,7 @@ The fastp-cleaned pairs of each sample are mapped with bowtie2 (CSC module, thro
 combined index: the sample's bat nuclear genome, the bat mitochondrial genome(s), human GCF_009914755.1 and human
 NC_012920.1 (docs/csc/host_genomes.tsv, built by scripts/csc/build_host_index.sh). Pairs where neither read aligns
 are kept; MEGAHIT, the read mapping for the binners and everything after them use only those host-free pairs.
-Pattern of Stage 2 of the base pipeline (sample_path.smk host_removal / host_stats / host_free_reads): end-to-end
+Pattern of Stage 2 of the first manuscript (sample_path.smk host_removal / host_stats / host_free_reads): end-to-end
 --sensitive, global seed, primary alignments, flags 4+8 for host-free pairs, MAPQ 10 as the second count. Unlike Stage
 2, the SAM stream is counted and converted on the fly (no BAM on disk), and the host genomes are not masked.
 

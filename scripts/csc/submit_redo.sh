@@ -32,7 +32,7 @@
 # read or are too few for the scratch tasks; sbatch --test-only refuses a job shape. Before every sbatch the
 # partition's submitted count (squeue -r, array tasks one by one) is read again.
 # Partitions: REDO_PARTITIONS="name:max_submit:max_jobs:cores_cap,..." (default
-# small:200:100:0,medium:200:100:0,longrun:200:100:192: project_XXXXXXX, 12 Dec 2026). UNTESTED on CSC.
+# small:200:100:0,medium:200:100:0,longrun:200:100:192: project_2023029, 12 Dec 2026). UNTESTED on CSC.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 REPLAY=""; GROUPS_N=24; SPLIT=""; IQTREE=false; DRY=0; PLAN=0; CANCEL=0; FILES_FREE=""

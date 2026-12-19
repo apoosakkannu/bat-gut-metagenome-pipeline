@@ -398,7 +398,7 @@ def coverage(st, commit, out_rows, *_):
             "note": note,
             "reproducible_from_clean_clone":
                 "no: the rule reads the cleaned reads and the per-run work directory of "
-                "WORKDIR/readblank-1126, which are outside the repository"
+                ".resi/work/readblank-1126, which are outside the repository"
                 if rule.startswith("blank_") else "n/a (hand-written)",
         })
 

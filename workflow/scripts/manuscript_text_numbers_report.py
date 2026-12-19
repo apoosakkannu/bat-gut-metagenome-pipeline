@@ -53,7 +53,7 @@ def main(summary_path, filled_path, registry_path, tables_path, out_path):
         w("| id | in the text | from the table | quantity | source |")
         w("| --- | --- | --- | --- | --- |")
         for r in sorted(mm, key=lambda x: x["id"]):
-            src = r["source_table_and_column (pipeline)"].split(" :: ")[0]
+            src = r["source_table_and_column (Resi)"].split(" :: ")[0]
             w(f"| {r['id']} | {r['value']} | {r['table_value']} | `{r['quantity_id']}` | {src} |")
         w("")
         for r in sorted(mm, key=lambda x: x["id"]):

@@ -5,7 +5,7 @@
 # Standard library, no CSC file. The tables are the steps' own outputs on their test fixtures (patches 42 and 38c),
 # S14t is the category file written by the step's own writer (which quotes a cell holding a quote: that is why the
 # patch-46e rule missed it), and S13d's header is the script's own column list.
-#   (a) the check reports patch, config/, results/, pipeline, Anbu, Claude, set_b (analysis_set_b too) and animal-pathogen
+#   (a) the check reports patch, config/, results/, Resi, Anbu, Claude, set_b (analysis_set_b too) and animal-pathogen
 #   (b) each table has its hits before the copy and none after; the reworded cells read as intended; every other cell
 #       and every number is unchanged
 #   (c) the captions of every numbering file: no hit and no two_studies after the copy
@@ -42,7 +42,7 @@ mkdir -p "$W/raw" "$W/out"
 
 # ---- (a) the check -----------------------------------------------------------------------------------------------------
 mkdir -p "$W/a"
-printf 'item\tnote\n1\tas in patch 12\n2\tread from config/csc/x.tsv\n3\tsee results/x\n4\tpipeline said\n5\tAnbu said\n6\tClaude said\n7\tanalysis_set_b\n8\tset_b_20mb\n9\tanimal-pathogen species\n10\tanimal pathogens, animals, veterinary-pathogen, two_studies\n' \
+printf 'item\tnote\n1\tas in patch 12\n2\tread from config/csc/x.tsv\n3\tsee results/x\n4\tResi said\n5\tAnbu said\n6\tClaude said\n7\tanalysis_set_b\n8\tset_b_20mb\n9\tanimal-pathogen species\n10\tanimal pathogens, animals, veterinary-pathogen, two_studies\n' \
   > "$W/a/Additional_file_14_Table_S14x.tsv"
 ok "the check reports the nine words of the request, and not animal pathogen, animals or veterinary-pathogen" \
   '[ "$(hits "$W/a")" = 9 ] && [ "$(cut -f2 "$W/hits.tsv" | tr "\n" " ")" = "2 3 4 5 6 7 8 9 10 " ]'
@@ -67,15 +67,15 @@ rows = m.read(sys.argv[1])
 m.write(sys.argv[2], list(rows[0]), rows)
 EOF
 R="$W/raw/Additional_file_14_Table_S14t.tsv"; O="$W/out/Additional_file_14_Table_S14t.tsv"
-ok "S14t: with the rules of patch 47 the pipeline hit of the folder" '[ "$(before "$R")" = 1 ] && [ "$(cut -f4 "$W/hits.tsv")" = pipeline ]'
-ok "S14t: the step writes the Exoenzyme reason quoted, quotes doubled" 'grep -qF "\"pipeline, under Anbu'"'"'s rule \"\"a toxin\"\":" "$R"'
+ok "S14t: with the rules of patch 47 the Resi hit of the folder" '[ "$(before "$R")" = 1 ] && [ "$(cut -f4 "$W/hits.tsv")" = Resi ]'
+ok "S14t: the step writes the Exoenzyme reason quoted, quotes doubled" 'grep -qF "\"Resi, under Anbu'"'"'s rule \"\"a toxin\"\":" "$R"'
 copy "$R" "$O"
 ok "S14t: no hit after the copy" '[ "$(hits "$O")" = 0 ] || { cut -f2- "$W/hits.tsv"; false; }'
 ok "S14t: read back, the reason starts Under the rule \"a toxin\":" '"$PY" -I -c "
 import csv, sys
 r = [x for x in csv.DictReader(open(sys.argv[1], newline=\"\"), delimiter=\"\t\") if x[\"category\"] == \"Exoenzyme\"][0]
 sys.exit(0 if r[\"reason\"].startswith(\"Under the rule \\\"a toxin\\\": secreted enzymes\") else 1)" "$O"'
-ok "S14t: the unquoted form still reads the same (patch-46e rule)" 'printf "category\treason\nExoenzyme\tpipeline, under Anbu'"'"'s rule \"a toxin\": x\n" > "$W/raw/u.tsv" && mkdir -p "$W/u" && copy "$W/raw/u.tsv" "$W/u/Additional_file_14_Table_S14t.tsv" && [ "$(col "$W/u/Additional_file_14_Table_S14t.tsv" reason)" = "Under the rule \"a toxin\": x" ]'
+ok "S14t: the unquoted form still reads the same (patch-46e rule)" 'printf "category\treason\nExoenzyme\tResi, under Anbu'"'"'s rule \"a toxin\": x\n" > "$W/raw/u.tsv" && mkdir -p "$W/u" && copy "$W/raw/u.tsv" "$W/u/Additional_file_14_Table_S14t.tsv" && [ "$(col "$W/u/Additional_file_14_Table_S14t.tsv" reason)" = "Under the rule \"a toxin\": x" ]'
 ok "S14t: every other column unchanged" 'same_but "$R" "$O" reason decided_by'
 
 # ---- (b3) S13d: the duplicate-bin table's header -------------------------------------------------------------------------

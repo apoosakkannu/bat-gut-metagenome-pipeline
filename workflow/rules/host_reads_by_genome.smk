@@ -10,11 +10,11 @@ here (no config block). Column dictionary beside the table.
 
 HRG_RUN_DIRS = [
     f"{SPR}/runs",
-    "WORKDIR/birds-bat-s3b-1117/stage2_runs",
-    "WORKDIR/birds-bat-s3b-bb-1118/stage2_runs",
-    "WORKDIR/birds-bat-s3b-wpbat-1118/stage2_runs",
-    "WORKDIR/birds-bat-s3c-1117/stage2_runs",
-    "WORKDIR/birds-bat-rawsummary-1120/in/sample_path/runs",
+    "/home/resi/workspace/.resi/work/birds-bat-s3b-1117/stage2_runs",
+    "/home/resi/workspace/.resi/work/birds-bat-s3b-bb-1118/stage2_runs",
+    "/home/resi/workspace/.resi/work/birds-bat-s3b-wpbat-1118/stage2_runs",
+    "/home/resi/workspace/.resi/work/birds-bat-s3c-1117/stage2_runs",
+    "/home/resi/workspace/.resi/work/birds-bat-rawsummary-1120/in/sample_path/runs",
 ]
 HRG_SETTINGS = json.dumps(
     {

@@ -1,14 +1,14 @@
 """Pruned NCBI taxonomy dump for the PHI-base domain split (workflow/scripts/phibase_domain.py), so the CSC set-level
 steps need no 160 MB taxonomy download.
 
-phibase_domain.Taxonomy.classify(taxid, species) is the only use of the dump in the base pipeline's lens and
+phibase_domain.Taxonomy.classify(taxid, species) is the only use of the dump in the first manuscript's lens and
 level-comparison scripts. For a given PHI-base virulence subset FASTA it looks up (a) each header taxid, (b) when the
 dump lacks that taxid, the species name, then the genus name. The pruned dump keeps every nodes.dmp line on the
 lineage (up to the root) of every taxid that any such lookup reaches, and every scientific-name line whose name is one
 of the looked-up names or whose taxid is kept, in the original order (so name_to_taxid.setdefault picks the same
 taxid). The lookups also include every (Pathogen_NCBI_species_Taxonomy ID, Pathogen_species) of the PHI-base table
 (phi-base_v4-19_2026-03-25.csv, the same file on CSC: sha256 ddef5db1...), so a PHI-base FASTA export other than the
-base pipeline's (CSC fetched 2026-11-23, the base pipeline 2026-03-01) is covered as far as the table reaches.
+first manuscript's (CSC fetched 2026-11-23, the first manuscript 2026-03-01) is covered as far as the table reaches.
 <out dir>/lookups.tsv lists every (taxid, species) the prune covers.
 `check` classifies every (taxid, species) of the FASTA with both dumps and stops on any difference.
 `cover` (CSC, no full dump there): every lookup of a FASTA must be covered: its taxid is in the pruned nodes (then its

@@ -1,8 +1,8 @@
-"""Species-to-lens table of a CSC set: the base pipeline's config/virulence_species_lens.tsv plus Anbu's review of
+"""Species-to-lens table of a CSC set: the first manuscript's config/virulence_species_lens.tsv plus Anbu's review of
 the source species the set's hits add.
 
 virulence_lens.py labels every VFDB / Victors / E. coli set contig hit by the lens of its reference's source species
-and stops on a species the table does not list (the base pipeline's table has the 18 species of its own hits).
+and stops on a species the table does not list (the first manuscript's table has the 18 species of its own hits).
 The CSC set's hits will name more species, so, as for the MEGARes curation, the step is split in two:
 
   draft <stage3f dir> <runs file> <species lens tsv> <out dir>
@@ -15,9 +15,9 @@ The CSC set's hits will name more species, so, as for the MEGARes curation, the 
       review_template.tsv     those species in the table's columns (genus, species, databases, proposed_lens,
                               reasoning, source_status, citations), proposed_lens empty.
   apply <species lens tsv> <out dir> <review tsv | none> <out table>
-      the base pipeline's rows + the review rows; stops, listing them, while a species of species_for_review.tsv
+      the first manuscript's rows + the review rows; stops, listing them, while a species of species_for_review.tsv
       is not covered. Lens values: virulence_lens_common.DB_LABEL_VALUES.
-Standard library + the base pipeline's virulence_source_species.py / virulence_lens_common.py.
+Standard library + the first manuscript's virulence_source_species.py / virulence_lens_common.py.
 """
 import csv
 import gzip
@@ -122,7 +122,7 @@ def apply(table, out, review, out_table):
                  f"{', '.join(need)}\nCopy the rows from {out}/review_template.tsv into that file, fill proposed_lens "
                  f"(one of {sorted(DB_LABEL_VALUES)}), reasoning and citations, and run again.")
     os.replace(out_table + ".part", out_table)
-    print(f"{len(rows)} base-pipeline rows + {len(revs)} review rows -> {out_table}")
+    print(f"{len(rows)} first-manuscript rows + {len(revs)} review rows -> {out_table}")
 
 
 if __name__ == "__main__":

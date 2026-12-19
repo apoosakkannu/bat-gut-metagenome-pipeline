@@ -1,10 +1,10 @@
 """Cell number of one public bat sample from its ARGs-OAP 3.2.4 stage one (CSC route; no extra compute).
 
 usage: python3 -I scripts/csc/cells_from_args_oap.py <stage3b run dir> <sample> <out cells.tsv>
-The base pipeline counted cells in Stage 2b (rule cell_count: DIAMOND of the host-free reads on the ARGs-OAP ko30
+The first manuscript counted cells in Stage 2b (rule cell_count: DIAMOND of the host-free reads on the ARGs-OAP ko30
 marker proteins, workflow/scripts/cell_count.py, "as ARGs-OAP 3.2.4 count_cells"). ARGs-OAP stage one, which the read
 screens already run on the same host-free reads, makes the same estimate (nCell of out/metadata.txt). Checked on the
-base pipeline's 65 runs that have both (2026-12-04): 55 equal to all 6 printed decimals (every single-part run);
+first manuscript's 65 runs that have both (2026-12-04): 55 equal to all 6 printed decimals (every single-part run);
 the 10 runs ARGs-OAP split into 6 parts (reads_args_oap.sh, > 1 GB) differ by 0.001-0.023 %, from the split itself
 (per-part counts summed). nCell is read at full precision: out/metadata.txt of a single-part run, or the sum over the
 parts' args_oap_c*/out/metadata.txt (the merged file keeps only 6 significant digits).

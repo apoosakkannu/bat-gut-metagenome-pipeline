@@ -22,7 +22,7 @@ if [ "$MODE" = pre ]; then
   echo "== 1. inputs from the sample job"
   for f in "$D/$S.contigs.fa" "$D/kraken2/report.txt" "$D/kraken2/contigs.tsv.gz" "$D/contig_labels.tsv.gz" \
            "$D/bins/refined_bins" "$D/bins/refined_bins.checkm2.tsv"; do need "$f"; done
-  echo "== 2. panels (sha256 of the files the base pipeline searched)"
+  echo "== 2. panels (sha256 of the files the first manuscript searched)"
   while read -r h f; do
     if [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$h" ]; then ok "$f"; else bad "sha256 differs: $f"; fi
   done <<'EOF'
@@ -33,8 +33,8 @@ EOF
   echo "== 3. tools"
   source scripts/csc/env_setup.sh
   if v=$("$ENV_ROOT/pyrodigal/bin/python" -c 'import pyrodigal; print(pyrodigal.__version__)' 2>&1); then
-    ok "pyrodigal $v ($ENV_ROOT/pyrodigal/bin/python; base pipeline 3.7.1)"; else bad "pyrodigal: $v"; fi
-  if v=$(scripts/csc/bin/diamond version 2>&1 | tail -1); then ok "$v (module; base pipeline 2.1.10)"; else bad "diamond: $v"; fi
+    ok "pyrodigal $v ($ENV_ROOT/pyrodigal/bin/python; first manuscript 3.7.1)"; else bad "pyrodigal: $v"; fi
+  if v=$(scripts/csc/bin/diamond version 2>&1 | tail -1); then ok "$v (module; first manuscript 2.1.10)"; else bad "diamond: $v"; fi
   echo "== 4. Snakemake dry run of the plant rules for $S"
   RT=$(mktemp "${TMPDIR:-/tmp}/plant_check.XXXXXX.yaml")
   bash scripts/csc/write_runtime_config.sh "$RT" "${TMPDIR:-/tmp}/plant_check_work" "$S" > /dev/null

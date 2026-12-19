@@ -133,6 +133,49 @@ def root_text(st, t):
     return ("rooted on " + " and ".join(st["outgroup_genera"])) if t["rooting"] == "outgroup" else "midpoint rooted"
 
 
+def bat_parts(sample, bin_id, gtdb):
+    """Bat tip label as (text, italic) pieces: animal and bin plain, the species name italic (GTDB prefix plain)."""
+    pre = f"{sample} {bin_id} \u2014"
+    if gtdb == "no GTDB name":
+        return [(pre + " " + gtdb, False)]
+    prefix = ""
+    for p in ("s__", "g__"):
+        if gtdb.startswith(p):
+            prefix, gtdb = p, gtdb[len(p):]
+    return [(pre + " " + prefix, False), (gtdb, True)]
+
+
+def ref_parts(organism, accession):
+    """Reference tip label: genus and species italic, a strain name after them and the accession plain."""
+    words = organism.split()
+    if len(words) < 2:
+        return [(f"{organism} ({accession})", False)]
+    rest = " ".join(words[2:])
+    tail = (rest + " " if rest else "") + f"({accession})"
+    return [(" ".join(words[:2]), True), (tail, False)]
+
+
+def tip_label(ax, x, y, parts, colour, weight):
+    """One tip label made of pieces set side by side on a common baseline, so part of it can be italic."""
+    from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
+    boxes = []
+    for s, italic in parts:
+        s = s.strip()
+        if s:
+            boxes.append(TextArea(s, textprops=dict(fontsize=TIP_PT, color=colour, fontweight=weight,
+                                                    fontstyle="italic" if italic else "normal")))
+    pack = HPacker(children=boxes, align="baseline", pad=0, sep=TIP_PT * 0.28)
+    ab = AnnotationBbox(pack, (x, y), xycoords="data", box_alignment=(0, 0.5), frameon=False, pad=0,
+                        annotation_clip=False)
+    ax.add_artist(ab)
+
+
+def marker_tex(marker):
+    """A gene name in italics for the title (plain letters and digits only; anything else stays as it is)."""
+    import re
+    return "$\\it{" + marker + "}$" if re.fullmatch(r"[A-Za-z0-9]+", marker) else marker
+
+
 def draw_b(ax, st, t):
     tree, x, y = t["tree"], t["x"], t["y"]
     span = max(x.values()) or 1.0
@@ -157,16 +200,16 @@ def draw_b(ax, st, t):
         if name in t["bat_by"]:
             r = t["bat_by"][name]
             gtdb = r["gtdb_name"] if r["gtdb_name"] not in ("", "NA") else "no GTDB name"
-            text, colour, weight = f'{r["sample"]} {r["bin"]} — {gtdb}', BLACK, "bold"
+            parts, colour, weight = bat_parts(r["sample"], r["bin"], gtdb), BLACK, "bold"
             ax.plot(x[node], y[node], "o", ms=3.4, mfc=BLACK, mec=BLACK, mew=0.6, zorder=3)
         elif name in t["ref_by"]:
             r = t["ref_by"][name]
-            text, colour, weight = f'{r["organism"]} ({r["accession"]})', REF_GREY, "normal"
+            parts, colour, weight = ref_parts(r["organism"], r["accession"]), REF_GREY, "normal"
             if name in t["strain_tips"]:
                 ax.plot(x[node], y[node], "o", ms=3.8, mfc="white", mec=BLACK, mew=0.8, zorder=3)
         else:
-            text, colour, weight = name, REF_GREY, "normal"
-        ax.text(x[node] + pad, y[node], text, fontsize=TIP_PT, va="center", color=colour, fontweight=weight)
+            parts, colour, weight = [(name, False)], REF_GREY, "normal"
+        tip_label(ax, x[node] + pad, y[node], parts, colour, weight)
     n = len(t["order"])
     ax.set_xlim(-span * 0.02, span * float(st.get("label_room", 2.1)))
     ax.set_ylim(n + 1.6, -1.0)
@@ -174,7 +217,7 @@ def draw_b(ax, st, t):
     step = F10.nice_scale(span)
     ax.plot([0, step], [n + 0.2, n + 0.2], color=BLACK, lw=1.0)
     ax.text(step / 2, n + 0.6, f"{step:g} substitutions per site", fontsize=6.5, ha="center", va="top")
-    ax.set_title(f'{t["row"]["marker"]} protein tree: {t["n_bat"]} bat sequences (bold, filled circle) and '
+    ax.set_title(f'{marker_tex(t["row"]["marker"])} protein tree: {t["n_bat"]} bat sequences (bold, filled circle) and '
                  f'{t["n_ref"]} reference sequences (grey);\nopen circle: reference strain {st["reference_strain"]}; '
                  f'{root_text(st, t)}', loc="left", fontsize=7.5, x=0.025)
 

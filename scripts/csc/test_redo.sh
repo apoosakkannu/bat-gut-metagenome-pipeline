@@ -61,7 +61,7 @@ p=""; o=""; while [ \$# -gt 0 ]; do case \$1 in -p) p=\$2; shift;; -o) o=\$2; sh
 awk -F'\t' -v p="\$p" -v o="\$o" 'p == "" || \$3 == p { if (o == "%j") print \$2; else if (o == "%i") print \$1; else print \$1, \$2 }' $SL/queue.tsv
 S
 printf '#!/usr/bin/env bash\necho "scancel $*" >> %s/scancel.log\n' "$SL" > $SL/scancel
-printf '#!/bin/sh\nprintf "Project: project_XXXXXXX\\nBilling units      Budget        Used      Remain\\nCPU BU:            999999           4      999995\\n"\n' > $SL/csc-projects
+printf '#!/bin/sh\nprintf "Project: project_2023029\\nBilling units      Budget        Used      Remain\\nCPU BU:            999999           4      999995\\n"\n' > $SL/csc-projects
 chmod +x $SL/sbatch $SL/squeue $SL/scancel $SL/csc-projects
 export PATH=$SL:$PATH
 # six animals of the sheet, as batch old23 (ALL lists them); ALL approved for the test

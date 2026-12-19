@@ -213,7 +213,7 @@ rule post_plant_trees_10i_tree:
     shell:
         "(set -e; mkdir -p {PT_TREES}; cat {input.bat} {input.refs} > {output.full}; "
         "mafft --auto --anysymbol --thread {threads} {output.full} > {output.aln}; "
-        # -keep-ident so every accepted hit is a tip, as in the base pipeline's trees.
+        # -keep-ident so every accepted hit is a tip, as in the first manuscript's trees.
         "iqtree3 -s {output.aln} -m MFP -B {params.bootstrap} -T {threads} -seed {params.seed} -keep-ident "
         "--prefix {params.prefix} -redo) > {log} 2>&1"
 

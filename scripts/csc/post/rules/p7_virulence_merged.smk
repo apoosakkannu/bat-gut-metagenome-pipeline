@@ -1,8 +1,8 @@
 """Patch 7: CGE VirulenceFinder as a fifth source in the contig and bin virulence calls of the set (decision of
 9 December), beside VFDB, Victors, the E. coli set and PHI-base. docs/csc/post/p7_virulence_merged.md.
 
-Patch 2 keeps VirulenceFinder beside the base pipeline's four databases, in its own tables. This file merges it
-into the calls, with the base pipeline's rule unchanged (identity >= 90 %, reference coverage >= 80 %: the
+Patch 2 keeps VirulenceFinder beside the first manuscript's four databases, in its own tables. This file merges it
+into the calls, with the first manuscript's rule unchanged (identity >= 90 %, reference coverage >= 80 %: the
 passes_identity90_coverage80 flag of virulencefinder/hits.tsv). No new parameter and no species condition.
 
   post_virulence_merged_calls     -> virulence_merged_contigs.tsv, virulence_merged_bins.tsv,

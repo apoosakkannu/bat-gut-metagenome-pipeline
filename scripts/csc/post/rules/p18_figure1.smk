@@ -4,7 +4,7 @@
   post_figure1_18_annotation  figure1_18.py annotation: patch 10d's pruned-tree annotation, fruit and nectar as plant
   post_figure1_18_settings    figure1_18.py callouts: patch 10d's circular settings with the four call-outs only, all
                               off the rim with leader lines, and the diet colours (FIGURE1_18["hosts"])
-  post_figure1_18_collapse    the base pipeline's bin_phylogeny_collapse.py, unchanged, on the two files above
+  post_figure1_18_collapse    the first manuscript's bin_phylogeny_collapse.py, unchanged, on the two files above
   post_figure1_18_recount     figure1_18.py recount: n_bins = the selected bins each clade and call-out stands for
                               (total = the selected bins, checked); the rim threshold N for 12-15 named genera;
                               patch 54: then figure1_54.py notes (config/csc/post/figure1_54_notes.tsv) on S2c

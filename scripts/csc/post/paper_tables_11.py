@@ -257,8 +257,8 @@ def methods(sheet_path, left_out_path, dg_path, hosts_path, tools_path, extra_pa
         if r["module"] and modules.get(r["module"]) != r["version"]:
             die(f"{r['tool']}: version {r['version']} but module {r['module']} is {modules.get(r['module'])!r} in {tools_path}")
         for c in ("source", "used_for"):
-            if "base pipeline" in r[c].lower():
-                die(f"{r['tool']}: {c} names the base pipeline")
+            if "first manuscript" in r[c].lower():
+                die(f"{r['tool']}: {c} names the first manuscript")
     write(f"{out_dir}/software.tsv", ["tool", "version", "source", "database", "used_for"], sw)
 
     # S18d: host genomes of the host read removal.

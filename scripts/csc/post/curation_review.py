@@ -1,18 +1,18 @@
-"""MEGARes curation of a CSC set: the base pipeline's rules on the set's own hits, plus Anbu's review of what is new.
+"""MEGARes curation of a CSC set: the first manuscript's rules on the set's own hits, plus Anbu's review of what is new.
 
-The base pipeline built config/megares_curation.tsv in two steps: megares_curation_draft.py (one row per MEGARes
+The first manuscript built config/megares_curation.tsv in two steps: megares_curation_draft.py (one row per MEGARes
 group hit, with data-derived flags and a proposed category) and megares_curation_apply.py (the review decisions of
 2026-11-20..22, coded per group and accession). On a CSC set both run unchanged on the set's hits
 (scripts/csc/post/firstms.py), which gives `applied.tsv`. This script then:
 
   compare <applied.tsv> <config/megares_curation.tsv> <out dir>
-    new_groups_for_review.tsv   MEGARes groups hit in the set that have no row in the base pipeline's curation: the
-                                draft's proposal under the base pipeline's rules, with the evidence columns the first
+    new_groups_for_review.tsv   MEGARes groups hit in the set that have no row in the first manuscript's curation: the
+                                draft's proposal under the first manuscript's rules, with the evidence columns the first
                                 review used. These need a review row before the curation is used (`apply` stops).
     changed_groups.tsv          groups of both whose category or headline flag differs between the set and the first
                                 manuscript (the data-derived flags, e.g. single database, or a draft proposal, follow
                                 the set's hits). Not a stop; listed for review.
-    first_ms_rows_added.tsv     base-pipeline rows of groups the set did not hit at all; they are kept in the set's
+    first_ms_rows_added.tsv     first-manuscript rows of groups the set did not hit at all; they are kept in the set's
                                 curation so that a ResFinder or CARD name keeps its reviewed category (and the
                                 card_aliases.tsv check finds its group).
     review_template.tsv         the new groups in the review file's columns, prefilled with the draft's proposal.
@@ -74,7 +74,7 @@ def compare(applied, first, out):
                             "set_flag_single_database": r.get("flag_single_database", ""),
                             "first_ms_flag_single_database": f.get("flag_single_database", ""),
                             "set_hits_any": r.get("hits_any", ""), "set_samples_any": r.get("samples_any", "")})
-    added = [dict(r, decision=f"{r['decision']} [base pipeline row; group not hit in this set]")
+    added = [dict(r, decision=f"{r['decision']} [first manuscript row; group not hit in this set]")
              for r in frows if r["megares_group"] not in agroups]
     os.makedirs(out, exist_ok=True)
     write(f"{out}/new_groups_for_review.tsv", ["megares_group", "megares_accession", "category", "headline", "decision",
@@ -84,8 +84,8 @@ def compare(applied, first, out):
     write(f"{out}/review_template.tsv", REVIEW, [{**{c: r.get(c, "") for c in REVIEW},
                                                   "decision": "review: " + r["decision"]} for r in new])
     print(f"{len(arows)} curation rows from the set's hits; {len(new)} new MEGARes groups/rows for review, "
-          f"{len(changed)} rows whose category or headline differs from the base pipeline, "
-          f"{len(added)} base-pipeline rows of groups the set did not hit kept")
+          f"{len(changed)} rows whose category or headline differs from the first manuscript, "
+          f"{len(added)} first-manuscript rows of groups the set did not hit kept")
 
 
 def apply(applied, first, out, review, out_cur):
@@ -101,14 +101,14 @@ def apply(applied, first, out, review, out_cur):
         sys.exit(f"{len(need)} MEGARes group(s) new in this set have no review row in "
                  f"{review if review != 'none' else 'config/csc/post/megares_curation_review.tsv'}: {', '.join(need)}\n"
                  f"Copy the rows you accept from {out}/review_template.tsv (prefilled with the draft's proposal under the "
-                 f"base pipeline's rules) into that file, change what the review decides, and run again.")
+                 f"first manuscript's rules) into that file, change what the review decides, and run again.")
     for v in revs:
         if v["category"] not in CATS:
             sys.exit(f"review row {key(v)}: category {v['category']!r} is not one of {sorted(CATS)}")
         k = key(v)
         base = rows.get(k) or rows.get((v["megares_group"], ""))
         if base is None:
-            print(f"review row {k}: group not hit in this set and not in the base pipeline's curation; skipped",
+            print(f"review row {k}: group not hit in this set and not in the first manuscript's curation; skipped",
                   file=sys.stderr)
             continue
         r = dict(base)
@@ -118,7 +118,7 @@ def apply(applied, first, out, review, out_cur):
         rows[k] = r
     out_rows = sorted(rows.values(), key=lambda r: (r["category"], r["megares_group"], r["megares_accession"]))
     write(out_cur, acols, out_rows)
-    print(f"{len(out_rows)} curation rows ({len(revs)} review rows applied, {len(added)} base-pipeline rows kept) "
+    print(f"{len(out_rows)} curation rows ({len(revs)} review rows applied, {len(added)} first-manuscript rows kept) "
           f"-> {out_cur}")
 
 

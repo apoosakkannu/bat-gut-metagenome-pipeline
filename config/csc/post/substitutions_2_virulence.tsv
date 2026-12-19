@@ -1,4 +1,4 @@
-# Patch 2 (virulence lens and families): constant lines of the base pipeline's scripts that change on a CSC set
+# Patch 2 (virulence lens and families): constant lines of the first manuscript's scripts that change on a CSC set
 # (scripts/csc/post/firstms.py). Columns: script, old (exact text, must occur `count` times), new, count, note.
 script	old	new	count	note
 virulence_families.py	HOST_GROUPS = ("mallard", "nathusius_bat", "blackbird", "wood_pigeon")  # the `batch` of the sample sheet	HOST_GROUPS = {hosts_tuple}  # the `batch` of the sample sheet (CSC: host group)	1	host groups of the set

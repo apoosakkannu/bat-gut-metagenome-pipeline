@@ -1,4 +1,4 @@
-# Patch 10e (contigs and bins only): the constant lines of patch 10e's copies of base-pipeline scripts that change on
+# Patch 10e (contigs and bins only): the constant lines of patch 10e's copies of first-manuscript scripts that change on
 # a CSC set (scripts/csc/post/firstms.py), the same replacements as patch 1 makes in the originals. The copies have
 # their own names, so these rows never touch the originals. Columns: script, old, new, count, note.
 script	old	new	count	note

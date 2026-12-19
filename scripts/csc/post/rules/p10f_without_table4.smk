@@ -1,7 +1,7 @@
-"""Patch 10f: patch 10c's tables without the steps that need the base pipeline's Table 4 v2 script, patch 10e's
+"""Patch 10f: patch 10c's tables without the steps that need the first manuscript's Table 4 v2 script, patch 10e's
 tables, and Additional file 14 (docs/csc/post/p10f_without_table4.md).
 
-The base pipeline's make_table4_v2.py stops unless the level comparison lists exactly 60 animals (a fixed check
+The first manuscript's make_table4_v2.py stops unless the level comparison lists exactly 60 animals (a fixed check
 that firstms.py does not replace), so on a CSC set patch 1's post_table4_v2 and patch 10b's post_xv_table4_v2 stop.
 Patch 10c's target needs both: patch 1's Table 4 v2 feeds patch 1's acquired_genes_v3 -> acquired_v3_calls, whose
 table patch 10 filters (patch 10's coverage table and patch 10b's numbered folder wait for every filtered table);

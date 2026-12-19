@@ -53,7 +53,7 @@ STEP_KNOWN = {
                                      "rebuild, docs/resistome_contig_rules/README.md); no rule",
     "plant_marker_gene_trees/marker_summary": "docs/plant_marker_gene_trees/scripts/collect.py and trees.py "
                                               "(DIAMOND, MAFFT, IQ-TREE) run by hand from a settings json written "
-                                              "by make_settings.py in WORKDIR/plantmarkertrees-1125; no rule",
+                                              "by make_settings.py in .resi/work/plantmarkertrees-1125; no rule",
     "S9_phylogeny/permanova_508": "508-bin overlay rebuild by hand (see `_508`)",
     "S9_phylogeny/host_signal_508": "508-bin overlay rebuild by hand (see `_508`)",
     "clusters_508": "508-bin overlay rebuild by hand (see `_508`)",

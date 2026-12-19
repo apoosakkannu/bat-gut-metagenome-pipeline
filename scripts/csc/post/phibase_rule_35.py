@@ -37,7 +37,7 @@ s14     S14p-S14r, the check versions of S14h, S14k and S14l WITH the plant lens
         renamed back, so every statistic is relative_14.py's own) and s14l.tsv (relative_14.py lens_tests with the plant
         lens added to settings lens_tests), each with a leading `rule` column, plus lens_by_bin.tsv.
 
-Standard library only (and the base pipeline's helpers under workflow/scripts). Reads only; writes into OUT_DIR.
+Standard library only (and the first manuscript's helpers under workflow/scripts). Reads only; writes into OUT_DIR.
 """
 import csv
 import glob

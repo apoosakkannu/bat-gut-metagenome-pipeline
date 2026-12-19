@@ -1,11 +1,11 @@
-"""Settings file of the base pipeline's plant_interaction_profile.py `tables` step for a CSC set.
+"""Settings file of the first manuscript's plant_interaction_profile.py `tables` step for a CSC set.
 
-The base pipeline's settings are config.yaml plant_interaction_profile (families, thresholds, panels) with its
+The first manuscript's settings are config.yaml plant_interaction_profile (families, thresholds, panels) with its
 own inputs and counts. Here the inputs are the set's: bin_table = the set's bin_function_table (patch 1),
 bin_annotations = the set's function-job eggNOG table of the bins, samples = the set's sample view (run_accession,
 group `sample`, host = host-group label); expected_bins / expected_animals are counted from those same files at run
-time (they guarded the base pipeline's fixed 509 and 13/18/21/8). The panel counts (11 Erwiniaceae, 62
-Escherichia) stay as configured: the reference panels are the base pipeline's (resources/csc_post/plant_interaction/).
+time (they guarded the first manuscript's fixed 509 and 13/18/21/8). The panel counts (11 Erwiniaceae, 62
+Escherichia) stay as configured: the reference panels are the first manuscript's (resources/csc_post/plant_interaction/).
 
 usage: python -I plant_settings.py <settings json file (config block)> <bin_function_table.tsv> <bin eggNOG annotations>
                                     <sheet.tsv> <context.json> <out samples.tsv> <out settings.json>

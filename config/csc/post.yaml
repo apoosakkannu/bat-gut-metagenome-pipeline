@@ -1,10 +1,10 @@
 # Set-level steps of the second paper on the finished CSC results (scripts/csc/Snakefile_post, docs/csc/post/README.md).
 # Read only by scripts/csc/Snakefile_post (started by scripts/csc/run_post.sh); no sample, screens, function or GTDB-Tk job
-# reads this file. Every base-pipeline setting (cut-offs, thresholds, lens filters, quality classes) comes from
+# reads this file. Every first-manuscript setting (cut-offs, thresholds, lens filters, quality classes) comes from
 # config/config.yaml unchanged; this file only says where the CSC results are and how samples are grouped.
 post:
   # Host group of every set-level table = this column of config/csc/samples.tsv (fruit, nectar, insect, blood, meat,
-  # fish), in place of the base pipeline's four host species. A value `control` would make a blank (base-pipeline
+  # fish), in place of the first manuscript's four host species. A value `control` would make a blank (first-manuscript
   # meaning: its rows enter every group's tables); the CSC sheet has none.
   group_column: diet
   # Order of the groups in the tables (groups not listed follow, alphabetically).
@@ -21,7 +21,7 @@ post:
   out_dir: post                        # everything this route writes: results/public_bats_csc/post/<set>/
 
 # Bin tree figure for the bat set: call-outs that have a tip in this set, and the ring colours of the six diet groups
-# (Okabe-Ito colours, chosen to stay apart for the common forms of colour blindness). The base pipeline's lists
+# (Okabe-Ito colours, chosen to stay apart for the common forms of colour blindness). The first manuscript's lists
 # in config/config.yaml are for birds and stay untouched.
 bin_phylogeny:
   circular:

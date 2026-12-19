@@ -12,7 +12,7 @@
       must equal the selected bins (stops otherwise). The rim threshold N is the smallest bin count at which at most
       `label_genera.max` genus clades are named; threshold.tsv lists the named genus clades for every N.
 
-The base pipeline's bin_phylogeny_collapse.py summed `cluster_size` over a clade's bin tips. A cluster with
+The first manuscript's bin_phylogeny_collapse.py summed `cluster_size` over a clade's bin tips. A cluster with
 several tips (a tip per bin without a GTDB species match) was then counted once per tip, so the counts added up to
 more bins than the tree holds; `recount` replaces those counts and leaves every other column as it was.
 """

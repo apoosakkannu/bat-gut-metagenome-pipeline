@@ -2,7 +2,7 @@
 # DB_ROOT (config/csc/route.env) for the ones we download; CSC copies are read through their module variables.
 # `downloaded` is filled in from <DB_ROOT>/<folder>/RECORD.tsv after scripts/csc/setup_databases.sh has run.
 # A sha256 of null = no published or earlier value; setup_databases.sh records the value it finds (RECORD.tsv).
-# Sources: the project notes Item 3, the project notes, config/databases.yaml (base pipeline).
+# Sources: csc_latest_plan.md Item 3, csc_db_records.md, config/databases.yaml (first manuscript).
 db_root_variable: DB_ROOT
 csc_copies:
   # Roihu values checked by Anbu on 2026-12-03 (recorded as text; nothing downloaded). The job scripts use these
@@ -15,7 +15,7 @@ csc_copies:
     checked_on_roihu: 2026-12-03
     downloaded: CSC
   eggnog:
-    version: emapperdb-5.0.2 (same as the base pipeline; the tool reports database 5.0.2 on Roihu)
+    version: emapperdb-5.0.2 (same as the first manuscript; the tool reports database 5.0.2 on Roihu)
     variable: EGGNOG_DATA_DIR
     path: /dataset/project_2020345/eggnog
     route: CSC copy, $EGGNOG_DATA_DIR
@@ -28,10 +28,10 @@ csc_copies:
     size: 2.9 GB
     file_date: 2025-02-08
     file_sha256: 1b86ef3eac0813c1853f53182c17657045e3763d66f384ec95747261a63ae46f
-    # This differs from the workstation file of the base pipeline, uniref100.KO.1.dmnd with sha256
+    # This differs from the workstation file of the first manuscript, uniref100.KO.1.dmnd with sha256
     # aff3badcd2bd389539e833b5a0d446c13fb257d71abcb6c73fac38e8ab070acb (3,082,500,605 bytes), which CheckM2 1.0.2's
     # version_hashes_1.0.2.json lists as DIAMONDDB version 2 (DOI 10.5281/zenodo.5571251). The CSC copy is therefore
-    # NOT the database of the base pipeline; CheckM2 values of the two runs differ by tool AND database version.
+    # NOT the database of the first manuscript; CheckM2 values of the two runs differ by tool AND database version.
     workstation_sha256_v2: aff3badcd2bd389539e833b5a0d446c13fb257d71abcb6c73fac38e8ab070acb
     route: CSC copy, $CHECKM2DB
     source_md5_zenodo: 07c10655620843b517d0df0c160d911f
@@ -39,7 +39,7 @@ csc_copies:
     downloaded: CSC
   kraken2_pluspf_20260226:
     # Decision (Anbu 2026-12-04): CSC's PlusPF instead of downloading Standard-16 (k2_standard_16_GB_20261022, which the
-    # base pipeline used). PlusPF = archaea, bacteria, viral, plasmid, human, UniVec_Core, protozoa and fungi.
+    # first manuscript used). PlusPF = archaea, bacteria, viral, plasmid, human, UniVec_Core, protozoa and fungi.
     version: k2_pluspf_20260226 (PlusPF, built 2026-02-26)
     variable: KRAKEN2_DB (config/csc/route.env; written into the runtime config by write_runtime_config.sh)
     path: /dataset/project_2020345/kraken2/k2_pluspf_20260226
@@ -97,9 +97,9 @@ downloads:
     route: download
     downloaded: null
   sarg_argsoap:
-    # Pinned to the base pipeline's ARGs-OAP 3.2.4 (Anbu 2026-12-03), same package and checksums as
+    # Pinned to the first manuscript's ARGs-OAP 3.2.4 (Anbu 2026-12-03), same package and checksums as
     # config/databases.yaml (sarg, cell_count_markers); setup_databases.sh `sarg` stops on any difference.
-    version: ARGs-OAP 3.2.4 bundle (bioconda args_oap-3.2.4-pyhdfd78af_0), same as the base pipeline
+    version: ARGs-OAP 3.2.4 bundle (bioconda args_oap-3.2.4-pyhdfd78af_0), same as the first manuscript
     source: https://conda.anaconda.org/bioconda/noarch/args_oap-3.2.4-pyhdfd78af_0.tar.bz2
     source_size_bytes: 5243061
     source_sha256: 1f8cb9ca685ed80a7635c5e8ed36b9cd914b9cc7503a94030203aa013d47625b
@@ -175,7 +175,7 @@ host_genomes:
     assembly_name: T2T-CHM13v2.0
     source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/914/755/GCF_009914755.1_T2T-CHM13v2.0/GCF_009914755.1_T2T-CHM13v2.0_genomic.fna.gz
     size_bytes: 932691275
-    sha256: 4bd19ff56f5e3d60c800386d43ad0ed94e3e67429f07b89e5015a5742ecbf362   # = base pipeline (config/databases.yaml)
+    sha256: 4bd19ff56f5e3d60c800386d43ad0ed94e3e67429f07b89e5015a5742ecbf362   # = first manuscript (config/databases.yaml)
     mitochondrion: {accession: NC_012920.1, length_bp: 16569, sha256: fc392cde8e63b4d2e3a870bb97cc0626dea33d46dfb8abdebffada040f42ec92}
   bats:
     GCA_030015415.1:
@@ -368,12 +368,12 @@ host_genomes:
       mito_in_assembly: no
       mito_added: [NC_046927.1]
       sha256: null
-    GCA_963693515.1:  # = base pipeline Stage 2 (config/databases.yaml host_genomes.nathusius_bat), batch N pending
+    GCA_963693515.1:  # = first manuscript Stage 2 (config/databases.yaml host_genomes.nathusius_bat), batch N pending
       organism: Pipistrellus nathusii
       assembly_name: mPipNat.pri
       assembly_level: Chromosome
       total_length_bp: 1804495376
-      for_species: ["Pipistrellus nathusii (Nathusius' bat)"]
+      for_species: ["Pipistrellus nathusii (Nathusius' bat, first manuscript)"]
       source: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/693/515/GCA_963693515.1_mPipNat.pri/GCA_963693515.1_mPipNat.pri_genomic.fna.gz
       mito_in_assembly: no
       mito_added: [OY979138.1]

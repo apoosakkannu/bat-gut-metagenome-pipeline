@@ -4,7 +4,7 @@ and its tip and cluster tables, by pruning, not by building the tree again (docs
   post_bin_tree_prune           bin_tree_prune.py: selected bins, clusters, bin tips, tip sources and the rooted
                                 tree(s) without the left-out bins; tip_changes.tsv, tip_counts.tsv (before / after)
   post_bin_tree_pruned_annotation, _figure, _collapse, _circular
-                                the base pipeline's annotation, figure, collapsed tree, clade table, call-outs,
+                                the first manuscript's annotation, figure, collapsed tree, clade table, call-outs,
                                 circular figure and genus key, unchanged, on the pruned tree and tables
   post_bin_tree_pruned_callouts the circular figure's settings without the call-outs that have no bin tip left
                                 (bin_phylogeny_collapse.py stops on such a call-out); callouts_dropped.tsv lists them

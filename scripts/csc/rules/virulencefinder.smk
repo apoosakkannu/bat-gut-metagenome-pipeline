@@ -7,7 +7,7 @@ as the other contig screens (Stage 3c megahit/asm/<s>.contigs.fa of the screens 
 as for every other contig screen (scripts/csc/contig_tables.py: domain and bin columns). One merged table per sample:
 results/public_bats_csc/stage3f_virulence/runs/<s>/virulencefinder/hits.tsv (scripts/csc/virulencefinder_hits.py, from each
 run's data.json).
-No read-level screen. The base pipeline's rules are not changed (CSC route only).
+No read-level screen. The first manuscript's rules are not changed (CSC route only).
 """
 CSC_VF_DBS = ["virulence_ecoli", "virulence_ent", "virulence_entfm_entls", "listeria", "s.aureus_exoenzyme",
               "s.aureus_hostimm", "s.aureus_toxin", "stx"]

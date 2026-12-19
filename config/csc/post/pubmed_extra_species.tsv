@@ -5,7 +5,7 @@
 #
 # Built on 15 December 2026 from, in this order:
 #   config/csc/post/pathogen_taxa_second_paper.tsv            species rows (patch 8; config/pathogen_taxa.tsv itself
-#                                                             is a frozen input of the base pipeline)
+#                                                             is a frozen input of the first manuscript)
 #   config/csc/post/pathogen_taxa_second_paper_extension.tsv  species rows and their GTDB aliases (patch 9)
 #   config/plant_pathogen_taxa.tsv                            genus + species of the plant pathogen panel
 #   the request of 15 December                                Pseudomonas syringae, Xylella fastidiosa,

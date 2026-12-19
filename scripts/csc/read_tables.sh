@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Per-set read-level resistance tables with copies per cell (Stage 3b layout) for ONE batch or ALL (screens patch only).
 #   bash scripts/csc/read_tables.sh <batch|ALL> [<out dir>]     (inside the tables job, submit_tables.sh; or by hand)
-# Runs the base pipeline's workflow/scripts/reads_resistance_tables.py, unchanged in method, on a view of the
+# Runs the first manuscript's workflow/scripts/reads_resistance_tables.py, unchanged in method, on a view of the
 # finished samples: every sample of the selection with a Stage 3b .sample_done (screens job) and a cells.tsv
 # (results/public_bats_csc/stage2_cells/<s>/, scripts/csc/rules/cells.smk). Others are listed in
 # read_tables_missing.txt and left out. Writes <out dir> (default results/public_bats_csc/tables/<batch>/stage3b_reads/):

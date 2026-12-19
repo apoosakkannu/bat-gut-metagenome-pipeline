@@ -13,7 +13,7 @@
                            config/ are repository files; the others are under post/<set>/.
 
 Sources that earlier patches already build and that this target only numbers: the species-to-lens table
-(stage3f_virulence_lens/virulence_species_lens.tsv, patch 2: the base pipeline's table plus
+(stage3f_virulence_lens/virulence_species_lens.tsv, patch 2: the first manuscript's table plus
 config/csc/post/virulence_species_lens_review.tsv), the bin tree's call-outs (patch 10d's pruned tree) and
 config/megares_curation.tsv. This file sorts before p1_ to p9_ in Snakefile_post's include, so it names their outputs
 by path. New files only: nothing is rebuilt and no existing output is rewritten.

@@ -148,7 +148,7 @@ ok "a table that is not S14m (no all / per_animal test row) stops the run" \
 # ---- (d) what is shipped ---------------------------------------------------------------------------------------
 ok "the groups file lists all 14 VFDB categories, each in A, B or neither" \
   '[ "$(grep -vc "^#" $G)" = 15 ] && [ "$(awk -F"\t" "NR>1 && \$0 !~ /^#/ {print \$3}" <(grep -v "^#" $G) | sort -u | tr "\n" " ")" = "A B neither " ]'
-ok "Anbu's ten categories are marked anbu and the four pipeline placed are marked resi with a reason" \
+ok "Anbu's ten categories are marked anbu and the four Resi placed are marked resi with a reason" \
   '[ "$(grep -v "^#" $G | awk -F"\t" "NR>1 && \$6==\"anbu\"" | wc -l)" = 10 ] && [ "$(grep -v "^#" $G | awk -F"\t" "NR>1 && \$6==\"resi\" && \$7!=\"\"" | wc -l)" = 4 ]'
 ok "the four categories Anbu did not name are Exoenzyme in B and three in neither" \
   '[ "$(grep -v "^#" $G | awk -F"\t" "\$1==\"Exoenzyme\"{print \$3}")" = B ] \

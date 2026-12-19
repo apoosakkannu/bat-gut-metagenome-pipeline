@@ -2,7 +2,7 @@
 virulence databases the screens job keeps (VFDB, Victors, E. coli set, PHI-base; CGE VirulenceFinder beside them).
 docs/csc/post/p2_virulence.md.
 
-  virulence_lens          -> post_species_lens_draft / post_species_lens (the species-to-lens table: base pipeline
+  virulence_lens          -> post_species_lens_draft / post_species_lens (the species-to-lens table: first manuscript
                              + CSC review of the species the set adds; stop until reviewed), post_virulence_lens_tables
   virulence_families      -> post_virulence_families_proteins / _cluster / _table (+ post_virulence_families_na: the
                              plant-lens columns are NA until patch 4 adds plant_taxa_contigs)
@@ -63,7 +63,7 @@ localrules: post_virulence_draft, post_virulence
 
 
 rule post_species_lens_draft:
-    """Source species of the set's virulence hits that the base pipeline's species-to-lens table does not list."""
+    """Source species of the set's virulence hits that the first manuscript's species-to-lens table does not list."""
     input:
         done=expand(f"{S3F}/runs/{{s}}/.sample_done", s=SAMPLES),
         table=SPECIES_LENS_FIRST,
@@ -88,7 +88,7 @@ rule post_virulence_draft:
 
 
 rule post_species_lens:
-    """The set's species-to-lens table (base pipeline + config/csc/post/virulence_species_lens_review.tsv); stops,
+    """The set's species-to-lens table (first manuscript + config/csc/post/virulence_species_lens_review.tsv); stops,
     listing the species, while one of the set's species has no lens."""
     input:
         review_list=rules.post_species_lens_draft.output.review,
@@ -190,7 +190,7 @@ rule post_virulence_families_proteins:
 
 
 rule post_virulence_families_cluster:
-    """Gene families: diamond cluster at the base pipeline's identity / member coverage."""
+    """Gene families: diamond cluster at the first manuscript's identity / member coverage."""
     input:
         faa=rules.post_virulence_families_proteins.output.faa,
     output:

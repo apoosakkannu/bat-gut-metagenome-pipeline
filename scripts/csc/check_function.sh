@@ -31,9 +31,9 @@ if [ "$MODE" = pre ]; then
   source scripts/csc/env_setup.sh
   for f in eggnog.db eggnog_proteins.dmnd eggnog.taxa.db; do need "$EGGNOG_DATA_DIR/$f"; done
   if v=$(scripts/csc/bin/emapper.py --version 2>&1 | grep -i emapper | tail -1); then
-    ok "$v (module eggnog-mapper; base pipeline 2.1.13 + DIAMOND 2.1.10)"; else bad "emapper.py: $v"; fi
+    ok "$v (module eggnog-mapper; first manuscript 2.1.13 + DIAMOND 2.1.10)"; else bad "emapper.py: $v"; fi
   if v=$("$ENV_ROOT/pyrodigal/bin/python" -c 'import pyrodigal; print(pyrodigal.__version__)' 2>&1); then
-    ok "pyrodigal $v (base pipeline 3.7.1)"; else bad "pyrodigal: $v"; fi
+    ok "pyrodigal $v (first manuscript 3.7.1)"; else bad "pyrodigal: $v"; fi
   if v=$(scripts/csc/bin/hostexec --which give_completeness 2>&1) && [ "$v" != "not found" ]; then
     ok "give_completeness: $v (Tykky kegg_completeness, kegg-pathways-completeness 1.4.4)"
   else bad "give_completeness not found: bash scripts/csc/build_software.sh kegg_completeness"; fi
@@ -64,7 +64,7 @@ elif [ "$MODE" = post ]; then
     p=$(awk -F'\t' 'NR==2 {print $5}' "$F/contigs/protein_sources.tsv")
     if [ "$n" -eq "$p" ]; then ok "$n contig genes = proteins selected"; else bad "$n contig genes vs $p selected"; fi
     if [ "$s" -eq 0 ]; then ok "no gene on a contig < 500 bp"; else bad "$s genes on contigs < 500 bp"; fi
-    awk -v h="$h" -v n="$n" 'BEGIN {printf "INFO  eggNOG hits %d of %d genes (%.1f %%; base pipeline public bats 30.5 %% at >= 1.5 kb)\n", h, n, n ? 100 * h / n : 0}'
+    awk -v h="$h" -v n="$n" 'BEGIN {printf "INFO  eggNOG hits %d of %d genes (%.1f %%; first manuscript public bats 30.5 %% at >= 1.5 kb)\n", h, n, n ? 100 * h / n : 0}'
   fi
   for t in "$RESULTS"/function/sets/*/bin_function_table.tsv; do
     [ -s "$t" ] || continue

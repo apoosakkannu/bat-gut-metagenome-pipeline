@@ -4,8 +4,8 @@ split by whether the contig is in a bin. Set B, B-clean-density applied."""
 import csv, gzip, os, re, sys
 from collections import defaultdict
 
-S3C = "WORKDIR/birds-bat-s3c-1117/out"
-BINS = "WORKDIR/birds-bat-s3b-1117/repo/results/stage3m_binning/runs"
+S3C = "/home/resi/workspace/.resi/work/birds-bat-s3c-1117/out"
+BINS = "/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3m_binning/runs"
 EXPORT, OUTDIR = sys.argv[1], sys.argv[2]
 MIN_BP = 1500
 

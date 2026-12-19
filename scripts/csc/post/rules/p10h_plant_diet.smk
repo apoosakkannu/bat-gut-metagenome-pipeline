@@ -20,7 +20,7 @@ Same contract as patches 7 to 10g: new files only; nothing is rebuilt and no exi
 PD = f"{O}/plant_diet_10h"
 PD_PAPER = f"{PD}/paper_10h"
 NUMBERING_P10H = "config/csc/post/paper_numbering_patch10h.tsv"
-# Second animal set: set B contigs >= 500 bp of at least this many Mb (the base pipeline's 20 Mb, low_yield_mb of
+# Second animal set: set B contigs >= 500 bp of at least this many Mb (the first manuscript's 20 Mb, low_yield_mb of
 # the plant screens, counted on the same set_b_mb). Third animal set: the studies with more than PD_MIN_DIETS diets
 # (fruit and nectar merged as plant) among the post set's animals, read from the samples table when the job is built;
 # on the CSC set these are PRJNA1185808 and PRJNA954561 (four diets each; the next study, PRJNA415003, has two).

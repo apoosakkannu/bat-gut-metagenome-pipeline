@@ -20,7 +20,7 @@ paths:
   work_dir: results/manuscript_pipeline
   # Stage 3c MEGAHIT assemblies, contig genes, coverage and Kraken2 contig labels, one folder per run. They live
   # outside the repository (copied from the analysis box); every final-rule step reads them.
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   # Supplied by the author; the template is used (and every output is marked provisional) until it exists.
   table_numbers: config/table_numbers.yaml
   table_numbers_template: config/table_numbers.template.yaml
@@ -254,8 +254,8 @@ steps:
     out_dir: results/taxonomy_b_clean_density
     # 95 % ANI clusters and host-structure statistics of each version, rebuilt with the bin_phylogeny scripts in a
     # working folder outside the repository (no rule writes them).
-    taxon_work: WORKDIR/taxon-bcd-1125/out
-    external: ['{assembly_dir}', WORKDIR/taxon-bcd-1125/out]
+    taxon_work: /home/resi/workspace/.resi/work/taxon-bcd-1125/out
+    external: ['{assembly_dir}', /home/resi/workspace/.resi/work/taxon-bcd-1125/out]
     env: treeplot
   audit_followup_final_tables:
     script: workflow/scripts/audit_followup_final_tables.py
@@ -353,17 +353,17 @@ steps:
   plant_marker_gene_trees_figure:
     script: docs/plant_marker_gene_trees/scripts/figure.py
     # figure.py reads the tree build folder (tree_sequences.tsv, trees, alignments), which is outside the repository.
-    args: ['{settings_file}', WORKDIR/plantmarkertrees-1125/out, '{out:png}',
+    args: ['{settings_file}', /home/resi/workspace/.resi/work/plantmarkertrees-1125/out, '{out:png}',
       docs/plant_marker_gene_trees/plant_marker_gene_trees.pdf]
     # The tree build (collect.py: DIAMOND; trees.py: MAFFT, trimming, IQ-TREE) is a heavy step; its settings json was
     # written by docs/plant_marker_gene_trees/scripts/make_settings.py from a working folder outside the repository.
-    settings_file: WORKDIR/plantmarkertrees-1125/settings.json
+    settings_file: /home/resi/workspace/.resi/work/plantmarkertrees-1125/settings.json
     settings: null
     inputs: [docs/plant_marker_gene_trees/marker_summary.tsv, docs/plant_marker_gene_trees/tree_members.tsv]
     outputs: [docs/plant_marker_gene_trees/plant_marker_gene_trees.pdf]
     out_png: results/manuscript_pipeline/plant_marker_gene_trees.png
-    external: [WORKDIR/plantmarkertrees-1125/settings.json,
-      WORKDIR/plantmarkertrees-1125/out]
+    external: [/home/resi/workspace/.resi/work/plantmarkertrees-1125/settings.json,
+      /home/resi/workspace/.resi/work/plantmarkertrees-1125/out]
     env: treeplot
   s1_insert_size:
     script: workflow/scripts/s1_insert_size.py

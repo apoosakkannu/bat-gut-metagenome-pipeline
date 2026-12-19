@@ -16,25 +16,25 @@ pathogen_taxa_master:
   expected_animals: 60
   version: cleaned
   reports:
-    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
-    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+    cleaned: /home/resi/workspace/.resi/work/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
+    unfiltered: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
   min_read_share: 0.001
   bin_set_508: results/bin_set_508/bin_function_table_508.tsv
   expected_bins: 508
   s7j: supplement/S7j_host_disease_all.tsv
   expected_s7j_rows: 3791
   pathogen_taxa: config/pathogen_taxa.tsv
-  ktaxonomy: WORKDIR/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index/ktaxonomy.tsv
+  ktaxonomy: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index/ktaxonomy.tsv
   table_name: S15_pathogen_taxa_master.tsv
   columns_name: S15_columns.tsv
 s7j_read_shares:
   s7j: supplement/S7j_host_disease_all.tsv
   reports:
-    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
-    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
+    unfiltered: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+    cleaned: /home/resi/workspace/.resi/work/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/kraken2_kept.report
   bracken:
-    unfiltered: WORKDIR/birds-bat-s3d-1118/out/{run}/bracken_c01_S.tsv
-    cleaned: WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/bracken_kept_S.tsv
+    unfiltered: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/bracken_c01_S.tsv
+    cleaned: /home/resi/workspace/.resi/work/readblank-1126/repo/results/blank_read_removal/work/runs/safe/{run}/bracken_kept_S.tsv
   tables:
   - - supplement/S7j_host_disease_all.tsv
     - S7j_host_disease_all_{version}_v2.tsv
@@ -80,7 +80,7 @@ level_comparison_head:
     - host_group,gene_set
 function_b_clean_density:
   results: results
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   sample_sheet: resources/samples.tsv
   samples: supplement/S1_samples.tsv
   bin_function: results/bin_function_table/bin_function_table.tsv
@@ -100,7 +100,7 @@ function_b_clean_density:
   original_plant_unclassified_per_animal: results/plant_association/plant_association_unclassified_per_animal.tsv
 resistome_b_clean_density:
   results: results
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   curation: config/megares_curation.tsv
   aliases: config/card_aliases.tsv
   stage3c_sets:

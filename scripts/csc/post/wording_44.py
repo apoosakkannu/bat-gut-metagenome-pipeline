@@ -1,9 +1,9 @@
 """Wording of the numbered tables, column descriptions and captions of the manuscript folder (patch 44).
 
 The numbered supplementary tables must not name another manuscript or paper, pipeline patches or stages, internal
-folder paths or (patch 46e) a person or assistant by name (Anbu, pipeline, Claude), or (patch 48) say set_b or
+folder paths or (patch 46e) a person or assistant by name (Anbu, Resi, Claude), or (patch 48) say set_b or
 animal-pathogen, or (patch 50) name a column animal_pathogen_call. Most of that wording comes from inputs this patch
-leaves alone: the base pipeline's curation and function-catalogue sources (config/megares_curation.tsv,
+leaves alone: the first manuscript's curation and function-catalogue sources (config/megares_curation.tsv,
 workflow/scripts/megares_curation_draft.py and megares_curation_apply.py, config/config.yaml
 supplement_s5.catalogue_sources), this set's review files and caption
 files (config/csc/post/megares_curation_review.tsv, config/csc/post/paper_numbering*.tsv) and the column dictionaries
@@ -52,7 +52,7 @@ FORBIDDEN = re.compile(
     r"|birds[-_ ]?bat"
     r"|(?<![a-z])(?:results|config|scripts|workflow|docs|resources|tables|post)/"
     r"|/home/|/scratch/|/projappl/|\.resi/|<set>|<sample>"
-    # Patch 46e: no person's or assistant's name (Anbu, pipeline, Claude) in a numbered table, caption or column
+    # Patch 46e: no person's or assistant's name (Anbu, Resi, Claude) in a numbered table, caption or column
     # description; a web address and a kept literature title are skipped as for every other word.
     r"|(?<![a-z])(?:anbu|resi|claude)(?![a-z])"
     r"|(?<![a-z])animal-pathogens?(?![a-z])"

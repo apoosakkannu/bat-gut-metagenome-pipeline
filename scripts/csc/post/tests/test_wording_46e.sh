@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Patch 46e (Anbu, 18 December): no person's or assistant's name (Anbu, pipeline, Claude) in the manuscript folder.
+# Patch 46e (Anbu, 18 December): no person's or assistant's name (Anbu, Resi, Claude) in the manuscript folder.
 # Standard library, no CSC file. The tables are built from the real sources: the config files the steps copy into the
 # numbered tables as they are, the scripts' own check-row strings (each first checked to be still in its script), and
 # the captions of every numbering file.
@@ -28,7 +28,7 @@ P=config/csc/post
 mkdir -p "$W/a"
 printf 'item\tnote\na\tAnbu said\nb\tresi\nc\tsee CLAUDE\nd\tantimicrobial resistance, Resistomap, anbus\ne\thttps://example.org/anbu/resi\n' > "$W/a/Additional_file_14_Table_S14x.tsv"
 ok "the three words are reported in any case, and only as words" '[ "$(names "$W/a")" = 3 ] && [ "$(cut -f4 "$W/names.tsv" | tr "\n" " ")" = "Anbu resi CLAUDE " ]'
-printf 'pmid\ttitle\tjournal\n1\tpipeline and Anbu: a study\tClaude Journal\n' > "$W/a/Additional_file_12_Table_S12as.tsv"
+printf 'pmid\ttitle\tjournal\n1\tResi and Anbu: a study\tClaude Journal\n' > "$W/a/Additional_file_12_Table_S12as.tsv"
 ok "a literature title and journal of S12as are not reported" 'rm "$W/a/Additional_file_14_Table_S14x.tsv"; [ "$(names "$W/a")" = 0 ]'
 
 # ---- (b) the sources, as numbered tables -------------------------------------------------------------------------------

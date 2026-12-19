@@ -5,7 +5,7 @@
                                bins_before_after.tsv, duplicate_bins.tsv, unbinned_excluded_taxa.tsv
   post_excluded_bins_filter    one filtered copy per table of config/csc/post/excluded_bins_tables.tsv
   post_excluded_bins_*         the bin-level aggregates rerun on the filtered tables: Table 3, Tables 4-5, S5a-d
-                               and patch 8's pathogen and pathotype tables, with the base pipeline's / patch 8's
+                               and patch 8's pathogen and pathotype tables, with the first manuscript's / patch 8's
                                scripts unchanged
   post_excluded_bins_paper     every numbered table of patches 6, 9 and 10 in one folder, filtered where a
                                filtered version exists; captions.tsv says which version each file is

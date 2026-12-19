@@ -29,7 +29,7 @@ Columns
   biocide_metal_genes_contig / _bin           as table4_v2: curated_category biocide_metal of the bacteria-only contig hits
                                               (MEGARes biocide and metal groups, a category of its own, never acquired)
 _bin columns: the bins of BIN_FUNCTION (gtdb_domain Bacteria: the set's bacterial analysis bins, patch 10's left-out bins
-removed by the view; refined bin FASTAs of BINNING_DIR). table4_v2 names them _bin_509 after the base pipeline.
+removed by the view; refined bin FASTAs of BINNING_DIR). table4_v2 names them _bin_509 after the first manuscript.
 
 Checks: the `All animals` intrinsic, species-intrinsic and biocide-metal counts equal table4_v2's (the same sources);
 the carriers equal the animals with an acquired_v3 = 1 row. Standard library only.

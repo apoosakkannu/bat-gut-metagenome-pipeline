@@ -6,7 +6,7 @@
 # Standard library only, nothing downloaded, no CSC file and no read-level file read.
 #
 #   bash scripts/csc/post/tests/test_plant_trees_10i.sh
-#   bash scripts/csc/post/tests/test_plant_trees_10i.sh --reference-check   # also: do the 16 base-pipeline
+#   bash scripts/csc/post/tests/test_plant_trees_10i.sh --reference-check   # also: do the 16 first-manuscript
 #       markers of docs/plant_marker_gene_trees/tree_members.tsv get exactly their genomes back? Needs DIAMOND and
 #       resources/plant_marker_gene_trees/references (scripts/csc/fetch_plant_tree_references.sh).
 #   bash scripts/csc/post/tests/test_plant_trees_10i.sh --amsa <post>/plant_trees_10i   # the pilot's amsA values
@@ -194,7 +194,7 @@ check "the rooting is the one the drawing used" \
 check "the skipped markers stay in marker_summary.tsv" \
   "$(($(wc -l < "$O/marker_summary.tsv") - 1))" "3"
 
-# ---------------------------------------------------------------- the base pipeline's 16 markers, if asked
+# ---------------------------------------------------------------- the first manuscript's 16 markers, if asked
 if [ "${1:-}" = --reference-check ]; then
   if ! command -v diamond > /dev/null || [ ! -s resources/plant_marker_gene_trees/references/provenance.tsv ]; then
     echo "--reference-check skipped: no diamond, or no resources/plant_marker_gene_trees/references" >&2
@@ -228,7 +228,7 @@ for r in csv.DictReader(open("docs/plant_marker_gene_trees/tree_members.tsv"), d
 print(sum(1 for m in first if mine.get(m, set()) != first[m]))
 PYCODE
 )
-    check "base-pipeline markers whose reference genomes differ" "$differ" "0"
+    check "first-manuscript markers whose reference genomes differ" "$differ" "0"
   fi
 fi
 

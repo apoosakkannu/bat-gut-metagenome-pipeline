@@ -1,11 +1,11 @@
-"""Build config/csc/samples.tsv: the 271 bats of the second paper (81 public: 23 of the base pipeline + 58 new;
-18 Nathusius' bats, batch N; 172 public, batches F, G, H, J).
+"""Build config/csc/samples.tsv: the 271 bats of the second paper (81 public: 23 of the first manuscript + 58 new;
+18 first-manuscript Nathusius' bats, batch N; 172 public, batches F, G, H, J).
 
 Run once on the workstation (it reads inventory files that exist only there); the TSV is committed. Sources:
   old 23  config/config.yaml public_bats.samples (runs, read pairs, .sra GB) + docs/bat_diet_selection.tsv (host,
           diet, wild/captive, country, compressed GB, Gbp); bases from results/public_bats/<s>/fastp.json
           (before filtering) where present, else the rounded Gbp of the selection table
-  new 58  <selected.json> (Step 1 inventory, 2026-12-03, `WORKDIR/bats2-1203/selected.json`), all rows except
+  new 58  <selected.json> (Step 1 inventory, 2026-12-03, `.resi/work/bats2-1203/selected.json`), all rows except
           PRJNA1011525; Vamp_5085 uses SRR6202135 alone (Anbu, 2026-12-03) with that run's counts from
           <PRJNA415003.tsv> (ENA file report).
   F-J     docs/csc/batches_DG_check/batches_DG_check.tsv (rows with include = include: F PRJNA1253095 10,
@@ -54,12 +54,12 @@ LEFT_OUT = {r["sample"]: r["reason"] for r in csv.DictReader(open("config/csc/le
 #   job_hours  = ceil(1.5 x (ws_hours + host_hours + 0.1 h Kraken2 PlusPF load)), at least 4, at most 72
 #   local_disk_gb = the larger of 1.25 x peak_disk_gb_est + 20 and 11 x sra_gb + fastq_gz_gb + 5 (the download rule
 #                   wants tmp_factor 10 x the .sra free next to the .sra itself), rounded up to 10, at least 80
-# Batch N (Anbu 2026-12-03): the 18 Nathusius' bats (resources/samples.tsv batch nathusius_bat,
+# Batch N (Anbu 2026-12-03): the 18 Nathusius' bats of the first manuscript (resources/samples.tsv batch nathusius_bat,
 # PRJNA1204523; the two extraction blanks are not animals and are left out), downloaded again from SRA like the others.
 # (resources/samples.tsv spells one site with broken characters, "Bia≈Çowieza"; written here as Białowieża.)
 # Their .sra size is not in the repository: sra_gb = 0.79 x the ENA fastq.gz size (the highest ratio among the 81).
-SOURCE = {"old23": "public SRA", "A": "public SRA, new", "B": "public SRA, new",
-          "C": "public SRA, new", "N": "study data (PRJNA1204523, Nathusius' bats)",
+SOURCE = {"old23": "public SRA, first manuscript S11", "A": "public SRA, new", "B": "public SRA, new",
+          "C": "public SRA, new", "N": "first manuscript data (PRJNA1204523, Nathusius' bats)",
           "F": "public SRA, new", "G": "public ENA/SRA, new", "H": "public SRA, new", "J": "public SRA, new"}
 SPELLING = {r["recorded_label"]: r["sheet_label"]
             for r in csv.DictReader(open("config/csc/species_spelling.tsv"), delimiter="\t")}
@@ -111,7 +111,7 @@ for s in json.load(open(SEL)):
     r.update(size_cols(bases, sra_gb, fq_gb))
     rows.append(r)
 
-# batch N: the base pipeline's Nathusius' bats (one run each)
+# batch N: the first manuscript's Nathusius' bats (one run each)
 fm = [r for r in csv.DictReader(open("resources/samples.tsv"), delimiter="\t") if r["batch"] == "nathusius_bat"]
 fe = {r["run_accession"]: r for r in csv.DictReader(open("resources/ena_file_report.tsv"), delimiter="\t")}
 for m in fm:
@@ -120,7 +120,7 @@ for m in fm:
     r = {"sample": m["sample_id"].removesuffix("_shotgun") if hasattr(str, "removesuffix") else m["sample_id"][:-8],
          "runs": m["run_accession"], "study": "PRJNA1204523", "batch": "N", "species": "Pipistrellus nathusii",
          "diet": "insect", "diet_recorded": "insectivory (species; not recorded per animal)", "wild_captive": "wild",
-         "wild_captive_recorded": "wild (field sampling)", "country": f"{m['country']}: {m['site_16S']}".replace("Bia\u2248\u00c7owieza", "Bia\u0142owie\u017ca"),
+         "wild_captive_recorded": "wild (first manuscript field sampling)", "country": f"{m['country']}: {m['site_16S']}".replace("Bia\u2248\u00c7owieza", "Bia\u0142owie\u017ca"),
          "read_pairs": int(e["read_count"]), "bases": int(e["base_count"])}
     r.update(size_cols(int(e["base_count"]), round(0.79 * fq_gb, 2), fq_gb))
     rows.append(r)

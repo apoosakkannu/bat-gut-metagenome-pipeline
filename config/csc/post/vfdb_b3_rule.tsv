@@ -37,7 +37,7 @@ Exotoxin	*		yes	anbu	Anbu's rule: the category is Exotoxin, whatever the gene is
 Effector delivery system	secreted_effector		yes	anbu	Anbu's rule: the category is Effector delivery system and the component says effector - the secreted proteins
 Effector delivery system	apparatus		no	anbu	Anbu's rule: the machine, not the secreted protein. Machine parts of the type III, IV and VII systems stay out
 Effector delivery system	single_protein		no	anbu	Anbu's rule: a single protein is in B3 only if it is named below. The six that are not are adhesins (Intimin, YadA, LigA) and enzymes (IgA1 protease, LasA, LasB)
-Effector delivery system	not_in_the_split_category		no	default	Default: cannot occur - a gene of this category always has a virulence-factor name in the secretion file, which the mapping step stops on. The row exists so the component vocabulary is complete
+Effector delivery system	not_in_the_split_category		no	resi	Resi: cannot occur - a gene of this category always has a virulence-factor name in the secretion file, which the mapping step stops on. The row exists so the component vocabulary is complete
 Effector delivery system	single_protein	ToxB	yes	anbu	Anbu, 17 December: a toxin by name and by annotation, the large clostridial-toxin-family ToxB of the pO157 plasmid of enterohaemorrhagic Escherichia coli
 Effector delivery system	single_protein	Exolysin	yes	anbu	Anbu, 17 December: ExlA, the pore-forming two-partner-secretion toxin of Pseudomonas aeruginosa strains without a type III system; it lyses host cells
 Effector delivery system	single_protein	Lymphostatin/LifA	yes	anbu	Anbu, 17 December: lymphostatin, the large glycosyltransferase that blocks lymphocyte proliferation and cytokine release; a toxin acting on host immune cells
@@ -55,10 +55,10 @@ Invasion	*		no	anbu	Anbu's rule: Invasion stays out of B3
 Immune modulation	*		no	anbu	Anbu's rule: Immune modulation stays out of B3
 Exoenzyme	*		no	anbu	Anbu's rule: Exoenzyme stays out of B3
 Biofilm	*		no	anbu	Anbu's rule: Biofilm stays out of B3
-Motility	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
-Nutritional/Metabolic factor	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
-Stress survival	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
-Regulation	*		no	default	Default: not one of the two categories Anbu's rule names, and group A in patch 38
-Antimicrobial activity/Competitive advantage	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38
-Post-translational modification	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38
-Others	*		no	default	Default: not one of the two categories Anbu's rule names, and `neither` in patch 38
+Motility	*		no	resi	Resi: not one of the two categories Anbu's rule names, and group A in patch 38
+Nutritional/Metabolic factor	*		no	resi	Resi: not one of the two categories Anbu's rule names, and group A in patch 38
+Stress survival	*		no	resi	Resi: not one of the two categories Anbu's rule names, and group A in patch 38
+Regulation	*		no	resi	Resi: not one of the two categories Anbu's rule names, and group A in patch 38
+Antimicrobial activity/Competitive advantage	*		no	resi	Resi: not one of the two categories Anbu's rule names, and `neither` in patch 38
+Post-translational modification	*		no	resi	Resi: not one of the two categories Anbu's rule names, and `neither` in patch 38
+Others	*		no	resi	Resi: not one of the two categories Anbu's rule names, and `neither` in patch 38

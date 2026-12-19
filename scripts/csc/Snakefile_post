@@ -1,11 +1,11 @@
-"""Set-level steps of the second paper on the finished CSC results: the base pipeline's set-level rules (resistance
+"""Set-level steps of the second paper on the finished CSC results: the first manuscript's set-level rules (resistance
 categories, virulence lens, bins, plant follow-up, tables) applied to one CSC job set, after the sample, screens,
 function and GTDB-Tk jobs. No rule here runs or changes a sample, screens, function or GTDB-Tk job, and none of those
 jobs reads anything written here. docs/csc/post/README.md.
 
 Why a separate entry file: scripts/csc/Snakefile is read by the running and queued jobs and must not change; the first
 manuscript's rule files are hard-wired to its 60 animals and four host sets. This file includes only
-scripts/csc/post/rules/*.smk (one file per patch, alphabetical), which run the base pipeline's scripts unchanged in
+scripts/csc/post/rules/*.smk (one file per patch, alphabetical), which run the first manuscript's scripts unchanged in
 method through scripts/csc/post/firstms.py on views of the CSC results (scripts/csc/post/view.py).
 
 Run (scripts/csc/run_post.sh does this, inside a Slurm job; submit_post.sh submits it, --dry runs `snakemake -n`):
@@ -60,16 +60,16 @@ def gtdbtk_outs(top, name):
 
 GTDB_OUTS = gtdbtk_outs(f"{R}/{P['gtdbtk_dir']}", SET)
 POSTW = f"{R}/{P['out_dir']}"           # per-sample views shared by all sets (Stage 3m bin tables)
-O = f"{POSTW}/{SET}"                     # plays the base pipeline's results/ folder for this set
+O = f"{POSTW}/{SET}"                     # plays the first manuscript's results/ folder for this set
 PLOGS = f"{config['paths']['logs_dir'].rstrip('/')}/post/{SET}"
-FMS = "workflow/scripts"                 # the base pipeline's scripts, run unchanged
+FMS = "workflow/scripts"                 # the first manuscript's scripts, run unchanged
 POST = "scripts/csc/post"
 FIRSTMS = f"python -I {POST}/firstms.py {O}/context.json"
 SHEET = "config/csc/samples.tsv"
 
 
 def first_ms_constant(rule_file, name):
-    """A constant of one of the base pipeline's rule files (`NAME = <literal>` on one line), so the settings those
+    """A constant of one of the first manuscript's rule files (`NAME = <literal>` on one line), so the settings those
     rule files fix in code (not in config.yaml) are read from them, never copied."""
     import ast
     import re
@@ -120,7 +120,7 @@ def group_of(s):
     return SHEET_ROWS[s][P["group_column"]]
 
 
-# Per-sample rows of the base pipeline's sample sheet that its binning scripts read (host = species, batch =
+# Per-sample rows of the first manuscript's sample sheet that its binning scripts read (host = species, batch =
 # host group).
 BIN_SHEET = [{"run_accession": s, "sample_id": SHEET_ROWS[s].get("sample_id") or s, "host": SHEET_ROWS[s]["species"], "batch": group_of(s)}
              for s in PS["samples"]]

@@ -1,8 +1,8 @@
-# config/manuscript_outputs.yaml  (DRAFT v1, 22 Nov 2026; targets checked against the repo by pipeline at f976dbf)
+# config/manuscript_outputs.yaml  (DRAFT v1, 22 Nov 2026; targets checked against the repo by Resi at f976dbf)
 # Every figure and table of the paper, main or supplementary, with the Snakemake
 # target that rebuilds it from raw data.
 #   target: <name>      a rule or target is known to build it
-#   target: to_confirm  a rule probably exists; pipeline to fill in or correct
+#   target: to_confirm  a rule probably exists; Resi to fill in or correct
 #   target: none        no rule yet (to be ported, see the reproducibility rule)
 # status: rule_built | rule_on_imported_adhoc | adhoc | not_built
 rule: every output below must be rebuilt by one Snakemake target, from raw reads,

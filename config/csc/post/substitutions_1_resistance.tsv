@@ -1,4 +1,4 @@
-# Patch 1 (resistance categories): the only lines of the base pipeline's scripts that change when they run on a
+# Patch 1 (resistance categories): the only lines of the first manuscript's scripts that change when they run on a
 # CSC set (scripts/csc/post/firstms.py). Columns: script, old (exact text, must occur `count` times), new, count, note.
 script	old	new	count	note
 megares_curation_draft.py	HOSTS = ["mallard", "blackbird", "nathusius_bat", "wood_pigeon", "blank"]	HOSTS = {hosts}	1	host groups of the set (+ blank)
@@ -27,5 +27,5 @@ intrinsic_genes_card.py	order = {"mallard": 0, "blackbird": 1, "nathusius_bat": 
 bin_omes.py	HOSTS = ("mallard", "blackbird", "nathusius_bat", "wood_pigeon")	HOSTS = {hosts_tuple}	1	host groups of the set
 bin_roles.py	GROUP_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	GROUP_ORDER = list({hosts_tuple})	1	host groups of the set
 bin_function_table.py	HOST_GROUP_ORDER = ["mallard", "nathusius_bat", "blackbird", "wood_pigeon"]	HOST_GROUP_ORDER = list({hosts_tuple})	1	host groups of the set
-megares_curation_apply.py	    base = dict(by_group[g])	    if g not in by_group:  # CSC: group not hit in this set; scripts/csc/post/curation_review.py adds its base-pipeline rows\n        continue\n    base = dict(by_group[g])	1	accession overrides of a group the set did not hit are skipped here and added back from config/megares_curation.tsv
+megares_curation_apply.py	    base = dict(by_group[g])	    if g not in by_group:  # CSC: group not hit in this set; scripts/csc/post/curation_review.py adds its first-manuscript rows\n        continue\n    base = dict(by_group[g])	1	accession overrides of a group the set did not hit are skipped here and added back from config/megares_curation.tsv
 make_table4_v2.py	if sum(n_animals.values()) != 60:	if sum(n_animals.values()) != {n_animals}:	1	analysed animals of the set, from level_comparison/genes.tsv (firstms.py)

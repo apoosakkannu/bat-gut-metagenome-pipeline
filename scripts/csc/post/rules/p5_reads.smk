@@ -1,4 +1,4 @@
-"""Patch 5: read-level taxonomy on the kept host-free reads: Kraken2 + Bracken profile (the base pipeline's Stage 3d
+"""Patch 5: read-level taxonomy on the kept host-free reads: Kraken2 + Bracken profile (the first manuscript's Stage 3d
 reads_profile) and read_supported_taxonomy (KMA again with the fragment file, Kraken2 on the reads behind each
 read-supported acquired call). docs/csc/post/p5_reads.md.
 
@@ -244,12 +244,12 @@ def rp_files_post(r):
 
 rule post_reads_profile_tables:
     """Per set: summary, top 25 genera/species, wide genus table (reads_profile_tables.py; host groups of the set; no
-    blanks in the CSC set, so the blank columns stay empty; reads vs contigs needs the base pipeline's contig clade
+    blanks in the CSC set, so the blank columns stay empty; reads vs contigs needs the first manuscript's contig clade
     shares and is written empty)."""
     input:
         runs=lambda wc: [f for r in SAMPLES for f in rp_files_post(r).values()],
         cells=expand(f"{CELLS}/{{s}}/cells.tsv", s=SAMPLES),
-        contigs=[],  # the base pipeline's contig clade shares (reads_profile.contig_clade_shares): none here
+        contigs=[],  # the first manuscript's contig clade shares (reads_profile.contig_clade_shares): none here
     output:
         summary=f"{O}/stage3d_reads_profile/summary.tsv",
         top=f"{O}/stage3d_reads_profile/top25_genus_species.tsv",

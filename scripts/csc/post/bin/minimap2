@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # minimap2 for the set-level steps (patch 4, plant_taxa_contigs): $ENV_ROOT/minimap2/bin/minimap2, the Tykky
-# environment envs/csc/minimap2.yaml (minimap2 2.30, the base pipeline's lock; built for the masked route:
+# environment envs/csc/minimap2.yaml (minimap2 2.30, the first manuscript's lock; built for the masked route:
 # bash scripts/csc/build_software.sh minimap2), started through scripts/csc/bin/hostexec. Rules append
 # scripts/csc/post/bin to PATH, so a minimap2 already on PATH wins (tests on the workstation).
 set -euo pipefail

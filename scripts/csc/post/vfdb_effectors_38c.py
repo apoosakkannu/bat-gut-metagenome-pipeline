@@ -30,12 +30,12 @@ lens    Two things that need the sequence file, in one pass over its headers.
         workflow/scripts/virulence_lens.py gives each of their references the lens of its SOURCE SPECIES, read out
         of the FASTA header (`source` of virulence_source_species.py) and looked up in the SET's species-to-lens
         table (`species_lens` of virulence_lens_common.py): stage3f_virulence_lens/virulence_species_lens.tsv of
-        rule post_species_lens, the base pipeline's config/virulence_species_lens.tsv plus the rows of
+        rule post_species_lens, the first manuscript's config/virulence_species_lens.tsv plus the rows of
         config/csc/post/virulence_species_lens_review.tsv, which is the table Tables S14k and S14l read (patch 38d;
-        before it this step read the base pipeline's rows alone). Both functions are imported here, not copied, so a hit cannot
+        before it this step read the first manuscript's rows alone). Both functions are imported here, not copied, so a hit cannot
         get a different lens than the paper gives it. Their vocabulary is human / animal / shared / unknown, with
         `not_bacterial` for the references the lens tables leave out. The species-to-lens table was written from
-        the species the base pipeline's HITS fell on, and virulence_lens.py looks a reference up only when it
+        the species the first manuscript's HITS fell on, and virulence_lens.py looks a reference up only when it
         has a hit, so most of the database's references name a species it never had to judge: such a reference
         takes the lens `unknown`, the label the table itself uses for a species it cannot place, and the species
         are listed in full in Table S14af rather than stopping the run (Anbu, 17 December). The one place the two
@@ -92,7 +92,7 @@ from collections import Counter, defaultdict
 
 csv.field_size_limit(10 ** 9)
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The base pipeline's lens helpers, so a VFDB hit gets the lens Tables S14k and S14l give it.
+# The first manuscript's lens helpers, so a VFDB hit gets the lens Tables S14k and S14l give it.
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "workflow", "scripts"))
 
 
@@ -133,7 +133,7 @@ DEFAULTS = {**P38B.DEFAULTS, "b3_rule_tsv": "", "review_tsv": "", "top_b3_genes"
 NO_LENS_LABEL = "unknown"
 NO_SPECIES = "(no species in the header)"
 NO_LENS_NOTE = ("the set's species-to-lens table has no row for this species, so its references take the lens "
-                "`unknown`; the table holds the species the hits of the base pipeline and of this set fell on, "
+                "`unknown`; the table holds the species the hits of the first manuscript and of this set fell on, "
                 "and Tables S14k and S14l never look a reference up unless it has a hit")
 LENS_FROM = {"species_lens_table": "every reference of this gene names a species the lens table holds",
              "no_species_lens": "no reference of this gene names a species the lens table holds, so the gene is "
@@ -238,7 +238,7 @@ def lens(fasta, gene_categories, gene_vf_names, species_lens_tsv, rule_tsv, revi
             _genus, species, _basis = source("vfdb", title)
             label = lens_of_species.get((species or "").lower())
             if label is None:
-                # The species-to-lens table was written from the species the base pipeline's hits actually
+                # The species-to-lens table was written from the species the first manuscript's hits actually
                 # fell on, so most of the database's 4,592 references name a species it never had to judge. The
                 # paper's own rule for a species it cannot judge is the label `unknown` (the table itself writes
                 # `unknown` for Enterobacter chengduensis), and that is what such a reference gets here, counted

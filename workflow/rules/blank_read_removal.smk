@@ -33,17 +33,17 @@ import csv
 import glob
 
 BRR = {
-    "source_results": "WORKDIR/birds-bat-s3b-1117/repo/results",
+    "source_results": "/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results",
     # <dir>/<run>/<run>_hostfree_{1,2}.fastq.gz, copied from the reads_profile S3 prefixes and checked against the
     # md5 sums Stage 3d recorded in results/stage3d_reads_profile/runs/<run>/inputs.tsv.
-    "hostfree_dir": "WORKDIR/readblank-1126/hostfree",
+    "hostfree_dir": "/home/resi/workspace/.resi/work/readblank-1126/hostfree",
     # Cleaned host-free reads, stored once and reused by every later step: <cleaned_dir>/<method>/<run>/
     # <run>_cleaned_{1,2}.fastq.gz (method `exact` is the rule of record; `kmer` exists for the 10 pilot animals only).
-    "cleaned_dir": "WORKDIR/readblank-1126/cleaned",
-    "assembly_dir": "WORKDIR/birds-bat-s3c-1117/out",
+    "cleaned_dir": "/home/resi/workspace/.resi/work/readblank-1126/cleaned",
+    "assembly_dir": "/home/resi/workspace/.resi/work/birds-bat-s3c-1117/out",
     "stage2_runs_dirs": RP["stage2_runs_dirs"],
-    "ko30_faa": "WORKDIR/birds-bat-local/data/reference/contamination/ko30.faa",
-    "ko30_structure": "WORKDIR/birds-bat-local/data/reference/contamination/ko30_structure.txt",
+    "ko30_faa": "/home/resi/workspace/.resi/work/birds-bat-local/data/reference/contamination/ko30.faa",
+    "ko30_structure": "/home/resi/workspace/.resi/work/birds-bat-local/data/reference/contamination/ko30_structure.txt",
     "kraken2_db": RP["kraken2_db"],
     "confidence": RP["confidence"]["main"],
     "bracken_read_length": RP["bracken_read_length"],
@@ -824,7 +824,7 @@ rule blank_read_removal_resistance:
 BRR_MAP = f"{BRRW}/mapping_checks"
 BRR_CAMPY_ANIMALS = [r for r in CM_RUNS if r in BRR_ANIMALS]
 BRR_SAMTOOLS = f"{RESULTS}/conda_envs/samtools.path"
-BRR_VIBRIO = {"run": "SRR31861038", "db": "WORKDIR/birds-bat-vibrio-1119/db/targets/targets",
+BRR_VIBRIO = {"run": "SRR31861038", "db": "/home/resi/workspace/.resi/work/birds-bat-vibrio-1119/db/targets/targets",
               "res": f"{BRR_SRC}/stage3n_vibrio_BA05554F/kma_targets_reads.res"}
 # pananatis_mapping settings (PAM is reused as a name by plant_association_markers.smk, so read the config block).
 _PAN = config["pananatis_mapping"]
@@ -1085,7 +1085,7 @@ BRRC_VR = f"{BRRC}/virulence/runs"
 # and the identity of the two routes is checked on `phibase_check_runs` by a full run on their cleaned reads.
 BRRC_VDBS = list(VR["sequence_databases"])
 # KMA indexes of the three virulence databases, built by the ad hoc Stage 3f run and imported with its results.
-BRRC_KMA_DB = "WORKDIR/birds-bat-s3f-vf-1119/db/vf"
+BRRC_KMA_DB = "/home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/db/vf"
 BRRC_PHI_CHECK = ["SRR31861019", "SRR31860997"]   # LV45 (325,791 pairs) and 2A_Kuortane (557,773), the two smallest
 BRRC_SETTINGS = json.dumps(
     {

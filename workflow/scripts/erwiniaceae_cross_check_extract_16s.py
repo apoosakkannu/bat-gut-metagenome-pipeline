@@ -5,7 +5,7 @@ import csv, os, sys
 from collections import defaultdict
 
 W = sys.argv[1]
-S3C = "WORKDIR/birds-bat-s3c-1117/out"
+S3C = "/home/resi/workspace/.resi/work/birds-bat-s3c-1117/out"
 
 def read_fasta(path):
     name, buf = None, []

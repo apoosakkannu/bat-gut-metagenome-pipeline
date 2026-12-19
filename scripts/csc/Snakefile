@@ -61,10 +61,10 @@ include: "../../workflow/rules/public_bat_screens.smk"
 # CSC additions (only files under scripts/csc/): host read removal before MEGAHIT when csc_host.enabled, and the
 # per-sample summary with the host columns, the two depth-floor flags and the `host (eukaryote)` contig label.
 include: "rules/csc_summary.smk"
-# Plant marker screens (the base pipeline's two plant panels of its public bats, per sample; target
+# Plant marker screens (the first manuscript's two plant panels of its public bats, per sample; target
 # public_bat_plant_screens, and part of public_bat_screens once the screens patch is applied).
 include: "rules/plant_screens.smk"
-# Function annotation (the base pipeline's eggNOG / KEGG / CAZy steps on set B contigs >= 500 bp and on the bins;
+# Function annotation (the first manuscript's eggNOG / KEGG / CAZy steps on set B contigs >= 500 bp and on the bins;
 # targets csc_function_screens per sample and csc_function_set per job set; scripts/csc/run_function.sh).
 include: "rules/function_screens.smk"
 # Cells per sample from ARGs-OAP stage one (copies per cell in the per-set read tables; scripts/csc/read_tables.sh).

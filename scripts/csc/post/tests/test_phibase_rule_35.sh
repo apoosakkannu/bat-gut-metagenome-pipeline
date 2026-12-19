@@ -59,7 +59,7 @@ ok "span variant: (send - sstart + 1) / slen, so a gapped alignment can pass on 
 ok "virulence_lens_35.py without phibase_hit_rule is the current rule" \
   '[ "$(r default short)" = no ] && [ "$(r default long)" = yes ] && [ "$(r default id79)" = no ]'
 ok "virulence_lens_35.py and phibase_rule_35.py give the same answer on every row and rule" '! grep -q DIFFERENT "$W"/rule.txt'
-ok "the base pipeline's virulence_lens.py is not touched, and the copy differs from it only by the rule and its notes" \
+ok "the first manuscript's virulence_lens.py is not touched, and the copy differs from it only by the rule and its notes" \
   '! grep -q phibase_hit_rule workflow/scripts/virulence_lens.py \
    && [ "$(diff workflow/scripts/virulence_lens.py $P/virulence_lens_35.py | grep "^<" | grep -vcE "MIN_IDENTITY, MIN_ALN = 80.0, 60|float\(f\[2\]\) < MIN_IDENTITY or int\(f\[3\]\) < MIN_ALN|sys.path.insert\(0, os.path.dirname|^< \"\"\"Stage 3f, host lens:|^< Thresholds are the Stage 3f")" = 0 ] \
    && grep -q "must be alignment or span" $P/virulence_lens_35.py'
@@ -222,7 +222,7 @@ git show HEAD:$R2 > "$W"/p2_before.smk 2>/dev/null || cp $R2 "$W"/p2_before.smk
 $PY -I "$W"/vlset.py "$W"/p2_before.smk $R2 > "$W"/vlset.txt 2>&1 || { cat "$W"/vlset.txt; exit 1; }
 ok "with the switch off, the paper's lens settings are byte for byte what they were (nothing of the paper is rebuilt)" \
   '[ "$(sed -n 1p "$W"/vlset.txt)" = same ]'
-ok "switch off: the paper is on current with the base pipeline's script, new is built beside it at 70 % of the reference" \
+ok "switch off: the paper is on current with the first manuscript's script, new is built beside it at 70 % of the reference" \
   '[ "$(sed -n 2p "$W"/vlset.txt)" = "current new F/virulence_lens.py 0.7" ]'
 ok "switch on (phibase_lens_rule=new): the paper is on new with virulence_lens_35.py, current beside it without a rule key" \
   '[ "$(sed -n 3p "$W"/vlset.txt)" = "new current P/virulence_lens_35.py 0.7 False" ]'

@@ -1,10 +1,10 @@
-## Patch 18: Figure 1, the circular bin tree (a copy of the base pipeline's bin_phylogeny_circular.R, changed as
+## Patch 18: Figure 1, the circular bin tree (a copy of the first manuscript's bin_phylogeny_circular.R, changed as
 ## Anbu asked on 14 Dec; docs/csc/post/p18_figure1.md).
 ##
 ## Draws the collapsed tree as a fan with ggtree and the annotation as ggtreeExtra rings: diet, phylum, a flag band
 ## (acquired resistance, human / veterinary / plant lens) and, when show_bin_bars is on, an outer bar ring for the number
 ## of bins each clade stands for (figure1_18.py recount). The flag cells are the SHARE of the clade's bin tips carrying
-## the call. The specialist band of the base pipeline is not drawn. Patch 54 (Anbu, 19 Dec): no plant-associated
+## the call. The specialist band of the first manuscript is not drawn. Patch 54 (Anbu, 19 Dec): no plant-associated
 ## (PA) column; its rows stay in circular_rings.tsv and bin_phylogeny_clades.tsv and are dropped here.
 ##
 ## Rim: genus clades with >= label_min_bins bins carry their name in italics (no numbers); the call-outs carry
@@ -189,7 +189,7 @@ p <- p +
   new_scale_fill() +
   ## Patch 18: no specialist band (plant polymer, chitinase, mucin); the flag band follows the phylum ring.
   ## Patch 18: the cell width is the column spacing in tree units (pwidth x tree width over the gaps between the
-  ## columns). The base pipeline's `width = 1` made each cell about ten columns wide in this tree, so a flagged
+  ## columns). The first manuscript's `width = 1` made each cell about ten columns wide in this tree, so a flagged
   ## cell ran out over the outer columns and rings.
   ## Patch 54: the band is 0.045 tree widths per column gap (0.18 over patch 18's five columns), so the four columns
   ## keep patch 18's cell size and spacing and the band is one column narrower.
@@ -223,7 +223,7 @@ n_max <- max(clades$n_bins, na.rm = TRUE)
 stopifnot(length(tile_layers) == 3, length(col_layer) == as.integer(has_bars))
 ## Without the bar ring, the leaders and the rim are anchored on the outer edge of the flag ring.
 flag_edge <- layer_x(tile_layers[3])[2]
-## Patch 18: the base pipeline's `width = 1` drew every ring about one tree width deep, so each ring covered the
+## Patch 18: the first manuscript's `width = 1` drew every ring about one tree width deep, so each ring covered the
 ## next; the widths are now in tree units and the rings must not overlap.
 for (k in 2:3) if (layer_x(tile_layers[k])[1] < layer_x(tile_layers[k - 1])[2] - 1e-9)
   stop(sprintf("ring %d overlaps ring %d", k, k - 1))

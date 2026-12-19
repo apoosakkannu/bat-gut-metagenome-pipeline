@@ -13,9 +13,9 @@ scope	column	kind	old	new	note
 *	*	text	geNomad 1.8.1 and bin_omes	geNomad 1.8.1, summed per bin	S5b source_tool
 *	*	text	 via bin_omes	, summed per bin	any other catalogue row
 # ---- 2. MEGARes curation: S15p (this set's curation) and S18g (the curation it starts from) -------------------------------
-*	*	text	kept the base pipeline category (the draft for this set proposed	kept the curated category (the draft for this set proposed	S15p decision, 16 rows (config/csc/post/megares_curation_review.tsv)
-*	*	text	same category as in the base pipeline, so that both papers classify the gene alike	curated category kept, so that the gene is classified the same way throughout	S15p category_reason, 16 rows (same file)
-*	*	text	 [base pipeline row; group not hit in this set]	 [curated row; group not hit in this set]	S15p decision of the curated rows of groups this set did not hit (scripts/csc/post/curation_review.py)
+*	*	text	kept the first manuscript category (the draft for this set proposed	kept the curated category (the draft for this set proposed	S15p decision, 16 rows (config/csc/post/megares_curation_review.tsv)
+*	*	text	same category as in the first manuscript, so that both papers classify the gene alike	curated category kept, so that the gene is classified the same way throughout	S15p category_reason, 16 rows (same file)
+*	*	text	 [first manuscript row; group not hit in this set]	 [curated row; group not hit in this set]	S15p decision of the curated rows of groups this set did not hit (scripts/csc/post/curation_review.py)
 *	*	regex	Stage 3b reads (SRR\d+) \+ Stage 3c Kraken2 contigs 	read hits in \1 and Kraken2 classification of the assembled contigs of 	S15p/S18g source (workflow/scripts/megares_curation_apply.py, SFO)
 *	*	text	Stage 3b reads + Stage 3c Kraken2 contigs 	read hits and Kraken2 classification of the assembled contigs of 	S15p/S18g source (DHA)
 *	*	text	Stage 3b reads + Stage 3c contig 	read hits and assembled contig 	S15p/S18g source (CARB)
@@ -97,10 +97,10 @@ captions_*.tsv	title	text	no gene name is listed by hand anywhere in the patch	n
 captions_*.tsv	title	text	the removed secretion-system hits of patch 38b that are not in B3	the secretion-system hits removed from group B that are not in B3	S14aa
 captions_*.tsv	title	text	to Anbu's 19,779, group A against his 11,922 and neither against his 56, patch 38b's B2 (3,828) and removed hits (3,973)	to the hand count of 19,779, group A against the hand count of 11,922 and neither against 56, group B2 (3,828) and the removed secretion-system hits (3,973)	S14aa (also drops a person's name)
 captions_*.tsv	title	text	among the secretion-system hits patch 38b removed	among the secretion-system hits removed from group B	S14ab
-captions_*.tsv	title	text	(workflow/scripts/virulence_lens.py with the set's species-to-lens table stage3f_virulence_lens/virulence_species_lens.tsv, the base pipeline's rows plus config/csc/post/virulence_species_lens_review.tsv; the functions are imported rather than copied)	(the host-lens assignment with the set's species-to-lens table, the curated species rows plus the review of the species found only in this study)	S14ac
-captions_*.tsv	title	text	(yes, partly or no, with the function, the function class and the reason; config/csc/post/vfdb_surface_gene_review.tsv, pipeline's reading of the reference annotation for review, with Anbu's cpsA/uppS and cpsB/cdsA among them)	(yes, partly or no, with the function, the function class and the reason, from a reading of the reference annotation for review, with cpsA/uppS and cpsB/cdsA among them)	S14ae (also drops names)
+captions_*.tsv	title	text	(workflow/scripts/virulence_lens.py with the set's species-to-lens table stage3f_virulence_lens/virulence_species_lens.tsv, the first manuscript's rows plus config/csc/post/virulence_species_lens_review.tsv; the functions are imported rather than copied)	(the host-lens assignment with the set's species-to-lens table, the curated species rows plus the review of the species found only in this study)	S14ac
+captions_*.tsv	title	text	(yes, partly or no, with the function, the function class and the reason; config/csc/post/vfdb_surface_gene_review.tsv, Resi's reading of the reference annotation for review, with Anbu's cpsA/uppS and cpsB/cdsA among them)	(yes, partly or no, with the function, the function class and the reason, from a reading of the reference annotation for review, with cpsA/uppS and cpsB/cdsA among them)	S14ae (also drops names)
 captions_*.tsv	title	text	the list is the database's, not a list in this repository	the list is the database's, not a list of this study	S14ae
-captions_*.tsv	title	text	that table (stage3f_virulence_lens/virulence_species_lens.tsv, the one Tables S14k and S14l read) holds the species the hits of the base pipeline and of this set fell on, and workflow/scripts/virulence_lens.py looks	that table (the one Tables S14k and S14l read) holds the curated species and the species the hits of this set fell on, and the host-lens assignment looks	S14af
+captions_*.tsv	title	text	that table (stage3f_virulence_lens/virulence_species_lens.tsv, the one Tables S14k and S14l read) holds the species the hits of the first manuscript and of this set fell on, and workflow/scripts/virulence_lens.py looks	that table (the one Tables S14k and S14l read) holds the curated species and the species the hits of this set fell on, and the host-lens assignment looks	S14af
 captions_*.tsv	title	text	so 0 there means this patch and those tables cannot give any hit	so 0 there means this table and those tables cannot give any hit	S14af
 captions_*.tsv	title	text	reached through patch 29's bin-species map as in patch 30,	reached through the bin-to-species map built with Table S12aw as in Table S12ax,	S14ad
 captions_*.tsv	title	text	its membership of the three animal sets of patch 12,	its membership of the three animal sets (all animals, animals with >= 20 Mb of screened contigs and the two studies with more than two diets),	S12bl
@@ -113,7 +113,7 @@ captions_*.tsv	title	text	the NCBI species name patch 29's bin-species map gives
 captions_*.tsv	title	text	 (workflow/scripts/virulence_lens.py);	;	S14ag
 captions_*.tsv	title	text	against the column this patch reads	against the column this table reads	S14ai
 captions_*.tsv	title	text	taxa of the second paper:	taxa of this study:	S12a
-captions_*.tsv	title	text	differs from the base pipeline (23 groups, 16 of them in class): the base pipeline class was kept	differs from the curated class (23 groups, 16 of them in class): the curated class was kept	S15r
+captions_*.tsv	title	text	differs from the first manuscript (23 groups, 16 of them in class): the first manuscript class was kept	differs from the curated class (23 groups, 16 of them in class): the curated class was kept	S15r
 # patch 45: S12bk after patch 43 - Figure 2 is panel A alone; the box, test and animal rows stay in the table (patch
 # 39 reads the animal rows) but are no longer drawn
 captions_*.tsv	title	text	The values plotted in Figure 2 (combined human-pathogen list), one row per drawn mark. Panel A (row_type share):	The values behind Figure 2 (combined human-pathogen list). Plotted in Figure 2 (row_type share), one row per drawn mark:	S12bk
@@ -147,7 +147,7 @@ captions_*.tsv	title	regex	\bpapers\b	articles	S12as, S12at, S12bf, S12bh (the c
 *	*	text	patch 9 plant-group taxa whose bins differ from patch 9's	plant-group taxa whose bins differ from Table S12a	plant_contigs_16.py summary items
 *	*	text	rule of the paper's lens tables	rule of the lens tables of this study	S14n role (phibase_rule_35.py)
 *	*	text	built beside the paper's lens tables	built beside the lens tables of this study	S14n role
-# ---- 5c. config tables and base-pipeline column descriptions the numbered tables carry ----------------------------
+# ---- 5c. config tables and first-manuscript column descriptions the numbered tables carry ----------------------------
 *_Table_S5b.tsv	function_name	regex	^Stage 3f host-lens	Host-lens	S5b function_name (config/function_catalogue.tsv)
 *_Table_S5b.tsv	source_table	text	results/bin_omes/bin_omes.tsv	per-bin summary of the contig screens	S5b source_table
 *_Table_S5b.tsv	source_table	text	results/funcgen/ko_counts.tsv	KEGG ortholog counts per bin (eggNOG-mapper)	S5b source_table
@@ -162,8 +162,8 @@ captions_*.tsv	title	regex	\bpapers\b	articles	S12as, S12at, S12bf, S12bh (the c
 *	*	text	genus row as in patch 9;	genus row as in Table S12a;	S12u note
 *	*	text	the patch 8 list	the pathogen list	notes (group_genus_pathogen_side_only.tsv, reagent_contaminants_salter_2014.tsv)
 *	*	text	the patch 9 extension	the pathogen-list extension	notes
-*	*	text	a blank genus of the base pipeline	a genus of the extraction blanks of BioProject PRJNA977964	S12g note (reagent_contaminants_salter_2014.tsv)
-*	*	regex	dominates (Blank\d) of the base pipeline	dominates extraction blank \1 of BioProject PRJNA977964	S12g note
+*	*	text	a blank genus of the first manuscript	a genus of the extraction blanks of BioProject PRJNA977964	S12g note (reagent_contaminants_salter_2014.tsv)
+*	*	regex	dominates (Blank\d) of the first manuscript	dominates extraction blank \1 of BioProject PRJNA977964	S12g note
 *	*	text	this file is the paper's table	this list is the article's table	S12g note (Salter et al. 2014)
 *	*	text	the paper's own contamination story	the article's own contamination story	S12g note (Salter et al. 2014)
 *	note	regex	\bpapers\b	articles	PubMed literature notes (pathogen_calls_animal_plant.tsv: S12at, S12bh, S12bf)
@@ -208,7 +208,7 @@ captions_*.tsv	title	text	Runs left out, before the start (batch checks of studi
 # `reason` column of config/csc/post/vfdb_b3_rule.tsv, S14aa from a check-row note of vfdb_effectors_38c.py and S12bm
 # from a check-row reason of pathogen_per_animal_39.py built from the path of its S12bk input. Words only, no number.
 # S14af: the set's species-to-lens table holds the curated species plus the species this set's hits fell on
-*	*	text	the table holds the species the hits of the base pipeline and of this set fell on	the table holds the curated species and the species the hits of this set fell on	S14af note, every species row
+*	*	text	the table holds the species the hits of the first manuscript and of this set fell on	the table holds the curated species and the species the hits of this set fell on	S14af note, every species row
 *	species	regex	^(\d+) species with no row in \S*virulence_species_lens\.tsv$	\1 species with no row in the species-to-lens table of the set	S14af species, total row (the input path)
 *	*	text	the set's species-to-lens table (stage3f_virulence_lens/virulence_species_lens.tsv, the one Tables S14k and S14l read)	the set's species-to-lens table (the one Tables S14k and S14l read)	S14af note, check row species_without_a_lens
 *	*	text	so 0 means this patch and those tables cannot disagree	so 0 means this table and those tables cannot disagree	S14af note, check row hits_on_a_gene_with_no_lensed_reference
@@ -223,7 +223,7 @@ captions_*.tsv	title	text	Runs left out, before the start (batch checks of studi
 # S12bm: the Figure 2 table is Table S12bk
 *	reason	regex	\banimal rows of \S*/figure_2_data\.tsv\b	animal rows of Table S12bk	S12bm reason, check row human_per_animal_vs_s12bk
 # ---- patch 46e (Anbu, 18 December): no person's or assistant's name in the folder ---------------------------------------
-# wording_44.py check now also reports Anbu, pipeline and Claude (any case, as a word) outside web addresses and kept
+# wording_44.py check now also reports Anbu, Resi and Claude (any case, as a word) outside web addresses and kept
 # literature titles. Sources, all rewritten by their steps on every run and reworded here at the copy: the reason and
 # decided_by columns of config/csc/post/vfdb_b3_rule.tsv (S14z), vfdb_category_groups.tsv (S14t), vfdb_secretion_systems.tsv
 # (S14w, S14x) and vfdb_surface_gene_review.tsv (S14ae); check-row notes and reasons of vfdb_categories_38.py (S14t),
@@ -236,11 +236,11 @@ captions_*.tsv	title	text	Runs left out, before the start (batch checks of studi
 *	*	regex	^resi$	derived	decided_by / b3_decided_by values (S14t, S14z, S14ae)
 # S14z, S14t: the rule and the lists, without the name
 *	*	text	Anbu's rule: 	Rule: 	S14z reason (vfdb_b3_rule.tsv category rows)
-*	*	text	Default: not one of the two categories Anbu's rule names	Not one of the two categories the rule names	S14z reason (7 rows)
-*	*	text	Default: cannot occur	Cannot occur	S14z reason
-*	*	text	Default: neither by Anbu's rule.	Neither by the rule.	S14t reason (vfdb_category_groups.tsv, 3 rows)
-*	*	text	pipeline, under Anbu's rule "a toxin":	Under the rule "a toxin":	S14t reason (Exoenzyme)
-*	*	regex	pipeline, under Anbu's rule ("+)a toxin\1:	Under the rule \1a toxin\1:	S14t reason (Exoenzyme) as the step writes it: a cell holding a quote is written quoted, with each quote doubled (patch 48)
+*	*	text	Resi: not one of the two categories Anbu's rule names	Not one of the two categories the rule names	S14z reason (7 rows)
+*	*	text	Resi: cannot occur	Cannot occur	S14z reason
+*	*	text	Resi: neither by Anbu's rule.	Neither by the rule.	S14t reason (vfdb_category_groups.tsv, 3 rows)
+*	*	text	Resi, under Anbu's rule "a toxin":	Under the rule "a toxin":	S14t reason (Exoenzyme)
+*	*	regex	Resi, under Anbu's rule ("+)a toxin\1:	Under the rule \1a toxin\1:	S14t reason (Exoenzyme) as the step writes it: a cell holding a quote is written quoted, with each quote doubled (patch 48)
 *	*	text	Anbu's list: 	Group definition: 	S14t reason (vfdb_category_groups.tsv, 10 rows)
 *	*	text	Anbu, 17 December: 	Decided on 17 December: 	S14z named rows, S14w/S14x reason (vfdb_secretion_systems.tsv)
 *	*	text	Anbu's own example: 	Example given at the review: 	S14ae reason (vfdb_surface_gene_review.tsv)

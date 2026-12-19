@@ -4,7 +4,7 @@
 # longrun since 7 Dec are not in submitted.tsv). Partition, time limit, memory and, where Slurm keeps it, the sbatch
 # line come from sacct. Run on a login node; writes two lines, starts nothing.
 #   bash scripts/csc/record_job.sh <sample|screens|gtdbtk|function|function_set> <name> <job id> [--mode M] [--work-dir DIR]
-#   bash scripts/csc/record_job.sh sample RAE_8 3741234 --work-dir /scratch/project_XXXXXXX/public_bats_csc/work
+#   bash scripts/csc/record_job.sh sample RAE_8 3741234 --work-dir /scratch/project_2023029/public_bats_csc/work
 # --mode: the submitted.tsv mode column (default samples; samples_nohost / samples_masked as the submit scripts write it).
 set -euo pipefail
 source "$(dirname "$0")/common.sh"

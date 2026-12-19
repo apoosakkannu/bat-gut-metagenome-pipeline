@@ -2,13 +2,13 @@
 submit scripts (scripts/csc/common.sh budget_guard). Fails closed: if no remaining CPU BU can be read, it prints the
 raw output and exits 3, and the caller submits nothing.
 
-usage: budget.py remaining --project project_XXXXXXX [--command csc-projects] [--text-file <saved output>]
+usage: budget.py remaining --project project_2023029 [--command csc-projects] [--text-file <saved output>]
 Layout of `csc-projects` on Roihu (Anbu, 2026-12-04): one block per project, starting with "Project: <name>", then a
 table "Billing units  Budget  Used  Remain" with the rows "CPU BU:", "GPU BU:", "Storage BU:". Other lines (e.g.
 "Project pepr_<user> is not accessible") are outside the block and ignored. The remaining CPU BU = the "Remain" cell
 of the "CPU BU:" row of the block of --project. Also read, for other layouts: a line with "CPU" and
 "remaining"/"remain"/"left"/"available" followed by a number. The parsed row is printed to stderr; stdout = the number.
-Standard library only; runs on Python 3.9. Test: budget.py remaining --project project_XXXXXXX --text-file <file>.
+Standard library only; runs on Python 3.9. Test: budget.py remaining --project project_2023029 --text-file <file>.
 """
 import argparse, re, subprocess, sys
 
@@ -85,7 +85,7 @@ def main():
     value = parse(text, a.project, rows)
     if value is None:
         sys.stderr.write(f"budget.py: no remaining CPU BU found for {a.project}. Output was:\n{text}\n"
-                         "Paste this output to pipeline so the parser can be fixed; nothing is submitted until then.\n")
+                         "Paste this output to Resi so the parser can be fixed; nothing is submitted until then.\n")
         sys.exit(3)
     sys.stderr.write(f"budget.py: {rows[0]}\n")
     print(f"{value:.1f}")

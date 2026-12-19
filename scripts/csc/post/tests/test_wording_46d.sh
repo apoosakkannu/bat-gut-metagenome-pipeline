@@ -23,11 +23,11 @@ E=scripts/csc/post/vfdb_effectors_38c.py
 C=scripts/csc/post/vfdb_categories_38.py
 A=scripts/csc/post/pathogen_per_animal_39.py
 RULE=config/csc/post/vfdb_b3_rule.tsv
-NOTE="the set's species-to-lens table has no row for this species, so its references take the lens \`unknown\`; the table holds the species the hits of the base pipeline and of this set fell on, and Tables S14k and S14l never look a reference up unless it has a hit"
+NOTE="the set's species-to-lens table has no row for this species, so its references take the lens \`unknown\`; the table holds the species the hits of the first manuscript and of this set fell on, and Tables S14k and S14l never look a reference up unless it has a hit"
 NOLENS="source species of the database that the set's species-to-lens table (stage3f_virulence_lens/virulence_species_lens.tsv, the one Tables S14k and S14l read) has no row for"
 NOHIT="hits whose gene has no reference of a species the lens table holds; Tables S14k and S14l stop on such a hit, so 0 means this patch and those tables cannot disagree on any hit of this run"
 SINGLE="hits of the Effector delivery system category whose component is \`single_protein\` and whose virulence factor the rule does NOT name: the adhesins and enzymes Anbu left out on 17 December (Intimin, YadA, LigA, IgA1 protease, LasA, LasB). The secreted toxins among the single proteins are in B3 through their own rows of config/csc/post/vfdb_b3_rule.tsv"
-ok "the S14af, S14aa strings are vfdb_effectors_38c.py's" 'in_script $E "the table holds the species the hits of the base pipeline and of this set fell on" &&
+ok "the S14af, S14aa strings are vfdb_effectors_38c.py's" 'in_script $E "the table holds the species the hits of the first manuscript and of this set fell on" &&
   in_script $E "species with no row in " && in_script $E "species-to-lens table (stage3f_virulence_lens/ virulence_species_lens.tsv, the one Tables S14k and S14l read) has no row for" &&
   in_script $E "so 0 means this patch and those tables cannot disagree on any hit of this run" &&
   in_script $E "through their own rows of config/csc/post/vfdb_b3_rule.tsv"'
@@ -70,7 +70,7 @@ ok "as written: the check fails with 2 + 3 + 1 + 1 S14af, 10 S14t, 7 S14z, 2 S14
 for f in "$W"/raw/*.tsv; do copy "$f" "$W/out/$(basename "$f")"; done
 ok "after the copy: no hit" 'check "$W/out" || { cut -f2- "$W/hits.tsv"; false; }'
 O="$W/out/Additional_file_14_Table_S14af.tsv"
-ok "S14af note of a species row: the curated species and this set, no base pipeline" '[ "$(col "$O" note | head -1)" = "the set'"'"'s species-to-lens table has no row for this species, so its references take the lens \`unknown\`; the table holds the curated species and the species the hits of this set fell on, and Tables S14k and S14l never look a reference up unless it has a hit" ]'
+ok "S14af note of a species row: the curated species and this set, no first manuscript" '[ "$(col "$O" note | head -1)" = "the set'"'"'s species-to-lens table has no row for this species, so its references take the lens \`unknown\`; the table holds the curated species and the species the hits of this set fell on, and Tables S14k and S14l never look a reference up unless it has a hit" ]'
 ok "S14af species of the total row: the table in words" '[ "$(col "$O" species | sed -n 3p)" = "2 species with no row in the species-to-lens table of the set" ]'
 ok "S14af check notes: no path, this table" '[ "$(col "$O" note | sed -n 4p)" = "source species of the database that the set'"'"'s species-to-lens table (the one Tables S14k and S14l read) has no row for" ] &&
   col "$O" note | sed -n 5p | grep -qF "so 0 means this table and those tables cannot disagree on any hit of this run"'

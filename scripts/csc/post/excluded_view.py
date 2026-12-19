@@ -1,4 +1,4 @@
-"""Patch 10b: a filtered view of one post set, so the base pipeline's set-level scripts can be rerun without the
+"""Patch 10b: a filtered view of one post set, so the first manuscript's set-level scripts can be rerun without the
 bins patch 10 leaves out (docs/csc/post/p10b_excluded_view.md).
 
 Patch 10 filters the tables that list bins or contigs row by row. Tables that count bins or contigs per sample, per
@@ -225,7 +225,7 @@ def s11a(s11a_path, s11b_path, s11b_filtered, out):
 
 # ---- present ---------------------------------------------------------------------------------------------------
 def present(animal_genes, units, note, step):
-    """The gene units of a fixed base-pipeline list (acquired_genes_v5 --exclude, acquired_v3_calls --units) that
+    """The gene units of a fixed first-manuscript list (acquired_genes_v5 --exclude, acquired_v3_calls --units) that
     still have an acquired call (acquired_v3 = 1) once the left-out contigs are gone. Both scripts stop on a unit with
     no call (a typo guard); a unit whose every call sat on a left-out contig has nothing to exclude or to select, so it
     is dropped from the list for the rerun only, and written to <note>."""

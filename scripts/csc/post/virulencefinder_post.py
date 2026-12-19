@@ -1,5 +1,5 @@
 """CGE VirulenceFinder (the fifth virulence database, screens job) in the set-level virulence tables, beside the first
-manuscript's four. The base pipeline's lens and family rules are not changed; VirulenceFinder is added with the
+manuscript's four. The first manuscript's lens and family rules are not changed; VirulenceFinder is added with the
 same two rules as far as they reach a database those rules never named:
 
   lens <stage3f dir> <runs file> <sheet> <binning dir> <contig labels> <species lens tsv> <out dir>
@@ -128,7 +128,7 @@ def lens(s3f, runs_file, sheet, binw, labels, table, out):
 
 
 def families(refs, clusters, vfdb, s3f, runs_file, sheet, labels, diamond, threads, out):
-    from virulence_families import read_fasta, translate  # base pipeline's frame-1 translation
+    from virulence_families import read_fasta, translate  # first manuscript's frame-1 translation
     runs, meta, drop = setup(runs_file, sheet, labels)
     fam_of = {m: rep for rep, m in (line.rstrip("\n").split("\t")[:2] for line in open(clusters))}
     os.makedirs(out, exist_ok=True)

@@ -1,12 +1,12 @@
 """Patch 1: resistance categories (acquired, intrinsic, species-intrinsic, biocide/metal) at read, contig and bin level
-on a CSC set, with the base pipeline's MEGARes curation rules. docs/csc/post/p1_resistance.md.
+on a CSC set, with the first manuscript's MEGARes curation rules. docs/csc/post/p1_resistance.md.
 
-Order (base-pipeline rule -> CSC rule here):
+Order (first-manuscript rule -> CSC rule here):
   binning_run_table / binning_analysis_run / binning_analysis_tables -> Stage 3m bin tables of the CSC bins
   assembly_tables         -> post_stage3c_tables   per-set Stage 3c hit tables, copies per cell from the kept BAMs
   contig_domain_table     -> post_contig_domain    Kraken2 domain of every contig (bacteria-only filter)
   megares_curation_draft  -> post_megares_draft    draft rows of every MEGARes group the set hit
-  megares_curation        -> post_megares_apply    the base pipeline's review decisions on that draft, then the
+  megares_curation        -> post_megares_apply    the first manuscript's review decisions on that draft, then the
                              post_megares_curation  CSC review of the groups new in the set (stop until reviewed)
   resistome_curated, level_comparison, read_supported_acquired
   funcgen tables, bin_domain_check, bin_omes, bin_roles, bin_function_table (acquired_resistance, acquired_gene_list)
@@ -26,7 +26,7 @@ TAX_DIR = "resources/csc_post/taxonomy_phibase"
 SPECIES_LENS_FIRST = f"config/{os.path.basename(VL['species_lens'])}"
 PHI_FAA, PHI_META = f"{S3F}/phibase/phibase_virulence.faa", f"{S3F}/phibase/phibase_protein_meta.tsv"
 CARD_JSON = f"{DB}/card/card.json"
-ACQ = f"{O}/acquired_tables"            # the base pipeline's T1F1_DIR outputs of the acquired chain
+ACQ = f"{O}/acquired_tables"            # the first manuscript's T1F1_DIR outputs of the acquired chain
 
 
 def lens_layer(layer, name):
@@ -37,7 +37,7 @@ def lens_layer(layer, name):
 
 
 def species_lens_table():
-    """The species-to-lens table: patch 2's (base pipeline + CSC review) when present, else the base pipeline's."""
+    """The species-to-lens table: patch 2's (first manuscript + CSC review) when present, else the first manuscript's."""
     return f"{O}/stage3f_virulence_lens/virulence_species_lens.tsv" if globals().get("POST_LENS_READY") else SPECIES_LENS_FIRST
 
 
@@ -86,7 +86,7 @@ rule post_bin_inputs:
 
 
 rule binning_run_table:
-    """One row per refined bin of a CSC sample (the base pipeline's script; Kraken2 genus from the Stage 3c labels
+    """One row per refined bin of a CSC sample (the first manuscript's script; Kraken2 genus from the Stage 3c labels
     of the same MEGAHIT contigs)."""
     input:
         bins=f"{PB}/{{run}}/bins/refined_bins",
@@ -179,7 +179,7 @@ rule post_bins_view:
 
 
 rule post_funcgen_tables:
-    """The base pipeline's funcgen tables of the set's bins, with the Stage 3m columns (Kraken2 genus, CheckM1,
+    """The first manuscript's funcgen tables of the set's bins, with the Stage 3m columns (Kraken2 genus, CheckM1,
     depth) and the host groups of this route, from the function job's eggNOG / KEGG / gene tables (funcgen_tables.py)."""
     input:
         bins=f"{O}/stage3m_binning/analysis/all/bins.tsv",
@@ -215,7 +215,7 @@ S3C_TABLES = ["assembly_stats.tsv", "hits.tsv", "hits_card_internal.tsv", "grid.
 
 rule post_stage3c_tables:
     """Per-set Stage 3c tables: every contig hit with gene depth (samtools bedcov on the kept Stage 3c BAM) and copies
-    per cell, the threshold grid, RGI layers and reads vs assembly (the base pipeline's assembly_tables.py)."""
+    per cell, the threshold grid, RGI layers and reads vs assembly (the first manuscript's assembly_tables.py)."""
     input:
         status=expand(f"{S3C}/runs/{{s}}/status", s=SAMPLES),
         cells=expand(f"{CELLS}/{{s}}/cells.tsv", s=SAMPLES),
@@ -249,7 +249,7 @@ rule post_stage3c_tables:
 
 rule post_split:
     """The set's read and contig hit tables split by host group: <set>/stage3b_reads_<group>/ and
-    <set>/stage3c_assembly_<group>/, the base pipeline's per-host-set layout (view.py split)."""
+    <set>/stage3c_assembly_<group>/, the first manuscript's per-host-set layout (view.py split)."""
     input:
         context=f"{O}/context.json",
         reads=f"{TABLES}/hits_card_internal.tsv",
@@ -310,7 +310,7 @@ rule post_megares_draft:
 
 
 rule post_megares_apply:
-    """The base pipeline's review decisions applied to the set's draft (megares_curation_apply.py), and the list of
+    """The first manuscript's review decisions applied to the set's draft (megares_curation_apply.py), and the list of
     MEGARes groups new in the set (curation_review.py compare)."""
     input:
         draft=rules.post_megares_draft.output.draft,
@@ -338,7 +338,7 @@ rule post_resistance_draft:
 
 
 rule post_megares_curation:
-    """The set's curation table: base-pipeline rules + rows kept from the base pipeline + the CSC review
+    """The set's curation table: first-manuscript rules + rows kept from the first manuscript + the CSC review
     (config/csc/post/megares_curation_review.tsv). Stops, printing the groups, while any new group has no review row."""
     input:
         applied=rules.post_megares_apply.output.applied,
@@ -377,8 +377,8 @@ rule post_resistome_curated:
 
 # ---- PHI-base references of the lens filter (level_comparison here, virulence_lens in patch 2) ----------------------
 rule post_lens_refs:
-    """phibase_vs_gut_relatives.tsv for the CSC PHI-base subset: the base pipeline's table when the subset is the
-    same file (sha256 in resources/csc_post/manifest.tsv), else the base pipeline's DIAMOND blastp
+    """phibase_vs_gut_relatives.tsv for the CSC PHI-base subset: the first manuscript's table when the subset is the
+    same file (sha256 in resources/csc_post/manifest.tsv), else the first manuscript's DIAMOND blastp
     (virulence_lens_gutrel_homologs settings) against its six gut-relative proteomes (resources/csc_post/
     gut_relatives.faa.gz). And the check that the pruned taxonomy covers every PHI-base source organism of the subset."""
     input:
@@ -407,7 +407,7 @@ rule post_lens_refs:
         have=$(sha256sum < {input.faa} | cut -c1-64)
         if [ "$want" = "$have" ]; then
           cp {input.table} {output.hits}
-          echo "PHI-base subset = the base pipeline's ($have): its phibase_vs_gut_relatives.tsv, unchanged" > {output.note}
+          echo "PHI-base subset = the first manuscript's ($have): its phibase_vs_gut_relatives.tsv, unchanged" > {output.note}
         else
           w=$(dirname {output.hits})/gutrel_db; rm -rf $w; mkdir -p $w
           zcat {input.proteomes} > $w/gut_relatives.faa
@@ -417,7 +417,7 @@ rule post_lens_refs:
             --id {params.min_identity} --evalue {params.evalue} \
             --max-target-seqs {params.max_targets} --max-hsps 1 --threads {threads}
           rm -rf $w
-          echo "PHI-base subset $have differs from the base pipeline's ($want): DIAMOND blastp against the six gut-relative proteomes (rows: $(wc -l < {output.hits}))" > {output.note}
+          echo "PHI-base subset $have differs from the first manuscript's ($want): DIAMOND blastp against the six gut-relative proteomes (rows: $(wc -l < {output.hits}))" > {output.note}
         fi
         cat {output.note}
         """

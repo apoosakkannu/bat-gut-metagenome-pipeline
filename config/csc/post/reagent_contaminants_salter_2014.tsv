@@ -37,7 +37,7 @@ Asticcacaulis	table_1	yes	Alphaproteobacteria
 Aurantimonas	table_1	yes	Alphaproteobacteria	
 Beijerinckia	table_1	yes	Alphaproteobacteria	
 Bosea	table_1	yes	Alphaproteobacteria	
-Bradyrhizobium	table_1	yes	Alphaproteobacteria	dominates Blank2 of the base pipeline; leaves out no target row (it is a row of neither taxon list) but is audited in reagent_contaminant_genera.tsv
+Bradyrhizobium	table_1	yes	Alphaproteobacteria	dominates Blank2 of the first manuscript; leaves out no target row (it is a row of neither taxon list) but is audited in reagent_contaminant_genera.tsv
 Brevundimonas	table_1	yes	Alphaproteobacteria	
 Caulobacter	table_1	yes	Alphaproteobacteria	
 Craurococcus	table_1	yes	Alphaproteobacteria	
@@ -75,7 +75,7 @@ Methyloversatilis	table_1	yes	Betaproteobacteria
 Oxalobacter	table_1	yes	Betaproteobacteria	
 Pelomonas	table_1	yes	Betaproteobacteria	
 Polaromonas	table_1	yes	Betaproteobacteria	
-Ralstonia	table_1	yes	Betaproteobacteria	the genus of the paper's own contamination story; a blank genus of the base pipeline
+Ralstonia	table_1	yes	Betaproteobacteria	the genus of the paper's own contamination story; a blank genus of the first manuscript
 Schlegelella	table_1	yes	Betaproteobacteria	
 Sulfuritalea	table_1	yes	Betaproteobacteria	
 Undibacterium	table_1	yes	Betaproteobacteria	
@@ -85,7 +85,7 @@ Enhydrobacter	table_1	yes	Gammaproteobacteria
 Enterobacter	table_1	yes	Gammaproteobacteria	a genus target of the patch 8 list. On the public bat set it is kept (36 animals over 7 studies), and it is audited in reagent_contaminant_genera.tsv.
 Escherichia	table_1	yes	Gammaproteobacteria	leaves out Escherichia fergusonii (1 animal below the floor); E. coli is kept by the study and depth conditions
 Nevskia	table_1	yes	Gammaproteobacteria	
-Pseudomonas	table_1	yes	Gammaproteobacteria	dominates Blank3 of the base pipeline; leaves out Pseudomonas aeruginosa (2 animals, 1 study)
+Pseudomonas	table_1	yes	Gammaproteobacteria	dominates Blank3 of the first manuscript; leaves out Pseudomonas aeruginosa (2 animals, 1 study)
 Pseudoxanthomonas	table_1	yes	Gammaproteobacteria	
 Psychrobacter	table_1	yes	Gammaproteobacteria	
 Stenotrophomonas	table_1	yes	Gammaproteobacteria	
@@ -114,7 +114,7 @@ Brochothrix	table_1	yes	Firmicutes
 Facklamia	table_1	yes	Firmicutes	
 Paenibacillus	table_1	yes	Firmicutes	
 Streptococcus	table_1	yes	Firmicutes	leaves out Streptococcus pasteurianus (3 animals, 1 study); S. dysgalactiae is kept by the study condition
-Chryseobacterium	table_1	yes	Bacteroidetes	a blank genus of the base pipeline
+Chryseobacterium	table_1	yes	Bacteroidetes	a blank genus of the first manuscript
 Dyadobacter	table_1	yes	Bacteroidetes	
 Flavobacterium	table_1	yes	Bacteroidetes	
 Hydrotalea	table_1	yes	Bacteroidetes	

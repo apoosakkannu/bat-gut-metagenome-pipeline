@@ -78,7 +78,7 @@ print("lens ok")
 PY
 
 
-# families: the base pipeline's table is keyed family_id; VirulenceFinder's is family x host group with `all`
+# families: the first manuscript's table is keyed family_id; VirulenceFinder's is family x host group with `all`
 { printf 'family_id\tgene_names\n'; printf 'F1\tfimH\n'; } > "$W"/families.tsv
 { printf 'family\thost_group\tvirulencefinder_genes\tsamples\tcontigs\tcontigs_bacteria_only\n'
   printf 'F1\tall\tgad\t1\t1\t1\n'; printf 'F1\tbat\tgad\t1\t1\t1\n'
@@ -88,7 +88,7 @@ $PY - "$W"/fam_merged.tsv <<'PYF'
 import csv, sys
 rows = {r["family_id"]: r for r in csv.DictReader(open(sys.argv[1]), delimiter="\t")}
 assert sorted(rows) == ["F1", "F9"], sorted(rows)
-assert "family" not in rows["F1"], "the base pipeline's key column must be kept"
+assert "family" not in rows["F1"], "the first manuscript's key column must be kept"
 assert rows["F1"]["gene_names"] == "fimH" and rows["F1"]["virulencefinder_genes"] == "gad"
 assert rows["F1"]["virulencefinder_only"] == "0" and rows["F1"]["virulencefinder_host_groups"] == "bat"
 assert rows["F9"]["gene_names"] == "" and rows["F9"]["virulencefinder_only"] == "1"

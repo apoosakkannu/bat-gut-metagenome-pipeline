@@ -510,11 +510,11 @@ ok "the rules reuse the earlier steps as inputs rather than repeating them, and 
    && grep -q "rules.post_vfdb_vf_names_38b.output" $SMK \
    && grep -q "rules.post_vfdb_category_tables_38.output.s14t" $SMK \
    && ! grep -nE "^(P[0-9]+[A-Z_]*|[A-Z_]+) *=" $SMK | grep -vE "^[0-9]+:(P38C|NUMBERING_P38C)"'
-ok "38d: the lens step reads the set's species-to-lens table, the base pipeline's rows alone nowhere" \
+ok "38d: the lens step reads the set's species-to-lens table, the first manuscript's rows alone nowhere" \
   '! grep -n "species_lens=\"config/virulence_species_lens.tsv\"" $SMK \
    && grep -q "rule post_species_lens:" $P/rules/p2_virulence.smk \
    && [ "$(grep -c "species_lens=rules.post_species_lens.output\[0\]" $P/rules/p2_virulence.smk)" -ge 1 ]'
-ok "the lens helpers of the base pipeline are inputs, so the lens cannot drift from Tables S14k and S14l" \
+ok "the lens helpers of the first manuscript are inputs, so the lens cannot drift from Tables S14k and S14l" \
   'grep -q "workflow/scripts/virulence_lens_common.py" $SMK \
    && grep -q "workflow/scripts/virulence_source_species.py" $SMK \
    && grep -q "species_lens=rules.post_species_lens.output\[0\]," $SMK \

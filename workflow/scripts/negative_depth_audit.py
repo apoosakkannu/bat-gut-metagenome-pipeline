@@ -26,7 +26,7 @@ import sys
 REPO, OUT = sys.argv[1], sys.argv[2]
 R = f"{REPO}/results"
 BIN_RUNS_DIR = f"{R}/stage3m_binning/runs"
-ASM = "WORKDIR/birds-bat-s3c-1117/out"
+ASM = "/home/resi/workspace/.resi/work/birds-bat-s3c-1117/out"
 csv.field_size_limit(1 << 30)
 
 
@@ -286,8 +286,8 @@ add("Cell equivalents (S1, sample_qc)", "workflow/scripts/sample_done.py; sample
     "cell equivalents come from read-level marker-gene KMA depth; no contig depth enters")
 # Campylobacter lineage bins: their own MetaBAT2 rebinning, depth from the same kind of jgi file restricted to
 # the Campylobacter contigs (results/campylobacter_lineages bin table, mean_depth and copies_per_cell)
-CW = "WORKDIR/birds-bat-campylin-1118"
-override = {"SRR31861000": "WORKDIR/birds-bat-campy-1118/bin/SRR31861000.depth.txt"}
+CW = "/home/resi/workspace/.resi/work/birds-bat-campylin-1118"
+override = {"SRR31861000": "/home/resi/workspace/.resi/work/birds-bat-campy-1118/bin/SRR31861000.depth.txt"}
 cneg_files = cneg_in_bins = cbins = 0
 for bdir in sorted(glob.glob(f"{CW}/bins/*")):
     run = os.path.basename(bdir)

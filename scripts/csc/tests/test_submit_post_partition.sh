@@ -10,7 +10,7 @@ R=$W/repo; FB=$W/bin; mkdir -p "$R" "$FB"
 cp -r "$TOP/scripts" "$TOP/config" "$R/"
 touch "$R/config/csc/tests_passed.txt"
 printf '#!/bin/sh\necho "$@" >> %s/sbatch.log\necho 4242\n' "$W" > "$FB/sbatch"
-printf '#!/bin/sh\nprintf "Project: project_XXXXXXX\\nBilling units      Budget        Used      Remain\\nCPU BU:            999999           4      999995\\n"\n' > "$FB/csc-projects"
+printf '#!/bin/sh\nprintf "Project: project_2023029\\nBilling units      Budget        Used      Remain\\nCPU BU:            999999           4      999995\\n"\n' > "$FB/csc-projects"
 chmod +x "$FB"/*
 sed -i "s|^CSC_PROJECTS_CMD=.*|CSC_PROJECTS_CMD=$FB/csc-projects|" "$R/config/csc/route.env"
 export PATH=$FB:$PATH

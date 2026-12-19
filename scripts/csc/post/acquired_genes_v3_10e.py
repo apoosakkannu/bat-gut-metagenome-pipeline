@@ -1,7 +1,7 @@
 """Patch 10e copy of workflow/scripts/acquired_genes_v3.py (scripts/csc/post/readfree_view.py, docs/csc/post/p10e_contigs_only.md).
 Two changes, nothing else: (1) the animals are read from <RESULTS>/animals.tsv (the sample sheet's analysed animals,
 written by readfree_view.py view) instead of the non-blank runs of level_comparison/genes.tsv, so an animal with no
-gene call on a contig keeps its place in every denominator; (2) the base pipeline's helpers are imported from
+gene call on a contig keeps its place in every denominator; (2) the first manuscript's helpers are imported from
 workflow/scripts/. The original docstring follows.
 
 Acquired resistance genes version 3, per animal (60 animals), with CARD first and a two-database rule for the
@@ -78,7 +78,7 @@ import re
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "workflow", "scripts"))  # 10e: the base pipeline's helpers
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "workflow", "scripts"))  # 10e: the first manuscript's helpers
 from resistome_curation_common import Curation  # noqa: E402
 from contig_domain_common import excluded_contigs  # noqa: E402
 

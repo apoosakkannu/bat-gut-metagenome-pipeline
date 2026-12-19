@@ -1,6 +1,6 @@
 """Check the database files of the CSC route against DB_ROOT (/scratch/<project>/csc_db) and the CSC copies on /dataset.
 
-After the RAE_8 screens job 3723211 (2026-12-06; PHI-base FASTA named 2026-03-01 in the base pipeline's files, 2026-11-23
+After the RAE_8 screens job 3723211 (2026-12-06; PHI-base FASTA named 2026-03-01 in the first manuscript's files, 2026-11-23
 on CSC). Read only, seconds on a login node, no Slurm job. Four parts, one line per item (OK, MISSING, OTHER NAME =
 another file of that kind is there, OTHER VERSION = the CSC record names another version than config/databases.yaml):
   1. paths the rules read: config/config.yaml + config/csc/csc.yaml merged as Snakemake merges them (reads_resistance
@@ -8,7 +8,7 @@ another file of that kind is there, OTHER VERSION = the CSC record names another
      VirulenceFinder) and the fixed paths in workflow/scripts/reads_resistance_tables.py and reads_args_oap.sh
   2. every `fasta` / `table` file named in config/databases.yaml, as the screens job copies it (databases_dir = DB_ROOT,
      PHI-base FASTA 2026-11-23: scripts/csc/run_screens.sh)
-  3. versions: config/databases.yaml (base pipeline) against config/csc/databases_csc.yaml (CSC); geNomad database
+  3. versions: config/databases.yaml (first manuscript) against config/csc/databases_csc.yaml (CSC); geNomad database
      of config/config.yaml against config/csc/csc.yaml
   4. the CSC copies of route.env: GTDB-Tk R232 (with the skani/ folder of the ANI screen), eggNOG, CheckM2, Kraken2
      PlusPF (and the Bracken kmer_distrib files beside it); PHI-base FASTA protein IDs found in the table
@@ -134,7 +134,7 @@ for group in ("resistance", "erwiniaceae_references"):
                             if os.path.basename(f) in fs and r.count(os.sep) - rel(folder).count(os.sep) <= 2), None)
             check(f"databases.yaml {name}.{field}", hit or (f if "/" in f else f"{folder}/{f}"))
 
-print("== 3. versions: base pipeline (config/databases.yaml) / CSC (config/csc/databases_csc.yaml)")
+print("== 3. versions: first manuscript (config/databases.yaml) / CSC (config/csc/databases_csc.yaml)")
 csc = yaml.safe_load(open("config/csc/databases_csc.yaml"))
 rec = {**csc.get("downloads", {}), **csc.get("csc_copies", {})}
 PAIRS = {"resfinder": "resfinder", "card": "card", "amrfinderplus": "amrfinderplus", "megares": "megares",
@@ -148,14 +148,14 @@ for group in ("resistance", "erwiniaceae_references", "functional"):
         r = rec.get(PAIRS.get(name, name), {})
         a, b = str(e.get("version", "")), str(r.get("version", ""))
         if not b:
-            say("MISSING", f"version {name}", f"no CSC record (base pipeline: {a})")
+            say("MISSING", f"version {name}", f"no CSC record (first manuscript: {a})")
         elif a and a.split(" (")[0].strip() in b:
             say("OK", f"version {name}", f"{a} / {b[:90]}")
         else:
-            say("OTHER VERSION", f"version {name}", f"base pipeline {a} / CSC {b[:110]}")
+            say("OTHER VERSION", f"version {name}", f"first manuscript {a} / CSC {b[:110]}")
 first_cfg = yaml.safe_load(open("config/config.yaml"))["assembly"]["genomad_db"]
 say("OTHER VERSION" if os.path.basename(os.path.dirname(cfg["assembly"]["genomad_db"])) != "genomad_db" else "OK",
-    "geNomad database", f"base pipeline {first_cfg} (v1.7, geNomad 1.8.1) / CSC {cfg['assembly']['genomad_db']} "
+    "geNomad database", f"first manuscript {first_cfg} (v1.7, geNomad 1.8.1) / CSC {cfg['assembly']['genomad_db']} "
     f"({rec.get('genomad_db_v1.9', {}).get('version', '?')}; docs/csc/genomad_1.8.1_db_v1.7.patch = the fallback)")
 
 print("== 4. CSC copies (route.env) and PHI-base pairing")
@@ -184,7 +184,7 @@ if os.path.isfile(fas) and os.path.isfile(tab):
     u = set(ids)
     print(f"INFO          PHI-base: {n} of {len(ids)} FASTA proteins ({100 * n / max(len(ids), 1):.1f}%; {len(u & t)} of {len(u)} "
           f"distinct IDs) have a ProteinID row in {os.path.basename(tab)}, which has {len(t - u)} IDs not in the FASTA "
-          "(base pipeline, FASTA 2026-03-01 + table 2026-03-25: 10,023 of 10,023; 10,011 distinct, table 945 more); "
+          "(first manuscript, FASTA 2026-03-01 + table 2026-03-25: 10,023 of 10,023; 10,011 distinct, table 945 more); "
           "FASTA proteins without a row get no host type in phibase_protein_meta.tsv")
 print("summary: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
 sys.exit(1 if counts["MISSING"] else 0)

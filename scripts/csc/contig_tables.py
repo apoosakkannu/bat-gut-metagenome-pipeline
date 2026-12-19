@@ -10,7 +10,7 @@ Writes into the output dir (one row per sample x taxon or per hit; batch, study,
   contig_screens_ge500.tsv            screen hits on set B contigs >= 500 bp (Stage 3c resistance and Stage 3f virulence
                                       contig screens, tool virulence_*): Kraken2 domain bacteria or unclassified
                                       (Anbu 2026-12-04: every screen on contigs >= 500 bp, bacterial + unclassified;
-                                      this replaces the base pipeline's 1,500 bp; no >= 1,500 bp table any more)
+                                      this replaces the first manuscript's 1,500 bp; no >= 1,500 bp table any more)
   supporting_info/contig_screens_ge500_other_domains.tsv  the hits on contigs >= 500 bp that set B leaves out
                                       (Kraken2 eukaryota, archaea, viruses); never in the main tables
   supporting_info/contig_screens_200_499.tsv  screen hits on contigs of 200-499 bp (run_screens.sh --short-contigs);
@@ -24,7 +24,7 @@ sample's own kraken2/report.txt tree by contig_domain_common.report_lineage (wor
 steps read it; a contig without a Kraken2 row is `unclassified`. Missing inputs are listed in contig_tables_missing.txt.
 Copies per cell (screen hits, 2026-12-04): contig_depth = samtools coverage meandepth of the contig in the screens job's
 read-back (stage3c map/coverage.tsv.gz), cells = stage2_cells/<s>/cells.tsv (ARGs-OAP stage one ko30),
-contig_copies_per_cell = contig_depth / cells, as the base pipeline's Stage 3c contig_copies_per_cell (its gene-region
+contig_copies_per_cell = contig_depth / cells, as the first manuscript's Stage 3c contig_copies_per_cell (its gene-region
 copies_per_cell needs samtools bedcov on the BAM and is not made here).
 CGE VirulenceFinder (2026-12-04, fifth virulence database; stage3f runs/<s>/virulencefinder/hits.tsv): tool
 virulence_virulencefinder, database virulencefinder:<db prefix>, gene, species_group (Escherichia coli, Enterococcus,
@@ -34,7 +34,7 @@ passes_identity90_coverage80 (virulence rows) = the Stage 3c main rule of the ot
 call_rule / passes_call_rule (virulence rows, 2026-12-11): the rule the source is actually called by, so this table
 and the merged calls of scripts/csc/post/virulence_merge.py agree on what a call is. For VFDB, Victors, the E. coli
 set and VirulenceFinder that is the same 90 / 80 as above, so passes_call_rule repeats passes_identity90_coverage80.
-PHI-base is the exception: the base pipeline calls it at identity >= 80 % over >= 60 aa (level_comparison.py,
+PHI-base is the exception: the first manuscript calls it at identity >= 80 % over >= 60 aa (level_comparison.py,
 `phibase_bacterial_diagnostic`), not at 90 / 80, and that published rule is the one kept here. Before this column a
 PHI-base row carried a 90 / 80 flag that the merged tables never used, and the two could disagree in both
 directions. passes_identity90_coverage80 is left as it was, so nothing that already reads it changes meaning.

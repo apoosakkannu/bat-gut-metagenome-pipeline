@@ -1,11 +1,11 @@
-"""Function annotation of the CSC route (second paper; Anbu 2026-12-04): the base pipeline's function steps, in its
+"""Function annotation of the CSC route (second paper; Anbu 2026-12-04): the first manuscript's function steps, in its
 order and with its settings, on every sample's set B contigs of at least 500 bp (Kraken2 bacteria + unclassified)
-and on its refined bins. No new analysis; scripts/csc/function_screens.py only calls the base pipeline's functions.
+and on its refined bins. No new analysis; scripts/csc/function_screens.py only calls the first manuscript's functions.
 
 Contigs, per sample (target `csc_function_screens`, job scripts/csc/run_function.sh <sample>):
   csc_function_contig_select  the proteins the plant screens called (pyrodigal meta mode on set B, long >= 1,500 bp +
                               short 500-1,499 bp; plant_association_markers.public_genes), all >= 500 bp as one set
-                              (public_bat_function_set_b.select; the base pipeline reused the plant marker runs'
+                              (public_bat_function_set_b.select; the first manuscript reused the plant marker runs'
                               proteins in the same way), with the set B denominators.
   csc_function_contig_eggnog  eggNOG-mapper, DIAMOND mode, eggNOG 5.0.2, --sensmode / --block_size / --index_chunks of
                               config funcgen (public_bat_function_set_b_annotation, contig_function_annotation).
@@ -13,7 +13,7 @@ Contigs, per sample (target `csc_function_screens`, job scripts/csc/run_function
                               genes per Mb, depth-weighted by the contig's samtools mean depth, genes in analysis-set
                               bins), plant-association KEGG / CAZy functions per Mb, totals; and the 60 animals' per-sample
                               CAZy family / KEGG KO tables (contig_function_annotation.tables). Pfam domains stay in
-                              eggnog.annotations.tsv.gz (column PFAMs), as in the base pipeline.
+                              eggnog.annotations.tsv.gz (column PFAMs), as in the first manuscript.
   csc_function_bin_genes      funcgen_genes: pyrodigal single-genome mode per refined bin (table 4 / 11 rule of funcgen).
 Bins, once per job set after its GTDB-Tk job (target `csc_function_set`, run_function.sh --set <batch|ALL>), as funcgen
 ran them over all bins together:

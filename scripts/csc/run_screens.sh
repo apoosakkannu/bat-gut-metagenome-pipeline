@@ -15,7 +15,7 @@ dirname "$(dirname "$(command -v samtools)")" > "$RESULTS/conda_envs/samtools.pa
 dirname "$(dirname "$(command -v seqkit)")" > "$RESULTS/conda_envs/seqkit.path"
 SI=$RESULTS/si_contigs_200_499
 if [ $SHORT -eq 1 ]; then mkdir -p "$SI/conda_envs"; cp "$RESULTS"/conda_envs/*.path "$SI/conda_envs/"; fi
-# databases.yaml with databases_dir = DB_ROOT (the file of the base pipeline stays unchanged)
+# databases.yaml with databases_dir = DB_ROOT (the file of the first manuscript stays unchanged)
 sed "s|^databases_dir: .*|databases_dir: $DB_ROOT|" config/databases.yaml > "$RESULTS/run/databases.yaml"
 # PHI-base: the FASTA of setup_databases.sh (2026-11-23; rule virulence_phibase_subset reads it through config/csc/csc.yaml
 # virulence.phibase.fasta), recorded in the copy with its sha256 from RECORD.tsv; the table stays 2026-03-25.
@@ -48,7 +48,7 @@ paths:
 YAML
   TARGET=public_bat_short_contig_screens
 fi
-# reads_profile.hostfree_dirs must list KEEP_READS; the base pipeline's folders do not exist on CSC.
+# reads_profile.hostfree_dirs must list KEEP_READS; the first manuscript's folders do not exist on CSC.
 sed -i "s|^reads_profile:|reads_profile:\n  hostfree_dirs: [$KEEP_READS]|" "$RT"
 bash scripts/csc/write_versions.sh "screens:$S:${SLURM_JOB_ID:-local}" > /dev/null || true
 # Snakemake's memory budget = the job's memory (SLURM_MEM_PER_NODE, MB) minus 2 GB. The main screens job has 128 GiB

@@ -3,7 +3,7 @@ batches F 10, G 22, H 60, J 80), the batches, the required columns, diet groups,
 the earlier inventories (F-J: docs/csc/batches_DG_check/batches_DG_check.tsv). Prints every check and exits 1 on any failure.
   in the repository:  config/config.yaml public_bats.samples (the old 23), config/public_bats_all.yaml (batch A),
                       docs/bat_diet_selection.tsv (old 23 metadata), config/csc/csc.yaml (generated list)
-  optional:           --selected <selected.json> (Step 1 inventory of the 58, workstation WORKDIR/bats2-1203/)
+  optional:           --selected <selected.json> (Step 1 inventory of the 58, workstation .resi/work/bats2-1203/)
 Species labels: the recorded label maps to the sheet label by config/csc/species_spelling.tsv; the labels of species,
 ncbi_species and diet (and docs/csc/host_genomes.tsv species_in_study) must not differ only by case, spaces or one letter.
 usage: python3 -I scripts/csc/check_samples.py [--selected <selected.json>]
@@ -52,8 +52,8 @@ check(sorted(r["runs"] for r in rows if r["batch"] == "N") == sorted(nb), "batch
 blanks = {r["run_accession"] for r in fm if r["group"] == "control"}
 check(len(blanks) == 2 and not blanks & set(x for r in rows for x in r["runs"].split(",")),
       f"the 2 extraction blanks ({', '.join(sorted(blanks))}) are not in the sheet")
-check(all(r["source"] == ("base pipeline data (PRJNA1204523, Nathusius' bats)" if r["batch"] == "N" else r["source"])
-          and r["source"] for r in rows), "source filled; batch N = base pipeline data")
+check(all(r["source"] == ("first manuscript data (PRJNA1204523, Nathusius' bats)" if r["batch"] == "N" else r["source"])
+          and r["source"] for r in rows), "source filled; batch N = first manuscript data")
 check(all(int(r["local_disk_gb"]) >= 11 * float(r["sra_gb"]) + float(r["fastq_gz_gb"]) + 5 for r in rows),
       "local_disk_gb leaves the download's 10 x .sra temporary space (tmp_factor) next to the .sra")
 check(all(r[c] for r in rows for c in need), "required columns filled on every row")

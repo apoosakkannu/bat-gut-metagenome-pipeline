@@ -70,7 +70,7 @@ counts = {}
 for r in rows:
     r["cited_sources_new"] = new_cited(r["cited_sources"])
     paths = []
-    for p in PATH_RE.findall(r.get("source_table_and_column (pipeline)", "")):
+    for p in PATH_RE.findall(r.get("source_table_and_column (Resi)", "")):
         if p.startswith("results/manuscript_text_numbers/"):  # the derived table, its real source follows
             continue
         if p not in paths:

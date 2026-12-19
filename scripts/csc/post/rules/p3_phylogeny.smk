@@ -1,4 +1,4 @@
-"""Patch 3: bin phylogeny after GTDB-Tk on a CSC set (the base pipeline's bin_phylogeny rules).
+"""Patch 3: bin phylogeny after GTDB-Tk on a CSC set (the first manuscript's bin_phylogeny rules).
 docs/csc/post/p3_phylogeny.md. Needs patch 1 (bin_domain_check, funcgen tables, bin_function_table).
 
   post_bin_phylogeny_join   the GTDB-Tk bac120 alignments and summaries of the set's GTDB-Tk job sets (ALL and
@@ -7,8 +7,8 @@ docs/csc/post/p3_phylogeny.md. Needs patch 1 (bin_domain_check, funcgen tables, 
   analysis set = high + medium quality, CheckM2 completeness >= bin_phylogeny.min_completeness), skani 95 % ANI
   dereplication, MSA extraction with the nearest GTDB references and the Thermotogota outgroup, FastTree, rooting,
   annotation, figure, collapsed circular figure; IQ-TREE as its own target (post_bin_phylogeny_iqtree).
-Not ported: bin_phylogeny_host_structure (base-pipeline sample metadata: hunted status, sex, age of the mallards).
-Tools: Tykky environments from the base pipeline's locks (envs/csc/{skani,fasttree,iqtree,treeplot,ggtree}.yaml,
+Not ported: bin_phylogeny_host_structure (first-manuscript sample metadata: hunted status, sex, age of the mallards).
+Tools: Tykky environments from the first manuscript's locks (envs/csc/{skani,fasttree,iqtree,treeplot,ggtree}.yaml,
 scripts/csc/post/bin/ wrappers through hostexec). Targets: post_bin_phylogeny, post_bin_phylogeny_iqtree.
 """
 BPH = config["bin_phylogeny"]

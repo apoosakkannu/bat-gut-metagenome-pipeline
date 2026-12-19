@@ -1,16 +1,16 @@
-"""Views of the finished CSC results in the layout the base pipeline's set-level scripts read
-(results/public_bats_csc/post/<set>/ plays the part of the base pipeline's results/ folder). Nothing is
+"""Views of the finished CSC results in the layout the first manuscript's set-level scripts read
+(results/public_bats_csc/post/<set>/ plays the part of the first manuscript's results/ folder). Nothing is
 recomputed here: tables are split by host group, folders are linked, GTDB-Tk tables of two job sets are concatenated.
 
   context <post.json> <out dir>
-      sheet.tsv (run_accession, sample_id, group, host, batch, diet, species, csc_batch, study: the base pipeline's
+      sheet.tsv (run_accession, sample_id, group, host, batch, diet, species, csc_batch, study: the first manuscript's
       sample-sheet columns, host group = post.group_column of the CSC sheet), context.json (groups in post.group_order,
       their labels, the set's samples) and samples_left_out.tsv (set samples whose screens are not finished).
   split <out dir> <kind: reads|contigs> <set table dir>
       the set's table(s) split by host group into <out dir>/stage3b_reads_<group>/ (hits_card_internal.tsv,
       samples.tsv) or <out dir>/stage3c_assembly_<group>/ (hits_card_internal.tsv + a `runs` link to the per-run
-      Stage 3c folder), the base pipeline's per-host-set layout. Rows of `control` samples go into every group's
-      table, as the two blanks did in the base pipeline (the CSC sheet has none).
+      Stage 3c folder), the first manuscript's per-host-set layout. Rows of `control` samples go into every group's
+      table, as the two blanks did in the first manuscript (the CSC sheet has none).
   bins <out dir> <analysis runs dir> <gtdbtk out dirs, comma-separated>
       <out dir>/stage3m_binning/analysis/runs/<s> links for the set's samples only (the scripts glob runs/*), and
       <out dir>/funcgen/gtdbtk/out/: GTDB-Tk's summary and marker tables of every listed out folder (ALL and

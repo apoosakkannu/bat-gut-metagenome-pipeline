@@ -22,7 +22,7 @@ from collections import Counter, defaultdict
 fg_bins, binw, asm, gtdb_dir, eggnog, settings_json, out = sys.argv[1:8]
 S = json.loads(settings_json)
 EUK_MIN = float(S["eukaryotic_contig_share_min"])
-# CSC: a bin is flagged only when its eggNOG eukaryotic gene share also reaches this (0 = off, the base pipeline rule)
+# CSC: a bin is flagged only when its eggNOG eukaryotic gene share also reaches this (0 = off, the first manuscript rule)
 EGG_MIN = float(S.get("eukaryotic_gene_share_min", 0.0))
 MITO = re.compile(S["mitochondrial_genes"], re.I)
 PLASTID = re.compile(S["plastid_genes"], re.I)

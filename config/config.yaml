@@ -49,7 +49,7 @@ download:
     # Override the detected machine name; keep null outside a test.
     machine: null
     machines:
-      # pipeline container: one shared overlay volume, reads staged elsewhere.
+      # Resi container: one shared overlay volume, reads staged elsewhere.
       anbu-dev:
         min_free_tb: 0.1
   # Maximum number of runs downloaded at the same time.
@@ -166,8 +166,8 @@ sample_path:
 reads_profile:
   # Local host-free reads, <dir>/<run>/<run>_hostfree_{1,2}.fastq.gz (+ optional md5.txt), searched in order.
   hostfree_dirs:
-    - WORKDIR/birds-bat-s3b-1117/hostfree
-    - WORKDIR/birds-bat-s3c-1117/hostfree
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/hostfree
+    - /home/resi/workspace/.resi/work/birds-bat-s3c-1117/hostfree
   # S3 copies, searched in order for runs with no local copy; fetched reads are removed after use.
   hostfree_s3:
     - s3://virulence-primer-637423251064-eu-north-1/scratch/birds-bat-s3b-1117/hostfree
@@ -175,11 +175,11 @@ reads_profile:
     - s3://virulence-primer-637423251064-eu-north-1/scratch/birds-bat-local/hostfree
   # Stage 2b per-run outputs holding cells.tsv (ko30 cell counts), searched in order.
   stage2_runs_dirs:
-    - WORKDIR/birds-bat-s3b-1117/stage2_runs
-    - WORKDIR/birds-bat-s3c-1117/stage2_runs
-    - WORKDIR/birds-bat-s3d-1118/stage2_runs
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/stage2_runs
+    - /home/resi/workspace/.resi/work/birds-bat-s3c-1117/stage2_runs
+    - /home/resi/workspace/.resi/work/birds-bat-s3d-1118/stage2_runs
   # Kraken2 Standard-16 index (databases.yaml taxonomy.kraken2_index), with its Bracken k-mer distributions.
-  kraken2_db: WORKDIR/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index
+  kraken2_db: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index
   # Tables use the main confidence; the summary confidence only adds the *_conf0 shares to summary.tsv.
   confidence: {main: 0.1, summary: 0.0}
   memory_mapping: false
@@ -194,7 +194,7 @@ reads_profile:
     wood_pigeon: [wood_pigeon]
     nathusius_bat: [nathusius_bat]
   # Contig-based clade shares for the reads vs contigs comparison (mallard; ad-hoc layer table), or empty for none.
-  contig_clade_shares: WORKDIR/birds-bat-layer-1118/out/kraken2_clade_shares.tsv
+  contig_clade_shares: /home/resi/workspace/.resi/work/birds-bat-layer-1118/out/kraken2_clade_shares.tsv
 
 # Stage 3g: MetaBAT2-only binning of every Stage 3c assembly with CheckM2, Kraken2 bin taxonomy and ANIb to the nearest
 # NCBI reference (settings of the ad-hoc 10-mallard Stage 3g run; contigs, Kraken2 calls and CheckM2 database as Stage 3m).
@@ -209,7 +209,7 @@ metabat2_bins:
   # Same species: ANIb >= ani over >= aligned_fraction of the 1,020 bp fragments.
   same_species: {ani: 95, aligned_fraction: 0.3}
   # Reference genomes the ad-hoc Stage 3g runs downloaded (<taxid>.fna + refs.tsv); reused, others fetched from NCBI.
-  refs_cache: WORKDIR/birds-bat-bins-1118/refs
+  refs_cache: /home/resi/workspace/.resi/work/birds-bat-bins-1118/refs
   # Table sets: name -> sample-sheet batches (sample runs only, no controls).
   table_sets:
     mallard: [mallard]
@@ -220,7 +220,7 @@ metabat2_bins:
 # Stage 3m: metaWRAP consensus binning of the Stage 3c assemblies (settings of the Stage 3l pilot).
 binning:
   # Stage 3c per-run outputs: <dir>/<run>/megahit/asm/<run>.contigs.fa, map/<run>.bam, kraken2/.
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   # Sample-sheet batches to bin, and the output tag of the combined tables.
   batches: [mallard, blackbird, wood_pigeon, nathusius_bat]
   tag: all
@@ -236,8 +236,8 @@ binning:
   threads: 8
   # metaWRAP refinement peak was 13.9 GB PSS in the pilot.
   refinement_mem_mb: 16000
-  checkm1_data: WORKDIR/birds-bat-binpilot-1119/db/checkm1
-  checkm2_db: WORKDIR/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd
+  checkm1_data: /home/resi/workspace/.resi/work/birds-bat-binpilot-1119/db/checkm1
+  checkm2_db: /home/resi/workspace/.resi/work/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd
   # Quality classes from CheckM2.
   quality:
     high: {completeness: 70, contamination: 10}
@@ -251,7 +251,7 @@ binning:
 # labels on the contigs, Stage 3m binning. No host removal. Target: `public_bats`.
 public_bats:
   # Downloaded, converted and quality-filtered reads (all deleted once the sample is assembled and mapped).
-  work_dir: WORKDIR/public-bats-1120/work
+  work_dir: /home/resi/workspace/.resi/work/public-bats-1120/work
   # Refuse to start a download below this much free disk at work_dir, and convert only with
   # tmp_factor x the .sra size free in the fasterq-dump temporary folder (its temporary files are about the size of the
   # uncompressed FASTQ, 6-9 x the .sra; the FASTQ itself is compressed on the fly).
@@ -334,7 +334,7 @@ assembly:
     card: card/blast/card_homolog
     amrfinderplus: amrfinderplus/blast/amrfinderplus_cds
     megares3: megares/blast/megares_v3.00
-    megares4: WORKDIR/birds-bat-s3c-1117/db/megares4/megares_v4.00
+    megares4: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/db/megares4/megares_v4.00
     resfinderfg: resfinderfg/blast/resfinderfg
     abricate_ncbi: abricate/ncbi/sequences
     abricate_argannot: abricate/argannot/sequences
@@ -344,7 +344,7 @@ assembly:
   amrfinderplus_db: amrfinderplus/latest
   rgi_local_db: card/rgi
   # geNomad database v1.7 (the version geNomad 1.8.x expects).
-  genomad_db: WORKDIR/birds-bat-s3c-1117/db/genomad_db
+  genomad_db: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/db/genomad_db
   table_sets:
     wood_pigeon: [wood_pigeon]
     nathusius_bat: [nathusius_bat]
@@ -359,13 +359,13 @@ seeds:
 plant_pathogen:
   # Stage 3f (virulence screen) and Stage 3c (assembly, gene calls, contig
   # Kraken2) working directories. Outside the repository.
-  stage3f_dir: WORKDIR/birds-bat-s3f-vf-1119
-  stage3c_dir: WORKDIR/birds-bat-s3c-1117
+  stage3f_dir: /home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119
+  stage3c_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117
   # MetaBAT2 bin folders (<run>_bin.<n>.fa). Mallard only so far, so the bin
   # clause of condition (c) can fire for those runs alone.
   bin_dirs:
-  - WORKDIR/birds-bat-bins-1118/allbins
-  - WORKDIR/birds-bat-bins4-1118/allbins
+  - /home/resi/workspace/.resi/work/birds-bat-bins-1118/allbins
+  - /home/resi/workspace/.resi/work/birds-bat-bins4-1118/allbins
   metadata: metadata/prjna1204523_biosample_metadata.tsv
   blanks: [SRR31860989, SRR31860990]
   phibase:
@@ -384,7 +384,7 @@ plant_pathogen:
   # The one proteome already in the container, not downloaded.
   local_proteome:
     label: ecoli_K12_MG1655
-    path: WORKDIR/birds-bat-s3a-1117/tests/k12_proteins.faa
+    path: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/tests/k12_proteins.faa
   thresholds:
     # A Stage 3f hit counts as strong at or above this identity.
     min_identity: 80.0
@@ -406,16 +406,16 @@ erwiniaceae:
   # Rows of that table to take; the call has only this one species.
   pathogen_species: Erwinia amylovora
   # Stage 3c assemblies and gene calls, Stage 3f PHI-base blastp hits.
-  stage3c_dir: WORKDIR/birds-bat-s3c-1117
-  stage3f_dir: WORKDIR/birds-bat-s3f-vf-1119
+  stage3c_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117
+  stage3f_dir: /home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119
   # Bin folders, in either layout: Stage 3m metaWRAP (<run>/refined_bins/*.fa)
   # or flat MetaBAT2 (<run>_bin.<n>.fa). Missing folders are skipped, so this
   # stage runs before Stage 3m reaches the bat samples and gains the bin
   # columns on the next run once it has.
   bin_dirs:
-  - WORKDIR/birds-bat-s3b-1117/repo/results/stage3m_binning/analysis/runs
-  - WORKDIR/birds-bat-bins-1118/allbins
-  - WORKDIR/birds-bat-bins4-1118/allbins
+  - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3m_binning/analysis/runs
+  - /home/resi/workspace/.resi/work/birds-bat-bins-1118/allbins
+  - /home/resi/workspace/.resi/work/birds-bat-bins4-1118/allbins
   # Entries of erwiniaceae_references in config/databases.yaml.
   references:
   - erwinia_amylovora_CFBP1430
@@ -496,12 +496,12 @@ erwiniaceae:
 # checksum in config/databases.yaml and config/lonsdalea_refseq_assemblies.tsv.
 frugivore_bins:
   # Stage 3m/3d/3f outputs and the host-free reads of the Stage 3b/3m checkout.
-  bins_table: WORKDIR/birds-bat-s3b-1117/repo/results/stage3m_binning/all/bins.tsv
-  bin_dir: WORKDIR/birds-bat-s3b-1117/repo/results/stage3m_binning/runs
-  samples_table: WORKDIR/birds-bat-s3b-1117/repo/resources/samples.tsv
-  reads_profile_dir: WORKDIR/birds-bat-s3b-1117/repo/results/stage3d_reads_profile/runs
-  stage3f_dir: WORKDIR/birds-bat-s3b-1117/repo/results/stage3f_virulence
-  hostfree_dir: WORKDIR/birds-bat-s3b-1117/hostfree
+  bins_table: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3m_binning/all/bins.tsv
+  bin_dir: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3m_binning/runs
+  samples_table: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/resources/samples.tsv
+  reads_profile_dir: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3d_reads_profile/runs
+  stage3f_dir: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/results/stage3f_virulence
+  hostfree_dir: /home/resi/workspace/.resi/work/birds-bat-s3b-1117/hostfree
   # CheckM2 quality classes a bin must have to be used. High or medium only.
   bin_qualities: [high, medium]
   # Kraken2 majority genus of the bins the ANI table is about.
@@ -628,7 +628,7 @@ bat_panel_origin:
   # At or above both, a call is indistinguishable from the named allele of the database.
   full_identity: 98.0
   full_coverage: 95.0
-  ncbi_email: your.email@example.org
+  ncbi_email: resi@resistomap.com
 
 # Stage 3f host lens: the PHI-base contig hits labelled by the host of their reference gene's source organism.
 virulence_lens:
@@ -693,8 +693,8 @@ virulence_lens:
 # Functional genomics of the Stage 3m bins (target `funcgen`). Databases live outside the repository
 # (config/databases.yaml, entries eggnog and gtdbtk).
 funcgen:
-  eggnog_data_dir: WORKDIR/birds-bat-funcgen-1121/db/eggnog
-  gtdbtk_data_dir: WORKDIR/birds-bat-funcgen-1121/db/gtdbtk/release220
+  eggnog_data_dir: /home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db/eggnog
+  gtdbtk_data_dir: /home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db/gtdbtk/release220
   # Gene calling: table 4 when its coding density beats table 11 by more than this while table 11 codes below
   # the second value (the GTDB-Tk rule).
   table4_min_density_gain: 0.05
@@ -708,7 +708,7 @@ funcgen:
   gtdbtk_threads: 24
   gtdbtk_pplacer_cpus: 1
   gtdbtk_mem_mb: 80000
-  # Extra classify_wf options (funcgen_gtdbtk, public_bats_gtdbtk, CSC csc_gtdbtk_set). Base pipeline, GTDB-Tk 2.4.1:
+  # Extra classify_wf options (funcgen_gtdbtk, public_bats_gtdbtk, CSC csc_gtdbtk_set). First manuscript, GTDB-Tk 2.4.1:
   # --skip_ani_screen. CSC (GTDB-Tk 2.7.2, which has no --skip_ani_screen): --place_species, config/csc/csc.yaml.
   gtdbtk_classify_options: --skip_ani_screen
   # Parallel kegg-pathways-completeness processes (~6 s per bin each).
@@ -931,7 +931,7 @@ plant_taxa_screen:
   taxa: "config/plant_pathogen_taxa.tsv"
   # Checksummed local copies of the reference genomes; any file missing here is fetched from NCBI. Either way the
   # md5 in the taxa table is checked.
-  ref_cache: "WORKDIR/plantpath-taxa-1120/refs"
+  ref_cache: "/home/resi/workspace/.resi/work/plantpath-taxa-1120/refs"
   # Bins: Stage 3m bins.tsv column naming the analysis set; when the table has no such column, CheckM2
   # completeness >= min_completeness and contamination <= max_contamination.
   analysis_set_column: in_analysis_set
@@ -969,14 +969,14 @@ pananatis_contigs:
 # the Pantoea ananatis PA13 reference, as breadth and mean depth over the genome, every annotated gene and the
 # named clusters. The reference is the pinned `erwiniaceae_references` entry in config/databases.yaml.
 pananatis_mapping:
-  work_dir: WORKDIR/pan13-1121/work
+  work_dir: /home/resi/workspace/.resi/work/pan13-1121/work
   reference: pantoea_ananatis_PA13
   runs:
   - {run: SRR31861002, sample_id: 13_1_shotgun, host: Nathusius bat}
   hostfree_dirs:
-  - WORKDIR/birds-bat-s3b-wpbat-1118/hostfree
-  - WORKDIR/birds-bat-s3b-1117/hostfree
-  - WORKDIR/birds-bat-s3b-bb-1118/hostfree
+  - /home/resi/workspace/.resi/work/birds-bat-s3b-wpbat-1118/hostfree
+  - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/hostfree
+  - /home/resi/workspace/.resi/work/birds-bat-s3b-bb-1118/hostfree
   bowtie2_args: "--end-to-end --very-sensitive"
   # Primary alignments only (the rule drops secondary and supplementary); this is the MAPQ floor for depth.
   mapq: 10
@@ -1182,35 +1182,35 @@ bin_phylogeny:
 # against a RefSeq Campylobacter reference set, and their 16S genes are searched against SILVA. Only bins of
 # `analysis_qualities` take part in ANI and reach the tables. Target: `campylobacter_lineages`.
 campylobacter:
-  work_dir: WORKDIR/birds-bat-campylin-1118
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-campylin-1118
   # <run> <sample_id> <host>, the runs with a Campylobacter contig set.
-  runs_tsv: WORKDIR/birds-bat-campylin-1118/runs.tsv
+  runs_tsv: /home/resi/workspace/.resi/work/birds-bat-campylin-1118/runs.tsv
   # Stage 3c per-run outputs: <dir>/<run>/kraken2/{report.txt,contigs.tsv.gz}, megahit/asm/<run>.contigs.fa, map/<run>.bam
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   # Existing per-run contig depth files (jgi_summarize_bam_contig_depths), searched in order; a run with none
   # gets its depth computed from the Stage 3c BAM.
   depth_dirs:
-    - WORKDIR/birds-bat-bins-1118/depth
-    - WORKDIR/birds-bat-bins4-1118/depth
+    - /home/resi/workspace/.resi/work/birds-bat-bins-1118/depth
+    - /home/resi/workspace/.resi/work/birds-bat-bins4-1118/depth
   # Runs whose bins and depth come from the earlier Stage 3h-pilot binning run instead of being re-binned.
   reused_bins:
     SRR31861000:
-      bins: WORKDIR/birds-bat-campy-1118/bin/41_Saintes
-      depth: WORKDIR/birds-bat-campy-1118/bin/SRR31861000.depth.txt
+      bins: /home/resi/workspace/.resi/work/birds-bat-campy-1118/bin/41_Saintes
+      depth: /home/resi/workspace/.resi/work/birds-bat-campy-1118/bin/SRR31861000.depth.txt
   # Stage 3c assembly tables holding the ko30 cell equivalents.
   assembly_stats:
     - results/stage3c_assembly/assembly_stats.tsv
     - results/stage3c_assembly_blackbird/assembly_stats.tsv
   # Kraken2 clade shares per run (the Campylobacter row is used).
   clade_shares:
-    - WORKDIR/birds-bat-layer-1118/out/kraken2_clade_shares.tsv
-    - WORKDIR/birds-bat-bbtables-1118/out/kraken2_clade_shares.tsv
+    - /home/resi/workspace/.resi/work/birds-bat-layer-1118/out/kraken2_clade_shares.tsv
+    - /home/resi/workspace/.resi/work/birds-bat-bbtables-1118/out/kraken2_clade_shares.tsv
   genus_taxid: 194
   # NCBI "unclassified Campylobacter": every RefSeq assembly of this node joins the reference set.
   unclassified_taxid: 2593542
   min_contig: 1500
   metabat2_seed: 1
-  checkm2_db: WORKDIR/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd
+  checkm2_db: /home/resi/workspace/.resi/work/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd
   # CheckM2 quality classes and the classes every Stage 3h table and ANI comparison uses.
   quality:
     high: {completeness: 70, contamination: 10}
@@ -1223,7 +1223,7 @@ campylobacter:
   anib_fragment: 1020
   ani_timeout_s: 600
   # SILVA SSU Ref NR99, searched with blastn after U -> T.
-  silva_fasta: WORKDIR/birds-bat-campylin-1118/silva/SILVA_138.1_SSURef_NR99_tax_silva.fasta.gz
+  silva_fasta: /home/resi/workspace/.resi/work/birds-bat-campylin-1118/silva/SILVA_138.1_SSURef_NR99_tax_silva.fasta.gz
   silva_max_target_seqs: 100
   barrnap_kingdom: bac
   threads: 2
@@ -1234,15 +1234,15 @@ campylobacter:
 # reads of the blackbirds, mallards and the two blanks against each reference separately.
 # Target: `campylobacter_mapping`.
 campylobacter_mapping:
-  work_dir: WORKDIR/birds-bat-campymap2-1119
-  runs_tsv: WORKDIR/birds-bat-campymap2-1119/runs.tsv
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-campymap2-1119
+  runs_tsv: /home/resi/workspace/.resi/work/birds-bat-campymap2-1119/runs.tsv
   hostfree_dirs:
-    - WORKDIR/birds-bat-s3b-1117/hostfree
-    - WORKDIR/birds-bat-s3b-bb-1118/hostfree
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/hostfree
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-bb-1118/hostfree
   # Stage 2b per-run cells.tsv (ko30 cell equivalents), searched in order; {run} is the run accession.
   cells:
-    - WORKDIR/birds-bat-s3b-1117/stage2_runs/{run}/cells.tsv
-    - WORKDIR/birds-bat-s3b-bb-1118/stage2_runs/{run}/cells.tsv
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-1117/stage2_runs/{run}/cells.tsv
+    - /home/resi/workspace/.resi/work/birds-bat-s3b-bb-1118/stage2_runs/{run}/cells.tsv
   references:
     - {reference: cjejuni_NCTC11168, accession: GCF_000009085.1, organism: "Campylobacter jejuni subsp. jejuni NCTC 11168"}
     - {reference: cnovaezeelandiae_W441b, accession: GCF_018968685.1, organism: "Campylobacter novaezeelandiae W441b"}
@@ -1280,7 +1280,7 @@ campylobacter_mapping:
     - {target: blaOXA-61, contig: blaOXA61__blaOXA-61_1_AY587956, note: "AY587956, ResFinder"}
   # AMRFinderPlus on the Stage 3h analysis-set bins.
   amrfinder_organism: Campylobacter
-  amrfinder_db: WORKDIR/birds-bat-s3a-1117/db/amrfinderplus/latest
+  amrfinder_db: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db/amrfinderplus/latest
   threads: 2
   nice: 19
 
@@ -1290,10 +1290,10 @@ campylobacter_mapping:
 host_disease:
   out: docs/host_disease_bacteria_existing.tsv
   samples: resources/samples.tsv
-  reads_report: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
-  bracken_species: WORKDIR/birds-bat-s3d-1118/out/{run}/bracken_c01_S.tsv
-  contig_report: WORKDIR/birds-bat-s3c-1117/out/{run}/kraken2/report.txt
-  contig_labels: WORKDIR/birds-bat-s3c-1117/out/{run}/kraken2/contigs.tsv.gz
+  reads_report: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+  bracken_species: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/bracken_c01_S.tsv
+  contig_report: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out/{run}/kraken2/report.txt
+  contig_labels: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out/{run}/kraken2/contigs.tsv.gz
   # The binning analysis set: high- and medium-quality bins only.
   bins: results/stage3m_binning/analysis/all/bins.tsv
   campylobacter_bins: results/stage3h_campylobacter_lineages/campylobacter_bins.tsv
@@ -1302,10 +1302,10 @@ host_disease:
   vibrio_samples: results/stage3n_vibrio_aeromonas_all_samples/table_vibrio_aeromonas_62_samples.tsv
   plant_screen: docs/plant_taxa_bin_screen.tsv
   vf_databases: [vfdb, victors, ecoli_vf]
-  vf_contig_hits: WORKDIR/birds-bat-s3f-vf-1119/out/{run}/blastn_{db}/hits.tsv.gz
-  vf_read_hits: WORKDIR/birds-bat-s3f-vf-1119/out/{run}/kma_{db}/{run}.kma_{db}.res
+  vf_contig_hits: /home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/out/{run}/blastn_{db}/hits.tsv.gz
+  vf_read_hits: /home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/out/{run}/kma_{db}/{run}.kma_{db}.res
   phibase_meta: results/stage3f_virulence/phibase/phibase_protein_meta.tsv
-  phibase_hits: WORKDIR/birds-bat-s3f-vf-1119/out/{run}/phibase_genes/hits.tsv.gz
+  phibase_hits: /home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/out/{run}/phibase_genes/hits.tsv.gz
   # Thresholds the virulence tables already use.
   vf_min_identity: 90
   vf_min_ref_coverage: 0.80
@@ -1358,8 +1358,8 @@ supplement:
     profile_sources:
       - kraken2: results/stage3d_reads_profile/runs/{run}/kraken2_main.report
         bracken: results/stage3d_reads_profile/runs/{run}/bracken_main_{level}.tsv
-      - kraken2: WORKDIR/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
-        bracken: WORKDIR/birds-bat-s3d-1118/out/{run}/bracken_c01_{level}.tsv
+      - kraken2: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/kraken2_c01.report
+        bracken: /home/resi/workspace/.resi/work/birds-bat-s3d-1118/out/{run}/bracken_c01_{level}.tsv
     # Stage 3d top-25 tables: every non-forced row must match S3a (share and blank flag).
     profile_check_tables:
       - results/stage3d_kraken2_reads/top25_genus_species.tsv
@@ -1587,36 +1587,36 @@ supplement_s12:
   databases:
     - name: "Host genome: Blackbird (Turdus merula)"
       record: host_genomes.blackbird
-      md5_files: [WORKDIR/birds-bat-local/data/reference/downloads/blackbird/genome.fna.gz]
-      verify: {"WORKDIR/birds-bat-local/data/reference/downloads/blackbird/genome.fna.gz": 7cc82c754b86e47a8dfd31f10d0961d8}
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/blackbird/genome.fna.gz]
+      verify: {"/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/blackbird/genome.fna.gz": 7cc82c754b86e47a8dfd31f10d0961d8}
       verify_label: NCBI md5checksums.txt (results/reference/downloads/blackbird.tsv of the Stage 2a run)
       rules: [fetch_host_genome, prepare_host_genome, align_resfinder_to_host, align_markers_to_host, mask_host_genome,
               combine_host_reference, bowtie2_build_host, test_host_index, host_removal]
     - name: "Host genome: Mallard (Anas platyrhynchos)"
       record: host_genomes.mallard
-      md5_files: [WORKDIR/birds-bat-local/data/reference/downloads/mallard/genome.fna.gz]
-      verify: {"WORKDIR/birds-bat-local/data/reference/downloads/mallard/genome.fna.gz": 2bd3e8b5f79513bd8daa1ee6a1ca3d3b}
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/mallard/genome.fna.gz]
+      verify: {"/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/mallard/genome.fna.gz": 2bd3e8b5f79513bd8daa1ee6a1ca3d3b}
       verify_label: NCBI md5checksums.txt (results/reference/downloads/mallard.tsv of the Stage 2a run)
       rules: [fetch_host_genome, prepare_host_genome, align_resfinder_to_host, align_markers_to_host, mask_host_genome,
               combine_host_reference, bowtie2_build_host, test_host_index, host_removal]
     - name: "Host genome: Wood pigeon (Columba palumbus)"
       record: host_genomes.wood_pigeon
-      md5_files: [WORKDIR/birds-bat-local/data/reference/downloads/wood_pigeon/genome.fna.gz]
-      verify: {"WORKDIR/birds-bat-local/data/reference/downloads/wood_pigeon/genome.fna.gz": 252ba39e1dbbac71d27497833d2efdd3}
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/wood_pigeon/genome.fna.gz]
+      verify: {"/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/wood_pigeon/genome.fna.gz": 252ba39e1dbbac71d27497833d2efdd3}
       verify_label: NCBI md5checksums.txt (results/reference/downloads/wood_pigeon.tsv of the Stage 2a run)
       rules: [fetch_host_genome, prepare_host_genome, align_resfinder_to_host, align_markers_to_host, mask_host_genome,
               combine_host_reference, bowtie2_build_host, test_host_index, host_removal]
     - name: "Host genome: Nathusius' bat (Pipistrellus nathusii)"
       record: host_genomes.nathusius_bat
-      md5_files: [WORKDIR/birds-bat-local/data/reference/downloads/nathusius_bat/genome.fna.gz, WORKDIR/birds-bat-local/data/reference/downloads/nathusius_bat/mitochondrion.fa]
-      verify: {"WORKDIR/birds-bat-local/data/reference/downloads/nathusius_bat/genome.fna.gz": b592c0c259b5adfa96a614b4f6999d89}
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/nathusius_bat/genome.fna.gz, /home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/nathusius_bat/mitochondrion.fa]
+      verify: {"/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/nathusius_bat/genome.fna.gz": b592c0c259b5adfa96a614b4f6999d89}
       verify_label: NCBI md5checksums.txt (results/reference/downloads/nathusius_bat.tsv of the Stage 2a run)
       rules: [fetch_host_genome, prepare_host_genome, align_resfinder_to_host, align_markers_to_host, mask_host_genome,
               combine_host_reference, bowtie2_build_host, test_host_index, host_removal]
     - name: "Host genome: Human (Homo sapiens)"
       record: host_genomes.human
-      md5_files: [WORKDIR/birds-bat-local/data/reference/downloads/human/genome.fna.gz, WORKDIR/birds-bat-local/data/reference/downloads/human/mitochondrion.fa]
-      verify: {"WORKDIR/birds-bat-local/data/reference/downloads/human/genome.fna.gz": 9e6bf6b586bc8954208d1cc1d5f2fc99}
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/human/genome.fna.gz, /home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/human/mitochondrion.fa]
+      verify: {"/home/resi/workspace/.resi/work/birds-bat-local/data/reference/downloads/human/genome.fna.gz": 9e6bf6b586bc8954208d1cc1d5f2fc99}
       verify_label: NCBI md5checksums.txt (results/reference/downloads/human.tsv of the Stage 2a run)
       rules: [fetch_host_genome, prepare_host_genome, align_resfinder_to_host, align_markers_to_host, mask_host_genome,
               combine_host_reference, bowtie2_build_host, test_host_index, host_removal]
@@ -1682,8 +1682,8 @@ supplement_s12:
         (run outside the workflow).
     - name: ARGs-OAP ko30 cell-count markers
       record: cell_count_markers
-      md5_files: [WORKDIR/birds-bat-local/data/reference/contamination/ko30.faa,
-                  WORKDIR/birds-bat-local/data/reference/contamination/ko30_structure.txt]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-local/data/reference/contamination/ko30.faa,
+                  /home/resi/workspace/.resi/work/birds-bat-local/data/reference/contamination/ko30_structure.txt]
       rules: [fetch_marker_genes, align_markers_to_host, fetch_ko30_structure, diamond_db_ko30, diamond_ko30, cell_count]
     - name: Kraken2 Standard-16 index
       record: taxonomy.kraken2_index
@@ -1705,8 +1705,8 @@ supplement_s12:
     - name: PHI-base
       record: erwiniaceae_references.phibase
       md5_files: ["{db}/phibase/phi-base_v4-19_2026-03-01.fas", "{db}/phibase/phi-base_v4-19_2026-03-25.csv"]
-      verify_same: ["WORKDIR/birds-bat-s3f-vf-1119/db/phibase/phi-base_v4-19_2026-03-01.fas",
-                    "WORKDIR/birds-bat-s3f-vf-1119/db/phibase/phi-base_v4-19_2026-03-25.csv"]
+      verify_same: ["/home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/db/phibase/phi-base_v4-19_2026-03-01.fas",
+                    "/home/resi/workspace/.resi/work/birds-bat-s3f-vf-1119/db/phibase/phi-base_v4-19_2026-03-25.csv"]
       rules: [virulence_phibase_subset, virulence_phibase_reads, virulence_phibase_genes, virulence_tables,
               virulence_lens_gutrel_homologs, virulence_lens_tables, level_comparison_tables, plant_pathogen_proteins,
               plant_pathogen_highconf, erwiniaceae_shared_gene_set, host_disease_bacteria, frugivore_lonsdalea_bin]
@@ -1724,7 +1724,7 @@ supplement_s12:
                   data/plant_pathogen/proteomes/klebsiella_HS11286.faa.gz,
                   data/plant_pathogen/proteomes/enterobacter_ATCC13047.faa.gz,
                   data/plant_pathogen/proteomes/citrobacter_ICC168.faa.gz,
-                  WORKDIR/birds-bat-s3a-1117/tests/k12_proteins.faa]
+                  /home/resi/workspace/.resi/work/birds-bat-s3a-1117/tests/k12_proteins.faa]
       rules: [fetch_gut_relative_proteome, gut_relative_db, plant_gutrel_homologs, virulence_lens_gutrel_homologs]
       note: Five RefSeq protein files plus the Prodigal proteins of E. coli K-12 MG1655 from the Stage 3a container.
     - name: Erwiniaceae RefSeq reference genomes
@@ -1748,7 +1748,7 @@ supplement_s12:
       release_date: ''
       retrieved: '2026-11-20'
       source: https://ftp.ncbi.nlm.nih.gov/genomes/all/ (NCBI RefSeq)
-      md5_files: [WORKDIR/bat-lonsdalea-1120/refs]
+      md5_files: [/home/resi/workspace/.resi/work/bat-lonsdalea-1120/refs]
       md5_glob: "*.fna.gz"
       verify_table: {table: config/lonsdalea_refseq_assemblies.tsv, file_column: genomic_file, md5_column: md5,
                      match: accession}
@@ -1758,14 +1758,14 @@ supplement_s12:
       release_date: ''
       retrieved: '2026-11-18'
       source: https://api.ncbi.nlm.nih.gov/datasets/v2 (NCBI RefSeq)
-      md5_files: [WORKDIR/birds-bat-campylin-1118/refs/genomes]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-campylin-1118/refs/genomes]
       rules: [campylobacter_reference_genomes, campylobacter_fastani, campylobacter_anib, campylobacter_lineage_tables]
     - name: Plant taxa reference genomes
       version: RefSeq reference genomes of config/plant_pathogen_taxa.tsv
       release_date: ''
       retrieved: '2026-11-20'
       source: https://ftp.ncbi.nlm.nih.gov/genomes/all/ (NCBI RefSeq)
-      md5_files: [WORKDIR/plantpath-taxa-1120/refs]
+      md5_files: [/home/resi/workspace/.resi/work/plantpath-taxa-1120/refs]
       md5_glob: "*_genomic.fna.gz"
       verify_table: {table: config/plant_pathogen_taxa.tsv, file_column: genomic_file, md5_column: md5}
       rules: [plant_taxa_screen_refs, plant_taxa_screen_skani, plant_taxa_screen_anib, plant_taxa_contigs_refs,
@@ -1775,21 +1775,21 @@ supplement_s12:
       release_date: ''
       retrieved: '2026-11-18'
       source: SILVA (arb-silva.de), file SILVA_138.1_SSURef_NR99_tax_silva.fasta.gz; download URL not recorded
-      md5_files: [WORKDIR/birds-bat-campylin-1118/silva/SILVA_138.1_SSURef_NR99_tax_silva.fasta.gz]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-campylin-1118/silva/SILVA_138.1_SSURef_NR99_tax_silva.fasta.gz]
       rules: [campylobacter_silva_db, campylobacter_silva_hits]
     - name: CheckM2 database
       version: uniref100.KO.1.dmnd (Zenodo record 5571251, checkm2_database.tar.gz)
       release_date: '2021-03-23 (file date in the archive)'
       retrieved: '2026-11-18'
       source: https://zenodo.org/api/records/5571251/files/checkm2_database.tar.gz/content
-      md5_files: [WORKDIR/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-campy-1118/db/CheckM2_database/uniref100.KO.1.dmnd]
       rules: [binning_checkm2, campylobacter_checkm2, public_bats_binning_checkm2]
     - name: CheckM 1 reference data
       version: checkm_data_2015_01_16
       release_date: '2015-01-16'
       retrieved: '2026-11-19'
       source: https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
-      md5_files: [WORKDIR/birds-bat-binpilot-1119/db/checkm1]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-binpilot-1119/db/checkm1]
       md5_exclude: [.dmanifest]
       rules: [binning_refinement, public_bats_binning_refinement]
       note: Read by CheckM 1.0.12 inside metaWRAP bin_refinement. The .dmanifest that CheckM rewrites on use is left out.
@@ -1798,15 +1798,15 @@ supplement_s12:
       release_date: ''
       retrieved: '2026-11-17'
       source: genomad download-database (official NERSC host)
-      md5_files: [WORKDIR/birds-bat-s3c-1117/db/genomad_db]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-s3c-1117/db/genomad_db]
       rules: [assembly_genomad]
     - name: eggNOG-mapper database
       record: functional.eggnog
-      md5_files: [WORKDIR/birds-bat-funcgen-1121/db/eggnog]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db/eggnog]
       rules: [funcgen_eggnog, pananatis_contigs_eggnog]
     - name: GTDB-Tk reference package
       record: functional.gtdbtk
-      md5_files: [WORKDIR/birds-bat-funcgen-1121/db/gtdbtk/release220]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db/gtdbtk/release220]
       rules: [funcgen_gtdbtk]
     - name: NCBI taxonomy dump (EMBOSS data)
       version: emboss-data 6.6.0+dfsg-12 (Debian package), nodes.dmp and names.dmp
@@ -1820,28 +1820,28 @@ supplement_s12:
       release_date: '2025-01-03 (last_updated in ecoli_achtman_4_info.json)'
       retrieved: '2026-03-11 (download_date in ecoli_achtman_4_info.json)'
       source: https://rest.pubmlst.org/db/pubmlst_ecoli_achtman_seqdef/schemes/4
-      md5_files: [WORKDIR/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/ecoli_achtman_4]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/ecoli_achtman_4]
       rules: [escherichia_check_mlst]
     - name: "PubMLST scheme: campylobacter"
       version: campylobacter (7 loci), bundled with mlst 2.35.0 (mlst database build 2025-12-29, db/VERSION.txt)
       release_date: '2026-03-09 (last_updated in campylobacter_info.json)'
       retrieved: '2026-03-11 (download_date in campylobacter_info.json)'
       source: https://rest.pubmlst.org/db/pubmlst_campylobacter_seqdef/schemes/1
-      md5_files: [WORKDIR/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/campylobacter]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/campylobacter]
       rules: [campylobacter_check_mlst, campylobacter_check_read_mlst]
     - name: "PubMLST scheme: vcholerae"
       version: vcholerae (7 loci), bundled with mlst 2.35.0 (mlst database build 2025-12-29, db/VERSION.txt)
       release_date: '2026-02-23 (last_updated in vcholerae_info.json)'
       retrieved: '2026-03-11 (download_date in vcholerae_info.json)'
       source: https://rest.pubmlst.org/db/pubmlst_vcholerae_seqdef/schemes/1
-      md5_files: [WORKDIR/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/vcholerae]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/.snakemake/conda/e435e7d507d170091c1ab17f0484c063_/db/pubmlst/vcholerae]
       rules: [vibrio_typing_mlst]
     - name: EcOH database (ABRicate bundle)
       version: EcOH O and H antigen sequences bundled with abricate 1.4.0 (597 sequences)
       release_date: ''
       retrieved: ''
       source: abricate 1.4.0 conda package (bioconda), db/ecoh/sequences
-      md5_files: [WORKDIR/birds-bat-s3b-1117/repo/.snakemake/conda/99d336b921a812e1600dc9726a3f6bdf_/db/ecoh/sequences]
+      md5_files: [/home/resi/workspace/.resi/work/birds-bat-s3b-1117/repo/.snakemake/conda/99d336b921a812e1600dc9726a3f6bdf_/db/ecoh/sequences]
       rules: [escherichia_pathotype_ecoh_db, escherichia_pathotype_serotype_queries, escherichia_pathotype_blast,
               escherichia_pathotype_serotype]
       note: Copied out of the environment by escherichia_pathotype_ecoh_db; the BLAST index files beside it are not hashed.
@@ -1850,7 +1850,7 @@ supplement_s12:
       release_date: ''
       retrieved: '2026-11-23'
       source: https://ftp.ncbi.nlm.nih.gov/genomes/all/ (NCBI RefSeq)
-      md5_files: [WORKDIR/ecoli-pathotype-1123/refs]
+      md5_files: [/home/resi/workspace/.resi/work/ecoli-pathotype-1123/refs]
       md5_exclude: [GCF_000005845.2_ASM584v2_genomic.gff.gz, GCF_000008865.2_ASM886v2_cds_from_genomic.fna.gz,
                     GCF_000010745.1_ASM1074v1_cds_from_genomic.fna.gz, GCF_000010765.1_ASM1076v1_cds_from_genomic.fna.gz,
                     GCF_000025165.1_ASM2516v1_cds_from_genomic.fna.gz, GCF_000026545.1_ASM2654v1_cds_from_genomic.fna.gz,
@@ -2699,7 +2699,7 @@ pathogen_profile:
   taxa: config/pathogen_taxa.tsv
   # Kraken2 database taxonomy (taxid | parent | rank code | depth | name) of the Stage 3d index; it names the
   # target taxids used in the Bracken tables.
-  ktaxonomy: WORKDIR/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index/ktaxonomy.tsv
+  ktaxonomy: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db/kraken2_standard_16_GB_20261022/index/ktaxonomy.tsv
   # Bin side: the bacterial analysis bins and their GTDB-Tk/CheckM2 record.
   bin_function_table: results/bin_function_table/bin_function_table.tsv
   funcgen_bins: results/funcgen/funcgen_bins.tsv
@@ -2728,7 +2728,7 @@ escherichia_check:
   genes: config/escherichia_genes.tsv
   # Checksummed local copies of the reference genomes; a file missing here is fetched from NCBI. Either way
   # the md5 is checked against the assembly's md5checksums.txt.
-  ref_cache: WORKDIR/birds-bat-escherichia-1123/refs
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-escherichia-1123/refs
   # skani over every bin x reference pair; the screen reports this many closest references per bin.
   skani_args: "--medium --min-af 15 --robust"
   report_top_n: 3
@@ -2762,7 +2762,7 @@ escherichia_pathotype:
   intimin: config/escherichia_pathotype_intimin.tsv
   # Checksummed local copies of the panel assemblies; a file missing here is fetched from NCBI. Either
   # way the md5 is checked against the assembly's md5checksums.txt.
-  ref_cache: WORKDIR/ecoli-pathotype-1123/refs
+  ref_cache: /home/resi/workspace/.resi/work/ecoli-pathotype-1123/refs
   # The Stage 3a abricate nucleotide databases the marker queries are taken from. The O and H antigen
   # sequences come from the EcOH database bundled with abricate, copied out of the environment.
   sequence_databases:
@@ -2829,7 +2829,7 @@ campylobacter_check:
   references: config/campylobacter_references.tsv
   # Checksummed local copies; a file missing here is fetched from NCBI and cached. Either way the md5 is
   # checked against the assembly's md5checksums.txt before the genome is used.
-  ref_cache: WORKDIR/birds-bat-campycheck-1123/refs
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-campycheck-1123/refs
   # Panel composition guards. A panel that has silently lost a species or a host origin stops the run
   # rather than producing a thinner comparison than the check is written for.
   expected_references: 43
@@ -2888,7 +2888,7 @@ campylobacter_check:
   threads: 4
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments, supermatrix);
   # results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-campycheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-campycheck-1123/tree
   nice: 19
 
   # Stage 3: the core-gene tree over the twelve bins and the 43 panel genomes. The protein calling, core
@@ -2930,7 +2930,7 @@ campylobacter_check:
     F2_Luhanka: {host: Mallard}
     A810982: {host: Black bird}
   read_reference: GCF_000009085.1
-  read_bam_dir: WORKDIR/birds-bat-campymap2-1119/bam
+  read_bam_dir: /home/resi/workspace/.resi/work/birds-bat-campymap2-1119/bam
   read_bam_suffix: cjejuni_NCTC11168.bam
   # A base needs this depth to enter the consensus, and a read this mapping quality to be counted; the
   # Stage 3k indexes hold one reference each, so a MAPQ floor does not discard shared reads here.
@@ -2970,7 +2970,7 @@ campylobacter_check:
   # mutations, which is why AMRFinderPlus with --organism is used rather than gene presence.
   amr_determinants: ["^gyrA", "^tet\\(O\\)", "^erm\\(B\\)", "23S"]
   amrfinder_organism: Campylobacter
-  amrfinder_db: WORKDIR/birds-bat-s3a-1117/db/amrfinderplus/latest
+  amrfinder_db: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db/amrfinderplus/latest
 
 vibrio_check:
   # The pinned panel: 35 RefSeq assemblies with the md5, sha256 and byte count each one had when the
@@ -2978,7 +2978,7 @@ vibrio_check:
   references: config/vibrio_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-vibchol-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-vibchol-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing a
   # thinner comparison than the check is written for.
   expected_references: 35
@@ -3016,7 +3016,7 @@ vibrio_check:
   threads: 4
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments, supermatrix);
   # results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-vibchol-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-vibchol-1123/tree
   nice: 19
 
   # The core-gene tree over the bin and the 35 panel genomes. The protein calling, core selection and
@@ -3047,7 +3047,7 @@ bartonella_check:
   references: config/bartonella_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-bartonella-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-bartonella-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing a
   # thinner comparison than the check is written for. `outgroup` is the single honey-bee-gut
   # Ditibartonella the first version of the panel carried; the extension added the rest of the
@@ -3093,7 +3093,7 @@ bartonella_check:
   threads: 4
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments, supermatrix);
   # results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-bartonella-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-bartonella-1123/tree
   nice: 19
 
   # The core-gene tree over the two bins and the 30 panel genomes. The protein calling, core selection
@@ -3129,7 +3129,7 @@ vibrio_typing:
   # The pinned annotation files: the GFF of the two serogroup-defining references, plus the RefSeq
   # proteomes the cluster ORFs are named against. md5 and byte count per file, as for the assemblies.
   annotations: config/vibrio_typing_annotations.tsv
-  annotation_cache: WORKDIR/birds-bat-vibtype-1123/dl
+  annotation_cache: /home/resi/workspace/.resi/work/birds-bat-vibtype-1123/dl
 
   # The seven-locus PubMLST scheme for V. cholerae: adk, gyrB, mdh, metE, pntA, purM, pyrC. The
   # scheme directory and its profile table are located from the mlst binary, so the allele calls and
@@ -3180,7 +3180,7 @@ vibrio_typing:
   threads: 4
   # Working directory for the intermediates (annotation files, extracted clusters, DIAMOND database);
   # results/ keeps the tables.
-  work_dir: WORKDIR/birds-bat-vibtype-1123/typing
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-vibtype-1123/typing
   nice: 19
 
 # Vibrio marker genes and islands, target `vibrio_markers`: every standard V. cholerae marker in the
@@ -3193,7 +3193,7 @@ vibrio_markers:
   # from DQ124262, the AM-19226 contig of Dziejman 2005, because N16961 has no T3SS.
   markers: config/vibrio_marker_genes.tsv
   sources: config/vibrio_marker_sources.tsv
-  source_cache: WORKDIR/birds-bat-vibmark-1123/dl
+  source_cache: /home/resi/workspace/.resi/work/birds-bat-vibmark-1123/dl
 
   # blastn over the bin and all 35 panel genomes. `blastn` rather than megablast: a marker that is
   # present but divergent must still be found, or an absent call is only a statement about megablast.
@@ -3224,7 +3224,7 @@ vibrio_markers:
   threads: 4
   # Working directory for the intermediates (pinned records, extracted marker FASTA); results/ keeps
   # the tables.
-  work_dir: WORKDIR/birds-bat-vibmark-1123/markers
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-vibmark-1123/markers
   nice: 19
 
 chlamydia_check:
@@ -3234,7 +3234,7 @@ chlamydia_check:
   references: config/chlamydia_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-chlamydiacheck-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-chlamydiacheck-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing
   # a thinner comparison than the check is written for.
   expected_references: 20
@@ -3286,7 +3286,7 @@ chlamydia_check:
   max_sister_tips: 6
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments,
   # supermatrix); results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-chlamydiacheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-chlamydiacheck-1123/tree
   # Chlamydia trachomatis D/UW-3/CX, the canonical and best annotated Chlamydia reference genome, is the
   # seed every genome is matched against.
   seed_genome: GCF_000008725.1
@@ -3302,7 +3302,7 @@ rickettsia_check:
   references: config/rickettsia_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-rickettsiacheck-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-rickettsiacheck-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing
   # a thinner comparison than the check is written for.
   expected_references: 20
@@ -3367,7 +3367,7 @@ rickettsia_check:
   max_sister_tips: 6
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments,
   # supermatrix); results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-rickettsiacheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-rickettsiacheck-1123/tree
   # Rickettsia bellii RML369-C, the largest and least reduced genome of the panel and the species two of
   # the four bins are called, is the seed every genome is matched against.
   seed_genome: GCF_000012385.1
@@ -3383,7 +3383,7 @@ streptococcus_check:
   references: config/streptococcus_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-streptococcuscheck-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-streptococcuscheck-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing
   # a thinner comparison than the check is written for.
   expected_references: 21
@@ -3460,7 +3460,7 @@ streptococcus_check:
   max_sister_tips: 6
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments,
   # supermatrix); results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-streptococcuscheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-streptococcuscheck-1123/tree
   # Streptococcus gallolyticus FDAARGOS_755, the RefSeq reference genome of the type species of the
   # gallolyticus group, is the seed every genome is matched against.
   seed_genome: GCF_013267695.1
@@ -3474,7 +3474,7 @@ enterococcus_check:
   references: config/enterococcus_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-enterococcuscheck-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-enterococcuscheck-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing
   # a thinner comparison than the check is written for.
   expected_references: 25
@@ -3563,7 +3563,7 @@ enterococcus_check:
   max_sister_tips: 6
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments,
   # supermatrix); results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-enterococcuscheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-enterococcuscheck-1123/tree
   # Enterococcus faecalis V583, the standard reference genome of the genus, is the seed every genome is
   # matched against.
   seed_genome: GCF_000007785.1
@@ -3582,7 +3582,7 @@ opportunist_check:
   references: config/opportunist_references.tsv
   # Checksummed local copies; a file missing here is fetched from the FTP path the panel file records.
   # Either way the pinned digests are checked before the genome is used.
-  ref_cache: WORKDIR/birds-bat-opportunistcheck-1123/dl
+  ref_cache: /home/resi/workspace/.resi/work/birds-bat-opportunistcheck-1123/dl
   # Panel composition guards. A panel that has silently lost an arm stops the run rather than producing
   # a thinner comparison than the check is written for.
   expected_references: 40
@@ -3681,7 +3681,7 @@ opportunist_check:
   max_sister_tips: 6
   # Working directory for the large tree intermediates (proteins, DIAMOND hits, alignments,
   # supermatrix); results/ keeps only the tables and the tree.
-  work_dir: WORKDIR/birds-bat-opportunistcheck-1123/tree
+  work_dir: /home/resi/workspace/.resi/work/birds-bat-opportunistcheck-1123/tree
   # Serratia liquefaciens ATCC 27592 is the seed every genome is matched against: it is a complete RefSeq
   # reference genome of the genus that sits between Hafnia and Providencia in the Enterobacterales, and
   # Serratia_J liquefaciens is one of the called bin species.
@@ -3877,7 +3877,7 @@ strain_sharing:
   samples: supplement/S1_samples.tsv
   # Stage 3c per-run outputs, for the contig comparison: <dir>/<run>/megahit/asm/<run>.contigs.fa and
   # <dir>/<run>/kraken2/{report.txt,contigs.tsv.gz}. Read-only here; nothing is re-assembled.
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   # Public bats, read-only. The sample list is the plant marker run's own samples.tsv - the samples that
   # had finished. A sample still being assembled or binned is not in it and cannot enter by accident.
   public_dir: results/public_bats
@@ -3945,7 +3945,7 @@ strain_sharing:
 # refuses to start while `source` is empty. What has to be established first:
 # docs/plant_association_checks/README.md section 3.1.
 plabase_annotation:
-  databases_dir: WORKDIR/birds-bat-s3a-1117/db
+  databases_dir: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db
   databases:
     pgpt:
       description: PLaBAse PGPT-db, plant growth-promoting trait proteins.
@@ -3995,7 +3995,7 @@ plabase_annotation:
   # contig_function keeps no protein FASTA (it deletes its work dir), so the 60-animal proteins are taken
   # from the Stage 3c pyrodigal meta-mode calls they were made from, `<assembly_dir>/<run>/genes/<run>.faa`
   # - the same files contig_function_annotation reads. 62 run FASTAs, present on disk.
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   bin_table: results/bin_function_table/bin_function_table.tsv
   samples: supplement/S1_samples.tsv
   public_dir: results/public_bats
@@ -4005,9 +4005,9 @@ plabase_annotation:
   cohorts: {animals: birds_bats, public: public_bats}
   # Controls, run first and always (README section 4): the Erwiniaceae bracket ships RefSeq protein.faa.gz,
   # the Escherichia panel cache has none, so its proteins are called with pyrodigal in SINGLE-genome mode.
-  erwiniaceae_ref_cache: WORKDIR/strain-sharing-1124/refs
+  erwiniaceae_ref_cache: /home/resi/workspace/.resi/work/strain-sharing-1124/refs
   escherichia_references: config/escherichia_pathotype_references.tsv
-  escherichia_ref_cache: WORKDIR/ecoli-pathotype-1123/refs
+  escherichia_ref_cache: /home/resi/workspace/.resi/work/ecoli-pathotype-1123/refs
   # Acceptance: the plant_pathogen_markers rule, so the two plant analyses share one threshold set.
   max_evalue: 1.0e-5
   min_identity: 40.0
@@ -4083,7 +4083,7 @@ plant_interaction_profile:
   # shares the machine with another session's public-bat binning, so it runs at -b2.0 -c4 (about 20 GB instead
   # of 40 GB, roughly 30% more wall time) on 8 threads at nice 19 / ionice -c3. Changing the block size changes
   # DIAMOND's memory and speed, not its results.
-  eggnog_data_dir: WORKDIR/birds-bat-funcgen-1121/db/eggnog
+  eggnog_data_dir: /home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db/eggnog
   eggnog_sensmode: sensitive
   eggnog_block_size: 2
   eggnog_index_chunks: 4
@@ -4406,7 +4406,7 @@ plant_association_markers:
   # --- the 60 binned animals and Blank2 ---------------------------------------------------------
   samples: supplement/S1_samples.tsv
   labels: results/contig_domain/contig_domain_labels.tsv.gz
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   blank_run: SRR31860990
   blank_like: results/manuscript/blank_audit_part2_blank_like_animals.tsv
   # An animal is low-load below this many bacterial cell equivalents (S1 cell_equivalents), as in
@@ -4441,7 +4441,7 @@ plant_association_markers:
   # reported as a sub-panel. Floor: the 62 Escherichia pathotype references, proteins as
   # `escherichia_pathotype` called them, never re-called.
   ceiling_genomes: results/plant_marker_tree_inventory/genomes.tsv
-  ceiling_protein_dir: WORKDIR/ppm-tree-inv-1124/prot
+  ceiling_protein_dir: /home/resi/workspace/.resi/work/ppm-tree-inv-1124/prot
   erwiniaceae_references: [erwinia_amylovora_CFBP1430, erwinia_amylovora_ATCC49946, erwinia_aphidicola_JCM21238,
                            erwinia_tasmaniensis_Et1_99, erwinia_billingiae_Eb661, erwinia_persicina_Cp2,
                            erwinia_rhapontici_BY21311, pantoea_agglomerans_FDAARGOS1447, pantoea_ananatis_PA13,
@@ -4512,7 +4512,7 @@ blank_similar_contigs:
   expected_domain_contigs:
     bacteria: 236087
     unclassified: 269103
-  assembly_dir: WORKDIR/birds-bat-s3c-1117/out
+  assembly_dir: /home/resi/workspace/.resi/work/birds-bat-s3c-1117/out
   binning_dir: results/stage3m_binning
   # The 509 bacterial analysis bins, the bin set the acquired-gene tables use.
   analysis_bins: results/bin_function_table/bin_function_table.tsv

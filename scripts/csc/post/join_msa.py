@@ -1,5 +1,5 @@
 """Join the GTDB-Tk bac120 marker alignments of several GTDB-Tk job sets of one CSC set (ALL and ALL_deep_last) into
-the one alignment the base pipeline's bin_phylogeny_msa.py reads, and their summary tables.
+the one alignment the first manuscript's bin_phylogeny_msa.py reads, and their summary tables.
 
 GTDB-Tk writes align/gtdbtk.bac120.msa.fasta.gz with the user bins of its run and every GTDB reference genome, in the
 columns of the release's bac120 mask. Two runs on the same release and version give the same columns, so the join is a

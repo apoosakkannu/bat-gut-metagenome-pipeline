@@ -3,7 +3,7 @@
 family Erwiniaceae and eight named species, per animal, cleaned (blank-removed) data."""
 import csv, os, sys
 
-SAFE = "WORKDIR/readblank-1126/repo/results/blank_read_removal/work/runs/safe"
+SAFE = "/home/resi/workspace/.resi/work/readblank-1126/repo/results/blank_read_removal/work/runs/safe"
 EXPORT = sys.argv[1]
 OUT = sys.argv[2]
 

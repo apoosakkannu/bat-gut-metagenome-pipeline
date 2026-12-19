@@ -1,9 +1,9 @@
 """Patch 6: the second paper's numbered tables and supplements from the set-level results (docs/csc/post/p6_tables.md).
 
-The base pipeline's table scripts, unchanged in method (host groups of the set through firstms.py):
+The first manuscript's table scripts, unchanged in method (host groups of the set through firstms.py):
   table1_fig1.py (Table 1 + Figure 1), make_table2.py (Table 2), make_table3.py (Table 3), make_function_summary.py,
   make_function_genera.py, supplement_bins.py (S4), supplement_s5.py (S5a-d), supplement_s11.py (S11a-b)
-on inputs in the base pipeline's supplement layouts built from the CSC results (scripts/csc/post/paper_inputs.py:
+on inputs in the first manuscript's supplement layouts built from the CSC results (scripts/csc/post/paper_inputs.py:
 S1, S3b, S3c, S11 views). Then every table is copied to its numbered file name ("Additional file N: Table Sx" ->
 paper/Additional_file_N_Table_Sx.tsv, main tables paper/Table_N.tsv) with config/csc/post/paper_numbering.tsv, and
 paper/captions.tsv lists them. Needs patches 1 and 3 (S4 reads the tree selection); Table 1's Kraken2 row needs patch 5.
@@ -14,7 +14,7 @@ PW = f"{PAPER}/work"
 NUMBERING = "config/csc/post/paper_numbering.tsv"
 # Table 1 settings (workflow/rules/table1_fig1.smk T1F1_SETTINGS): the bacterial load thresholds of S1 load_tier
 # (adequate_low >= 80, adequate_high >= 350; the same ADEQUATE / HIGH as resistome_curated.py), jitter seed 1. Colours:
-# the six validated hues of bin_phylogeny_figure.py (the base pipeline's four host colours do not cover six groups).
+# the six validated hues of bin_phylogeny_figure.py (the first manuscript's four host colours do not cover six groups).
 T1_HUES = ["#2a78d6", "#eb6834", "#1baf7a", "#4a3aa7", "#8a5a00", "#b03060"]
 
 

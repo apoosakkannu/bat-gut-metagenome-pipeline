@@ -51,7 +51,7 @@ import sys
 from collections import defaultdict
 
 WORK, REPO, OUT = sys.argv[1:4]
-A = os.environ.get("BIRDS_BAT_DB_DIR", "WORKDIR/birds-bat-s3a-1117/db")
+A = os.environ.get("BIRDS_BAT_DB_DIR", "/home/resi/workspace/.resi/work/birds-bat-s3a-1117/db")
 SET_LABEL = os.environ.get("S3B_SET_LABEL", "mallard")
 os.makedirs(OUT, exist_ok=True)
 csv.field_size_limit(10**8)
@@ -87,7 +87,7 @@ def split_out(name, cols, rows):
 
 # ---------- samples and cells
 # CSC route (scripts/csc/read_tables.sh): S3B_SAMPLES_TSV = its own sample table (run_accession, sample_id, group) and
-# S3B_RUN_PREFIX = "" for public bat names (RAE_8, 91, ...). Unset, both are the base pipeline's.
+# S3B_RUN_PREFIX = "" for public bat names (RAE_8, 91, ...). Unset, both are the first manuscript's.
 samples = {r["run_accession"]: r for r in tsv(os.environ.get("S3B_SAMPLES_TSV", os.path.join(REPO, "resources/samples.tsv")))}
 runs = sorted(d for d in os.listdir(os.path.join(WORK, "out")) if d.startswith(os.environ.get("S3B_RUN_PREFIX", "SRR")))
 

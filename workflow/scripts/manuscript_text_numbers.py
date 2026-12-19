@@ -204,13 +204,13 @@ def mode_register(derived, registry, filled, summary):
                 src = tabs[0]
                 col = ";".join(columns_in(q["expr"])) or "(row count)"
                 where = where_in(q["expr"])
-                out["source_table_and_column (pipeline)"] = f"{src} :: {col}" + (f" :: {where}" if where else "")
-                out["rule (pipeline)"] = rule_of(src)
+                out["source_table_and_column (Resi)"] = f"{src} :: {col}" + (f" :: {where}" if where else "")
+                out["rule (Resi)"] = rule_of(src)
             else:
-                out["source_table_and_column (pipeline)"] = (
+                out["source_table_and_column (Resi)"] = (
                     f"{DERIVED_PREFIX}derived_quantities.tsv :: value :: quantity_id={qid} (from "
                     + "; ".join(f"{p} [{rule_of(p)}]" for p in tabs) + ")")
-                out["rule (pipeline)"] = "manuscript_text_numbers_derived"
+                out["rule (Resi)"] = "manuscript_text_numbers_derived"
             if isinstance(v, str):
                 status, tv = "error", v
             else:
@@ -221,18 +221,18 @@ def mode_register(derived, registry, filled, summary):
         elif q["kind"] == "parameter":
             meta = pmeta.get(q["parameter_key"], {})
             link = meta.get("link") or q["parameter_link"]
-            out["source_table_and_column (pipeline)"] = (f"{PARAMS} :: text_parameters.{q['parameter_key']}"
+            out["source_table_and_column (Resi)"] = (f"{PARAMS} :: text_parameters.{q['parameter_key']}"
                                                     + (f" (= {link})" if link else ""))
-            out["rule (pipeline)"] = "none (parameter)"
+            out["rule (Resi)"] = "none (parameter)"
             out["table_value"] = str(meta.get("value", q["expr"]))
             status = "parameter"
         else:
-            out["source_table_and_column (pipeline)"] = "none"
-            out["rule (pipeline)"] = "none"
+            out["source_table_and_column (Resi)"] = "none"
+            out["rule (Resi)"] = "none"
             out["table_value"] = ""
             status = "not reproducible"
         out["status"] = status
-        out["reproduced_by_pipeline (pipeline)"] = {
+        out["reproduced_by_pipeline (Resi)"] = {
             "reproduced": "yes", "new rule": "yes (new rule)", "mismatch": "no (mismatch)",
             "parameter": "parameter", "not reproducible": "no", "error": "no (error)"}[status]
         out["quantity_kind"] = q["topic"] if q["kind"] != "data" else "data"
@@ -247,11 +247,11 @@ def mode_register(derived, registry, filled, summary):
         q = qby[qid]
         st = sorted({o["status"] for o in outs})
         status = "mismatch" if "mismatch" in st else st[0]
-        src = outs[0]["source_table_and_column (pipeline)"].split(" :: ")
+        src = outs[0]["source_table_and_column (Resi)"].split(" :: ")
         reg.append(dict(id=f"text.{qid}", value=outs[0]["table_value"], unit=q["unit"] or q["topic"],
                         table="text", deliverable="Text",
                         source_table=src[0], source_column=src[1] if len(src) > 1 else "",
-                        source_row=src[2] if len(src) > 2 else "", rule=outs[0]["rule (pipeline)"],
+                        source_row=src[2] if len(src) > 2 else "", rule=outs[0]["rule (Resi)"],
                         state=q["state"] or "n/a", numbering="provisional", kind=q["kind"],
                         status=status, text_values=";".join(sorted({o["value"] for o in outs})),
                         text_rows=";".join(o["id"] for o in outs), note=q["note"]))

@@ -199,8 +199,8 @@ db_megares() { start megares || return 0; cd "$D"
   kma_blast "$D" megares_v4.00/megares_database_v4.00.fasta megares_v4.00; finish; }
 
 db_sarg() { start sarg_argsoap || return 0; cd "$D"; mkdir -p pkg
-  # ARGs-OAP 3.2.4, the base pipeline's package (Anbu 2026-12-03: pinned, not 4.0.0); checksums of
-  # config/databases.yaml (sarg, cell_count_markers), so SARG and ko30 are byte-identical to the base pipeline.
+  # ARGs-OAP 3.2.4, the first manuscript's package (Anbu 2026-12-03: pinned, not 4.0.0); checksums of
+  # config/databases.yaml (sarg, cell_count_markers), so SARG and ko30 are byte-identical to the first manuscript.
   fetch https://conda.anaconda.org/bioconda/noarch/args_oap-3.2.4-pyhdfd78af_0.tar.bz2 args_oap.tar.bz2
   record "$D" args_oap.tar.bz2 1f8cb9ca685ed80a7635c5e8ed36b9cd914b9cc7503a94030203aa013d47625b
   tar -xjf args_oap.tar.bz2 -C pkg site-packages/args_oap/db

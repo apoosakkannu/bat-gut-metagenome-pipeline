@@ -12,7 +12,7 @@ Three things the set-level results do not give today, all of them joins of table
 
 Same contract as patch 7: new files only. No rule here runs or changes a sample, screens, function or GTDB-Tk job,
 nothing re-screens anything, and no existing output is rewritten — patch 7's virulence_merged_*.tsv and patch 6's
-S4 are read, not changed. config/pathogen_taxa.tsv, a frozen base-pipeline input, is not touched; the second
+S4 are read, not changed. config/pathogen_taxa.tsv, a frozen first-manuscript input, is not touched; the second
 paper's copy lives beside it under config/csc/post/.
 
 The two tables are not in config/csc/post/paper_numbering.tsv: they are not numbered supplements yet, so patch 6's

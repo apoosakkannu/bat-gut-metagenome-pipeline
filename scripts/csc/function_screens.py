@@ -1,4 +1,4 @@
-"""Function annotation of the CSC route (second paper): the base pipeline's function steps on every sample's set B
+"""Function annotation of the CSC route (second paper): the first manuscript's function steps on every sample's set B
 contigs of at least 500 bp and on its refined bins (rules: scripts/csc/rules/function_screens.smk).
 
 usage:
@@ -8,11 +8,11 @@ usage:
   function_screens.py setinputs SETTINGS OUT_DIR
   function_screens.py bintables SETTINGS SET_DIR
 
-Every step calls the base pipeline's own functions, imported unchanged from workflow/scripts/ (the CSC copies are
+Every step calls the first manuscript's own functions, imported unchanged from workflow/scripts/ (the CSC copies are
 the same files):
   select    public_bat_function_set_b.select, for one sample and one length class: set B (Kraken2 bacteria +
             unclassified, plant_association_markers.public_domains) and contigs >= min_contig_bp (500; Anbu
-            2026-12-04, instead of the base pipeline's primary tier >= 1,500 bp and its separate short tier).
+            2026-12-04, instead of the first manuscript's primary tier >= 1,500 bp and its separate short tier).
             Proteins are those the plant screens called (pyrodigal meta mode, plant_association_markers.public_genes,
             long >= 1,500 bp + short 500-1,499 bp), reused as public_bat_function_set_b reused the plant marker runs'.
   contigs   public_bat_function_set_b.genetable and .tables (S5e marker-family counts: genes, genes per Mb,
@@ -45,7 +45,7 @@ def die(msg):
 
 
 def first_ms(script_dir):
-    """The base pipeline's modules, imported from workflow/scripts."""
+    """The first manuscript's modules, imported from workflow/scripts."""
     if script_dir not in sys.path:
         sys.path.insert(0, script_dir)
     import contig_function_annotation as cfa  # noqa: E402
@@ -90,7 +90,7 @@ def pbfb_cfg(cfg, sample, work):
         "short_contig_bp": cfg["short_contig_bp"],
         "domains": cfg["domains"],
         "set_label": cfg["set_label"],
-        # The tier names are the base pipeline's (contig_rules_common); `primary` = every contig >= min_contig_bp
+        # The tier names are the first manuscript's (contig_rules_common); `primary` = every contig >= min_contig_bp
         # here, and `short` (below it) is never searched or annotated.
         "length_tiers": {"primary": {"min_bp": cfg["min_contig_bp"], "max_bp": None},
                          "short": {"min_bp": 1, "max_bp": cfg["min_contig_bp"] - 1}},
@@ -125,7 +125,7 @@ def select(cfg, sample, long_faa, short_faa, out_dir):
     pbfb.select(pbfb_cfg(cfg, sample, work), work)
     for name in ("primary.faa", "primary.selected.tsv"):
         os.replace(f"{work}/{name}", f"{out_dir}/{name}")
-    # One tier here: `primary` = set B contigs >= min_contig_bp; the `short` rows of the base pipeline's layout are
+    # One tier here: `primary` = set B contigs >= min_contig_bp; the `short` rows of the first manuscript's layout are
     # the set B contigs below it (never annotated), written as such.
     below = f"below_{cfg['min_contig_bp']}_bp_not_annotated"
     rows = list(rd(f"{work}/denominators.tsv"))
@@ -155,9 +155,9 @@ def contigs(cfg, sample, out_dir, annotations):
     work = f"{out_dir}/work"
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
-    # Stand-in of the base pipeline's diet table (S11): sample_alias, host_species, group, project. The diet is
+    # Stand-in of the first manuscript's diet table (S11): sample_alias, host_species, group, project. The diet is
     # written as it is in config/csc/samples.tsv; public_bat_function_set_b maps it through DIET_GROUP, which knows only
-    # the base pipeline's two labels, so the CSC labels map to themselves.
+    # the first manuscript's two labels, so the CSC labels map to themselves.
     write_tsv(f"{work}/diet_table.tsv", ["sample_alias", "host_species", "group", "project"],
               [{"sample_alias": sample, "host_species": m["species"], "group": m["diet"], "project": m["study"]}])
     pbfb.DIET_GROUP = {**pbfb.DIET_GROUP, m["diet"]: m["diet"]}
@@ -165,7 +165,7 @@ def contigs(cfg, sample, out_dir, annotations):
     genes = f"{out_dir}/contig_genes.tsv.gz"
     pbfb.genetable(pcfg, "primary", f"{out_dir}/primary.selected.tsv", annotations, genes)
     pbfb.tables(pcfg, "primary", genes, f"{out_dir}/denominators.tsv", out_dir)
-    # One tier on CSC: the base pipeline's short-tier columns of the totals table do not apply.
+    # One tier on CSC: the first manuscript's short-tier columns of the totals table do not apply.
     path = f"{out_dir}/totals_by_animal.tsv"
     rows = list(rd(path))
     cols = list(rows[0].keys())
@@ -226,7 +226,7 @@ def setinputs(cfg, out_dir):
                 if q not in cfg["analysis_qualities"]:
                     continue
                 n, bp = fasta_stats(f"{cfg['public_dir']}/{s}/bins/refined_bins/{r['Name']}.fa")
-                # The base pipeline's Stage 3m analysis-set columns that exist here; `batch` = host group.
+                # The first manuscript's Stage 3m analysis-set columns that exist here; `batch` = host group.
                 bins.append({"run_accession": s, "sample_id": s, "host": m["species"], "batch": cfg["host_group_key"],
                              "bin": r["Name"], "contigs": n, "size_bp": bp, "mean_depth": "",
                              "checkm2_completeness": r["Completeness"], "checkm2_contamination": r["Contamination"],
@@ -242,7 +242,7 @@ def setinputs(cfg, out_dir):
                                       "study", "diet", "csc_batch"], bins)
     write_tsv(f"{out_dir}/gtdbtk.summary.tsv", gt_cols, gt_rows)
     # Stand-ins for bin_function_table.py's bin_omes / bin_roles / bin_domain_check inputs: headers only, except the
-    # GTDB domain (from the set's GTDB-Tk table), so Archaea bins are excluded as in the base pipeline.
+    # GTDB domain (from the set's GTDB-Tk table), so Archaea bins are excluded as in the first manuscript.
     write_tsv(f"{out_dir}/bin_omes_not_available.tsv", ["run_accession", "bin"], [])
     write_tsv(f"{out_dir}/bin_roles_not_available.tsv", ["bin_id"], [])
     dom = []

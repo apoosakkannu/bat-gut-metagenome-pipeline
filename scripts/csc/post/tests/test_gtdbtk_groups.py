@@ -74,6 +74,6 @@ for g in glob.glob(f"{top}/ALL_g*"): shutil.rmtree(g)
 group("ALL", {"s1__bin.1": "AACC"}); group("ALL_deep_last", {"s5__bin.1": "GACA"})
 d = outs(top, "ALL")
 rc, msg = join(d)
-check("base-pipeline layout (ALL + ALL_deep_last, no groups) unchanged", [os.path.relpath(x, top) for x in d] ==
+check("first-manuscript layout (ALL + ALL_deep_last, no groups) unchanged", [os.path.relpath(x, top) for x in d] ==
       ["ALL/out", "ALL_deep_last/out"] and rc == 0, msg)
 print("ALL PASS" if ok else "SOME FAIL")

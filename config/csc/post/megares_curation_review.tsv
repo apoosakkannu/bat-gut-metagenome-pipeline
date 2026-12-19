@@ -709,19 +709,19 @@ VPH		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal 
 VRAF		species_intrinsic	0	accepted: draft proposal; 3 single database: not in headline counts	not in ResFinder, chromosomal in an unknown genus; NCBI identical records: none; plasmid 0 / chromosome 0	0	vraf	
 YEM		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Yersinia; NCBI identical records: Yersinia 1; plasmid 0 / chromosome 1	0	yem	
 YOC		species_intrinsic	0	accepted: draft proposal	not in ResFinder, chromosomal in Yokenella; NCBI identical records: Yokenella 2; plasmid 0 / chromosome 1	0	yoc	
-AAC6-PRIME		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-APH9		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-BLAR		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-FOSA		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-FOSM		species_intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-TET35		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-VANG		intrinsic		kept the base pipeline category (the draft for this set proposed acquired)	same category as in the base pipeline, so that both papers classify the gene alike			
-FUSB		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-MECA		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-OQXA		acquired		kept the base pipeline category (the draft for this set proposed intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-ILES		species_intrinsic		kept the base pipeline category (the draft for this set proposed requires_mutation)	same category as in the base pipeline, so that both papers classify the gene alike			
-MEXT		intrinsic		kept the base pipeline category (the draft for this set proposed requires_mutation)	same category as in the base pipeline, so that both papers classify the gene alike			
-APH3-DPRIME		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-CAT		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-CME		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
-FOSB		acquired		kept the base pipeline category (the draft for this set proposed species_intrinsic)	same category as in the base pipeline, so that both papers classify the gene alike			
+AAC6-PRIME		species_intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+APH9		species_intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+BLAR		intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+FOSA		species_intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+FOSM		species_intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+TET35		intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+VANG		intrinsic		kept the first manuscript category (the draft for this set proposed acquired)	same category as in the first manuscript, so that both papers classify the gene alike			
+FUSB		acquired		kept the first manuscript category (the draft for this set proposed intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+MECA		acquired		kept the first manuscript category (the draft for this set proposed intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+OQXA		acquired		kept the first manuscript category (the draft for this set proposed intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+ILES		species_intrinsic		kept the first manuscript category (the draft for this set proposed requires_mutation)	same category as in the first manuscript, so that both papers classify the gene alike			
+MEXT		intrinsic		kept the first manuscript category (the draft for this set proposed requires_mutation)	same category as in the first manuscript, so that both papers classify the gene alike			
+APH3-DPRIME		acquired		kept the first manuscript category (the draft for this set proposed species_intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+CAT		acquired		kept the first manuscript category (the draft for this set proposed species_intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+CME		acquired		kept the first manuscript category (the draft for this set proposed species_intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			
+FOSB		acquired		kept the first manuscript category (the draft for this set proposed species_intrinsic)	same category as in the first manuscript, so that both papers classify the gene alike			

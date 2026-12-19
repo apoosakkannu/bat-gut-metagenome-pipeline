@@ -17,12 +17,12 @@ results/public_bats_csc/post/<set>/vfdb_effectors_38c/.
                                 names Anbu asked to review, in one pass over the abricate VFDB headers. The lens is
                                 the paper's own: workflow/scripts/virulence_lens.py gives a VFDB reference the lens
                                 of its source species, and both the header parse and the species-to-lens lookup are
-                                IMPORTED from the base pipeline's scripts, not copied, so a hit cannot get a
+                                IMPORTED from the first manuscript's scripts, not copied, so a hit cannot get a
                                 different lens here than in Tables S14k and S14l. The table is the SET's own,
                                 stage3f_virulence_lens/virulence_species_lens.tsv of rule post_species_lens (the
-                                base pipeline's rows plus config/csc/post/virulence_species_lens_review.tsv), the
+                                first manuscript's rows plus config/csc/post/virulence_species_lens_review.tsv), the
                                 one S14k and S14l read; until patch 38d it was config/virulence_species_lens.tsv,
-                                the base pipeline's rows alone, which gave 976 hits of job 4090192 no lensed
+                                the first manuscript's rows alone, which gave 976 hits of job 4090192 no lensed
                                 reference. A source species no table has a row for takes the lens `unknown` and is
                                 listed in Table S14af with its reference sequences and hits; the step does not stop
   post_vfdb_effectors_38c       S14z-S14af from that mapping, patch 38's categories, patch 38b's VF names, Table

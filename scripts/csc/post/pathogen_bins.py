@@ -6,7 +6,7 @@ pathogen_profile.py's and does not change: the GTDB alphabet suffixes are remove
 (`Campylobacter_D jejuni` -> `Campylobacter jejuni`), a genus target matches on the genus, a species target on the
 species, and a name in `gtdb_aliases` matches whatever the target's rank is (Shigella -> Escherichia flexneri).
 
-What this adds over the base pipeline's list is the `grain` column of the taxon list:
+What this adds over the first manuscript's list is the `grain` column of the taxon list:
 
   species         the target is a species and was matched on the species name
   genus           the genus is the intended grain
@@ -15,7 +15,7 @@ What this adds over the base pipeline's list is the `grain` column of the taxon 
 
 Every target gets `bins` and `species_named_bins` beside that column, so a genus_fallback target shows how many of
 its bins GTDB actually named, and a genus target whose bins are all unnamed is visible as such. No read side: this
-patch adds no Kraken2 or Bracken step, and the read shares of the base pipeline's table are not reproduced here.
+patch adds no Kraken2 or Bracken step, and the read shares of the first manuscript's table are not reproduced here.
 
 usage: pathogen_bins.py <taxa tsv> <S4 bins tsv> <out dir>
   pathogen_bins.tsv       one row per (target, bin) of the analysis set

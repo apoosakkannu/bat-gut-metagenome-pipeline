@@ -8,7 +8,7 @@
 
 Same contract as patches 7 and 8: new files only. Nothing is re-screened; no sample, screens, function or GTDB-Tk
 job is run, changed or read; no existing output is rewritten. The inputs are patch 6's S4_bins.tsv, patch 8's
-taxon list and config/csc/samples.tsv, all read-only. config/pathogen_taxa.tsv (a frozen base-pipeline input)
+taxon list and config/csc/samples.tsv, all read-only. config/pathogen_taxa.tsv (a frozen first-manuscript input)
 and config/csc/post/pathogen_taxa_second_paper.tsv (patch 8) are both left exactly as they are: the two GTDB name
 fixes are alias rows of config/csc/post/pathogen_taxa_second_paper_extension.tsv.
 

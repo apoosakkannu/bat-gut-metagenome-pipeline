@@ -4,12 +4,12 @@
 # when a value is empty they record what they downloaded in
 # results/reference/downloads/<name>.tsv, to be copied here and committed.
 
-# Stage 3a (2026-11-17): every resistance database below was set up in the pipeline container under
+# Stage 3a (2026-11-17): every resistance database below was set up in the Resi container under
 # databases_dir (outside the repository; database files are never committed or copied to S3).
 # fasta_sha256/size_bytes/sequences refer to the file the indexes are built from; source_sha256 to the
 # downloaded archive. licence_text is quoted verbatim from licence_source. Table copy:
 # results/databases/database_table.tsv.
-databases_dir: WORKDIR/birds-bat-s3a-1117/db
+databases_dir: /home/resi/workspace/.resi/work/birds-bat-s3a-1117/db
 
 resistance:
   resfinder:
@@ -860,7 +860,7 @@ erwiniaceae_references:
     licence_text: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 # Functional genomics of the Stage 3m bins (target `funcgen`, 2026-11-21). Set up under
-# WORKDIR/birds-bat-funcgen-1121/db (config `funcgen:`), outside the repository and not copied
+# /home/resi/workspace/.resi/work/birds-bat-funcgen-1121/db (config `funcgen:`), outside the repository and not copied
 # to S3. Archives were streamed into gunzip / tar (gzip CRC checked); sha256 is of the downloaded archive stream.
 functional:
   eggnog:
