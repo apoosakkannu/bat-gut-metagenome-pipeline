@@ -5,9 +5,9 @@ Code, settings and small reference files used to analyse 270 gut metagenomes of 
 assembled and binned separately. The pipeline then screens contigs and genomes for pathogen-related bacteria,
 plant-pathogen markers, antibiotic resistance genes, virulence genes and diet-related functions.
 
-This repository accompanies the article *(title, journal and DOI to add)*. The Methods and the Supplementary
+This repository accompanies the article *(Pathogens, resistance genes and function across bat diets in gut metagenomes, journal and DOI to add)*. The Methods and the Supplementary
 Methods of the article describe each step and its settings; this repository holds the code that ran them.
-The archived release with its DOI is at *(Zenodo DOI to add)*.
+The archived release with its DOI is at *10.5281/zenodo.25398245*.
 
 ## What is here
 
