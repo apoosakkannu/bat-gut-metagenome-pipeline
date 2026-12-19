@@ -1,0 +1,5 @@
+# Patch 54 (Anbu, 19 Dec): paper wording of the Figure 1 call-out notes (Table S2c `note` and the key under the tree).
+# Each `from` text inside a note is replaced by `to`; figure1_54.py stops when a `from` text is in no note.
+# "plant-screen flagged" = skani ANI >= 88 % to one of the plant-pathogen reference genomes (patch 4 plant_taxa_screen).
+from	to
+plant-screen flagged	close to a plant-pathogen reference genome

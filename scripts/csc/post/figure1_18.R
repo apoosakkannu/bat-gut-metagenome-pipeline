@@ -2,9 +2,10 @@
 ## Anbu asked on 14 Dec; docs/csc/post/p18_figure1.md).
 ##
 ## Draws the collapsed tree as a fan with ggtree and the annotation as ggtreeExtra rings: diet, phylum, a flag band
-## (acquired resistance, human / animal / plant lens, plant-associated bin) and, when show_bin_bars is on, an outer
-## bar ring for the number of bins each clade stands for (figure1_18.py recount). The flag cells are the SHARE of the
-## clade's bin tips carrying the call. The specialist band of the base pipeline is not drawn.
+## (acquired resistance, human / veterinary / plant lens) and, when show_bin_bars is on, an outer bar ring for the number
+## of bins each clade stands for (figure1_18.py recount). The flag cells are the SHARE of the clade's bin tips carrying
+## the call. The specialist band of the base pipeline is not drawn. Patch 54 (Anbu, 19 Dec): no plant-associated
+## (PA) column; its rows stay in circular_rings.tsv and bin_phylogeny_clades.tsv and are dropped here.
 ##
 ## Rim: genus clades with >= label_min_bins bins carry their name in italics (no numbers); the call-outs carry
 ## "[n] name", all drawn off the rim with leader lines and keyed below the tree. <genus_key.tsv> (S2b) lists the
@@ -112,12 +113,15 @@ if (isTRUE(S$callout_italic)) {
 
 ITEM_LABELS <- c(plant_polymer = "plant polymer", chitinase = "chitinase", mucin = "mucin",
                  acquired_resistance = "acquired resistance", lens_human = "human lens",
-                 lens_animal = "animal lens", lens_plant = "plant lens",
-                 plant_associated = "plant-associated")
-rings <- rings %>%
+                 lens_animal = "veterinary lens", lens_plant = "plant lens")  # patch 54: animal -> veterinary
+## Patch 54: the collapse step still writes a plant_associated flag column; Figure 1 does not draw it.
+FLAG_DROP <- "plant_associated"
+rings <- rings %>% filter(!item %in% FLAG_DROP) %>%
   mutate(item = factor(item, levels = names(ITEM_LABELS), labels = unname(ITEM_LABELS)),
          value = suppressWarnings(as.numeric(value)))
+stopifnot(!anyNA(rings$item))
 flag <- rings %>% filter(band == "flag") %>% droplevels()
+stopifnot(identical(levels(flag$item), unname(ITEM_LABELS[4:7])))
 
 ## --- geometry -------------------------------------------------------------------------
 ## Ring widths are fractions of the tree's own x range, not millimetres: ggtreeExtra places every ring in tree
@@ -187,8 +191,11 @@ p <- p +
   ## Patch 18: the cell width is the column spacing in tree units (pwidth x tree width over the gaps between the
   ## columns). The base pipeline's `width = 1` made each cell about ten columns wide in this tree, so a flagged
   ## cell ran out over the outer columns and rings.
+  ## Patch 54: the band is 0.045 tree widths per column gap (0.18 over patch 18's five columns), so the four columns
+  ## keep patch 18's cell size and spacing and the band is one column narrower.
   geom_fruit(data = flag, geom = geom_tile, mapping = aes(y = tip, x = item, fill = value),
-             width = 0.18 * xr / max(1, nlevels(flag$item) - 1), offset = gap * 3, colour = NA, pwidth = 0.18) +
+             width = 0.045 * xr, offset = gap * 3, colour = NA,
+             pwidth = 0.045 * max(1, nlevels(flag$item) - 1)) +
   scale_fill_gradientn(colours = c(BLANK, "#f8c9b3", "#eb6834", "#9c3a12"),
                        values = c(0, 0.001, 0.5, 1), limits = c(0, 1), na.value = BLANK,
                        name = "flags\n(share of bins)",
@@ -225,7 +232,7 @@ for (k in 1:2) {
   r <- layer_x(tile_layers[k]); ring_names <- rbind(ring_names, data.frame(x = mean(r), label = c("diet", "phylum")[k]))
 }
 SHORT <- c("plant polymer" = "polymer", chitinase = "chitin", mucin = "mucin", "acquired resistance" = "AMR",
-           "human lens" = "human", "animal lens" = "animal", "plant lens" = "plant", "plant-associated" = "PA")
+           "human lens" = "human", "veterinary lens" = "veterinary", "plant lens" = "plant")
 d <- built$data[[tile_layers[3]]]
 xs <- sort(unique(d$x))
 items <- levels(flag$item)
@@ -320,7 +327,7 @@ if (nrow(lab) > 0) {
 ## --- key ---------------------------------------------------------------------------------
 ring_line <- c(
   paste0("Rings, inner to outer: diet | phylum | flags (", paste(unname(ITEM_LABELS[4:7]), collapse = ", "),
-         ", plant-associated = PA)", if (has_bars) paste0(" | bins per clade, log scale (max ", n_max, ")") else "",
+         ")", if (has_bars) paste0(" | bins per clade, log scale (max ", n_max, ")") else "",
          ". Cells = share of the clade's bin tips carrying the call."),
   paste0("Rim: genus clades with >= ", S$label_min_bins, " bins are named; call-outs [n] are keyed below."))
 

@@ -6,7 +6,8 @@
                               off the rim with leader lines, and the diet colours (FIGURE1_18["hosts"])
   post_figure1_18_collapse    the base pipeline's bin_phylogeny_collapse.py, unchanged, on the two files above
   post_figure1_18_recount     figure1_18.py recount: n_bins = the selected bins each clade and call-out stands for
-                              (total = the selected bins, checked); the rim threshold N for 12-15 named genera
+                              (total = the selected bins, checked); the rim threshold N for 12-15 named genera;
+                              patch 54: then figure1_54.py notes (config/csc/post/figure1_54_notes.tsv) on S2c
   post_figure1_18             target: figure1_18.R -> Figure_1.pdf/png, genus_key.tsv (S2b), and README.md
 
 Everything is written under post/<set>/excluded_bins/figure1_18/; patch 10d's folder is read, never written. Sorts
@@ -97,6 +98,8 @@ rule post_figure1_18_recount:
         selected=rules.post_bin_tree_prune_tables.output.selected,
         settings=rules.post_figure1_18_settings.output[0],
         script=f"{POST}/figure1_18.py",
+        notes="config/csc/post/figure1_54_notes.tsv",   # patch 54: paper wording of the call-out notes (S2c)
+        notes_script=f"{POST}/figure1_54.py",
     output:
         clades=f"{X18}/bin_phylogeny_clades.tsv",
         callouts=f"{X18}/bin_phylogeny_callouts.tsv",
@@ -109,7 +112,7 @@ rule post_figure1_18_recount:
     shell:
         "python -I {input.script} recount {input.clades} {input.callouts} {input.tips} {input.clusters} "
         "{input.selected} {input.settings} '{params.settings}' {output.clades} {output.callouts} {output.settings} "
-        "{output.threshold} > {log} 2>&1"
+        "{output.threshold} > {log} 2>&1 && python -I {input.notes_script} notes {input.notes} {output.callouts} >> {log} 2>&1"
 
 
 rule post_figure1_18:
